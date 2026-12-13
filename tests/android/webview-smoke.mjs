@@ -127,8 +127,7 @@ const calcs = [];
 for (const c of CALCS) {
   const r = await evaluate(`(async () => {
     const $ = (id) => document.getElementById(id);
-    const v0 = document.querySelector('#result .result-value');
-    if (v0) delete v0.dataset.text;
+    $('result').textContent = ''; // drop the previous result, then wait for the new one
     if (${JSON.stringify(c.words ?? null)}) {
       $('words').value = ${JSON.stringify(c.words ?? '')};
       $('btn-words-go').click();

@@ -30,18 +30,23 @@ const resultText = (page) => page.waitForFunction(() => {
   return v ? v.dataset.text : null;
 }, null, { timeout: 30000 }).then((h) => h.jsonValue());
 
-async function resultFor(page, latex) {
-  await page.evaluate(() => { const v = document.querySelector('#result .result-value'); if (v) delete v.dataset.text; });
+// Fill the LaTeX box and wait for the result to show `want` (an earlier,
+// slower calculation may still be painting). Returns what is shown.
+async function resultFor(page, latex, want) {
   await page.fill('#latex', latex);
-  return resultText(page);
+  if (want === undefined) return resultText(page);
+  try {
+    await page.waitForFunction((w) => document.querySelector('#result .result-value')?.dataset.text === w, want, { timeout: 30000 });
+  } catch (_) { /* report what is shown instead */ }
+  return page.evaluate(() => document.querySelector('#result .result-value')?.dataset.text ?? document.querySelector('#result')?.textContent);
 }
 
 test('typed LaTeX is calculated as you type, with exact and decimal forms', async () => {
   const { page, context, errors } = await openApp();
-  assert.equal(await resultFor(page, '\\frac{1}{3}+\\frac{1}{6}'), '0.5');
-  assert.equal(await resultFor(page, '\\sqrt{8}'), '2.82842712474619');
+  assert.equal(await resultFor(page, '\\frac{1}{3}+\\frac{1}{6}', '0.5'), '0.5');
+  assert.equal(await resultFor(page, '\\sqrt{8}', '2.82842712474619'), '2.82842712474619');
   await page.waitForSelector('#result .result-exact .katex');
-  assert.equal(await resultFor(page, '(1+2i)(3-i)'), '5 + 5i');
+  assert.equal(await resultFor(page, '(1+2i)(3-i)', '5 + 5i'), '5 + 5i');
   assert.deepEqual(errors, []);
   await context.close();
 });
@@ -49,9 +54,9 @@ test('typed LaTeX is calculated as you type, with exact and decimal forms', asyn
 test('degrees and more digits', async () => {
   const { page, context } = await openApp();
   await page.click('#angle-deg');
-  assert.equal(await resultFor(page, '\\sin(30)'), '0.5');
+  assert.equal(await resultFor(page, '\\sin(30)', '0.5'), '0.5');
   await page.selectOption('#sel-digits', '30');
-  assert.equal(await resultFor(page, '\\sqrt{2}'), '1.41421356237309504880168872421');
+  assert.equal(await resultFor(page, '\\sqrt{2}', '1.41421356237309504880168872421'), '1.41421356237309504880168872421');
   // Settings are kept on the device.
   await page.reload();
   assert.equal(await page.getAttribute('#angle-deg', 'aria-checked'), 'true');
@@ -120,6 +125,6 @@ test('installable and offline: the service worker saves the app, which then calc
   await context.setOffline(true);
   await page.reload();
   await page.waitForSelector('#latex');
-  assert.equal(await resultFor(page, '\\sqrt{2}\\times\\sqrt{8}'), '4');
+  assert.equal(await resultFor(page, '\\sqrt{2}\\times\\sqrt{8}', '4'), '4');
   await context.close();
 });

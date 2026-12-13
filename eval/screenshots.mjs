@@ -1,7 +1,7 @@
 // Phone-width screenshots of the web app (412 x 915 CSS pixels, the size of
 // a common Android phone) in headless Chromium. Used by CI to show each
 // stage; these are not screenshots from a physical phone.
-//   node eval/screenshots.mjs <output-dir>
+//   node eval/screenshots.mjs <output-dir> [--log]
 import fs from 'node:fs';
 import path from 'node:path';
 import { startServer } from '../scripts/serve.mjs';
@@ -24,6 +24,11 @@ const shot = async (name, selector) => {
   await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(out, `${name}.png`) });
   console.log(`${name}.png`);
+  if (process.argv.includes('--log')) {
+    // A small JPEG copy in the log, for reviewers who cannot download artifacts.
+    const jpg = await page.screenshot({ type: 'jpeg', quality: 70 });
+    console.log(`SHOT ${name} ${jpg.toString('base64')}`);
+  }
 };
 const waitResult = () => page.waitForSelector('#result .result-value, #result .result-error', { timeout: 30000 });
 
