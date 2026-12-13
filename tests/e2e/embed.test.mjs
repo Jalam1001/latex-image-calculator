@@ -16,7 +16,7 @@ for (const coi of [true, false]) {
       const errors = [];
       page.on('pageerror', (e) => errors.push(e.message));
       await page.goto(`http://127.0.0.1:${srv.address().port}/examples/embed.html`);
-      await page.waitForFunction(() => /ready/.test(document.getElementById('status').textContent), null, { timeout: 120000 });
+      await page.waitForFunction(() => /ready/i.test(document.getElementById('status').textContent), null, { timeout: 120000 });
       assert.match(await page.textContent('#status'), coi ? /threads/ : /single, 1 thread/);
       await page.setInputFiles('#file', path.join(ROOT, 'web/bench/data/printed/p12.png'));
       await page.waitForFunction(() => document.getElementById('out').textContent.length > 0, null, { timeout: 120000 });

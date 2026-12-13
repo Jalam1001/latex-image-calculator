@@ -41,7 +41,7 @@ async function openApp(srv, { permissions = [] } = {}) {
 async function recognize(page, file) {
   await page.setInputFiles('#file-input', file);
   await page.waitForSelector('#crop-panel:not([hidden])');
-  await page.waitForFunction(() => /ready/.test(document.getElementById('engine-status').textContent), null, { timeout: 120000 });
+  await page.waitForFunction(() => /ready/i.test(document.getElementById('engine-status').textContent), null, { timeout: 120000 });
   await page.click('#btn-recognize');
   await page.waitForFunction(() => document.getElementById('btn-recognize').textContent === 'Recognize'
     && (document.getElementById('latex').value || document.getElementById('message').textContent), null, { timeout: 120000 });

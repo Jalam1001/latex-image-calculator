@@ -104,7 +104,7 @@ test('a recognized image is calculated straight away', async () => {
   const { page, context } = await openApp();
   await page.setInputFiles('#file-input', path.join(WEB, 'bench/data/printed/p01.png'));
   await page.waitForSelector('#crop-panel:not([hidden])');
-  await page.waitForFunction(() => /ready/.test(document.getElementById('engine-status').textContent), null, { timeout: 120000 });
+  await page.waitForFunction(() => /ready/i.test(document.getElementById('engine-status').textContent), null, { timeout: 120000 });
   await page.click('#btn-recognize');
   await page.waitForFunction(() => document.getElementById('latex').value.length > 0, null, { timeout: 120000 });
   // The printed image says 3 + 4 × 5 = 23, which is a true statement.

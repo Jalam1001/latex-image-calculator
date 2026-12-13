@@ -98,7 +98,7 @@ for (const id of IDS) {
     $('file-input').files = dt.files;
     $('file-input').dispatchEvent(new Event('change', { bubbles: true }));
     await wait(() => !$('crop-panel').hidden, 30000);
-    await wait(() => /ready/.test($('engine-status').textContent), 600000);
+    await wait(() => /ready/i.test($('engine-status').textContent), 600000);
     $('btn-recognize').click();
     await wait(() => $('btn-recognize').textContent === 'Recognize' && ($('latex').value || $('message').textContent), 600000);
     await wait(() => document.querySelector('#rendered .katex') || $('message').textContent, 10000).catch(() => {});

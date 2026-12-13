@@ -62,7 +62,7 @@ await shot('07-degrees', '#result-card');
 
 await page.setInputFiles('#file-input', path.join(WEB, 'bench/data/printed/p08.png'));
 await page.waitForSelector('#crop-panel:not([hidden])');
-await page.waitForFunction(() => /ready/.test(document.getElementById('engine-status').textContent), null, { timeout: 180000 });
+await page.waitForFunction(() => /ready/i.test(document.getElementById('engine-status').textContent), null, { timeout: 180000 });
 await shot('08-image-crop', '#crop-panel');
 await page.click('#btn-recognize');
 await page.waitForFunction(() => document.getElementById('btn-recognize').textContent === 'Recognize' && document.getElementById('latex').value.includes('frac'), null, { timeout: 180000 });
