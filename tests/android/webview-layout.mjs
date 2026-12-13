@@ -19,12 +19,17 @@ fs.mkdirSync(OUT, { recursive: true });
 const adb = (...args) => execFileSync('adb', args, { encoding: 'utf8' }).trim();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// The DevTools socket is named after the app's process id. After a restart
+// the old process's socket can linger for a moment, so wait for a new one.
+let lastSocket = null;
 async function connect() {
   let socket = null;
   for (let i = 0; i < 60 && !socket; i++) {
-    const m = adb('shell', 'cat', '/proc/net/unix').match(/@(webview_devtools_remote_\d+)/);
-    if (m) socket = m[1]; else await sleep(1000);
+    const names = [...adb('shell', 'cat', '/proc/net/unix').matchAll(/@(webview_devtools_remote_\d+)/g)].map((m) => m[1]);
+    socket = names.find((n) => n !== lastSocket) || null;
+    if (!socket) await sleep(1000);
   }
+  lastSocket = socket;
   if (!socket) throw new Error('WebView DevTools socket not found');
   adb('forward', 'tcp:9333', `localabstract:${socket}`);
   let target = null;
@@ -40,6 +45,10 @@ async function connect() {
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
   let nextId = 1;
   const pending = new Map();
+  ws.onclose = () => {
+    for (const done of pending.values()) done({ result: { exceptionDetails: { exception: { description: 'DevTools connection closed' } } } });
+    pending.clear();
+  };
   ws.onmessage = (ev) => {
     const msg = JSON.parse(ev.data);
     if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); }
@@ -55,6 +64,8 @@ async function connect() {
 const results = [];
 try {
   for (const scale of SCALES) {
+   for (let attempt = 1; ; attempt++) {
+   try {
     adb('shell', 'settings', 'put', 'system', 'font_scale', scale);
     adb('shell', 'am', 'force-stop', PKG);
     await sleep(1000);
@@ -97,6 +108,14 @@ try {
     execFileSync('sh', ['-c', `adb exec-out screencap -p > ${path.join(OUT, `layout-font-${scale}.png`)}`]);
     results.push({ fontScale: scale, ...r });
     console.log(`font ${scale}: innerWidth ${r.innerWidth}, scrollWidth ${r.scrollWidth}, h1 ${r.h1FontPx}, ${r.wide.length} elements past the edge`, r.wide);
+    break;
+   } catch (e) {
+    // A restart that raced the DevTools connection; try the same size again.
+    console.log(`font ${scale}: attempt ${attempt} failed: ${e.message}`);
+    try { adb('forward', '--remove', 'tcp:9333'); } catch (_) { /* not forwarded */ }
+    if (attempt >= 3) throw e;
+   }
+   }
   }
 } finally {
   adb('shell', 'settings', 'put', 'system', 'font_scale', '1.0');
