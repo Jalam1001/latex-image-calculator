@@ -98,28 +98,22 @@ test('dragging a crop corner resizes the box, and the crop limits what is recogn
   await context.close();
 });
 
-test('direct LaTeX input renders, and invalid LaTeX shows one short message with details folded away', { timeout: 90000 }, async () => {
-  const { page, context, errors } = await openApp(isolated);
-  const state = () => Promise.race([new Promise((r) => setTimeout(() => r('(page not responding)'), 3000)), page.evaluate(() => ({
-    latex: document.getElementById('latex').value,
-    rendered: document.getElementById('rendered').innerHTML.slice(0, 200),
-    result: document.getElementById('result').innerHTML.slice(0, 400),
-    message: document.getElementById('message').textContent,
-  }))]);
-  const step = async (what, fn) => {
-    try { return await fn(); } catch (e) { throw new Error(`${what}: ${e.message.split('\n')[0]} | page ${JSON.stringify(await state())} | errors ${errors.join('; ')}`); }
-  };
-  await page.fill('#latex', '\\int_0^1 x^2\\,dx=\\frac{1}{3}');
-  await step('render a valid formula', () => page.waitForSelector('#rendered .katex', { timeout: 15000 }));
+test('direct LaTeX input renders, and invalid LaTeX shows one short message with details folded away', async () => {
+  const { page, context } = await openApp(isolated);
+  await page.fill('#latex', '\\int_0^1 x^2\\,dx');
+  await page.waitForSelector('#rendered .katex');
+  await page.waitForSelector('#result .result-value');
   await page.fill('#latex', '\\frac{1}{');
-  await step('short error for invalid LaTeX', () => page.waitForSelector('#result .result-error', { timeout: 15000 }));
-  assert.equal(await page.$('#rendered .katex'), null);
+  // Wait for this edit's own result (edits are applied after a short pause).
+  await page.waitForFunction(() => !document.querySelector('#rendered .katex')
+    && /Check the LaTeX/.test(document.querySelector('#result .result-error')?.textContent || ''));
   // One short line in the display, the reasons inside a closed "Why".
   assert.ok((await page.textContent('#result .result-error')).length < 80);
   assert.equal(await page.$eval('#result .result-why', (d) => d.open), false);
   assert.equal(await page.$eval('#message', (m) => m.hidden), true);
-  await page.fill('#latex', 'x+1');
-  await step('render after the fix', () => page.waitForSelector('#rendered .katex', { timeout: 15000 }));
+  await page.fill('#latex', '1+1');
+  await page.waitForSelector('#rendered .katex');
+  await page.waitForSelector('#result .result-value');
   await context.close();
 });
 
