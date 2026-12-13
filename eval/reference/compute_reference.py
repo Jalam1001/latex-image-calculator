@@ -244,8 +244,18 @@ def main():
                       f"{mpmath.__version__}, NumPy {np.__version__} and SymPy {sympy.__version__}. Do not edit.",
                       "values": expected}, indent=1, ensure_ascii=False) + "\n"
     if args.check:
-        if EXPECTED.read_text() != out:
-            problems.append("tests/reference/expected.json is out of date: run eval/reference/compute_reference.py")
+        # Compare the values, not the file text: library versions in "about" may differ.
+        stored = json.loads(EXPECTED.read_text())["values"]
+        if set(stored) != set(expected):
+            problems.append("tests/reference/expected.json lists other cases: run eval/reference/compute_reference.py")
+        for cid, val in expected.items():
+            old = stored.get(cid)
+            if old is None:
+                continue
+            a = mpmath.mpc(mpmath.mpf(val["re"]), mpmath.mpf(val["im"]))
+            b = mpmath.mpc(mpmath.mpf(old["re"]), mpmath.mpf(old["im"]))
+            if not close(a, b, mpmath.mpf("1e-45")):
+                problems.append(f"{cid}: stored value {old} is not today's {val}: run eval/reference/compute_reference.py")
     else:
         EXPECTED.write_text(out)
 

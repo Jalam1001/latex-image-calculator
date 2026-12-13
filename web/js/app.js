@@ -15,6 +15,7 @@ import { toEditable } from './latex/normalize.js';
 import { renderLatex } from './latex/render.js';
 import { ComputeClient } from './compute/client.js';
 import { DIGIT_CHOICES } from './compute/calculator.js';
+import { resultPieces } from './compute/format.js';
 import { englishToLatex, ENGLISH_EXAMPLES } from './english/english.js';
 import { buildKeypad } from './ui/keypad.js';
 import { loadHistory, addHistory, clearHistory } from './ui/history.js';
@@ -365,7 +366,14 @@ function showResult(r) {
   if (r.exactLatex) main.append(el('span', 'result-tag', r.kind === 'check' ? 'Answer' : 'Decimal'));
   const big = el('div', 'result-value');
   big.dataset.text = r.approxText;
-  katexInto(big, (r.exactLatex && r.kind !== 'check' ? '\\approx ' : '= ') + r.approxLatex);
+  big.append(el('span', 'rv-rel', r.exactLatex && r.kind !== 'check' ? '\u2248 ' : '= '));
+  for (const p of resultPieces(r.approxText)) {
+    if (p.kind === 'exp') {
+      big.append(el('span', 'rv-op', '\u00d7'), el('span', 'rv-num', '10'));
+      big.append(el('sup', 'rv-exp', p.text));
+    } else if (p.kind === 'i') big.append(el('i', 'rv-i', 'i'));
+    else big.append(el('span', `rv-${p.kind}`, p.text));
+  }
   main.append(big);
   ui.result.append(main);
   if (r.detail) ui.result.append(el('p', 'result-detail', r.detail));

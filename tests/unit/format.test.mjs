@@ -30,3 +30,20 @@ test('formatComplex writes a + bi', () => {
   assert.equal(formatComplex('1', '-1', 15).text, '1 - i');
   assert.equal(formatComplex('-1', '0', 15).text, '-1');
 });
+
+import { resultPieces } from '../../web/js/compute/format.js';
+
+test('resultPieces splits results into wrapping display pieces', () => {
+  const T = ' ';
+  assert.deepEqual(resultPieces('0.133974596215 + 0.5i'), [
+    { kind: 'num', text: `0.133${T}974${T}596${T}215` },
+    { kind: 'op', text: ' + ' },
+    { kind: 'num', text: '0.5' },
+    { kind: 'i', text: 'i' },
+  ]);
+  assert.deepEqual(resultPieces('-2.5e-30 - 3i').map((p) => p.kind), ['op', 'num', 'exp', 'op', 'num', 'i']);
+  assert.equal(resultPieces('-2.5e-30 - 3i')[2].text, '−30');
+  assert.equal(resultPieces('12345.5')[0].text, `12${T}345.5`);
+  assert.deepEqual(resultPieces('True'), [{ kind: 'text', text: 'True' }]);
+  assert.equal(resultPieces('undefined').map((p) => p.text).join(''), 'undefined');
+});

@@ -31,7 +31,7 @@ export class Camera {
 
   async start() {
     if (!Camera.available()) {
-      throw new Error('Live camera is not available in this browser or page (it needs HTTPS). Use "Upload image" instead; on phones it can open the camera app.');
+      throw new Error('Live camera is not available in this browser or page (it needs HTTPS). Use "Upload" instead; on phones it can open the camera app.');
     }
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({

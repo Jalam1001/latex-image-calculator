@@ -1,4 +1,101 @@
-# Test results — version 0.1.0
+# Test results
+
+Version 0.2.0 (calculator) first, then version 0.1.0 (recognition).
+Nothing on this page was run on a physical phone or tablet.
+
+# Version 0.2.0 — calculator
+
+Date: 2026-12-13.
+
+## Reference values
+
+`tests/reference/cases.json` holds 119 expressions written as LaTeX, each with
+an independent formula for its value. `eval/reference/compute_reference.py`
+evaluates every formula with mpmath at 60 significant digits and stores the
+values (to 50 digits) in `tests/reference/expected.json`. It cross-checks
+them three ways:
+
+| Check | Cases | Agreed |
+|---|---|---|
+| NumPy in 64-bit floating point (relative 10⁻¹²) | 111 | 111 |
+| SciPy: integrals (`scipy.integrate.quad`), sums, gamma, binomials, factorials | 16 | 16 |
+| SymPy exact value evaluated to 70 digits (relative 10⁻⁴⁵) | 112 | 112 |
+
+The cases by area: arithmetic and fractions 24, roots 10, constants 6,
+trigonometry in radians 15 and in degrees 9, hyperbolic 3, logarithms and
+exponentials 11, complex numbers 20, integer and special functions 12, sums,
+products and integrals 9. There are also 6 true-or-false statements and 11
+inputs that must give a clear message (division by zero, tan 90°, letters,
+empty input, broken LaTeX).
+
+## The calculator against the reference
+
+`tests/compute/reference.test.mjs` runs the app's calculator (the same
+module the web app and the APK run) on all 119 cases at each digits setting
+the app offers and compares the digits shown with the reference value rounded
+to the same number of digits.
+
+| Digits setting | Cases shown correctly |
+|---|---|
+| 10 | 119 of 119 |
+| 15 (default) | 119 of 119 |
+| 20 | 119 of 119 |
+| 30 | 119 of 119 |
+| 50 | 119 of 119 |
+
+Complex results and numeric integrals are computed by the engine in 64-bit
+floating point; the calculator shows at most 15 digits for them, with a
+note, and those are compared at 15 digits. All 6 statements came out true or
+false as expected, and all 11 special inputs gave the expected message.
+
+The engine's exact forms (for example 2√2, √3/2, 3/2, whole numbers) were
+converted to SymPy and checked for equality with the exact reference: 97
+equal, none different. 10 cases have no exact form in the engine because the
+input contains a decimal number such as Γ(0.5); they are shown as decimals
+only. Full report: `eval/results/reference-report.txt`.
+
+CI recomputes everything with mpmath, NumPy, SciPy and SymPy on every push
+(job `reference` in `ci.yml`) and fails if any value changes.
+
+## Plain English
+
+`tests/unit/english.test.mjs` turns 51 phrases into LaTeX and computes them,
+for example “two thirds of 9” → 6, “2 to the 10th power” → 1024, “inverse
+sine of 1” → 90 in degree mode, “absolute value of 3 plus 4i” → 5, “divide 10
+by 4” → 2.5. All 51 give the expected value. Unknown words such as “hello
+world” give a message.
+
+## Automated tests
+
+| Suite | Command | Tests | Result |
+|---|---|---|---|
+| Unit, engine, calculator and offline-list tests (Node 22) | `npm test` | 64 | pass |
+| Browser end-to-end, recognition and calculator (headless Chromium) | `npm run test:e2e` | CI_E2E | CI_E2E_RESULT |
+| Reference values with mpmath, NumPy, SciPy, SymPy | `npm run reference` | 119 cases | pass |
+| Android APK in an emulator (CI only) | `node tests/android/webview-smoke.mjs` | 2 images, 4 calculations | CI_APK |
+
+APK_DETAILS
+
+The browser tests for 0.2 cover: typed LaTeX calculated as you type with
+exact and decimal forms; complex numbers; degrees and 30 digits, kept after a
+reload; plain English filling the LaTeX box; an unknown word giving a
+message; the math keys; the letters message; history; a printed image
+recognized and checked as true straight away; and the offline web app: on a
+server without isolation headers (like GitHub Pages), the service worker
+installed, the page reloaded isolated, the app saved its files, and after
+switching the browser offline and reloading, the page opened and calculated
+√2 × √8 = 4.
+
+All 0.1 tests still pass (regression).
+
+## Screenshots
+
+CI saves phone-width screenshots (412 × 915 CSS pixels at 2×, headless
+Chromium) of each stage: `eval/screenshots.mjs`. These are from a desktop
+browser set to a phone's size, not from a phone.
+
+# Version 0.1.0 — recognition
+
 
 Date: 2026-12-13. All numbers on this page were measured; none were run on a
 phone. Raw predictions for every image are in `eval/results/*.json`.

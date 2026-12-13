@@ -95,3 +95,38 @@ export function formatComplex(reStr, imStr, sig = 15) {
     latex: `${re.latex}${imNeg ? '-' : '+'}${unitLatex}`,
   };
 }
+
+const THIN = ' ';
+
+function groupDigits(num) {
+  const m = /^(\d+)(?:\.(\d+))?$/.exec(num);
+  if (!m) return num;
+  const int = m[1].length > 4 ? m[1].replace(/\B(?=(\d{3})+(?!\d))/g, THIN) : m[1];
+  if (!m[2]) return int;
+  const frac = m[2].length > 4 ? m[2].replace(/(\d{3})(?=\d)/g, `$1${THIN}`) : m[2];
+  return `${int}.${frac}`;
+}
+
+/**
+ * Splits a result's plain text (as approxText gives it, such as
+ * "-1.25e-30 + 2i") into display pieces, so that the page can show a long
+ * result as text that wraps on a narrow screen. Each piece is
+ * { kind: 'num' | 'op' | 'exp' | 'i' | 'text', text }. Digits come grouped in
+ * threes with thin spaces, which are line-break opportunities; minus signs
+ * come as U+2212.
+ */
+export function resultPieces(text) {
+  const out = [];
+  const re = /(\d+(?:\.\d+)?)(?:e([+-]?\d+))?|( [+-] )|(-)|(i)|([^\d\s+-]+|\s+)/g;
+  let m;
+  while ((m = re.exec(text))) {
+    if (m[1] !== undefined) {
+      out.push({ kind: 'num', text: groupDigits(m[1]) });
+      if (m[2] !== undefined) out.push({ kind: 'exp', text: m[2].replace(/^\+/, '').replace('-', '−') });
+    } else if (m[3]) out.push({ kind: 'op', text: m[3].includes('-') ? ' − ' : ' + ' });
+    else if (m[4]) out.push({ kind: 'op', text: '−' });
+    else if (m[5]) out.push({ kind: 'i', text: 'i' });
+    else out.push({ kind: 'text', text: m[6] });
+  }
+  return out;
+}
