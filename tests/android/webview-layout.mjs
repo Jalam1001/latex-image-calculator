@@ -55,7 +55,12 @@ async function connect() {
   };
   const evaluate = (expression) => new Promise((res, rej) => {
     const id = nextId++;
-    pending.set(id, (r) => r.result?.exceptionDetails ? rej(new Error(r.result.exceptionDetails.exception?.description || 'evaluate failed')) : res(r.result.result.value));
+    pending.set(id, (r) => {
+      // A DevTools error reply (for example while the page reloads) has no result.
+      if (r.error || !r.result) return rej(new Error(r.error?.message || 'evaluate failed: no result'));
+      if (r.result.exceptionDetails) return rej(new Error(r.result.exceptionDetails.exception?.description || 'evaluate failed'));
+      res(r.result.result?.value);
+    });
     ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true } }));
   });
   return { ws, evaluate };
