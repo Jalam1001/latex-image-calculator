@@ -45,6 +45,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html, body { max-width: 100%; overflow-x: clip; }
 body { overflow-wrap: anywhere; }
@@ -301,7 +302,9 @@ textarea.lcd-src:focus-visible { outline: none; border-bottom-color: var(--ink);
 .tool .ico { width: 15px; height: 15px; }
 .tool.digits { cursor: default; padding-right: 0.45rem; }
 .tool.digits select {
+  display: block;
   min-height: 0;
+  line-height: 1.2;
   padding: 0 0.1rem;
   border: 0;
   background: transparent;
@@ -565,6 +568,14 @@ pre:empty { display: none; }
   .mode { min-height: 44px; }
   .keypad { gap: 0.45rem; }
   #crop-canvas { height: min(45vh, 460px); }
+}
+
+/* A tall tablet held upright: bigger keys fill the screen. */
+@media (min-width: 600px) and (min-height: 1000px) and (orientation: portrait) {
+  :root { --key-h: 60px; }
+  main.app { max-width: 720px; }
+  .key.num, .key.op { font-size: 1.2rem; }
+  .key.fn { font-size: 0.95rem; }
 }
 
 /* ---------- Wide landscape: display left, input method right ---------- */

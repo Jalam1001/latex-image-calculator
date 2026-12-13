@@ -37,7 +37,7 @@ const ui = {
   wordsTab: $('btn-words'), wordsPanel: $('words-panel'), words: $('words'), wordsGo: $('btn-words-go'), wordExamples: $('word-examples'),
   keysTab: $('btn-keys'), keysPanel: $('keys-panel'),
   cropPanel: $('crop-panel'), cropCanvas: $('crop-canvas'),
-  recognize: $('btn-recognize'), recognizeLabel: $('btn-recognize').querySelector('.label'),
+  recognize: $('btn-recognize'), recognizeLabel: $('btn-recognize').querySelector('.btn-label'),
   rotate: $('btn-rotate'), fullcrop: $('btn-fullcrop'),
   preCanvas: $('pre-canvas'), preInfo: $('pre-info'),
   latex: $('latex'), copy: $('btn-copy'), clear: $('btn-clear'), back: $('btn-back'), keypad: $('keypad'),
@@ -316,6 +316,7 @@ function setLatex(latex) {
 
 let editTimer = 0;
 function onEdited() {
+  ui.timing.textContent = ''; // it described the box before this edit
   clearTimeout(editTimer);
   editTimer = setTimeout(() => { updateRender(); calculate({ record: false }); }, 300);
 }
