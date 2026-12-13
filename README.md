@@ -1,6 +1,7 @@
 # LaTeX Image Calculator
 
 Live site: https://jalam1001.github.io/latex-image-calculator/
+Android app: https://jalam1001.github.io/latex-image-calculator/latex-image-calculator.apk
 
 Version 0.1.0: a mobile-first web app that turns a photo or screenshot of a
 mathematical expression into editable LaTeX, entirely on the device. The
@@ -99,7 +100,8 @@ are inside it.
 The workflow `.github/workflows/android.yml` builds it, installs it in an
 Android 14 emulator and recognizes two printed formulas through the real
 interface (`tests/android/webview-smoke.mjs`). On a version tag it attaches
-`latex-image-calculator-0.1.0.apk` to the GitHub release. To build it
+`latex-image-calculator-0.1.0.apk` to the GitHub release. The Pages workflow also builds
+the APK and publishes it next to the site as `latex-image-calculator.apk`. To build it
 yourself you need JDK 17 and the Android SDK (platform 35):
 
 ```

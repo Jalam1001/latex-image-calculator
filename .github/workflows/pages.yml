@@ -2,6 +2,8 @@ name: Deploy to GitHub Pages
 
 # Runs on release tags and on demand. Pages must first be enabled for the
 # repository with "GitHub Actions" as the source (see README).
+# It also builds the Android APK and publishes it next to the site, so it
+# can be downloaded directly as latex-image-calculator.apk.
 on:
   push:
     tags: ['v*']
@@ -29,6 +31,18 @@ jobs:
           (cd web/models && sha256sum -c SHA256SUMS)
           (cd web/engine && sha256sum -c SHA256SUMS)
           touch web/.nojekyll
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Build the APK and add it to the site
+        run: |
+          gradle -p android --no-daemon assembleDebug
+          cp android/app/build/outputs/apk/debug/app-debug.apk web/latex-image-calculator.apk
+          (cd web && sha256sum latex-image-calculator.apk > latex-image-calculator.apk.sha256 && cat latex-image-calculator.apk.sha256)
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
