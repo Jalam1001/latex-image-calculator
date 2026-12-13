@@ -1,0 +1,828 @@
+{
+ "about": "Reference cases for the 0.2 calculator. 'mp' is an expression for eval/reference/compute_reference.py, evaluated with mpmath at 60 digits (and with NumPy in float64, and SciPy for integrals and special functions, as cross-checks); 'exact' is a SymPy expression for the exact value where one exists. 'angle' is the calculator's angle unit.",
+ "cases": [
+  {
+   "id": "arith-01",
+   "latex": "1+2\\times3",
+   "mp": "1+2*3",
+   "exact": "7"
+  },
+  {
+   "id": "arith-02",
+   "latex": "(1+2)\\times3",
+   "mp": "(1+2)*3",
+   "exact": "9"
+  },
+  {
+   "id": "arith-03",
+   "latex": "2-3-4",
+   "mp": "2-3-4",
+   "exact": "-5"
+  },
+  {
+   "id": "arith-04",
+   "latex": "12\\div4\\div3",
+   "mp": "mpf(12)/4/3",
+   "exact": "1"
+  },
+  {
+   "id": "arith-05",
+   "latex": "\\frac{1}{3}+\\frac{1}{6}",
+   "mp": "mpf(1)/3+mpf(1)/6",
+   "exact": "Rational(1,2)"
+  },
+  {
+   "id": "arith-06",
+   "latex": "\\frac{22}{7}",
+   "mp": "mpf(22)/7",
+   "exact": "Rational(22,7)"
+  },
+  {
+   "id": "arith-07",
+   "latex": "0.1+0.2",
+   "mp": "mpf('0.1')+mpf('0.2')",
+   "exact": "Rational(3,10)"
+  },
+  {
+   "id": "arith-08",
+   "latex": "-3^2",
+   "mp": "-(3**2)",
+   "exact": "-9"
+  },
+  {
+   "id": "arith-09",
+   "latex": "(-3)^2",
+   "mp": "(-3)**2",
+   "exact": "9"
+  },
+  {
+   "id": "arith-10",
+   "latex": "2^{3^2}",
+   "mp": "2**(3**2)",
+   "exact": "512"
+  },
+  {
+   "id": "arith-11",
+   "latex": "2^{-3}",
+   "mp": "mpf(2)**-3",
+   "exact": "Rational(1,8)"
+  },
+  {
+   "id": "arith-12",
+   "latex": "2^{100}",
+   "mp": "mpf(2)**100",
+   "exact": "2**100"
+  },
+  {
+   "id": "arith-13",
+   "latex": "20!",
+   "mp": "factorial(20)",
+   "exact": "factorial(20)"
+  },
+  {
+   "id": "arith-14",
+   "latex": "6.02\\times10^{23}\\times2",
+   "mp": "mpf('6.02e23')*2",
+   "exact": "Rational(1204,1)*10**21"
+  },
+  {
+   "id": "arith-15",
+   "latex": "1.5\\times10^{-4}\\div3",
+   "mp": "mpf('1.5e-4')/3",
+   "exact": "Rational(5,100000)"
+  },
+  {
+   "id": "arith-16",
+   "latex": "\\frac{2}{3}",
+   "mp": "mpf(2)/3",
+   "exact": "Rational(2,3)"
+  },
+  {
+   "id": "arith-17",
+   "latex": "\\frac{1}{7}",
+   "mp": "mpf(1)/7",
+   "exact": "Rational(1,7)"
+  },
+  {
+   "id": "arith-18",
+   "latex": "2(3+4)",
+   "mp": "2*(3+4)",
+   "exact": "14"
+  },
+  {
+   "id": "arith-19",
+   "latex": "3\\cdot4-5",
+   "mp": "3*4-5",
+   "exact": "7"
+  },
+  {
+   "id": "arith-20",
+   "latex": "\\frac{\\frac{1}{2}+\\frac{1}{3}}{\\frac{5}{6}}",
+   "mp": "(mpf(1)/2+mpf(1)/3)/(mpf(5)/6)",
+   "exact": "1"
+  },
+  {
+   "id": "arith-21",
+   "latex": "10\\%",
+   "mp": "mpf(10)/100",
+   "exact": "Rational(1,10)"
+  },
+  {
+   "id": "arith-22",
+   "latex": "15\\%\\times80",
+   "mp": "mpf(15)/100*80",
+   "exact": "12"
+  },
+  {
+   "id": "arith-23",
+   "latex": "123456789\\times987654321",
+   "mp": "mpf(123456789)*987654321",
+   "exact": "123456789*987654321"
+  },
+  {
+   "id": "arith-24",
+   "latex": "\\frac{1}{3}\\times3",
+   "mp": "mpf(1)",
+   "exact": "1"
+  },
+  {
+   "id": "root-01",
+   "latex": "\\sqrt{2}",
+   "mp": "sqrt(2)",
+   "exact": "sqrt(2)"
+  },
+  {
+   "id": "root-02",
+   "latex": "\\sqrt{144}",
+   "mp": "sqrt(144)",
+   "exact": "12"
+  },
+  {
+   "id": "root-03",
+   "latex": "\\sqrt[3]{27}",
+   "mp": "cbrt(27)",
+   "exact": "3"
+  },
+  {
+   "id": "root-04",
+   "latex": "\\sqrt[5]{32}",
+   "mp": "root(32,5)",
+   "exact": "2"
+  },
+  {
+   "id": "root-05",
+   "latex": "\\sqrt{8}",
+   "mp": "sqrt(8)",
+   "exact": "2*sqrt(2)"
+  },
+  {
+   "id": "root-06",
+   "latex": "\\sqrt{2}\\times\\sqrt{3}",
+   "mp": "sqrt(2)*sqrt(3)",
+   "exact": "sqrt(6)"
+  },
+  {
+   "id": "root-07",
+   "latex": "2^{0.5}",
+   "mp": "mpf(2)**mpf('0.5')",
+   "exact": null
+  },
+  {
+   "id": "root-08",
+   "latex": "\\sqrt[3]{-8}",
+   "mp": "-cbrt(8)",
+   "exact": "-2",
+   "note": "real cube root, as on scientific calculators; SymPy's principal root would be 1+sqrt(3)i"
+  },
+  {
+   "id": "root-09",
+   "latex": "\\sqrt{3}+\\sqrt{12}",
+   "mp": "sqrt(3)+sqrt(12)",
+   "exact": "3*sqrt(3)"
+  },
+  {
+   "id": "root-10",
+   "latex": "\\frac{1}{\\sqrt{2}}",
+   "mp": "1/sqrt(2)",
+   "exact": "sqrt(2)/2"
+  },
+  {
+   "id": "const-01",
+   "latex": "\\pi",
+   "mp": "pi",
+   "exact": "pi"
+  },
+  {
+   "id": "const-02",
+   "latex": "e",
+   "mp": "e",
+   "exact": "E"
+  },
+  {
+   "id": "const-03",
+   "latex": "\\pi^2",
+   "mp": "pi**2",
+   "exact": "pi**2"
+  },
+  {
+   "id": "const-04",
+   "latex": "2\\pi",
+   "mp": "2*pi",
+   "exact": "2*pi"
+  },
+  {
+   "id": "const-05",
+   "latex": "e^{\\pi\\sqrt{163}}",
+   "mp": "exp(pi*sqrt(163))",
+   "exact": "exp(pi*sqrt(163))"
+  },
+  {
+   "id": "const-06",
+   "latex": "\\frac{\\pi}{4}",
+   "mp": "pi/4",
+   "exact": "pi/4"
+  },
+  {
+   "id": "trig-01",
+   "latex": "\\sin(\\frac{\\pi}{6})",
+   "mp": "sin(pi/6)",
+   "exact": "Rational(1,2)"
+  },
+  {
+   "id": "trig-02",
+   "latex": "\\cos(\\frac{\\pi}{3})",
+   "mp": "cos(pi/3)",
+   "exact": "Rational(1,2)"
+  },
+  {
+   "id": "trig-03",
+   "latex": "\\tan(\\frac{\\pi}{4})",
+   "mp": "tan(pi/4)",
+   "exact": "1"
+  },
+  {
+   "id": "trig-04",
+   "latex": "\\sin(1)",
+   "mp": "sin(1)",
+   "exact": "sin(1)"
+  },
+  {
+   "id": "trig-05",
+   "latex": "\\cos(2.5)",
+   "mp": "cos(mpf('2.5'))",
+   "exact": null
+  },
+  {
+   "id": "trig-06",
+   "latex": "\\tan(1)",
+   "mp": "tan(1)",
+   "exact": "tan(1)"
+  },
+  {
+   "id": "trig-07",
+   "latex": "\\sec(1)",
+   "mp": "sec(1)",
+   "exact": "sec(1)"
+  },
+  {
+   "id": "trig-08",
+   "latex": "\\csc(1)",
+   "mp": "csc(1)",
+   "exact": "csc(1)"
+  },
+  {
+   "id": "trig-09",
+   "latex": "\\cot(1)",
+   "mp": "cot(1)",
+   "exact": "cot(1)"
+  },
+  {
+   "id": "trig-10",
+   "latex": "\\arcsin(0.5)",
+   "mp": "asin(mpf('0.5'))",
+   "exact": "pi/6"
+  },
+  {
+   "id": "trig-11",
+   "latex": "\\arccos(0)",
+   "mp": "acos(0)",
+   "exact": "pi/2"
+  },
+  {
+   "id": "trig-12",
+   "latex": "\\arctan(1)",
+   "mp": "atan(1)",
+   "exact": "pi/4"
+  },
+  {
+   "id": "trig-13",
+   "latex": "\\arctan(2)",
+   "mp": "atan(2)",
+   "exact": "atan(2)"
+  },
+  {
+   "id": "trig-14",
+   "latex": "\\sin^{2}(1)+\\cos^{2}(1)",
+   "mp": "sin(1)**2+cos(1)**2",
+   "exact": "1"
+  },
+  {
+   "id": "trig-15",
+   "latex": "\\sin(10^{6})",
+   "mp": "sin(10**6)",
+   "exact": "sin(10**6)"
+  },
+  {
+   "id": "deg-01",
+   "latex": "\\sin(30)",
+   "angle": "deg",
+   "mp": "sin(radians(30))",
+   "exact": "Rational(1,2)"
+  },
+  {
+   "id": "deg-02",
+   "latex": "\\cos(60)",
+   "angle": "deg",
+   "mp": "cos(radians(60))",
+   "exact": "Rational(1,2)"
+  },
+  {
+   "id": "deg-03",
+   "latex": "\\tan(45)",
+   "angle": "deg",
+   "mp": "tan(radians(45))",
+   "exact": "1"
+  },
+  {
+   "id": "deg-04",
+   "latex": "\\sin(37)",
+   "angle": "deg",
+   "mp": "sin(radians(37))",
+   "exact": null
+  },
+  {
+   "id": "deg-05",
+   "latex": "\\arcsin(0.5)",
+   "angle": "deg",
+   "mp": "degrees(asin(mpf('0.5')))",
+   "exact": "30"
+  },
+  {
+   "id": "deg-06",
+   "latex": "\\arctan(1)",
+   "angle": "deg",
+   "mp": "degrees(atan(1))",
+   "exact": "45"
+  },
+  {
+   "id": "deg-07",
+   "latex": "\\sin(30^{\\circ})",
+   "mp": "sin(radians(30))",
+   "exact": "Rational(1,2)"
+  },
+  {
+   "id": "deg-08",
+   "latex": "\\cos(45^{\\circ})",
+   "mp": "cos(radians(45))",
+   "exact": "sqrt(2)/2"
+  },
+  {
+   "id": "deg-09",
+   "latex": "\\cos(123.4)",
+   "angle": "deg",
+   "mp": "cos(radians(mpf('123.4')))",
+   "exact": null
+  },
+  {
+   "id": "hyp-01",
+   "latex": "\\sinh(1)",
+   "mp": "sinh(1)",
+   "exact": "sinh(1)"
+  },
+  {
+   "id": "hyp-02",
+   "latex": "\\cosh(2)",
+   "mp": "cosh(2)",
+   "exact": "cosh(2)"
+  },
+  {
+   "id": "hyp-03",
+   "latex": "\\tanh(0.5)",
+   "mp": "tanh(mpf('0.5'))",
+   "exact": null
+  },
+  {
+   "id": "log-01",
+   "latex": "\\ln(2)",
+   "mp": "log(2)",
+   "exact": "log(2)"
+  },
+  {
+   "id": "log-02",
+   "latex": "\\ln(e^{3})",
+   "mp": "log(e**3)",
+   "exact": "3"
+  },
+  {
+   "id": "log-03",
+   "latex": "\\log_{10}(1000)",
+   "mp": "log10(1000)",
+   "exact": "3"
+  },
+  {
+   "id": "log-04",
+   "latex": "\\log(100)",
+   "mp": "log10(100)",
+   "exact": "2",
+   "note": "\\log without a base is base 10"
+  },
+  {
+   "id": "log-05",
+   "latex": "\\log_{2}(8)",
+   "mp": "log(8,2)",
+   "exact": "3"
+  },
+  {
+   "id": "log-06",
+   "latex": "\\log_{2}(10)",
+   "mp": "log(10,2)",
+   "exact": "log(10)/log(2)"
+  },
+  {
+   "id": "log-07",
+   "latex": "\\ln(10)",
+   "mp": "log(10)",
+   "exact": "log(10)"
+  },
+  {
+   "id": "log-08",
+   "latex": "e^{2}",
+   "mp": "exp(2)",
+   "exact": "exp(2)"
+  },
+  {
+   "id": "log-09",
+   "latex": "\\exp(1.5)",
+   "mp": "exp(mpf('1.5'))",
+   "exact": null
+  },
+  {
+   "id": "log-10",
+   "latex": "10^{0.3}",
+   "mp": "mpf(10)**mpf('0.3')",
+   "exact": null
+  },
+  {
+   "id": "log-11",
+   "latex": "\\log_{3}(81)",
+   "mp": "log(81,3)",
+   "exact": "4"
+  },
+  {
+   "id": "cx-01",
+   "latex": "(1+2i)(3-i)",
+   "mp": "(1+2j)*(3-1j)",
+   "exact": "5+5*I"
+  },
+  {
+   "id": "cx-02",
+   "latex": "\\frac{3+4i}{1-2i}",
+   "mp": "(3+4j)/(1-2j)",
+   "exact": "-1+2*I"
+  },
+  {
+   "id": "cx-03",
+   "latex": "\\sqrt{-4}",
+   "mp": "sqrt(-4)",
+   "exact": "2*I"
+  },
+  {
+   "id": "cx-04",
+   "latex": "i^{2}",
+   "mp": "(1j)**2",
+   "exact": "-1"
+  },
+  {
+   "id": "cx-05",
+   "latex": "e^{i\\pi}",
+   "mp": "exp(1j*pi)",
+   "exact": "-1"
+  },
+  {
+   "id": "cx-06",
+   "latex": "i^{i}",
+   "mp": "(1j)**(1j)",
+   "exact": "exp(-pi/2)"
+  },
+  {
+   "id": "cx-07",
+   "latex": "\\left|3+4i\\right|",
+   "mp": "abs(3+4j)",
+   "exact": "5"
+  },
+  {
+   "id": "cx-08",
+   "latex": "\\overline{3+4i}",
+   "mp": "conj(3+4j)",
+   "exact": "3-4*I"
+  },
+  {
+   "id": "cx-09",
+   "latex": "\\arg(1+i)",
+   "mp": "arg(1+1j)",
+   "exact": "pi/4"
+  },
+  {
+   "id": "cx-10",
+   "latex": "\\operatorname{Re}(3+4i)",
+   "mp": "re(3+4j)",
+   "exact": "3"
+  },
+  {
+   "id": "cx-11",
+   "latex": "\\operatorname{Im}(3+4i)",
+   "mp": "im(3+4j)",
+   "exact": "4"
+  },
+  {
+   "id": "cx-12",
+   "latex": "\\ln(-1)",
+   "mp": "log(-1)",
+   "exact": "I*pi"
+  },
+  {
+   "id": "cx-13",
+   "latex": "\\sin(1+i)",
+   "mp": "sin(1+1j)",
+   "exact": "sin(1+I)"
+  },
+  {
+   "id": "cx-14",
+   "latex": "\\exp(1+i)",
+   "mp": "exp(1+1j)",
+   "exact": "exp(1+I)"
+  },
+  {
+   "id": "cx-15",
+   "latex": "(2+3i)^{2}",
+   "mp": "(2+3j)**2",
+   "exact": "-5+12*I"
+  },
+  {
+   "id": "cx-16",
+   "latex": "\\sqrt{3+4i}",
+   "mp": "sqrt(3+4j)",
+   "exact": "2+I"
+  },
+  {
+   "id": "cx-17",
+   "latex": "\\ln(3+4i)",
+   "mp": "log(3+4j)",
+   "exact": "log(5)+I*atan(Rational(4,3))"
+  },
+  {
+   "id": "cx-18",
+   "latex": "\\cos(2i)",
+   "mp": "cos(2j)",
+   "exact": "cosh(2)"
+  },
+  {
+   "id": "cx-19",
+   "latex": "(1+i)^{10}",
+   "mp": "(1+1j)**10",
+   "exact": "32*I"
+  },
+  {
+   "id": "cx-20",
+   "latex": "\\frac{1}{i}",
+   "mp": "1/(1j)",
+   "exact": "-I"
+  },
+  {
+   "id": "func-01",
+   "latex": "\\binom{10}{3}",
+   "mp": "binomial(10,3)",
+   "exact": "120"
+  },
+  {
+   "id": "func-02",
+   "latex": "\\gcd(12,18)",
+   "mp": "mpf(6)",
+   "exact": "6"
+  },
+  {
+   "id": "func-03",
+   "latex": "\\operatorname{lcm}(4,6)",
+   "mp": "mpf(12)",
+   "exact": "12"
+  },
+  {
+   "id": "func-04",
+   "latex": "\\operatorname{mod}(17,5)",
+   "mp": "mpf(2)",
+   "exact": "2"
+  },
+  {
+   "id": "func-05",
+   "latex": "\\lfloor3.7\\rfloor",
+   "mp": "floor(mpf('3.7'))",
+   "exact": "3"
+  },
+  {
+   "id": "func-06",
+   "latex": "\\lceil3.2\\rceil",
+   "mp": "ceil(mpf('3.2'))",
+   "exact": "4"
+  },
+  {
+   "id": "func-07",
+   "latex": "\\left|-7.5\\right|",
+   "mp": "abs(mpf('-7.5'))",
+   "exact": "Rational(15,2)"
+  },
+  {
+   "id": "func-08",
+   "latex": "\\Gamma(5)",
+   "mp": "gamma(5)",
+   "exact": "24"
+  },
+  {
+   "id": "func-09",
+   "latex": "\\Gamma(0.5)",
+   "mp": "gamma(mpf('0.5'))",
+   "exact": "sqrt(pi)"
+  },
+  {
+   "id": "func-10",
+   "latex": "5!+3!",
+   "mp": "factorial(5)+factorial(3)",
+   "exact": "126"
+  },
+  {
+   "id": "func-11",
+   "latex": "\\binom{52}{5}",
+   "mp": "binomial(52,5)",
+   "exact": "2598960"
+  },
+  {
+   "id": "calc-01",
+   "latex": "\\sum_{n=1}^{100} n",
+   "mp": "nsum(lambda n: n, [1, 100])",
+   "exact": "5050"
+  },
+  {
+   "id": "calc-02",
+   "latex": "\\sum_{k=1}^{10} k^{2}",
+   "mp": "nsum(lambda k: k**2, [1, 10])",
+   "exact": "385"
+  },
+  {
+   "id": "calc-03",
+   "latex": "\\prod_{k=1}^{6} k",
+   "mp": "factorial(6)",
+   "exact": "720"
+  },
+  {
+   "id": "calc-04",
+   "latex": "\\int_{0}^{1} x^{2}\\,dx",
+   "mp": "quad(lambda x: x**2, [0, 1])",
+   "exact": "Rational(1,3)",
+   "numeric": true
+  },
+  {
+   "id": "calc-05",
+   "latex": "\\int_{0}^{\\pi} \\sin(x)\\,dx",
+   "mp": "quad(sin, [0, pi])",
+   "exact": "2",
+   "numeric": true
+  },
+  {
+   "id": "calc-06",
+   "latex": "\\int_{0}^{2} e^{-x^{2}}\\,dx",
+   "mp": "quad(lambda x: exp(-x**2), [0, 2])",
+   "exact": "sqrt(pi)/2*erf(2)",
+   "numeric": true
+  },
+  {
+   "id": "calc-07",
+   "latex": "\\int_{1}^{e} \\frac{1}{x}\\,dx",
+   "mp": "quad(lambda x: 1/x, [1, e])",
+   "exact": "1",
+   "numeric": true
+  },
+  {
+   "id": "calc-08",
+   "latex": "\\int_{0}^{1} \\sqrt{1-x^{2}}\\,dx",
+   "mp": "quad(lambda x: sqrt(1-x**2), [0, 1])",
+   "exact": "pi/4",
+   "numeric": true
+  },
+  {
+   "id": "calc-09",
+   "latex": "\\sum_{n=1}^{20} \\frac{1}{n^{2}}",
+   "mp": "nsum(lambda n: mpf(1)/n**2, [1, 20])",
+   "exact": "harmonic(20, 2)"
+  },
+  {
+   "id": "func-12",
+   "latex": "\\Gamma(3.5)",
+   "mp": "gamma(mpf('3.5'))",
+   "exact": "Rational(15,8)*sqrt(pi)"
+  }
+ ],
+ "checks": [
+  {
+   "id": "chk-01",
+   "latex": "2+2=4",
+   "truth": true
+  },
+  {
+   "id": "chk-02",
+   "latex": "2+2=5",
+   "truth": false
+  },
+  {
+   "id": "chk-03",
+   "latex": "3>2",
+   "truth": true
+  },
+  {
+   "id": "chk-04",
+   "latex": "\\sqrt{2}<1.4",
+   "truth": false
+  },
+  {
+   "id": "chk-05",
+   "latex": "\\frac{1}{3}+\\frac{1}{3}+\\frac{1}{3}=1",
+   "truth": true
+  },
+  {
+   "id": "chk-06",
+   "latex": "\\sin(30)=0.5",
+   "angle": "deg",
+   "truth": true
+  }
+ ],
+ "special": [
+  {
+   "id": "sp-01",
+   "latex": "\\frac{1}{0}",
+   "kind": "special",
+   "text": "undefined"
+  },
+  {
+   "id": "sp-02",
+   "latex": "0/0",
+   "kind": "special",
+   "text": "undefined"
+  },
+  {
+   "id": "sp-03",
+   "latex": "\\tan(90)",
+   "angle": "deg",
+   "kind": "special",
+   "text": "undefined"
+  },
+  {
+   "id": "sp-04",
+   "latex": "\\infty",
+   "kind": "special",
+   "text": "∞"
+  },
+  {
+   "id": "sp-05",
+   "latex": "x+1",
+   "kind": "unsupported"
+  },
+  {
+   "id": "sp-06",
+   "latex": "2x+3=7",
+   "kind": "unsupported"
+  },
+  {
+   "id": "sp-07",
+   "latex": "\\frac{1}{",
+   "kind": "error"
+  },
+  {
+   "id": "sp-08",
+   "latex": "(1+2",
+   "kind": "error"
+  },
+  {
+   "id": "sp-09",
+   "latex": "\\foo{3}",
+   "kind": "error"
+  },
+  {
+   "id": "sp-10",
+   "latex": "",
+   "kind": "empty"
+  },
+  {
+   "id": "sp-11",
+   "latex": "\\sin",
+   "kind": "unsupported"
+  }
+ ]
+}

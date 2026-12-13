@@ -1,0 +1,16 @@
+// Compute worker: runs the calculator off the main thread, so a very long
+// calculation (a huge factorial, say) never freezes the page. The client
+// stops and restarts this worker if a calculation takes too long.
+import { Calculator } from './calculator.js';
+
+const calc = new Calculator();
+
+self.onmessage = (ev) => {
+  const m = ev.data;
+  if (m.cmd !== 'eval') return;
+  calc.setOptions(m.options || {});
+  const result = calc.evaluate(m.latex);
+  self.postMessage({ cmd: 'result', id: m.id, result });
+};
+
+self.postMessage({ cmd: 'ready' });

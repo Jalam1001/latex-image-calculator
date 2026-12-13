@@ -9,12 +9,13 @@ on:
   release:
     types: [published]
   push:
-    branches: [main]
+    branches: [main, 'dev/**']
     tags: ['v*']
     paths:
       - 'android/**'
       - 'web/**'
       - 'tests/android/**'
+      - 'package.json'
       - '.github/workflows/android.yml'
   workflow_dispatch:
 
@@ -42,8 +43,9 @@ jobs:
         run: gradle -p android --no-daemon assembleDebug
       - name: Name the APK
         run: |
+          VERSION=$(node -p "require('./package.json').version")
           mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/latex-image-calculator-0.1.0.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/latex-image-calculator-$VERSION.apk"
           ls -l dist
           (cd dist && sha256sum *.apk > SHA256SUMS && cat SHA256SUMS)
           unzip -l dist/*.apk | grep -E 'www/(index.html|models/.*gguf|engine/.*wasm)'
@@ -84,7 +86,7 @@ jobs:
           ram-size: 4096M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: adb install -r dist/latex-image-calculator-0.1.0.apk && node tests/android/webview-smoke.mjs android-smoke && node tests/android/webview-layout.mjs android-smoke
+          script: adb install -r dist/latex-image-calculator-*.apk && node tests/android/webview-smoke.mjs android-smoke && node tests/android/webview-layout.mjs android-smoke
       - uses: actions/upload-artifact@v4
         if: always()
         with:

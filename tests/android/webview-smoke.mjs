@@ -116,17 +116,52 @@ for (const id of IDS) {
   console.log(`${id}: ${s.normalized ? 'OK ' : 'BAD'} ${r.latex}  [${r.timing}]`);
 }
 
+// The calculator in the APK: the same engine and the same answers as the web app.
+const CALCS = [
+  { latex: String.raw`\sqrt{2}+3`, want: '4.4142135623731' },
+  { latex: String.raw`(1+2i)(3-i)`, want: '5 + 5i' },
+  { latex: String.raw`\frac{1}{2}+\frac{1}{3}=\frac{5}{6}`, want: 'True' },
+  { words: 'log base 2 of 8', want: '3' },
+];
+const calcs = [];
+for (const c of CALCS) {
+  const r = await evaluate(`(async () => {
+    const $ = (id) => document.getElementById(id);
+    const v0 = document.querySelector('#result .result-value');
+    if (v0) delete v0.dataset.text;
+    if (${JSON.stringify(c.words ?? null)}) {
+      $('words').value = ${JSON.stringify(c.words ?? '')};
+      $('btn-words-go').click();
+    } else {
+      $('latex').value = ${JSON.stringify(c.latex ?? '')};
+      $('latex').dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    const end = Date.now() + 60000;
+    for (;;) {
+      const v = document.querySelector('#result .result-value');
+      const e = document.querySelector('#result .result-error');
+      if (v && v.dataset.text) return { text: v.dataset.text };
+      if (e) return { error: e.textContent };
+      if (Date.now() > end) return { error: 'timeout' };
+      await new Promise((res) => setTimeout(res, 200));
+    }
+  })()`);
+  calcs.push({ ...c, ...r, ok: r.text === c.want });
+  console.log(`calc ${c.latex ?? c.words}: ${r.text === c.want ? 'OK ' : 'BAD'} ${r.text ?? r.error}`);
+}
+execFileSync('sh', ['-c', `adb exec-out screencap -p > ${path.join(OUT, 'calc.png')}`]);
+
 ws.close();
 adb('forward', '--remove', 'tcp:9333');
 execFileSync('sh', ['-c', `adb exec-out screencap -p > ${path.join(OUT, 'screen.png')}`]);
 
-const report = { env, results, pageErrors, date: new Date().toISOString() };
+const report = { env, results, calcs, pageErrors, date: new Date().toISOString() };
 fs.writeFileSync(path.join(OUT, 'android-smoke.json'), JSON.stringify(report, null, 2));
 console.log(JSON.stringify({ env, engine: results[0]?.details, status: results[0]?.status, pageErrors }, null, 2));
 
-const failed = results.filter((r) => !r.normalized || !r.rendered);
+const failed = [...results.filter((r) => !r.normalized || !r.rendered).map((r) => r.id), ...calcs.filter((c) => !c.ok).map((c) => c.latex ?? c.words)];
 if (failed.length || pageErrors.length) {
-  console.error('FAILED:', failed.map((r) => r.id), pageErrors);
+  console.error('FAILED:', failed, pageErrors);
   process.exit(1);
 }
 console.log('APK smoke test passed.');

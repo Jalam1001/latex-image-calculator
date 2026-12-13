@@ -1,12 +1,19 @@
 name: Deploy to GitHub Pages
 
-# Runs on release tags and on demand. Pages must first be enabled for the
-# repository with "GitHub Actions" as the source (see README).
+# Runs when the app changes on main, and on demand. (It no longer runs on
+# tags: the github-pages environment only accepts deployments from main.)
+# Pages must first be enabled for the repository with "GitHub Actions" as
+# the source (see README).
 # It also builds the Android APK and publishes it next to the site, so it
 # can be downloaded directly as latex-image-calculator.apk.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'android/**'
+      - 'package.json'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -30,6 +37,7 @@ jobs:
         run: |
           (cd web/models && sha256sum -c SHA256SUMS)
           (cd web/engine && sha256sum -c SHA256SUMS)
+          node scripts/build-precache.mjs --check
           touch web/.nojekyll
       - uses: actions/setup-java@v4
         with:

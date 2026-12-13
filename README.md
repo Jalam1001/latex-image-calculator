@@ -3,16 +3,29 @@
 Live site: https://jalam1001.github.io/latex-image-calculator/
 Android app: https://jalam1001.github.io/latex-image-calculator/latex-image-calculator.apk
 
-Version 0.1.0: a mobile-first web app that turns a photo or screenshot of a
-mathematical expression into editable LaTeX, entirely on the device. The
-recognition model runs in the browser through WebAssembly; nothing is sent to
-a server and no API key is needed.
+Version 0.2.0: a mobile-first scientific calculator that takes its input
+four ways (a camera photo, an uploaded image or screenshot, plain English, or
+LaTeX) and computes the result, entirely on the device. The recognition model
+and the math engine run in the browser; nothing is sent to a server and no
+API key is needed. The web app can be installed as an app (PWA) and works
+offline; the Android APK is the same app.
 
-Version 0.1 is the image-to-LaTeX proof of concept described in
-[PRD.md](PRD.md). Computing results (the calculator) is planned for 0.2 and
-is not part of this release.
+Version 0.1.0 (image to LaTeX) is preserved under the `v0.1.0` tag. The plan
+for later versions is in [ROADMAP.md](ROADMAP.md).
 
 ## What it does
+
+Calculator (new in 0.2):
+
+- All four inputs end up as LaTeX in one box, and one engine computes it: arithmetic, powers and roots, fractions, percentages, trigonometric and inverse trigonometric functions (radians or degrees), hyperbolic functions, logarithms and exponentials, complex numbers, factorials, binomial coefficients, gcd, lcm, modulo, floor and ceiling, absolute value, finite sums and products, and definite integrals computed numerically.
+- Exact forms where the engine finds one (2√2 for √8, √3/2 for sin 60°, whole numbers of any length) next to the decimal, with 10, 15, 20, 30 or 50 significant digits. Complex results and numeric integrals are shown with at most 15 digits because they are computed in 64-bit floating point.
+- True or false for comparisons such as `2+2=4` or `\sqrt{2}<1.5`, so a recognized equation is checked.
+- Plain English: “square root of 2 plus 3”, “sine of 30 degrees”, “log base 2 of 8”, “15 percent of 80”, “e to the i pi”, “10 choose 3”. Words it does not know get a message, never a guess.
+- Math keys that insert LaTeX at the cursor, a history of recent calculations kept on the device, copy result and use result.
+- Plain-language messages for errors, division by zero and letters without values (algebra and equation solving are planned for 0.5).
+- Installable web app with an offline copy of the app; the recognition model is saved after its first download.
+
+Image to LaTeX (from 0.1):
 
 - Camera capture (rear camera, `getUserMedia`) and image upload, drag-and-drop or paste.
 - Interactive crop box: drag to move, drag an edge or corner to resize, draw a new box, rotate 90°; arrow keys move it, Shift+arrows resize it.
@@ -25,7 +38,12 @@ is not part of this release.
 
 ## Results in short
 
-Measured in headless Chromium on a 4-core Intel Xeon 2.1 GHz cloud machine
+Calculator (0.2): 119 reference expressions are checked against values
+computed independently with mpmath at 60 digits, cross-checked with NumPy,
+SciPy and SymPy. The calculator shows the same digits as the reference on all
+119, at every digits setting. Details in [TEST_RESULTS.md](TEST_RESULTS.md).
+
+Recognition (0.1), measured in headless Chromium on a 4-core Intel Xeon 2.1 GHz cloud machine
 (not a phone). Full tables, methods and failures are in
 [TEST_RESULTS.md](TEST_RESULTS.md).
 
@@ -55,8 +73,9 @@ cross-origin-isolation headers, so the multithreaded engine is used. Use
 ## Tests
 
 ```
-npm test            # unit tests + engine tests (real WebAssembly engine and model in Node)
+npm test            # unit, engine and calculator tests (real WebAssembly engine and model in Node)
 npm run test:e2e    # browser tests in headless Chromium (needs: npx playwright install chromium)
+npm run reference   # calculator against mpmath, NumPy, SciPy and SymPy (needs Python with those)
 ```
 
 The benchmark used for [TEST_RESULTS.md](TEST_RESULTS.md):
@@ -71,7 +90,7 @@ summary table. On a phone, open `bench.html` on the deployed site instead.
 ## Deploying to GitHub Pages
 
 The workflow `.github/workflows/pages.yml` publishes the `web/` folder. It
-runs on version tags (`v*`) and on demand. GitHub Pages has to be switched on
+runs when `web/` or `android/` changes on `main`, and on demand. GitHub Pages has to be switched on
 once for the repository, with GitHub Actions as the source (Settings > Pages >
 Source: GitHub Actions, or from the command line):
 
@@ -84,9 +103,11 @@ On a free GitHub plan, Pages works only for public repositories.
 
 GitHub Pages cannot send the `Cross-Origin-Opener-Policy` and
 `Cross-Origin-Embedder-Policy` headers that multithreaded WebAssembly needs.
-`web/coi-sw.js`, a small service worker, adds them; the page reloads once on
-the first visit to activate it. Without it the app still works with one
-thread.
+`web/coi-sw.js`, the app's service worker, adds them; the page reloads once
+on the first visit to activate it. Without it the app still works with one
+thread. The same service worker keeps the offline copy of the app. Its list
+of files is generated: run `node scripts/build-precache.mjs` after changing
+anything in `web/` (a unit test fails when the list is out of date).
 
 ## Android APK
 
@@ -98,9 +119,9 @@ recognition is fully offline. The APK is about 53 MB because both models
 are inside it.
 
 The workflow `.github/workflows/android.yml` builds it, installs it in an
-Android 14 emulator and recognizes two printed formulas through the real
-interface (`tests/android/webview-smoke.mjs`). On a version tag it attaches
-`latex-image-calculator-0.1.0.apk` to the GitHub release. The Pages workflow also builds
+Android 14 emulator, recognizes two printed formulas and runs four
+calculations through the real interface (`tests/android/webview-smoke.mjs`). On a version tag it attaches
+`latex-image-calculator-<version>.apk` to the GitHub release. The Pages workflow also builds
 the APK and publishes it next to the site as `latex-image-calculator.apk`. To build it
 yourself you need JDK 17 and the Android SDK (platform 35):
 
@@ -108,9 +129,11 @@ yourself you need JDK 17 and the Android SDK (platform 35):
 gradle -p android assembleDebug
 ```
 
-The APK is signed with a debug key, so Android asks you to allow installs
-from your browser or file manager. Each CI build has a different debug key,
-so uninstall the old version before installing a newer build.
+The APK is signed with a test key kept in the repository
+(`android/debug.keystore`), so Android asks you to allow installs from your
+browser or file manager. From 0.2.0 on, every build uses this same key, so a
+new version installs over the previous one. Version 0.1.0 was signed with a
+different key: uninstall it once before installing 0.2.0.
 
 Android WebView does not give a page SharedArrayBuffer from COOP/COEP
 headers alone. On WebView versions that support androidx.webkit's
@@ -152,16 +175,23 @@ web/                 the app (static files, deployed as is)
   js/preprocess/     image preprocessing (pure functions)
   js/recognition/    engine wrapper, Web Worker, recognizer API
   js/latex/          tokenizing, tidying, comparing, KaTeX rendering
+  js/compute/        calculator: LaTeX to result (Compute Engine), number formatting, Web Worker
+  js/english/        plain English to LaTeX
+  js/ui/             math keys, history
   js/platform/       cross-origin isolation
+  coi-sw.js          service worker: isolation headers and offline copy
+  manifest.webmanifest, icons/   installable web app
   engine/            CrispEmbed WebAssembly builds (single, threads)
   models/            pix2text-mfr GGUF models
   vendor/katex/      KaTeX 0.19.1
+  vendor/compute-engine/  Cortex Compute Engine 0.173.0
   bench/data/        evaluation images and ground truth
 engine/              engine build script, pinned commit, patches
 docs/                engine documentation and integration guide
 examples/            minimal Node and browser integrations of the engine
-eval/                benchmark runner, image generator, equivalence check, results
-tests/               unit, engine, browser and Android emulator tests
+eval/                benchmark runner, image generator, equivalence check, results,
+                     calculator reference values (eval/reference/compute_reference.py)
+tests/               unit, engine, calculator, browser and Android emulator tests
 android/             Android WebView app that packs web/ into an APK
 ```
 
@@ -179,8 +209,10 @@ More detail: [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md),
 - Matrices come out as `\begin{matrix}` inside `\left( \right)`; the app rewrites them to `pmatrix`/`bmatrix`, but larger or unusual layouts are untested.
 - One expression per crop. The model does not handle paragraphs or several equations.
 - Phone performance, real camera photos and memory on Android are not yet measured.
+- The calculator works with numbers only. Letters (x, y) are not given values; algebra, equation solving, derivatives and symbolic integrals are planned for 0.5. Infinite sums and limits are not supported in 0.2.
+- Plain English covers common calculator phrasing; longer instructions are planned for 0.4.
 - The first recognition after loading takes longer than later ones (thread start-up and memory allocation).
-- The webpage has no offline install yet (the PWA is planned); the browser caches the files after the first visit. The APK works offline.
+- The offline copy of the web app is tested in desktop Chromium only, not yet installed on a phone.
 - Whether the APK gets the multithreaded engine on a real phone depends on its WebView version; it is not yet confirmed on a device.
 
 ## Licenses

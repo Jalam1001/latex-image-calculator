@@ -1,25 +1,60 @@
 # Roadmap
 
-Nothing past 0.1 starts without the owner's approval.
+Each version starts only with the owner's approval.
 
-## 0.1.0 — Mathematical image recognition (this release)
+## 0.1.0 — Mathematical image recognition (released, tag v0.1.0)
 
 Camera and upload input, crop, preprocessing, local in-browser recognition,
 editable LaTeX, KaTeX rendering, direct LaTeX input, copy, clear, timing,
 error messages, benchmark page, automated tests.
 
-### Before 0.2: open items for 0.1 on the real phone
+### Still open from 0.1: measurements on the real phone
 
 These need the Samsung Galaxy S26 and are listed with steps in
 TEST_RESULTS.md: recognition time against the 2-second target, real camera
 photos of printed and handwritten maths, memory, behaviour after the page is
 backgrounded, and heat over many recognitions.
 
-## 0.2 — Mathematical calculator (proposed)
+## 0.2.0 — Scientific calculator (this release)
 
-- A computation module that parses the LaTeX into an expression tree and evaluates, simplifies or solves it on the device. Candidates: Cortex Compute Engine (MIT, already used in the evaluation), or a WebAssembly CAS such as SymPy in Pyodide (much larger download). Recommendation: start with Compute Engine for arithmetic, algebra, derivatives and numeric integrals; measure what it cannot do.
-- Plain-English input ("integrate x squared from 0 to 1") converted to the same expression tree. A small rule-based parser first; a local language model only if it fits the memory budget.
-- Installable PWA with offline caching of the engine and model.
+Arithmetic, scientific functions, complex numbers, plain English input and
+LaTeX computation, with all four inputs feeding one engine; installable
+offline web app. See CHANGELOG.md for the full list.
+
+### Open items for 0.2 on a real phone or tablet
+
+Nothing in 0.2 has been run on a physical device yet. To check: the result
+appears quickly while typing on a phone, the math keys are easy to hit, the
+web app installs from Chrome's menu and opens offline, and the APK installs
+over 0.1.0 after uninstalling it once.
+
+## Next versions (from the PRD; each starts only after the previous one is verified)
+
+### 0.3 — Graphing calculator
+Two-dimensional plots of one or more functions of x, with zoom, pan and
+reading values off the graph. Likely approach: draw on a canvas with the
+Compute Engine compiling each expression to a fast JavaScript function;
+compare against NumPy samples in the tests. Input from all four sources, for
+example "plot sin x and cos x from 0 to 2 pi".
+
+### 0.4 — Advanced mathematical input
+Longer English instructions ("integrate x squared from 0 to 1", "solve 2x+3=7
+for x"), variables and assignment, more LaTeX (matrices, piecewise, units).
+Recognition quality work (handwriting models, beam search) can join here.
+
+### 0.5 — Computer algebra
+Symbolic algebra and simplification, equation and simultaneous equation
+solving, polynomial roots, derivatives, symbolic integrals, limits, series,
+matrices and vectors. First measure how far Compute Engine goes; for gaps,
+evaluate SymPy in Pyodide as an optional download.
+
+### 0.6 — Advanced scientific and engineering computation
+Ordinary differential equations, numerical methods, optimization,
+probability and statistics, three-dimensional plots. Checked against SciPy.
+
+### 0.7 — Optimization and integration
+Speed (WebGPU recognition, smaller models), memory, user experience and
+cross-platform polish, based on measurements from real phones and tablets.
 
 ## Recognition quality (any version, proposed)
 
@@ -30,7 +65,7 @@ backgrounded, and heat over many recognitions.
 ## Speed (any version, proposed)
 
 - WebGPU: CrispEmbed has an experimental WebGPU build that upstream reports at about 2.6× faster than WebAssembly CPU for this model on an Apple M1. Chrome on Android supports WebGPU on recent Qualcomm and Exynos GPUs; worth testing on the S26.
-- Cache the model in the Origin Private File System so later visits skip the download.
+- Done in 0.2: the web app saves the model after its first download, so later visits skip it.
 
 ## Android APK
 

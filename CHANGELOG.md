@@ -2,6 +2,24 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] — 2026-12-13
+
+Scientific calculator: the four inputs now lead to a computed result.
+
+### Added
+- Calculator engine (Cortex Compute Engine 0.173.0, in a Web Worker): arithmetic, powers and roots, fractions, percentages, trigonometric, inverse trigonometric and hyperbolic functions in radians or degrees, logarithms and exponentials, complex numbers, factorials, binomial coefficients, gcd, lcm, modulo, floor, ceiling, absolute value, finite sums and products, definite integrals (numeric).
+- Exact forms next to decimals (2√2, √3/2, 3/2, whole numbers of any length); 10, 15, 20, 30 or 50 significant digits; true or false for equations and inequalities, so a recognized equation such as `3+4\times5=23` is checked.
+- Plain English input, with tap-to-try examples. Unknown words give a message instead of a guess.
+- Math keys that insert LaTeX at the cursor; history of the last 30 calculations on the device; copy result and use result; degree and digits settings kept on the device.
+- Recognized images are calculated straight away.
+- Installable web app (PWA): manifest, app icons, offline copy of the app in the service worker, recognition model saved after its first download.
+- Reference tests: 119 expressions with values from mpmath at 60 digits, cross-checked with NumPy, SciPy and SymPy (`eval/reference/compute_reference.py`), and the calculator compared to them at every digits setting; the engine's exact forms checked for equality with SymPy. Unit tests for the English parser and number formatting; browser tests for the calculator and offline use; the APK emulator test also runs four calculations; CI saves phone-width screenshots.
+
+### Changed
+- The Pages workflow runs on changes to `main` instead of on tags (the Pages environment refused tag deployments).
+- The APK file name follows the version in `package.json`, and the APK is signed with a fixed test key in the repository so later versions install over earlier ones. (0.1.0 used a different key: uninstall it once.)
+- Version 0.2.0 (APK version code 2).
+
 ## [0.1.0] — 2026-12-13
 
 First release: image-to-LaTeX proof of concept.

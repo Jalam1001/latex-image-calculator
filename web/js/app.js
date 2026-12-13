@@ -1,5 +1,10 @@
-// UI controller: wires input sources, cropper, preprocessing, recognizer
-// and LaTeX editing together. No recognition logic lives here.
+// UI controller: wires the four input methods (camera, upload, words,
+// typed LaTeX) to the one LaTeX box, and the LaTeX box to the computation
+// engine. No recognition or mathematics lives here.
+//
+//   camera / upload ──► recognizer ──┐
+//   words ──► englishToLatex() ──────┼──► LaTeX box ──► compute worker ──► result
+//   typed LaTeX / math keys ─────────┘
 
 import { ensureIsolation } from './platform/isolation.js';
 import { Camera, decodeImage, wireDropAndPaste } from './input/sources.js';
@@ -8,8 +13,13 @@ import { preprocess } from './preprocess/image-ops.js';
 import { Recognizer, MODELS, threadsSupported } from './recognition/recognizer.js';
 import { toEditable } from './latex/normalize.js';
 import { renderLatex } from './latex/render.js';
+import { ComputeClient } from './compute/client.js';
+import { DIGIT_CHOICES } from './compute/calculator.js';
+import { englishToLatex, ENGLISH_EXAMPLES } from './english/english.js';
+import { buildKeypad } from './ui/keypad.js';
+import { loadHistory, addHistory, clearHistory } from './ui/history.js';
 
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '0.2.0';
 const BASE = new URL('../', import.meta.url).href; // web root
 const $ = (id) => document.getElementById(id);
 
@@ -23,12 +33,16 @@ const ui = {
   camera: $('btn-camera'), capture: $('btn-capture'), cameraCancel: $('btn-camera-cancel'),
   cameraPanel: $('camera-panel'), video: $('camera-video'),
   file: $('file-input'), inputCard: $('input-card'),
+  wordsTab: $('btn-words'), wordsPanel: $('words-panel'), words: $('words'), wordsGo: $('btn-words-go'), wordExamples: $('word-examples'),
   cropPanel: $('crop-panel'), cropCanvas: $('crop-canvas'),
   recognize: $('btn-recognize'), rotate: $('btn-rotate'), fullcrop: $('btn-fullcrop'),
   preCanvas: $('pre-canvas'), preInfo: $('pre-info'),
-  latex: $('latex'), copy: $('btn-copy'), clear: $('btn-clear'),
+  latex: $('latex'), copy: $('btn-copy'), clear: $('btn-clear'), keypad: $('keypad'),
   timing: $('timing'), message: $('message'), rendered: $('rendered'), raw: $('raw-output'),
-  model: $('sel-model'), threads: $('sel-threads'), engineDetails: $('engine-details'),
+  result: $('result'), calc: $('btn-calc'), copyResult: $('btn-copy-result'), useResult: $('btn-use-result'),
+  angleRad: $('angle-rad'), angleDeg: $('angle-deg'), digits: $('sel-digits'),
+  history: $('history'), historyClear: $('btn-history-clear'),
+  model: $('sel-model'), threads: $('sel-threads'), engineDetails: $('engine-details'), offline: $('offline-status'),
 };
 
 $('version').textContent = `Version ${APP_VERSION}`;
@@ -37,13 +51,26 @@ $('version').textContent = `Version ${APP_VERSION}`;
 const settings = {
   model: localStorage.getItem('lic-model') || 'q8_0',
   threads: Number(localStorage.getItem('lic-threads') || 0),
+  angle: localStorage.getItem('lic-angle') === 'deg' ? 'deg' : 'rad',
+  digits: Number(localStorage.getItem('lic-digits') || 15),
 };
+if (!DIGIT_CHOICES.includes(settings.digits)) settings.digits = 15;
 for (const [k, m] of Object.entries(MODELS)) ui.model.add(new Option(m.label, k, false, k === settings.model));
+for (const d of DIGIT_CHOICES) ui.digits.add(new Option(String(d), String(d), false, d === settings.digits));
 ui.threads.value = String(settings.threads);
 if (!threadsSupported()) {
   ui.threads.disabled = true;
   ui.engineDetails.textContent = 'This page is not cross-origin isolated, so the single-threaded engine is used.';
 }
+
+function showAngle() {
+  for (const b of [ui.angleRad, ui.angleDeg]) {
+    const on = b.dataset.angle === settings.angle;
+    b.setAttribute('aria-checked', String(on));
+    b.classList.toggle('active', on);
+  }
+}
+showAngle();
 
 // ---------- messages ----------
 function showMessage(text, kind = 'error') {
@@ -100,12 +127,19 @@ ui.threads.addEventListener('change', () => {
   resetRecognizer();
 });
 
-// ---------- input ----------
+// ---------- input panels ----------
 const cropper = new Cropper(ui.cropCanvas);
 const camera = new Camera(ui.video);
 
+function setActiveTab(tab) {
+  ui.camera.classList.toggle('active', tab === 'camera');
+  ui.wordsTab.classList.toggle('active', tab === 'words');
+  ui.wordsTab.setAttribute('aria-expanded', String(tab === 'words'));
+}
+
 function showImage(img) {
   stopCamera();
+  closeWords();
   ui.cropPanel.hidden = false;
   cropper.setImage(img);
   showMessage('');
@@ -131,16 +165,20 @@ wireDropAndPaste(ui.inputCard, loadBlob);
 function stopCamera() {
   camera.stop();
   ui.cameraPanel.hidden = true;
+  if (ui.camera.classList.contains('active')) setActiveTab(null);
 }
 
 ui.camera.addEventListener('click', async () => {
   showMessage('');
+  closeWords();
   ui.cameraPanel.hidden = false;
+  setActiveTab('camera');
   ensureRecognizer().catch((e) => showMessage(e.message));
   try {
     await camera.start();
   } catch (e) {
     ui.cameraPanel.hidden = true;
+    setActiveTab(null);
     showMessage(e.message);
   }
 });
@@ -150,6 +188,40 @@ ui.capture.addEventListener('click', () => {
 ui.cameraCancel.addEventListener('click', stopCamera);
 ui.rotate.addEventListener('click', () => cropper.rotate());
 ui.fullcrop.addEventListener('click', () => cropper.resetRect());
+
+// ---------- words ----------
+function closeWords() {
+  ui.wordsPanel.hidden = true;
+  if (ui.wordsTab.classList.contains('active')) setActiveTab(null);
+}
+
+ui.wordsTab.addEventListener('click', () => {
+  if (!ui.wordsPanel.hidden) { closeWords(); return; }
+  stopCamera();
+  ui.wordsPanel.hidden = false;
+  setActiveTab('words');
+  ui.words.focus();
+});
+
+function runWords() {
+  const r = englishToLatex(ui.words.value);
+  if (!r.ok) { showMessage(r.message); return; }
+  showMessage('');
+  ui.raw.textContent = '';
+  ui.timing.textContent = r.passthrough ? 'Read as LaTeX' : `Read “${ui.words.value.trim()}” as the LaTeX above`;
+  setLatex(r.latex);
+}
+
+ui.wordsGo.addEventListener('click', runWords);
+ui.words.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runWords(); } });
+for (const ex of ENGLISH_EXAMPLES) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip example';
+  b.textContent = ex;
+  b.addEventListener('click', () => { ui.words.value = ex; runWords(); });
+  ui.wordExamples.append(b);
+}
 
 // ---------- recognition ----------
 function drawGray(gray, canvas) {
@@ -188,9 +260,8 @@ ui.recognize.addEventListener('click', async () => {
       ui.timing.textContent = '';
       return;
     }
-    ui.latex.value = toEditable(r.latex);
     ui.timing.textContent = `Recognized in ${fmtMs(r.ms)} (model) · ${fmtMs(total)} total including preprocessing ${fmtMs(tPre)}`;
-    updateRender();
+    setLatex(toEditable(r.latex));
   } catch (e) {
     showMessage(e.message || String(e));
     ui.timing.textContent = '';
@@ -208,36 +279,209 @@ function updateRender() {
   else if (ui.message.textContent.startsWith('This LaTeX cannot be rendered')) showMessage('');
 }
 
-let renderTimer = 0;
-ui.latex.addEventListener('input', () => {
-  clearTimeout(renderTimer);
-  renderTimer = setTimeout(updateRender, 150);
-});
+/** Put LaTeX in the box (from any input method), render and calculate it. */
+function setLatex(latex) {
+  ui.latex.value = latex;
+  updateRender();
+  calculate({ record: true });
+}
 
-ui.copy.addEventListener('click', async () => {
-  const text = ui.latex.value;
-  if (!text.trim()) { showMessage('There is no LaTeX to copy yet.'); return; }
+let editTimer = 0;
+function onEdited() {
+  clearTimeout(editTimer);
+  editTimer = setTimeout(() => { updateRender(); calculate({ record: false }); }, 300);
+}
+ui.latex.addEventListener('input', onEdited);
+buildKeypad(ui.keypad, ui.latex, onEdited);
+
+ui.copy.addEventListener('click', () => copyText(ui.latex.value, 'LaTeX', () => ui.latex.select()));
+
+async function copyText(text, what, selectFallback) {
+  if (!String(text).trim()) { showMessage(`There is no ${what} to copy yet.`); return; }
   try {
     await navigator.clipboard.writeText(text);
-    showMessage('LaTeX copied to the clipboard.', 'info');
+    showMessage(`${what} copied to the clipboard.`, 'info');
   } catch (_) {
-    ui.latex.select();
+    selectFallback?.();
     const ok = document.execCommand && document.execCommand('copy');
-    showMessage(ok ? 'LaTeX copied to the clipboard.' : 'Copy was blocked by the browser. The text is selected; copy it manually.', ok ? 'info' : 'error');
+    showMessage(ok ? `${what} copied to the clipboard.` : `Copy was blocked by the browser. Copy the ${what} manually.`, ok ? 'info' : 'error');
   }
-});
+}
 
 ui.clear.addEventListener('click', () => {
   stopCamera();
   cropper.clear();
   ui.cropPanel.hidden = true;
   ui.latex.value = '';
+  ui.words.value = '';
   ui.rendered.textContent = '';
   ui.raw.textContent = '';
   ui.timing.textContent = '';
   ui.preInfo.textContent = '';
+  showResult(null);
   showMessage('');
 });
 
+// ---------- calculation ----------
+const compute = new ComputeClient(BASE);
+let lastResult = null;
+let calcSeq = 0;
+let history = loadHistory();
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function katexInto(node, latex) {
+  const r = renderLatex(latex, node);
+  if (!r.ok) node.textContent = latex;
+}
+
+function showResult(r) {
+  lastResult = r && r.ok && r.approxText ? r : null;
+  ui.result.textContent = '';
+  ui.result.className = 'result';
+  if (!r) {
+    ui.result.append(el('p', 'result-empty', 'The result of the LaTeX above appears here.'));
+    return;
+  }
+  if (!r.ok) {
+    ui.result.classList.add(r.kind === 'empty' ? 'is-empty' : 'is-error');
+    ui.result.append(el('p', r.kind === 'empty' ? 'result-empty' : 'result-error', r.message));
+    return;
+  }
+  if (r.exactLatex) {
+    const ex = el('div', 'result-exact');
+    ex.append(el('span', 'result-tag', r.exactIsWhole ? 'Exact' : 'Exact form'));
+    const m = el('div', 'result-math');
+    katexInto(m, r.exactLatex);
+    ex.append(m);
+    ui.result.append(ex);
+  }
+  const main = el('div', 'result-main');
+  if (r.exactLatex) main.append(el('span', 'result-tag', r.kind === 'check' ? 'Answer' : 'Decimal'));
+  const big = el('div', 'result-value');
+  big.dataset.text = r.approxText;
+  katexInto(big, (r.exactLatex && r.kind !== 'check' ? '\\approx ' : '= ') + r.approxLatex);
+  main.append(big);
+  ui.result.append(main);
+  if (r.detail) ui.result.append(el('p', 'result-detail', r.detail));
+  for (const n of r.notes || []) ui.result.append(el('p', 'result-note', n));
+  const meta = el('p', 'result-meta', `${r.angle === 'deg' ? 'Degrees' : 'Radians'} · ${r.digits} digits · computed in ${fmtMs(r.ms)}`);
+  ui.result.append(meta);
+}
+
+async function calculate({ record }) {
+  const latex = ui.latex.value;
+  const seq = ++calcSeq;
+  if (!latex.trim()) { showResult(null); return; }
+  ui.calc.disabled = true;
+  ui.calc.textContent = 'Calculating…';
+  try {
+    const r = await compute.evaluate(latex, { angle: settings.angle, digits: settings.digits });
+    if (seq !== calcSeq) return; // a newer edit superseded this one
+    showResult(r);
+    if (record && r.ok && r.approxText) {
+      history = addHistory(history, { latex, result: r.approxText, angle: r.angle, at: Date.now() });
+      renderHistory();
+    }
+  } catch (e) {
+    if (seq === calcSeq) showResult({ ok: false, kind: 'error', message: e.message || String(e) });
+  } finally {
+    if (seq === calcSeq) {
+      ui.calc.disabled = false;
+      ui.calc.textContent = 'Calculate';
+    }
+  }
+}
+
+ui.calc.addEventListener('click', () => { updateRender(); calculate({ record: true }); });
+
+for (const b of [ui.angleRad, ui.angleDeg]) {
+  b.addEventListener('click', () => {
+    settings.angle = b.dataset.angle;
+    localStorage.setItem('lic-angle', settings.angle);
+    showAngle();
+    if (ui.latex.value.trim()) calculate({ record: false });
+  });
+}
+ui.digits.addEventListener('change', () => {
+  settings.digits = Number(ui.digits.value);
+  localStorage.setItem('lic-digits', String(settings.digits));
+  if (ui.latex.value.trim()) calculate({ record: false });
+});
+
+ui.copyResult.addEventListener('click', () => copyText(lastResult?.approxText ?? '', 'result'));
+ui.useResult.addEventListener('click', () => {
+  if (!lastResult || !lastResult.approxText || lastResult.kind === 'check' || lastResult.kind === 'special') {
+    showMessage('There is no number to reuse yet.');
+    return;
+  }
+  // Prefer the exact form, so no precision is lost.
+  const latex = lastResult.exactLatex && !/\\cdot10\^/.test(lastResult.exactLatex) ? lastResult.exactLatex.replace(/\\,/g, '') : plainToLatex(lastResult.approxText);
+  ui.latex.value = `\\left(${latex}\\right)`;
+  ui.latex.focus();
+  ui.latex.setSelectionRange(ui.latex.value.length, ui.latex.value.length);
+  onEdited();
+});
+
+function plainToLatex(text) {
+  return text.replace(/e(-?\d+)/, '\\times10^{$1}').replace(/ /g, '');
+}
+
+// ---------- history ----------
+function renderHistory() {
+  ui.history.textContent = '';
+  if (!history.length) { ui.history.append(el('li', 'history-empty', 'No calculations yet.')); return; }
+  for (const h of history) {
+    const li = el('li');
+    const b = el('button', 'history-item');
+    b.type = 'button';
+    const q = el('span', 'history-q');
+    katexInto(q, h.latex);
+    b.append(q, el('span', 'history-a', `= ${h.result}`));
+    b.addEventListener('click', () => {
+      ui.latex.value = h.latex;
+      updateRender();
+      calculate({ record: false });
+      ui.latex.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    li.append(b);
+    ui.history.append(li);
+  }
+}
+renderHistory();
+ui.historyClear.addEventListener('click', () => { history = clearHistory(); renderHistory(); });
+
+// Load the calculator engine in the background so the first result is quick.
+compute.start().catch((e) => showResult({ ok: false, kind: 'error', message: e.message }));
+
+// ---------- offline use ----------
+// The service worker keeps a copy of the app files. Ask it to complete that
+// copy a few seconds after start-up, so the first visit is not slowed down.
+function saveForOffline() {
+  if (location.hostname === 'appassets.androidplatform.net') {
+    ui.offline.textContent = 'This is the Android app: everything runs on the phone, with no connection needed.';
+    return;
+  }
+  const sw = navigator.serviceWorker?.controller;
+  if (!sw) return;
+  const channel = new MessageChannel();
+  channel.port1.onmessage = ({ data }) => {
+    if (data.cmd === 'precache-progress') {
+      ui.offline.textContent = `Saving the app on this device for offline use: ${data.done} of ${data.total} files.`;
+    } else if (data.cmd === 'precache-done') {
+      ui.offline.textContent = data.ok
+        ? 'Saved on this device: the calculator works offline. Recognition also works offline once its model has been downloaded.'
+        : `Saved for offline use, except ${data.failed} of ${data.total} files; it will try again next time.`;
+    }
+  };
+  sw.postMessage({ cmd: 'precache' }, [channel.port2]);
+}
+setTimeout(saveForOffline, 3000);
+
 // Expose for automated browser tests.
-window.__lic = { cropper, ensureRecognizer, preprocess };
+window.__lic = { cropper, ensureRecognizer, preprocess, compute, setLatex };

@@ -1,0 +1,623 @@
+// Plain-English (and calculator-style) input → LaTeX.
+//
+// "square root of 2 plus 3", "sine of 30 degrees", "2 to the power of 10",
+// "log base 2 of 8", "15 percent of 80", "2*(3+4)^2", "sqrt(2)".
+// The result is ordinary LaTeX, which goes into the same LaTeX box and the
+// same computation engine as recognized and typed input, so the person
+// always sees how their words were read and can correct it.
+//
+// A small rule-based tokenizer and recursive-descent parser. No network,
+// no model. Pure module: runs in the browser and in the Node tests.
+
+const FILLER = new Set(['what', 'whats', 'is', 'are', 'calculate', 'compute', 'evaluate', 'find', 'work', 'out',
+  'tell', 'me', 'please', 'the', 'value', 'answer', 'result', 'equals', 'equal', 'does', 'do', 'give', 'show', 'get',
+  'can', 'you', 'how', 'much', 'number']);
+
+const UNITS = { zero: 0, oh: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };
+const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const SCALES = { hundred: 100, thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
+const ORDINALS = { second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10 };
+// Denominators for "two thirds", "three quarters", "one half".
+const FRACTION_WORDS = { half: 2, halves: 2, third: 3, thirds: 3, quarter: 4, quarters: 4, fourth: 4, fourths: 4,
+  fifth: 5, fifths: 5, sixth: 6, sixths: 6, seventh: 7, sevenths: 7, eighth: 8, eighths: 8, ninth: 9, ninths: 9,
+  tenth: 10, tenths: 10 };
+
+// Functions of one argument: word → LaTeX template ($ is the argument).
+const FUNCS = {
+  sin: '\\sin($)', cos: '\\cos($)', tan: '\\tan($)', cot: '\\cot($)', sec: '\\sec($)', csc: '\\csc($)',
+  arcsin: '\\arcsin($)', arccos: '\\arccos($)', arctan: '\\arctan($)',
+  sinh: '\\sinh($)', cosh: '\\cosh($)', tanh: '\\tanh($)',
+  ln: '\\ln($)', log10: '\\log_{10}($)', log2: '\\log_{2}($)', exp: 'e^{$}',
+  sqrt: '\\sqrt{$}', cbrt: '\\sqrt[3]{$}', abs: '\\left|$\\right|',
+  floor: '\\lfloor $\\rfloor', ceil: '\\lceil $\\rceil', round: '\\operatorname{round}($)',
+  conj: '\\overline{$}', re: '\\operatorname{Re}($)', im: '\\operatorname{Im}($)', arg: '\\arg($)',
+  fact: '$!', recip: '\\frac{1}{$}', square: '{$}^{2}', cube: '{$}^{3}', gamma: '\\Gamma($)',
+};
+// Two-argument functions written "gcd of a and b" or "gcd(a, b)".
+const FUNCS2 = { gcd: '\\gcd($1,$2)', lcm: '\\operatorname{lcm}($1,$2)', mod: '\\operatorname{mod}($1,$2)', binom: '\\binom{$1}{$2}' };
+
+// Multi-word phrases, longest first. Each becomes one token.
+const PHRASES = [
+  ['to the power of', { op: '^', words: true }], ['raised to the power of', { op: '^', words: true }], ['raised to the power', { op: '^', words: true }],
+  ['raised to the', { op: '^', words: true }], ['raised to', { op: '^', words: true }], ['to the power', { op: '^', words: true }], ['power of', { op: '^', words: true }],
+  ['multiplied by', { op: '*' }], ['divided by', { op: '/' }], ['divided into', { op: 'divinto' }],
+  ['square root of', { fn: 'sqrt' }], ['square root', { fn: 'sqrt' }], ['cube root of', { fn: 'cbrt' }], ['cube root', { fn: 'cbrt' }],
+  ['root of', { root: true }],
+  ['natural logarithm of', { fn: 'ln' }], ['natural logarithm', { fn: 'ln' }], ['natural log of', { fn: 'ln' }], ['natural log', { fn: 'ln' }],
+  ['log base', { logbase: true }], ['logarithm base', { logbase: true }], ['log to the base', { logbase: true }],
+  ['logarithm to the base', { logbase: true }], ['log to base', { logbase: true }],
+  ['absolute value of', { fn: 'abs' }], ['absolute value', { fn: 'abs' }], ['modulus of', { fn: 'abs' }], ['magnitude of', { fn: 'abs' }],
+  ['inverse sine of', { fn: 'arcsin' }], ['inverse sine', { fn: 'arcsin' }], ['inverse cosine of', { fn: 'arccos' }], ['inverse cosine', { fn: 'arccos' }],
+  ['inverse tangent of', { fn: 'arctan' }], ['inverse tangent', { fn: 'arctan' }], ['inverse sin', { fn: 'arcsin' }], ['inverse cos', { fn: 'arccos' }],
+  ['inverse tan', { fn: 'arctan' }], ['sin inverse', { fn: 'arcsin' }], ['cos inverse', { fn: 'arccos' }], ['tan inverse', { fn: 'arctan' }],
+  ['hyperbolic sine', { fn: 'sinh' }], ['hyperbolic cosine', { fn: 'cosh' }], ['hyperbolic tangent', { fn: 'tanh' }],
+  ['real part of', { fn: 're' }], ['real part', { fn: 're' }], ['imaginary part of', { fn: 'im' }], ['imaginary part', { fn: 'im' }],
+  ['complex conjugate of', { fn: 'conj' }], ['conjugate of', { fn: 'conj' }], ['argument of', { fn: 'arg' }],
+  ['reciprocal of', { fn: 'recip' }], ['inverse of', { fn: 'recip' }], ['factorial of', { fn: 'fact' }], ['gamma of', { fn: 'gamma' }],
+  ['square of', { fn: 'square' }], ['cube of', { fn: 'cube' }],
+  ['floor of', { fn: 'floor' }], ['ceiling of', { fn: 'ceil' }], ['rounded', { fn: 'round' }], ['round', { fn: 'round' }],
+  ['greatest common divisor of', { fn2: 'gcd' }], ['greatest common factor of', { fn2: 'gcd' }], ['highest common factor of', { fn2: 'gcd' }],
+  ['least common multiple of', { fn2: 'lcm' }], ['lowest common multiple of', { fn2: 'lcm' }],
+  ['gcd of', { fn2: 'gcd' }], ['hcf of', { fn2: 'gcd' }], ['lcm of', { fn2: 'lcm' }],
+  ['the sum of', { agg: '+' }], ['sum of', { agg: '+' }], ['the product of', { agg: '*' }], ['product of', { agg: '*' }],
+  ['the difference between', { agg: '-' }], ['difference between', { agg: '-' }], ['the difference of', { agg: '-' }], ['difference of', { agg: '-' }],
+  ['the quotient of', { agg: '/' }], ['quotient of', { agg: '/' }], ['the ratio of', { agg: '/' }], ['ratio of', { agg: '/' }],
+  ['the remainder of', { agg: 'mod' }], ['remainder of', { agg: 'mod' }],
+  ['percent of', { post: '%', of: true }], ['per cent of', { post: '%', of: true }], ['per cent', { post: '%' }],
+  ['half of', { pre: 'half' }], ['twice', { pre: 'twice' }], ['double', { pre: 'twice' }], ['triple', { pre: 'triple' }],
+  ['e to the', { etothe: true }],
+  ['open bracket', { lp: true }], ['open parenthesis', { lp: true }], ['close bracket', { rp: true }], ['close parenthesis', { rp: true }],
+  ['all over', { op: '/' }],
+  ['to the', { op: '^', words: true }],
+];
+
+const WORDS = {
+  plus: { op: '+' }, add: { add: true }, added: { op: '+' }, and: { and: true }, minus: { op: '-' }, subtract: { subtract: true },
+  less: { op: '-' }, from: { from: true }, negative: { neg: true }, times: { op: '*' }, multiply: { mul: true },
+  x: { op: '*' }, by: { by: true }, over: { op: 'over' }, divide: { divide: true }, into: { into: true },
+  mod: { op: 'mod' }, modulo: { op: 'mod' }, choose: { op: 'choose' }, squared: { post: 'sq' }, cubed: { post: 'cube' },
+  factorial: { post: '!' }, percent: { post: '%' }, degrees: { post: 'deg' }, degree: { post: 'deg' }, deg: { post: 'deg' },
+  radians: { post: 'rad' }, radian: { post: 'rad' }, rad: { post: 'rad' }, power: { power: true }, th: { th: true },
+  of: { of: true }, pi: { const: 'pi' }, e: { const: 'e' }, i: { const: 'i' }, j: { const: 'i' }, infinity: { const: 'inf' },
+  sin: { fn: 'sin' }, sine: { fn: 'sin' }, cos: { fn: 'cos' }, cosine: { fn: 'cos' }, tan: { fn: 'tan' }, tangent: { fn: 'tan' },
+  cot: { fn: 'cot' }, cotangent: { fn: 'cot' }, sec: { fn: 'sec' }, secant: { fn: 'sec' }, csc: { fn: 'csc' }, cosec: { fn: 'csc' }, cosecant: { fn: 'csc' },
+  arcsin: { fn: 'arcsin' }, asin: { fn: 'arcsin' }, arcsine: { fn: 'arcsin' }, arccos: { fn: 'arccos' }, acos: { fn: 'arccos' }, arccosine: { fn: 'arccos' },
+  arctan: { fn: 'arctan' }, atan: { fn: 'arctan' }, arctangent: { fn: 'arctan' },
+  sinh: { fn: 'sinh' }, cosh: { fn: 'cosh' }, tanh: { fn: 'tanh' },
+  ln: { fn: 'ln' }, log: { fn: 'log10' }, logarithm: { fn: 'log10' }, lg: { fn: 'log10' }, exp: { fn: 'exp' }, exponential: { fn: 'exp' },
+  sqrt: { fn: 'sqrt' }, cbrt: { fn: 'cbrt' }, abs: { fn: 'abs' }, floor: { fn: 'floor' }, ceil: { fn: 'ceil' }, ceiling: { fn: 'ceil' },
+  conj: { fn: 'conj' }, conjugate: { fn: 'conj' }, re: { fn: 're' }, im: { fn: 'im' }, arg: { fn: 'arg' }, gamma: { fn: 'gamma' },
+  gcd: { fn2: 'gcd' }, hcf: { fn2: 'gcd' }, lcm: { fn2: 'lcm' }, binom: { fn2: 'binom' }, ncr: { op: 'choose' },
+  root: { rootword: true }, reciprocal: { fn: 'recip' },
+};
+
+function prepareText(text) {
+  return String(text ?? '')
+    .toLowerCase()
+    .replace(/[×✕✖⋅·]/g, ' * ')
+    .replace(/÷/g, ' / ')
+    .replace(/[−–—]/g, ' - ')
+    .replace(/π/g, ' pi ')
+    .replace(/√/g, ' sqrt ')
+    .replace(/∛/g, ' cbrt ')
+    .replace(/°/g, ' degrees ')
+    .replace(/²/g, ' ^ 2 ').replace(/³/g, ' ^ 3 ')
+    .replace(/\*\*/g, ' ^ ')
+    .replace(/what's/g, 'what is')
+    .replace(/(\d),(?=\d{3}\b)/g, '$1') // 1,000,000
+    .replace(/([a-z])-([a-z])/g, '$1 $2'); // twenty-five, cos-inverse
+}
+
+/** Split into raw tokens: numbers (with ordinal suffix), words, symbols. */
+function lex(text) {
+  const out = [];
+  const re = /\s*(?:(\d+(?:\.\d+)?(?:e[+-]?\d+)?|\.\d+)(st|nd|rd|th)?|([a-z]+)|([-+*/^()!%,=?]))/y;
+  let m;
+  let pos = 0;
+  const s = text.trim();
+  while (pos < s.length) {
+    re.lastIndex = pos;
+    m = re.exec(s);
+    if (!m) {
+      const bad = s.slice(pos).trim()[0];
+      throw new EnglishError(`The character “${bad}” is not understood.`);
+    }
+    pos = re.lastIndex;
+    if (m[1] !== undefined) out.push(m[2] ? { ord: Number(m[1]) } : { num: m[1].startsWith('.') ? `0${m[1]}` : m[1] });
+    else if (m[3] !== undefined) out.push({ word: m[3] });
+    else if (m[4] !== undefined) {
+      const c = m[4];
+      if (c === '(') out.push({ lp: true });
+      else if (c === ')') out.push({ rp: true });
+      else if (c === ',') out.push({ comma: true });
+      else if (c === '!') out.push({ post: '!' });
+      else if (c === '%') out.push({ post: '%' });
+      else if (c === '=' || c === '?') { /* "2+2=" and "what is 2+2?" */ }
+      else out.push({ op: c });
+    }
+    while (pos < s.length && /\s/.test(s[pos])) pos++;
+  }
+  return out;
+}
+
+/** Merge number words ("two hundred and five point three") into numbers. */
+function mergeNumberWords(raw) {
+  const out = [];
+  for (let i = 0; i < raw.length; i++) {
+    const t = raw[i];
+    if (!t.word || !(t.word in UNITS || t.word in TENS || t.word === 'a' && raw[i + 1]?.word in SCALES)) {
+      out.push(t);
+      continue;
+    }
+    let total = 0;
+    let group = 0;
+    let used = 0;
+    let j = i;
+    let any = false;
+    for (; j < raw.length; j++) {
+      const w = raw[j].word;
+      if (w === undefined) break;
+      if (w in UNITS) { group += UNITS[w]; any = true; } else if (w in TENS) { group += TENS[w]; any = true; } else if (w === 'a' && raw[j + 1]?.word in SCALES) { group += 1; any = true; } else if (w === 'hundred' && any) { group *= 100; } else if (w in SCALES && any && w !== 'hundred') { total += group * SCALES[w]; group = 0; } else if (w === 'and' && any && (raw[j + 1]?.word in UNITS || raw[j + 1]?.word in TENS) && /hundred|thousand|million|billion|trillion/.test(raw[j - 1]?.word || '')) { /* "two hundred and five" */ } else break;
+      used = j;
+    }
+    let value = String(total + group);
+    j = used + 1;
+    if (raw[j]?.word === 'point') {
+      let frac = '';
+      let k = j + 1;
+      while (raw[k]?.word in UNITS && UNITS[raw[k].word] < 10) { frac += UNITS[raw[k].word]; k++; }
+      if (frac) { value += `.${frac}`; j = k; }
+    }
+    out.push({ num: value });
+    i = j - 1;
+  }
+  return out;
+}
+
+/** Turn raw tokens into parser tokens: phrases, words, fractions, filler. */
+function classify(raw) {
+  const words = mergeNumberWords(raw);
+  const out = [];
+  for (let i = 0; i < words.length; i++) {
+    const t = words[i];
+    if (!t.word) { out.push(t); continue; }
+    // Phrase match on the following words.
+    let matched = false;
+    for (const [phrase, tok] of PHRASES) {
+      const parts = phrase.split(' ');
+      if (parts.every((p, k) => words[i + k]?.word === p)) {
+        out.push({ ...tok, text: phrase });
+        i += parts.length - 1;
+        matched = true;
+        break;
+      }
+    }
+    if (matched) continue;
+    const w = t.word;
+    // "two thirds", "one half", "three quarters"
+    if (w in FRACTION_WORDS && out.length && out[out.length - 1].num !== undefined && !(words[i + 1]?.word === 'root')) {
+      const prev = out.pop();
+      out.push({ frac: [prev.num, FRACTION_WORDS[w]] });
+      continue;
+    }
+    if (w === 'half' || w === 'quarter') { out.push({ frac: ['1', FRACTION_WORDS[w]] }); continue; }
+    if (w in ORDINALS) { out.push({ ord: ORDINALS[w], text: w }); continue; }
+    if (w === 'nth' || w === 'point') throw new EnglishError(`“${w}” needs a number here.`);
+    if (w in WORDS) { out.push({ ...WORDS[w], text: w }); continue; }
+    if (FILLER.has(w) || w === 'a' || w === 'an') continue;
+    if (w === 'to') { out.push({ word: 'to', text: w }); continue; } // "add 5 to 7"
+    throw new EnglishError(`The word “${w}” is not understood yet.`);
+  }
+  return out;
+}
+
+export class EnglishError extends Error {}
+
+// ---------- parser: tokens → AST ----------
+
+class Parser {
+  constructor(tokens) { this.t = tokens; this.i = 0; }
+  peek(k = 0) { return this.t[this.i + k]; }
+  next() { return this.t[this.i++]; }
+  done() { return this.i >= this.t.length; }
+
+  parse() {
+    if (this.done()) throw new EnglishError('There is nothing to calculate.');
+    const e = this.expr();
+    if (!this.done()) {
+      const t = this.peek();
+      throw new EnglishError(`“${t.text || t.num || symbolOf(t)}” is not expected there.`);
+    }
+    return e;
+  }
+
+  expr() {
+    let a = this.term();
+    for (;;) {
+      const t = this.peek();
+      if (t?.op === '+' || t?.op === '-') {
+        this.next();
+        a = { t: 'bin', op: t.op, a, b: this.term() };
+      } else if (t?.from && a.fromPending) {
+        // "subtract 3 from 10" → 10 - 3
+        this.next();
+        a = { t: 'bin', op: '-', a: this.term(), b: a.value };
+      } else if (t?.and && a.addPending) {
+        this.next();
+        a = { t: 'bin', op: '+', a: a.value, b: this.term() };
+      } else break;
+    }
+    if (a.fromPending) throw new EnglishError('“subtract” needs “from”, as in “subtract 3 from 10”.');
+    if (a.addPending) throw new EnglishError('“add” needs “and” or “to”, as in “add 2 and 3”.');
+    return a;
+  }
+
+  term() {
+    let a = this.unary();
+    for (;;) {
+      const t = this.peek();
+      if (!t) break;
+      if (t.op === '*' || t.op === '/' || t.op === 'over' || t.op === 'mod' || t.op === 'choose') {
+        this.next();
+        if (t.op === '*' && this.peek()?.by) this.next();
+        const b = this.unary();
+        a = t.op === 'choose' ? { t: 'fn2', name: 'binom', a, b } : { t: 'bin', op: t.op === 'over' ? '/' : t.op, a, b };
+      } else if (t.op === 'divinto') {
+        this.next();
+        a = { t: 'bin', op: '/', a: this.unary(), b: a };
+      } else if (t.of && (a.percent || a.t === 'frac')) {
+        // "15 percent of 80", "two thirds of 9"
+        this.next();
+        a = { t: 'bin', op: '*', a, b: this.unary() };
+      } else if (startsPrimary(t)) {
+        a = { t: 'bin', op: '*', a, b: this.unary(), implicit: true };
+      } else break;
+    }
+    return a;
+  }
+
+  unary() {
+    const t = this.peek();
+    if (t?.op === '-' || t?.neg) { this.next(); return { t: 'neg', a: this.unary() }; }
+    if (t?.op === '+') { this.next(); return this.unary(); }
+    if (t?.pre) {
+      this.next();
+      if (this.peek()?.of) this.next();
+      const a = this.unary();
+      if (t.pre === 'half') return { t: 'bin', op: '/', a, b: { t: 'num', v: '2' } };
+      return { t: 'bin', op: '*', a: { t: 'num', v: t.pre === 'twice' ? '2' : '3' }, b: a };
+    }
+    if (t?.add) {
+      this.next();
+      const first = this.term();
+      const nx = this.peek();
+      if (nx?.word === 'to' || nx?.and) { this.next(); return { t: 'bin', op: '+', a: first, b: this.term() }; }
+      return { addPending: true, value: first };
+    }
+    if (t?.mul || t?.divide) {
+      // "multiply 3 by 4", "divide 10 by 2"
+      this.next();
+      const first = this.unary();
+      const nx = this.peek();
+      if (!(nx?.by || nx?.and)) throw new EnglishError(`“${t.text}” needs “by”, as in “${t.mul ? 'multiply 3 by 4' : 'divide 10 by 2'}”.`);
+      this.next();
+      return { t: 'bin', op: t.mul ? '*' : '/', a: first, b: this.unary() };
+    }
+    if (t?.subtract) {
+      this.next();
+      return { fromPending: true, value: this.term() };
+    }
+    return this.power();
+  }
+
+  power() {
+    let base = this.postfix();
+    for (;;) {
+      const t = this.peek();
+      if (t?.op === '^') {
+        this.next();
+        let exp;
+        if (this.peek()?.ord !== undefined) {
+          exp = { t: 'num', v: String(this.next().ord) };
+          if (this.peek()?.power) this.next();
+        } else exp = t.words ? this.wordExponent() : this.unary();
+        if (this.peek()?.power) this.next(); // "to the 3 power"
+        base = this.postfixOps({ t: 'pow', a: base, b: exp });
+      } else break;
+    }
+    return base;
+  }
+
+  postfix() { return this.postfixOps(this.primary()); }
+
+  // An exponent said in words ("e to the i pi", "2 to the power of 1 over 2"):
+  // numbers and constants side by side multiply, "over" makes a fraction.
+  wordExponent() {
+    const neg = this.peek()?.op === '-' || this.peek()?.neg;
+    if (neg) this.next();
+    const a = this.implicitTerm();
+    return neg ? { t: 'neg', a } : a;
+  }
+
+  // "pi over 3", "2 pi", "2 pi over 3": tighter than + and explicit ×.
+  implicitTerm() {
+    let a = this.overTerm();
+    while (this.peek() && isImplicitFactor(this.peek())) a = { t: 'bin', op: '*', a, b: this.overTerm(), implicit: true };
+    return a;
+  }
+
+  overTerm() {
+    let a = this.power();
+    while (this.peek()?.op === 'over') { this.next(); a = { t: 'bin', op: '/', a, b: this.power() }; }
+    return a;
+  }
+
+  // "a plus b i" right after a function's argument is one complex number:
+  // "absolute value of 3 plus 4i" means |3+4i|.
+  absorbComplex(a) {
+    const t = this.peek();
+    if (!(t?.op === '+' || t?.op === '-')) return a;
+    const save = this.i;
+    this.next();
+    try {
+      const b = this.implicitTerm();
+      if (isImaginaryTerm(b)) return { t: 'bin', op: t.op, a, b };
+    } catch (_) { /* not a complex literal */ }
+    this.i = save;
+    return a;
+  }
+
+  postfixOps(a) {
+    for (;;) {
+      const t = this.peek();
+      if (!t?.post) break;
+      this.next();
+      if (t.post === 'sq') a = { t: 'pow', a, b: { t: 'num', v: '2' } };
+      else if (t.post === 'cube') a = { t: 'pow', a, b: { t: 'num', v: '3' } };
+      else if (t.post === 'rad') { /* radians: the default unit, nothing to add */ } else {
+        a = { t: 'post', op: t.post, a };
+        if (t.post === '%') {
+          a.percent = true;
+          if (t.of) a = { t: 'bin', op: '*', a, b: this.unary() };
+        }
+      }
+    }
+    return a;
+  }
+
+  argument() {
+    if (this.peek()?.of) this.next();
+    return this.power();
+  }
+
+  primary() {
+    const t = this.next();
+    if (!t) throw new EnglishError('The expression ends too early.');
+    if (t.num !== undefined) return { t: 'num', v: t.num };
+    if (t.frac) return { t: 'frac', n: t.frac[0], d: String(t.frac[1]) };
+    if (t.const) {
+      if (t.const === 'e' && this.peek()?.op === '^' && false) return null;
+      return { t: 'const', name: t.const };
+    }
+    if (t.etothe) {
+      // "e to the 2", "e to the power of x", "e to the i pi"
+      if (this.peek()?.power) this.next();
+      if (this.peek()?.of) this.next();
+      return { t: 'pow', a: { t: 'const', name: 'e' }, b: this.wordExponent() };
+    }
+    if (t.lp) {
+      const e = this.expr();
+      if (this.peek()?.comma) {
+        throw new EnglishError('A comma is only used between the two numbers of gcd, lcm, mod or binom, as in gcd(12, 18).');
+      }
+      if (!this.peek()?.rp) throw new EnglishError('A closing bracket is missing.');
+      this.next();
+      return { t: 'group', a: e };
+    }
+    if (t.fn) {
+      // sin^2(x) = (sin x)^2; sin^-1(x) = arcsin x
+      if (this.peek()?.op === '^' && !this.peek().words) {
+        this.next();
+        const exp = this.unary();
+        const arg = this.fnArg();
+        const inv = { sin: 'arcsin', cos: 'arccos', tan: 'arctan' };
+        if (exp.t === 'neg' && exp.a.t === 'num' && exp.a.v === '1' && inv[t.fn]) return { t: 'fn', name: inv[t.fn], a: arg };
+        return { t: 'pow', a: { t: 'group', a: { t: 'fn', name: t.fn, a: arg } }, b: exp };
+      }
+      return { t: 'fn', name: t.fn, a: this.fnArg() };
+    }
+    if (t.fn2) return this.fn2(t.fn2);
+    if (t.agg) {
+      // "the sum of 2 and 3", "the difference between 10 and 4"
+      const a = this.term();
+      if (!(this.peek()?.and || this.peek()?.comma || (t.agg === '/' && this.peek()?.word === 'to') || this.peek()?.by)) {
+        throw new EnglishError(`“${t.text}” needs two numbers joined by “and”.`);
+      }
+      this.next();
+      const b = this.term();
+      return t.agg === 'mod' ? { t: 'fn2', name: 'mod', a, b } : { t: 'group', a: { t: 'bin', op: t.agg, a, b } };
+    }
+    if (t.logbase) {
+      const base = this.postfix();
+      return { t: 'log', base, a: this.fnArg() };
+    }
+    if (t.ord !== undefined && (this.peek()?.rootword || this.peek()?.root)) {
+      // "fifth root of 32", "4th root of 16"
+      this.next();
+      return { t: 'root', n: String(t.ord), a: this.fnArg() };
+    }
+    if (t.root) return { t: 'fn', name: 'sqrt', a: this.argument() };
+    if (t.rootword) return { t: 'fn', name: 'sqrt', a: this.fnArg() };
+    throw new EnglishError(`“${t.text || symbolOf(t)}” is not expected there.`);
+  }
+
+  fnArg() {
+    if (this.peek()?.of) this.next();
+    if (this.peek()?.lp) {
+      // A bracketed argument, then postfix such as degrees: sin(30) degrees.
+      return this.postfixOps(this.primary());
+    }
+    return this.absorbComplex(this.implicitTerm());
+  }
+
+  fn2(name) {
+    if (this.peek()?.of) this.next();
+    let a;
+    let b;
+    if (this.peek()?.lp) {
+      this.next();
+      a = this.expr();
+      if (!this.peek()?.comma && !this.peek()?.and) throw new EnglishError(`${name} needs two numbers, as in ${name}(12, 18).`);
+      this.next();
+      b = this.expr();
+      if (!this.peek()?.rp) throw new EnglishError('A closing bracket is missing.');
+      this.next();
+    } else {
+      a = this.term();
+      if (!this.peek()?.and && !this.peek()?.comma) throw new EnglishError(`${name} needs two numbers joined by “and”.`);
+      this.next();
+      b = this.term();
+    }
+    return { t: 'fn2', name, a, b };
+  }
+}
+
+function symbolOf(t) {
+  if (t.op) return t.op;
+  if (t.lp) return '(';
+  if (t.rp) return ')';
+  if (t.comma) return ',';
+  if (t.post) return t.post;
+  return '?';
+}
+
+function isImplicitFactor(t) {
+  return t.num !== undefined || t.const || t.lp || t.frac;
+}
+
+function isImaginaryTerm(n) {
+  if (n.t === 'const') return n.name === 'i';
+  if (n.t === 'bin' && n.op === '*') return isImaginaryTerm(n.a) !== isImaginaryTerm(n.b) && (isImaginaryTerm(n.b) || isImaginaryTerm(n.a)) && [n.a, n.b].every((x) => x.t === 'num' || x.t === 'const');
+  return false;
+}
+
+function startsPrimary(t) {
+  return t.num !== undefined || t.const || t.lp || t.fn || t.fn2 || t.frac || t.etothe || t.logbase || t.root || t.rootword
+    || (t.ord !== undefined) || t.agg;
+}
+
+// ---------- AST → LaTeX ----------
+
+const PREC = { '+': 1, '-': 1, '*': 2, '/': 2, mod: 2, neg: 3, pow: 4 };
+
+function isAtom(n) {
+  return n.t === 'num' && !/e/.test(n.v) || n.t === 'const' || n.t === 'group' || n.t === 'fn' && /^(sqrt|cbrt|abs|floor|ceil|conj)$/.test(n.name) || n.t === 'root' || n.t === 'fn2' && n.name === 'binom';
+}
+
+function prec(n) {
+  if (n.t === 'bin') return PREC[n.op];
+  if (n.t === 'neg') return PREC.neg;
+  if (n.t === 'pow') return PREC.pow;
+  if (n.t === 'num' && /e/.test(n.v)) return PREC['*'];
+  if (n.t === 'frac') return PREC['/'];
+  return 9;
+}
+
+function paren(s) { return `\\left(${s}\\right)`; }
+
+function num(v) {
+  const m = /^(\d+(?:\.\d+)?)e([+-]?\d+)$/.exec(v);
+  if (m) return `${m[1]}\\times10^{${Number(m[2])}}`;
+  return v;
+}
+
+export function toLatex(n) {
+  switch (n.t) {
+    case 'num': return num(n.v);
+    case 'frac': return `\\frac{${n.n}}{${n.d}}`;
+    case 'const': return { pi: '\\pi', e: 'e', i: 'i', inf: '\\infty' }[n.name];
+    case 'group': return n.a.t === 'bin' && n.a.op === '/' ? toLatex(n.a) : paren(toLatex(n.a));
+    case 'neg': {
+      const a = toLatex(n.a);
+      return prec(n.a) <= PREC['+'] ? `-${paren(a)}` : `-${a}`;
+    }
+    case 'bin': {
+      if (n.op === '/') return `\\frac{${toLatex(unwrap(n.a))}}{${toLatex(unwrap(n.b))}}`;
+      const p = PREC[n.op];
+      let a = toLatex(n.a);
+      let b = toLatex(n.b);
+      if (prec(n.a) < p) a = paren(a);
+      if (prec(n.b) < p || (prec(n.b) === p && (n.op === '-' || n.op === 'mod')) || (n.b.t === 'neg' && n.op !== '*' )) b = paren(b);
+      if (n.op === '*' && n.b.t === 'neg') b = paren(b);
+      if (n.op === 'mod') return `\\operatorname{mod}(${toLatex(n.a)},${toLatex(n.b)})`;
+      if (n.op === '*') {
+        if (n.implicit && (n.b.t === 'const' || n.b.t === 'fn' || n.b.t === 'group' || n.b.t === 'log' || n.b.t === 'root') && n.a.t === 'num') return `${a}${n.b.t === 'const' ? '' : ''}${b}`;
+        return `${a}\\times ${b}`;
+      }
+      return `${a}${n.op}${b}`;
+    }
+    case 'pow': {
+      let a = toLatex(n.a);
+      if (!isAtom(n.a)) a = paren(a);
+      else if (n.a.t === 'fn' || n.a.t === 'root') a = `{${a}}`;
+      return `${a}^{${toLatex(unwrap(n.b))}}`;
+    }
+    case 'post': {
+      let a = toLatex(n.a);
+      if (!isAtom(n.a)) a = paren(a);
+      if (n.op === '!') return `${a}!`;
+      if (n.op === '%') return `${a}\\%`;
+      if (n.op === 'deg') return `${a}^{\\circ}`;
+      return a;
+    }
+    case 'fn': {
+      const inner = toLatex(unwrap(n.a));
+      if (n.name === 'fact') return isAtom(n.a) ? `${inner}!` : `${paren(inner)}!`;
+      if (n.name === 'square' || n.name === 'cube') return `${isAtom(n.a) && n.a.t !== 'fn' ? inner : paren(inner)}^{${n.name === 'square' ? 2 : 3}}`;
+      return FUNCS[n.name].replace('$', inner);
+    }
+    case 'fn2': return FUNCS2[n.name].replace('$1', toLatex(unwrap(n.a))).replace('$2', toLatex(unwrap(n.b)));
+    case 'log': return `\\log_{${toLatex(unwrap(n.base))}}(${toLatex(unwrap(n.a))})`;
+    case 'root': return `\\sqrt[${n.n}]{${toLatex(unwrap(n.a))}}`;
+    default: throw new EnglishError('Internal error: unknown expression part.');
+  }
+}
+
+function unwrap(n) { return n.t === 'group' ? n.a : n; }
+
+/** Does this text already look like LaTeX? Then it is passed through. */
+export function looksLikeLatex(text) {
+  return /\\[a-zA-Z]|[{}]/.test(String(text));
+}
+
+/**
+ * Convert English or calculator-style text to LaTeX.
+ * Returns { ok: true, latex } or { ok: false, message }.
+ */
+export function englishToLatex(text) {
+  const src = String(text ?? '').trim();
+  if (!src) return { ok: false, message: 'Type a calculation in words, for example “square root of 2 plus 3”.' };
+  if (looksLikeLatex(src)) return { ok: true, latex: src, passthrough: true };
+  try {
+    const tokens = classify(lex(prepareText(src)));
+    const ast = new Parser(tokens).parse();
+    return { ok: true, latex: toLatex(unwrap(ast)) };
+  } catch (e) {
+    if (e instanceof EnglishError) {
+      return { ok: false, message: `${e.message} Try wording like “2 to the power of 10”, “sine of 30 degrees” or “log base 2 of 8”.` };
+    }
+    throw e;
+  }
+}
+
+export const ENGLISH_EXAMPLES = Object.freeze([
+  'square root of 2 plus 3',
+  'sine of 30 degrees',
+  '2 to the power of 10',
+  'log base 2 of 8',
+  '15 percent of 80',
+  'e to the i pi',
+  'absolute value of 3 plus 4i',
+  '10 choose 3',
+]);

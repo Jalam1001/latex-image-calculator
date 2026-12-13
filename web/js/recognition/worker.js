@@ -51,7 +51,37 @@ function main() {
   let engine = null;
   let modelBytes = 0;
 
+  // The model is saved in its own cache after the first download so the
+  // installed web app can recognize offline. Not in the Android app, where
+  // the model is already a local file.
+  const MODEL_CACHE = 'lic-models-v1';
+  const canCache = typeof caches !== 'undefined' && self.location.hostname !== 'appassets.androidplatform.net';
+
   async function fetchModel(url) {
+    if (canCache) {
+      try {
+        const cache = await caches.open(MODEL_CACHE);
+        const hit = await cache.match(url);
+        if (hit) {
+          const buf = new Uint8Array(await hit.arrayBuffer());
+          post({ cmd: 'progress', loaded: buf.length, total: buf.length, cached: true });
+          return buf;
+        }
+      } catch (_) { /* no cache: download */ }
+    }
+    const bytes = await downloadModel(url);
+    if (canCache) {
+      try {
+        const cache = await caches.open(MODEL_CACHE);
+        // Keep only the model in use: each one is 18-32 MB.
+        for (const key of await cache.keys()) if (key.url !== url) await cache.delete(key);
+        await cache.put(url, new Response(bytes, { headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(bytes.length) } }));
+      } catch (_) { /* storage full: it still works online */ }
+    }
+    return bytes;
+  }
+
+  async function downloadModel(url) {
     const resp = await fetch(url);
     if (!resp.ok) throw new Error('Could not download the model (' + resp.status + ' ' + resp.statusText + ').');
     const total = Number(resp.headers.get('Content-Length')) || 0;

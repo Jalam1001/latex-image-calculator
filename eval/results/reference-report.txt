@@ -1,0 +1,12 @@
+119 cases: mpmath values at 60 digits; NumPy float64 agreed on 111 of 111; SciPy (integrals, sums, gamma, binomials, factorials) agreed on 16 of 16; SymPy exact values agreed on 112 of 112.
+arith-07: Compute Engine gave a decimal, not an exact form, so there is nothing to compare with SymPy
+arith-14: Compute Engine gave a decimal, not an exact form, so there is nothing to compare with SymPy
+arith-15: Compute Engine gave a decimal, not an exact form, so there is nothing to compare with SymPy
+arith-21: Compute Engine gave a decimal, not an exact form, so there is nothing to compare with SymPy
+arith-22: Compute Engine gave a decimal, not an exact form, so there is nothing to compare with SymPy
+trig-10: Compute Engine gave a decimal, not an exact form, so there is nothing to compare with SymPy
+deg-05: Compute Engine gave a decimal, not an exact form, so there is nothing to compare with SymPy
+func-07: Compute Engine gave a decimal, not an exact form, so there is nothing to compare with SymPy
+func-09: Compute Engine gave a decimal, not an exact form, so there is nothing to compare with SymPy
+func-12: Compute Engine gave a decimal, not an exact form, so there is nothing to compare with SymPy
+Compute Engine exact forms: 97 equal to SymPy's exact value; 10 cases came back as decimals only; 0 not converted.
