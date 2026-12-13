@@ -142,6 +142,157 @@ export function contentBox(gray, threshold, minInk = 2) {
   return { x: left, y: top, width: right - left + 1, height: bottom - top + 1 };
 }
 
+/**
+ * Dark areas along the edges of a crop (a phone bezel, the background
+ * around a photographed screen) wreck the global contrast and threshold, so
+ * the expression itself can vanish. Looks at the image before any cleanup:
+ * from each border inwards, rows or columns where most pixels are dark are
+ * cut off, but only when the strip is thick
+ * (at least 4% of that side), so the stroke of a bracket at the edge stays.
+ * Returns the remaining rectangle, or null when nothing is cut.
+ */
+export function darkBorderRect(gray, fraction = 0.6) {
+  const { width: w, height: h, data } = gray;
+  // Dark means on the dark side of Otsu's threshold and under half the
+  // brightness of the background, so a soft shadow does not count.
+  const t = Math.min(otsu(gray), Math.floor(0.5 * quantile(gray, 0.9)));
+  const rows = new Uint32Array(h);
+  const cols = new Uint32Array(w);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (data[y * w + x] <= t) { rows[y]++; cols[x]++; }
+  const minW = Math.max(4, Math.round(0.04 * w));
+  const minH = Math.max(4, Math.round(0.04 * h));
+  let top = 0; while (top < h && rows[top] > fraction * w) top++;
+  let bottom = h; while (bottom > top && rows[bottom - 1] > fraction * w) bottom--;
+  let left = 0; while (left < w && cols[left] > fraction * h) left++;
+  let right = w; while (right > left && cols[right - 1] > fraction * h) right--;
+  if (top < minH) top = 0;
+  if (h - bottom < minH) bottom = h;
+  if (left < minW) left = 0;
+  if (w - right < minW) right = w;
+  if (top === 0 && bottom === h && left === 0 && right === w) return null;
+  return { x: left, y: top, width: right - left, height: bottom - top };
+}
+
+/**
+ * Find the main expression in a crop that also caught other things: lines
+ * along the crop's edge (a phone bezel, the edge of a photographed screen),
+ * and separate rows or blocks of other content (toolbar icons, a
+ * neighbouring line of text).
+ *
+ * Works on a cleaned image and its ink threshold:
+ *  1. Long thin lines that hug and touch an edge of the crop are ignored.
+ *  2. The remaining ink rows are grouped into bands. The expression is the
+ *     band at the middle of the crop (people centre the box on what they
+ *     want), or the nearest one. Neighbouring bands are kept when the gap to
+ *     them is at most half that band's height, so the rows of a multi-line
+ *     expression stay together.
+ *  3. Within those rows, blocks of columns far from the rest that hold
+ *     little ink are dropped.
+ * Returns the rectangle to keep, or null when everything should stay.
+ */
+export function isolateMain(gray, threshold) {
+  const { width: w, height: h, data } = gray;
+  const n = w * h;
+  const label = new Int32Array(n).fill(-1);
+  const boxes = [];
+  const stack = new Int32Array(n);
+  let count = 0;
+  for (let i = 0; i < n; i++) {
+    if (label[i] !== -1 || data[i] >= threshold) continue;
+    let sp = 0;
+    const b = { x0: w, y0: h, x1: -1, y1: -1 };
+    stack[sp++] = i; label[i] = count;
+    while (sp) {
+      const j = stack[--sp];
+      const x = j % w, y = (j - x) / w;
+      if (x < b.x0) b.x0 = x; if (x > b.x1) b.x1 = x;
+      if (y < b.y0) b.y0 = y; if (y > b.y1) b.y1 = y;
+      for (let dy = -1; dy <= 1; dy++) {
+        const yy = y + dy; if (yy < 0 || yy >= h) continue;
+        for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx; if (xx < 0 || xx >= w) continue;
+          const k = yy * w + xx;
+          if (label[k] === -1 && data[k] < threshold) { label[k] = count; stack[sp++] = k; }
+        }
+      }
+    }
+    boxes.push(b);
+    count++;
+  }
+  if (!count) return null;
+  // A long thin line hugging an edge of the crop and touching it (a bezel,
+  // the edge of a photographed screen) is not part of the expression.
+  const edgeLine = boxes.map((b) => {
+    const bw = b.x1 - b.x0 + 1, bh = b.y1 - b.y0 + 1;
+    const touches = b.x0 === 0 || b.y0 === 0 || b.x1 === w - 1 || b.y1 === h - 1;
+    const vertical = bh >= 0.33 * h && bh >= 6 * bw && (b.x0 <= 0.02 * w || b.x1 >= 0.98 * w - 1);
+    const horizontal = bw >= 0.33 * w && bw >= 6 * bh && (b.y0 <= 0.02 * h || b.y1 >= 0.98 * h - 1);
+    return touches && (vertical || horizontal);
+  });
+  const dropEdge = edgeLine.some(Boolean) && !edgeLine.every(Boolean);
+  const isInk = (i) => label[i] !== -1 && !(dropEdge && edgeLine[label[i]]);
+
+  const need = 1 + Math.floor(Math.min(w, h) / 200);
+  const rows = new Uint32Array(h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) rows[y] += isInk(y * w + x) ? 1 : 0;
+  let bands = groups(rows, need, Math.max(1, Math.round(h * 0.01)));
+  if (!bands.length) return null;
+  const span = keepAround(bands, h / 2, (gap, main) => gap <= 0.5 * (main.end - main.start));
+
+  const cols = new Uint32Array(w);
+  for (let y = span.start; y < span.end; y++) for (let x = 0; x < w; x++) cols[x] += isInk(y * w + x) ? 1 : 0;
+  const blocks = groups(cols, need, Math.max(1, Math.round((span.end - span.start) * 0.3)));
+  if (!blocks.length) return null;
+  let kept = blocks;
+  if (blocks.length > 1) {
+    const total = blocks.reduce((a, g) => a + g.mass, 0);
+    const keep = keepAround(blocks, w / 2, (gap) => gap <= span.end - span.start);
+    kept = blocks.filter((g) => (g.start >= keep.start && g.end <= keep.end) || g.mass >= 0.15 * total);
+  }
+  // A margin around what was found, so faint strokes at its ends survive.
+  const H = span.end - span.start;
+  const px = Math.round(0.4 * H), py = Math.round(0.15 * H);
+  const rx0 = Math.max(0, kept[0].start - px), rx1 = Math.min(w, kept[kept.length - 1].end + px);
+  const ry0 = Math.max(0, span.start - py), ry1 = Math.min(h, span.end + py);
+  const rect = { x: rx0, y: ry0, width: rx1 - rx0, height: ry1 - ry0 };
+  // Nothing removed: let the normal trim handle it.
+  const everything = !dropEdge && span.start === bands[0].start && span.end === bands[bands.length - 1].end && kept.length === blocks.length;
+  return everything ? null : rect;
+}
+
+/** Runs of indices whose count >= need, joined across gaps <= maxGap. */
+function groups(counts, need, maxGap) {
+  const out = [];
+  let cur = null;
+  for (let i = 0; i < counts.length; i++) {
+    if (counts[i] >= need) {
+      if (cur && i - cur.end <= maxGap) { cur.end = i + 1; cur.mass += counts[i]; }
+      else { cur = { start: i, end: i + 1, mass: counts[i] }; out.push(cur); }
+    }
+  }
+  return out;
+}
+
+/**
+ * Start from the group at `centre` (or the nearest one) and add neighbours
+ * while ok(gap, main) holds.
+ */
+function keepAround(gs, centre, ok) {
+  let mi = 0, best = Infinity;
+  for (let i = 0; i < gs.length; i++) {
+    const d = centre < gs[i].start ? gs[i].start - centre : centre >= gs[i].end ? centre - gs[i].end + 1 : 0;
+    if (d < best) { best = d; mi = i; }
+  }
+  const main = gs[mi];
+  let lo = mi, hi = mi;
+  for (let grew = true; grew;) {
+    grew = false;
+    if (lo > 0 && ok(gs[lo].start - gs[lo - 1].end, main)) { lo--; grew = true; }
+    if (hi < gs.length - 1 && ok(gs[hi + 1].start - gs[hi].end, main)) { hi++; grew = true; }
+  }
+  return { start: gs[lo].start, end: gs[hi].end };
+}
+
 /** Copy a rectangle out of a grayscale image, padding outside areas with white. */
 export function cropGray(gray, box, pad = 0) {
   const W = box.width + 2 * pad;
@@ -183,6 +334,7 @@ export function limitSize(gray, maxSide) {
 export const DEFAULT_OPTIONS = Object.freeze({
   maxSide: 1600,      // cap work on huge camera frames
   flatten: true,      // remove shadows / uneven lighting
+  isolate: true,      // drop edge strips and separate rows/blocks around the expression
   trim: true,         // crop to the ink with a margin
   marginRatio: 0.12,  // margin as a fraction of the ink height
 });
@@ -196,16 +348,47 @@ export function preprocess(input, options = {}) {
   const steps = [];
   let g = input.data.length === input.width * input.height * 4 ? toGray(input) : input;
   g = limitSize(g, o.maxSide);
-  const inv = ensureDarkOnLight(g);
-  g = inv.image;
+  const g0 = g;
+  let inv = ensureDarkOnLight(g);
+  let src = inv.image;
+  const clean = (img) => stretchContrast(o.flatten && img.width >= 16 && img.height >= 16 ? flattenIllumination(img) : img);
+  // otsu() returns the last background-side level; ink is strictly darker than thr.
+  const thresholdOf = (img) => Math.min(otsu(img), 200) + 1;
+  g = clean(src);
+  let thr = thresholdOf(g);
+  if (o.isolate) {
+    // Cut dark edges off the source and redo the cleanup without them.
+    // Dark edges are measured on the image as given (before inversion).
+    let raw = g0;
+    for (let pass = 0; pass < 3; pass++) {
+      const r = darkBorderRect(raw);
+      if (!r || r.width < 16 || r.height < 16) break;
+      raw = cropGray(raw, r);
+      if (!steps.includes('edges')) steps.push('edges');
+    }
+    if (raw !== g0) {
+      inv = ensureDarkOnLight(raw);
+      src = inv.image;
+      g = clean(src);
+      thr = thresholdOf(g);
+    }
+  }
   if (inv.inverted) steps.push('inverted');
-  if (o.flatten && g.width >= 16 && g.height >= 16) { g = flattenIllumination(g); steps.push('flatten'); }
-  g = stretchContrast(g);
+  if (o.flatten) steps.push('flatten');
   steps.push('contrast');
   let box = null;
   if (o.trim) {
-    // otsu() returns the last background-side level; ink is strictly darker than thr.
-    const thr = Math.min(otsu(g), 200) + 1;
+    if (o.isolate) {
+      // Keep only the expression, then redo the cleanup on it alone so
+      // whatever was cut off no longer skews contrast and threshold.
+      const r = isolateMain(g, thr);
+      if (r && r.width >= 8 && r.height >= 8) {
+        src = cropGray(src, r);
+        g = clean(src);
+        thr = thresholdOf(g);
+        steps.push('isolate');
+      }
+    }
     box = contentBox(g, thr);
     if (!box) {
       const err = new Error('No writing found in the selected area. Adjust the crop so it covers the equation.');

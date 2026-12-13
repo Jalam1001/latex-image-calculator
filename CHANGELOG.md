@@ -14,5 +14,6 @@ First release: image-to-LaTeX proof of concept.
 - Benchmark page and runner over 88 images: 32 printed expressions in 10 categories, 32 simulated phone photos of them, 24 handwritten MathWriting samples; exact match, normalized match, token error rate and mathematical equivalence.
 - Reference workflow that runs the original pix2text-mfr model (Transformers + ONNX Runtime) on the same images.
 - Unit tests, engine tests with the real WebAssembly engine and model in Node, and browser end-to-end tests in headless Chromium; CI and GitHub Pages workflows.
+- Preprocessing keeps only the expression in a loose crop (dark edges, edge lines, other rows and far-off blocks are dropped). Found from a real APK report where a photographed phone screen came out as garbage.
 - Android APK: a WebView app that serves the web app, engine and models from the APK with cross-origin-isolation headers, with camera permission handling and the file picker, and no internet permission. CI builds it and checks recognition in an Android 14 emulator.
 - Documentation: README, ARCHITECTURE, ROADMAP, TEST_RESULTS, THIRD_PARTY, PRD.

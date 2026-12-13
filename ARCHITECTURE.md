@@ -80,6 +80,7 @@ token vocabulary, 29.3 M parameters, input squashed to 384×384 grayscale.
 
 - The model was trained on tightly cropped, clean formula images, so the pipeline trims to the ink with a margin of 12% of the ink height.
 - Illumination flattening divides by a coarse background estimate (90th percentile on a grid whose cells are at least 32 px), which removes shadows and vignetting from phone photos without erasing thick strokes.
+- Loose crops of photographed screens are common on a phone: the box also catches the dark area around the screen, the screen's edge, chat bubbles and toolbar icons. Those parts ruin the global contrast and threshold, and the model then describes the whole scene (a real case came out as a `\begin{array}` of circled symbols). So, before trimming, the pipeline (a) cuts dark strips off the crop's edges, where dark means under half the background brightness so soft shadows stay, (b) ignores long thin lines hugging an edge, (c) groups ink rows into bands and keeps the band at the middle of the crop plus neighbours closer than half its height, (d) drops small column blocks far from the rest, then redoes the cleanup on what is left. On the 88-image benchmark this changed no output; on the real loose crop it turns the garbage into the right formula.
 - Aspect-preserving padding (`MATH_OCR_PAD=1`) was tried and made results much worse; the engine's default squash resize matches how the model was trained.
 - On the clean printed set, preprocessing and raw input score about the same; preprocessing is kept for real camera photos.
 

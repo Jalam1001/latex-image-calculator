@@ -60,3 +60,30 @@ test('a blank image gives no confident formula and does not crash', () => {
   const r = ctx.engine.recognizeGray(new Uint8Array(w * h).fill(255), w, h);
   assert.equal(typeof r.latex, 'string');
 });
+
+// A loose crop of a photographed phone screen, as in a real report from the
+// APK: a dark area beside the screen, the screen's edge as a thin line, a
+// chat bubble above and a row of toolbar icons below the formula. Without
+// isolating the expression this came out as a garbage array.
+test('a loose crop with a dark edge, an edge line, a bubble and icons still gives the formula', () => {
+  const item = byId(printed, 'p12');
+  const src = decodeImageFile(path.join(WEB, 'bench', 'data', 'printed', item.file));
+  const W = src.width + 260, H = src.height * 3;
+  const data = new Uint8ClampedArray(W * H * 4);
+  const put = (x, y, v) => { const i = (y * W + x) * 4; data[i] = data[i + 1] = data[i + 2] = v; data[i + 3] = 255; };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) put(x, y, x >= W - 120 ? 12 : 235);   // screen + dark surround
+  for (let y = 0; y < H; y++) for (let x = 0; x < 3; x++) put(x, y, 40);                         // screen edge line
+  const ox = 40, oy = src.height;
+  for (let y = 0; y < src.height; y++) for (let x = 0; x < src.width; x++) {
+    const i = (y * src.width + x) * 4;
+    put(ox + x, oy + y, Math.round((src.data[i] + src.data[i + 1] + src.data[i + 2]) / 3) * 0.92 + 10);
+  }
+  const blob = (cx, cy, r) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r) put(cx + x, cy + y, 30); };
+  blob(30, Math.round(src.height * 0.4), Math.round(src.height * 0.25));                         // bubble
+  for (let k = 0; k < 6; k++) blob(ox + 20 + k * 50, oy + src.height + Math.round(src.height * 0.9), 9); // icons
+  const { image, steps } = preprocess({ width: W, height: H, data });
+  assert.ok(steps.includes('isolate'), `steps: ${steps}`);
+  const r = ctx.engine.recognizeGray(image.data, image.width, image.height);
+  const latex = toEditable(r.latex);
+  assert.ok(score(latex, item.latex).normalized, `got ${latex}`);
+});

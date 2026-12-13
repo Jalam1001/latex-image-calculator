@@ -159,7 +159,7 @@ weakness of this model.
 | Suite | Command | Tests | Result |
 |---|---|---|---|
 | Unit (normalize, preprocessing, crop geometry) | `npm run test:unit` | 22 | pass |
-| Engine (real WASM build + real Q8_0 model in Node, single thread) | `npm run test:engine` | 13 | pass |
+| Engine (real WASM build + real Q8_0 model in Node, single thread) | `npm run test:engine` | 14 | pass |
 | Browser end-to-end (headless Chromium) | `npm run test:e2e` | 8 | pass |
 | Android APK in an emulator (CI only) | `node tests/android/webview-smoke.mjs` | 2 images | pass |
 
@@ -196,6 +196,20 @@ The WebView (Android System WebView, Chrome 113) reported
 the single-threaded engine, as designed. There were no page errors. The
 times come from an emulated phone with software graphics inside a cloud
 virtual machine and say nothing about the speed of a real phone.
+
+## Loose crop from a real phone photo
+
+Javed's first APK test on the Galaxy S26 photographed a phone screen
+showing $\int_0^\pi \frac{x^2\sin x}{1+\cos^2 x}\,dx$. The crop box also
+covered the dark area beside the screen, the screen's edge, part of a chat
+bubble and a row of toolbar icons, and the app returned a garbage
+`\begin{array}` (1.84 s with 1 thread on the phone). Reproduced from his
+screenshot of the crop: the old preprocessing gave the same kind of garbage,
+a tight crop of the same pixels gave the right formula. After the
+preprocessing change the same loose crop gives
+`\int_{0}^{\pi}\frac{x^{2}\sin(x)}{1+\cos^{2}(x)}\,dx`. An engine test
+builds a similar loose crop around p12 and checks the result. The full
+benchmark output did not change (88 of 88 predictions identical).
 
 ## Tests that need the physical Samsung Galaxy S26
 
