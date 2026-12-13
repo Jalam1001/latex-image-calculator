@@ -17,6 +17,9 @@ test('root indices are listed in order, null for a square root', () => {
   assert.equal(withoutRootIndices('\\sqrt[3]{x}+\\sqrt{2}'), '\\sqrt{x}+\\sqrt{2}');
   assert.equal(plainRootToSqrt('{\\root 3}{\\of{27}}=3'), '\\sqrt[3]{27}=3');
   assert.equal(plainRootToSqrt('\\root 3 \\of {x+1}'), '\\sqrt[3]{x+1}');
+  assert.equal(plainRootToSqrt('\\stackrel{3}{\\sqrt{64}}+\\sqrt{16}'), '{\\sqrt[3]{64}}+\\sqrt{16}');
+  assert.equal(plainRootToSqrt('\\overset{5}{\\sqrt {32}}'), '{\\sqrt[5]{32}}');
+  assert.equal(plainRootToSqrt('\\stackrel{!}{=}'), '\\stackrel{!}{=}', 'other uses are left alone');
 });
 
 test('the index from the second look is added when the rest of the formula agrees', () => {

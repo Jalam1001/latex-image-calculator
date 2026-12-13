@@ -4,13 +4,13 @@
  * no index (see latex/root-index.js). Used by the app and by the tests.
  */
 import { toEditable, balanceGroups, trimRepeatedTail, unwrapLayout } from '../latex/normalize.js';
-import { needsRootIndexCheck, mergeRootIndices, SECOND_LOOK_ASPECT } from '../latex/root-index.js';
+import { needsRootIndexCheck, mergeRootIndices, plainRootToSqrt, SECOND_LOOK_ASPECT } from '../latex/root-index.js';
 import { padToAspect } from '../preprocess/image-ops.js';
 
 /** Clean raw model output into LaTeX for the box, with what was changed. */
 export function cleanRecognized(raw) {
   const loop = trimRepeatedTail(raw);
-  const unwrapped = unwrapLayout(toEditable(loop.raw));
+  const unwrapped = unwrapLayout(plainRootToSqrt(toEditable(loop.raw)));
   const fixed = balanceGroups(unwrapped.latex);
   return { latex: fixed.latex, trimmed: loop.trimmed, added: fixed.added, unwrapped: unwrapped.changed };
 }

@@ -19,9 +19,14 @@ export function needsRootIndexCheck(latex, width, height) {
   return rootIndices(latex).some((i) => i === null);
 }
 
-/** \root 3 \of {x} (plain TeX, sometimes produced by the model) -> \sqrt[3]{x}. */
+/**
+ * Other ways the model writes a root with an index, turned into \sqrt[3]{x}:
+ * \root 3 \of {x} (plain TeX) and \stackrel{3}{\sqrt{x}} or
+ * \overset{3}{\sqrt{x}} (the index seen, but placed above the root).
+ */
 export function plainRootToSqrt(latex) {
   return String(latex ?? '')
+    .replace(/\\(?:stackrel|overset)\s*\{\s*([0-9]{1,2}|[a-z])\s*\}\s*\{\s*\\sqrt(?![a-zA-Z])\s*(?=\{)/g, '{\\sqrt[$1]')
     .replace(/\{\s*\\root\s*\{?\s*([0-9]{1,2}|[a-z])\s*\}?\s*\}\s*\{\s*\\of\s*\{([^{}]*)\}\s*\}/g, '\\sqrt[$1]{$2}')
     .replace(/\\root\s*\{?\s*([0-9]{1,2}|[a-z])\s*\}?\s*\\of\s*\{([^{}]*)\}/g, '\\sqrt[$1]{$2}')
     .replace(/\\root\s*\{?\s*([0-9]{1,2}|[a-z])\s*\}?\s*\\of\s*([0-9a-zA-Z])/g, '\\sqrt[$1]{$2}');
