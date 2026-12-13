@@ -48,3 +48,10 @@ test('padToAspect adds white rows above and below a wide picture only', () => {
   assert.deepEqual([...p.data.slice(24)], Array(8).fill(255));
   assert.equal(padToAspect({ width: 4, height: 4, data: new Uint8Array(16) }, 2).height, 4);
 });
+
+test('a reading of the index alone gives the number, and nothing else is trusted', async () => {
+  const { indexFromReading, setRootIndices } = await import('../../web/js/latex/root-index.js');
+  for (const [s, want] of [['^{4}', '4'], ['^{~3}', '3'], ['^{\\textit{3}}', '3'], ['^{4~}', '4'], ['n', 'n'], ['^{12}', '12']]) assert.equal(indexFromReading(s), want, s);
+  for (const s of ['iota', '\\iota', '\\mid', '\\mathbf{\\omega}', ',', '^{\\underline{{}}}', '\\mathbf{\\theta}_{3}', '1', '0', '']) assert.equal(indexFromReading(s), null, s);
+  assert.deepEqual(setRootIndices('\\sqrt{625}+\\sqrt[3]{8}+\\sqrt{2}', { 0: '4', 1: '9', 2: '5' }), { latex: '\\sqrt[4]{625}+\\sqrt[3]{8}+\\sqrt[5]{2}', added: 2 });
+});

@@ -80,3 +80,31 @@ export function mergeRootIndices(first, second) {
   });
   return { latex, added };
 }
+
+/** An index read from a close-up of the index alone: a number from 2 to 19 or a common letter. */
+const LONE_INDEX = /^(?:[2-9]|1[0-9]|[abkmnpqrxy])$/;
+
+/**
+ * The index in a reading of the small mark alone. The model writes it as
+ * ^{4}, ^{\textit{3}} or ^{~3}; anything else (a Greek letter, a bar) is
+ * not trusted and gives null.
+ */
+export function indexFromReading(latex) {
+  const s = String(latex ?? '')
+    .replace(/\\(?:textit|textrm|mathrm|mathit|mathbf|mathsf|bf|it|rm|boldsymbol|bm)(?![a-zA-Z])/g, '')
+    .replace(/\\[,;:! ]|~|[\s^{}]/g, '');
+  return LONE_INDEX.test(s) ? s : null;
+}
+
+/** Put indices on the roots at the given places (counted from 0) that have none. */
+export function setRootIndices(latex, byPlace) {
+  let k = -1, added = 0;
+  const out = String(latex ?? '').replace(SQRT, (m, idx) => {
+    k++;
+    const n = byPlace[k];
+    if (idx || n == null) return m;
+    added++;
+    return `\\sqrt[${n}]`;
+  });
+  return { latex: out, added };
+}

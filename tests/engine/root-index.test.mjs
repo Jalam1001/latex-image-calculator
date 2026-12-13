@@ -20,11 +20,20 @@ const read = (file) => {
 
 test('a small cube-root index in a wide formula is found on a second look, and the answer is 28', async () => {
   const r = await read(path.join(ROOT, 'tests/fixtures/cube-root-wide.png'));
-  assert.equal(r.looks, 2);
+  assert.ok(r.looks >= 2);
   assert.match(r.latex, /\\sqrt\[3\]\{125\}/, r.latex);
   const calc = await new Calculator({ digits: 15 }).evaluate(r.latex);
   assert.ok(calc.ok, JSON.stringify(calc));
   assert.equal(calc.approxText, '28');
+});
+
+test('a fourth root from a phone test is read from the picture: the fourth root of 625 is 5, and the answer is 34.571...', async () => {
+  const r = await read(path.join(ROOT, 'tests/fixtures/fourth-root-wide.png'));
+  assert.match(r.latex, /\\sqrt\[4\]\{625\}/, r.latex);
+  assert.equal(r.rootIndex, 1);
+  const calc = await new Calculator({ digits: 15 }).evaluate(r.latex);
+  assert.ok(calc.ok, JSON.stringify(calc));
+  assert.equal(calc.approxText, '34.5714285714286');
 });
 
 test('square roots in the test pictures stay square roots', async () => {

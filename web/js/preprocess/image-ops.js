@@ -426,6 +426,31 @@ export const DEFAULT_OPTIONS = Object.freeze({
  * Full preprocessing: RGBA (or gray) crop -> clean grayscale image for the
  * recognizer. Returns { image, steps, inverted, box }.
  */
+/** Bilinear enlargement so the picture is `height` pixels tall (never shrinks). */
+export function scaleUpTo(gray, height) {
+  const { width: w, height: h, data } = gray;
+  if (h >= height) return gray;
+  const f = height / h;
+  const W = Math.max(1, Math.round(w * f)), H = height;
+  const out = new Uint8Array(W * H);
+  const at = (x, y) => data[Math.min(h - 1, y) * w + Math.min(w - 1, x)];
+  for (let y = 0; y < H; y++) {
+    const sy = Math.max(0, (y + 0.5) / f - 0.5), y0 = Math.floor(sy), ay = sy - y0;
+    for (let x = 0; x < W; x++) {
+      const sx = Math.max(0, (x + 0.5) / f - 0.5), x0 = Math.floor(sx), ax = sx - x0;
+      out[y * W + x] = Math.round((at(x0, y0) * (1 - ax) + at(x0 + 1, y0) * ax) * (1 - ay)
+        + (at(x0, y0 + 1) * (1 - ax) + at(x0 + 1, y0 + 1) * ax) * ay);
+    }
+  }
+  return { width: W, height: H, data: out };
+}
+
+/** White margins added so the picture is square. */
+export function padToSquare(gray) {
+  const S = Math.max(gray.width, gray.height);
+  return cropGray(gray, { x: -Math.floor((S - gray.width) / 2), y: -Math.floor((S - gray.height) / 2), width: S, height: S });
+}
+
 /**
  * White space added above and below so the picture is no wider than
  * `aspect` times its height. The model squeezes pictures into a square, so
