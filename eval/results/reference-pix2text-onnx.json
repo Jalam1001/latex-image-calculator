@@ -1,0 +1,534 @@
+{
+ "model": "breezedeus/pix2text-mfr",
+ "runtime": "onnxruntime (Optimum)",
+ "results": [
+  {
+   "set": "printed",
+   "id": "p01",
+   "prediction": "3 + 4 \\times 5 = 2 3",
+   "ms": 619.8
+  },
+  {
+   "set": "printed",
+   "id": "p02",
+   "prediction": "( 1 2 - 7 ) \\div 5 = 1",
+   "ms": 689.4
+  },
+  {
+   "set": "printed",
+   "id": "p03",
+   "prediction": "2. 5 \\times 4 - 3 = 7",
+   "ms": 653.7
+  },
+  {
+   "set": "printed",
+   "id": "p04",
+   "prediction": "2 x + 3 = 7",
+   "ms": 573.0
+  },
+  {
+   "set": "printed",
+   "id": "p05",
+   "prediction": "x ^ { 2 } - 5 x + 6 = 0",
+   "ms": 705.4
+  },
+  {
+   "set": "printed",
+   "id": "p06",
+   "prediction": "y = m x + b",
+   "ms": 613.7
+  },
+  {
+   "set": "printed",
+   "id": "p07",
+   "prediction": "( a + b ) ^ { 2 } = a ^ { 2 } + 2 a b + b ^ { 2 }",
+   "ms": 1062.9
+  },
+  {
+   "set": "printed",
+   "id": "p08",
+   "prediction": "\\frac { 1 } { 2 } + \\frac { 1 } { 3 } = \\frac { 5 } { 6 }",
+   "ms": 1140.3
+  },
+  {
+   "set": "printed",
+   "id": "p09",
+   "prediction": "\\frac { x + 1 } { x - 1 }",
+   "ms": 708.3
+  },
+  {
+   "set": "printed",
+   "id": "p10",
+   "prediction": "\\frac { a } { b } \\cdot \\frac { c } { d } = \\frac { a c } { b d }",
+   "ms": 1096.4
+  },
+  {
+   "set": "printed",
+   "id": "p11",
+   "prediction": "\\sqrt { x ^ { 2 } + y ^ { 2 } }",
+   "ms": 773.9
+  },
+  {
+   "set": "printed",
+   "id": "p12",
+   "prediction": "x = \\frac { - b \\pm \\sqrt { b ^ { 2 } - 4 a c } } { 2 a }",
+   "ms": 1053.4
+  },
+  {
+   "set": "printed",
+   "id": "p13",
+   "prediction": "{ ^ { 3 } \\! \\sqrt { 2 7 } } = 3",
+   "ms": 773.2
+  },
+  {
+   "set": "printed",
+   "id": "p14",
+   "prediction": "e ^ { i \\pi } + 1 = 0",
+   "ms": 682.5
+  },
+  {
+   "set": "printed",
+   "id": "p15",
+   "prediction": "\\alpha + \\beta = \\gamma",
+   "ms": 623.3
+  },
+  {
+   "set": "printed",
+   "id": "p16",
+   "prediction": "\\Delta = \\lambda \\mu",
+   "ms": 1015.8
+  },
+  {
+   "set": "printed",
+   "id": "p17",
+   "prediction": "\\sigma ^ { 2 } = \\frac { 1 } { n } \\sum _ { i = 1 } ^ { n } ( x _ { i } - \\mu ) ^ { 2 }",
+   "ms": 1971.5
+  },
+  {
+   "set": "printed",
+   "id": "p18",
+   "prediction": "\\operatorname { s i n } ^ { 2 } \\theta + \\operatorname { c o s } ^ { 2 } \\theta = 1",
+   "ms": 1096.1
+  },
+  {
+   "set": "printed",
+   "id": "p19",
+   "prediction": "\\operatorname { t a n } x = \\frac { \\operatorname { s i n } x } { \\operatorname { c o s } x }",
+   "ms": 1160.1
+  },
+  {
+   "set": "printed",
+   "id": "p20",
+   "prediction": "\\operatorname { c o s } ( \\alpha + \\beta ) = \\operatorname { c o s } \\alpha \\operatorname { c o s } \\beta - \\operatorname { s i n } \\alpha \\operatorname { s i n } \\beta",
+   "ms": 1770.2
+  },
+  {
+   "set": "printed",
+   "id": "p21",
+   "prediction": "{ \\frac { d y } { d x } } = 3 x ^ { 2 }",
+   "ms": 875.2
+  },
+  {
+   "set": "printed",
+   "id": "p22",
+   "prediction": "\\frac { \\partial f } { \\partial x }",
+   "ms": 696.8
+  },
+  {
+   "set": "printed",
+   "id": "p23",
+   "prediction": "f ^ { \\prime } ( x ) = \\operatorname* { l i m } _ { h \\to 0 } \\frac { f ( x + h ) - f ( x ) } { h }",
+   "ms": 1475.9
+  },
+  {
+   "set": "printed",
+   "id": "p24",
+   "prediction": "\\int _ { 0 } ^ { \\pi } \\operatorname { s i n } x \\, d x = 2",
+   "ms": 987.0
+  },
+  {
+   "set": "printed",
+   "id": "p25",
+   "prediction": "\\int x ^ { 2 } d x = \\frac { x ^ { 3 } } { 3 } + C",
+   "ms": 995.4
+  },
+  {
+   "set": "printed",
+   "id": "p26",
+   "prediction": "\\int _ { a } ^ { b } f ( x ) d x",
+   "ms": 798.4
+  },
+  {
+   "set": "printed",
+   "id": "p27",
+   "prediction": "\\sum _ { n = 1 } ^ { \\infty } \\frac { 1 } { n ^ { 2 } } = \\frac { \\pi ^ { 2 } } { 6 }",
+   "ms": 1397.4
+  },
+  {
+   "set": "printed",
+   "id": "p28",
+   "prediction": "\\sum _ { k = 0 } ^ { n } k = \\frac { n ( n + 1 ) } { 2 }",
+   "ms": 1077.8
+  },
+  {
+   "set": "printed",
+   "id": "p29",
+   "prediction": "\\left( \\begin{matrix} { 1 } & { 2 } \\\\ { 3 } & { 4 } \\\\ \\end{matrix} \\right)",
+   "ms": 1187.6
+  },
+  {
+   "set": "printed",
+   "id": "p30",
+   "prediction": "\\left[ \\begin{matrix} { a } & { b } \\\\ { c } & { d } \\\\ \\end{matrix} \\right]",
+   "ms": 1165.6
+  },
+  {
+   "set": "printed",
+   "id": "p31",
+   "prediction": "\\operatorname* { d e t } \\left( \\begin{matrix} { a } & { b } \\\\ { c } & { d } \\\\ \\end{matrix} \\right) = a d - b c",
+   "ms": 1542.1
+  },
+  {
+   "set": "printed",
+   "id": "p32",
+   "prediction": "A = \\left( \\begin{matrix} { 1 } & { 0 } & { 0 } \\\\ { 0 } & { 1 } & { 0 } \\\\ { 0 } & { 0 } & { 1 } \\\\ \\end{matrix} \\right)",
+   "ms": 1785.0
+  },
+  {
+   "set": "printed-photo",
+   "id": "p01p",
+   "prediction": "3 + 4 \\times 5 = 2 3",
+   "ms": 647.1
+  },
+  {
+   "set": "printed-photo",
+   "id": "p02p",
+   "prediction": "( 1 2 - 7 ) \\div 5 = 1",
+   "ms": 694.4
+  },
+  {
+   "set": "printed-photo",
+   "id": "p03p",
+   "prediction": "2. 5 \\times 4 - 3 = 7",
+   "ms": 653.9
+  },
+  {
+   "set": "printed-photo",
+   "id": "p04p",
+   "prediction": "2 x + 3 = 7",
+   "ms": 587.9
+  },
+  {
+   "set": "printed-photo",
+   "id": "p05p",
+   "prediction": "x ^ { 2 } - 5 x + 6 = 0",
+   "ms": 704.6
+  },
+  {
+   "set": "printed-photo",
+   "id": "p06p",
+   "prediction": "y = m x + b",
+   "ms": 599.1
+  },
+  {
+   "set": "printed-photo",
+   "id": "p07p",
+   "prediction": "( a + b ) ^ { 2 } = a ^ { 2 } + 2 a b + b ^ { 2 }",
+   "ms": 1017.7
+  },
+  {
+   "set": "printed-photo",
+   "id": "p08p",
+   "prediction": "\\frac { 1 } { 2 } \\, + \\, \\frac { 1 } { 3 } \\, = \\, \\frac { 5 } { 6 }",
+   "ms": 1129.0
+  },
+  {
+   "set": "printed-photo",
+   "id": "p09p",
+   "prediction": "\\frac { x + 1 } { x - 1 }",
+   "ms": 721.1
+  },
+  {
+   "set": "printed-photo",
+   "id": "p10p",
+   "prediction": "\\frac { a } { b } \\cdot \\frac { c } { d } = \\frac { a c } { b d }",
+   "ms": 1089.3
+  },
+  {
+   "set": "printed-photo",
+   "id": "p11p",
+   "prediction": "\\sqrt { x ^ { 2 } + y ^ { 2 } }",
+   "ms": 772.1
+  },
+  {
+   "set": "printed-photo",
+   "id": "p12p",
+   "prediction": "x = \\frac { - b \\pm \\sqrt { b ^ { 2 } - 4 a c } } { 2 a }",
+   "ms": 1045.8
+  },
+  {
+   "set": "printed-photo",
+   "id": "p13p",
+   "prediction": "{ \\root 3 } { \\of { 2 7 } } = 3",
+   "ms": 798.4
+  },
+  {
+   "set": "printed-photo",
+   "id": "p14p",
+   "prediction": "e ^ { i \\pi } + 1 = 0",
+   "ms": 688.2
+  },
+  {
+   "set": "printed-photo",
+   "id": "p15p",
+   "prediction": "\\alpha + \\beta = \\gamma",
+   "ms": 630.2
+  },
+  {
+   "set": "printed-photo",
+   "id": "p16p",
+   "prediction": "\\Delta = \\lambda \\mu",
+   "ms": 598.4
+  },
+  {
+   "set": "printed-photo",
+   "id": "p17p",
+   "prediction": "\\sigma ^ { 2 } = \\frac { 1 } { n } \\sum _ { i = 1 } ^ { n } ( x _ { i } - \\mu ) ^ { 2 }",
+   "ms": 1425.1
+  },
+  {
+   "set": "printed-photo",
+   "id": "p18p",
+   "prediction": "\\operatorname { s i n } ^ { 2 } \\theta + \\operatorname { c o s } ^ { 2 } \\theta = 1",
+   "ms": 1095.2
+  },
+  {
+   "set": "printed-photo",
+   "id": "p19p",
+   "prediction": "\\operatorname { t a n } x = \\frac { \\operatorname { s i n } x } { \\operatorname { c o s } x }",
+   "ms": 1147.2
+  },
+  {
+   "set": "printed-photo",
+   "id": "p20p",
+   "prediction": "\\operatorname { c o s } ( \\alpha + \\beta ) = \\operatorname { c o s } \\alpha \\operatorname { c o s } \\beta - \\operatorname { s i n } \\alpha \\operatorname { s i n } \\beta",
+   "ms": 1713.1
+  },
+  {
+   "set": "printed-photo",
+   "id": "p21p",
+   "prediction": "\\frac { d y } { d x } = 3 x ^ { 2 }",
+   "ms": 814.0
+  },
+  {
+   "set": "printed-photo",
+   "id": "p22p",
+   "prediction": "\\frac { \\partial f } { \\partial x }",
+   "ms": 711.3
+  },
+  {
+   "set": "printed-photo",
+   "id": "p23p",
+   "prediction": "f ^ { \\prime } ( x ) = \\operatorname* { l i m } _ { h \\to 0 } \\frac { f ( x + h ) - f ( x ) } { h }",
+   "ms": 1467.0
+  },
+  {
+   "set": "printed-photo",
+   "id": "p24p",
+   "prediction": "\\int _ { 0 } ^ { \\pi } \\operatorname { s i n } x \\, d x = 2",
+   "ms": 973.2
+  },
+  {
+   "set": "printed-photo",
+   "id": "p25p",
+   "prediction": "\\int x ^ { 2 } d x = \\frac { x ^ { 3 } } { 3 } + C",
+   "ms": 978.2
+  },
+  {
+   "set": "printed-photo",
+   "id": "p26p",
+   "prediction": "\\int _ { a } ^ { b } f ( x ) d x",
+   "ms": 807.2
+  },
+  {
+   "set": "printed-photo",
+   "id": "p27p",
+   "prediction": "\\sum _ { n = 1 } ^ { \\infty } \\frac { 1 } { n ^ { 2 } } = \\frac { \\pi ^ { 2 } } { 6 }",
+   "ms": 1342.7
+  },
+  {
+   "set": "printed-photo",
+   "id": "p28p",
+   "prediction": "\\sum _ { k = 0 } ^ { n } k = \\frac { n ( n + 1 ) } { 2 }",
+   "ms": 1054.0
+  },
+  {
+   "set": "printed-photo",
+   "id": "p29p",
+   "prediction": "\\left( \\begin{matrix} { 1 } & { 2 } \\\\ { 3 } & { 4 } \\\\ \\end{matrix} \\right)",
+   "ms": 1155.7
+  },
+  {
+   "set": "printed-photo",
+   "id": "p30p",
+   "prediction": "\\left[ \\begin{matrix} { a } & { b } \\\\ { c } & { d } \\\\ \\end{matrix} \\right]",
+   "ms": 1189.5
+  },
+  {
+   "set": "printed-photo",
+   "id": "p31p",
+   "prediction": "\\operatorname* { d e t } \\left( \\begin{matrix} { a } & { b } \\\\ { c } & { d } \\\\ \\end{matrix} \\right) = a d - b c",
+   "ms": 1546.9
+  },
+  {
+   "set": "printed-photo",
+   "id": "p32p",
+   "prediction": "A = \\left( \\begin{matrix} { 1 } & { 0 } & { 0 } \\\\ { 0 } & { 1 } & { 0 } \\\\ { 0 } & { 0 } & { 1 } \\\\ \\end{matrix} \\right)",
+   "ms": 1824.1
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-01",
+   "prediction": "x + x _ { 8 }",
+   "ms": 595.0
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-02",
+   "prediction": "\\int \\frac { 1 } { x } d x = \\ln x + c",
+   "ms": 850.3
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-03",
+   "prediction": "\\overrightarrow { \\theta } = \\textcircled { 1 } \\Delta V",
+   "ms": 789.4
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-04",
+   "prediction": "\\sqrt { x ^ { 3 } }",
+   "ms": 656.0
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-05",
+   "prediction": "t = \\gamma ( 1 - a v ) t",
+   "ms": 676.6
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-06",
+   "prediction": "\\phi ( x _ { n } ( x ) ) = y ( x )",
+   "ms": 820.0
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-07",
+   "prediction": "\\alpha _ { j } = - [ s _ { j } - i j ]",
+   "ms": 841.4
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-08",
+   "prediction": "l = \\frac { w } { \\frac { a _ { 2 } } { A _ { 3 } } } = \\frac { w } { 1 - \\frac { 1 } { 5 } z }",
+   "ms": 1477.8
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-09",
+   "prediction": "a _ { 1 } \\div a _ { 2 } ( m o l n )",
+   "ms": 838.2
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-10",
+   "prediction": "\\frac { C } { a } \\cosh ^ { - 1 } ( 1 + \\frac { a b } { c ^ { 2 } } )",
+   "ms": 1163.9
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-11",
+   "prediction": "\\Rightarrow b = 1 - \\frac { n - 1 } { n } b",
+   "ms": 809.6
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-12",
+   "prediction": "\\tan ^ { k } ( A ^ { k } ) = 2 x _ { i } ^ { k }",
+   "ms": 1970.5
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-13",
+   "prediction": "\\overrightarrow { F } = \\overrightarrow { 9 ^ { v } } \\times \\overrightarrow { B }",
+   "ms": 956.3
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-14",
+   "prediction": "\\frac { B O _ { 2 } } { B E } = \\frac { 1 } { 2 }",
+   "ms": 953.7
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-15",
+   "prediction": "B _ { N } - B _ { N } ^ { 1 0 }",
+   "ms": 782.6
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-16",
+   "prediction": "\\sqrt { 2 } W + X",
+   "ms": 620.7
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-17",
+   "prediction": "\\+ \\sqrt { m }",
+   "ms": 599.3
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-18",
+   "prediction": "I = \\frac { P } { \\Omega \\ln ^ { 2 } }",
+   "ms": 802.7
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-19",
+   "prediction": "F _ { i } F _ { i } - F _ { i } ^ { 2 } \\geq 0",
+   "ms": 948.2
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-20",
+   "prediction": "( x + 2 0 0 ) ^ { 2 } ( x + 5 8 )",
+   "ms": 810.5
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-21",
+   "prediction": "H _ { n } \\in N \\vert n \\vert _ { x } \\leq 1",
+   "ms": 889.7
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-22",
+   "prediction": "[ 2 = ] 0, 1 [",
+   "ms": 627.7
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-23",
+   "prediction": "y ^ { 1 1 } = ( y _ { 1 } ^ { 1 1 }, \\cdots, y _ { N } ^ { 1 1 }",
+   "ms": 1167.9
+  },
+  {
+   "set": "handwritten",
+   "id": "hw-24",
+   "prediction": "\\left( v ( z ), 0, 0 \\right)",
+   "ms": 738.5
+  }
+ ]
+}
