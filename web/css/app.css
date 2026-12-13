@@ -515,6 +515,12 @@ video { max-height: 55vh; object-fit: contain; }
 .crop-tools .primary { white-space: nowrap; min-width: 0; padding: 0 0.5rem; }
 .crop-tools .primary .btn-label { overflow: hidden; text-overflow: ellipsis; }
 .crop-tools .icon-btn { width: 44px; min-width: 44px; height: 44px; border: 1px solid var(--line-hi); background: var(--panel); color: var(--text); }
+/* Narrow phone or large system text: drop the scan icon so the word fits. */
+#crop-panel { container: croppanel / inline-size; }
+@container croppanel (max-width: 20em) {
+  .crop-tools .primary .ico { display: none; }
+  .crop-tools .icon-btn { width: 40px; min-width: 40px; }
+}
 
 .shutter-row {
   display: flex;
