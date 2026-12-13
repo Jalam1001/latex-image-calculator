@@ -12,7 +12,9 @@ released, because of the two problems fixed here.
 - Long results no longer run off the side of a phone screen: the decimal result wraps.
 
 ### Changed
-- Compact layout for phones: slim header with a one-line status, flat panels, normal-case buttons, smaller labels and status text, messages shown inline with a coloured edge instead of a large box, dark result panel.
+- The interface is redesigned as a calculator, phone first: one LCD-style display holds the LaTeX, the typeset formula and the answer; clear, delete and equals sit under it; icon tabs choose one input method at a time (camera, image, words, math keys); the crop box appears only after an image is chosen; the word examples open from one toggle; history and settings stay closed until asked for. Smaller text throughout.
+- Math keys are laid out like a scientific calculator, five a row, with functions on top and the number block at the bottom.
+- Tablets get the same layout a little larger, with bigger keys on a tall screen held upright; a wide landscape screen shows the display and the input method side by side.
 - Version 0.2.1 (APK version code 3).
 
 ## [0.2.0] — 2026-12-13 (not released)
