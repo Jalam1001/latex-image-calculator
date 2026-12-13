@@ -199,11 +199,11 @@ virtual machine and say nothing about the speed of a real phone.
 
 ## Loose crop from a real phone photo
 
-Javed's first APK test on the Galaxy S26 photographed a phone screen
+The first APK test on a Galaxy S26 photographed a phone screen
 showing $\int_0^\pi \frac{x^2\sin x}{1+\cos^2 x}\,dx$. The crop box also
 covered the dark area beside the screen, the screen's edge, part of a chat
 bubble and a row of toolbar icons, and the app returned a garbage
-`\begin{array}` (1.84 s with 1 thread on the phone). Reproduced from his
+`\begin{array}` (1.84 s with 1 thread on the phone). Reproduced from a
 screenshot of the crop: the old preprocessing gave the same kind of garbage,
 a tight crop of the same pixels gave the right formula. After the
 preprocessing change the same loose crop gives
