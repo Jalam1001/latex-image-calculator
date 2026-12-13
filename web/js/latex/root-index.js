@@ -27,9 +27,9 @@ export function needsRootIndexCheck(latex, width, height) {
 export function plainRootToSqrt(latex) {
   return String(latex ?? '')
     .replace(/\\(?:stackrel|overset)\s*\{\s*([0-9]{1,2}|[a-z])\s*\}\s*\{\s*\\sqrt(?![a-zA-Z])\s*(?=\{)/g, '{\\sqrt[$1]')
-    .replace(/\{\s*\\root\s*\{?\s*([0-9]{1,2}|[a-z])\s*\}?\s*\}\s*\{\s*\\of\s*\{([^{}]*)\}\s*\}/g, '\\sqrt[$1]{$2}')
-    .replace(/\\root\s*\{?\s*([0-9]{1,2}|[a-z])\s*\}?\s*\\of\s*\{([^{}]*)\}/g, '\\sqrt[$1]{$2}')
-    .replace(/\\root\s*\{?\s*([0-9]{1,2}|[a-z])\s*\}?\s*\\of\s*([0-9a-zA-Z])/g, '\\sqrt[$1]{$2}');
+    .replace(/\{\s*\\root\s*\{?\s*([0-9]{1,2}|[a-z])\s*\}?\s*\}\s*\{\s*\\o+f(?![a-zA-Z])\s*\{([^{}]*)\}\s*\}/g, '\\sqrt[$1]{$2}')
+    .replace(/\\root\s*\{?\s*([0-9]{1,2}|[a-z])\s*\}?\s*\\o+f(?![a-zA-Z])\s*\{([^{}]*)\}/g, '\\sqrt[$1]{$2}')
+    .replace(/\\root\s*\{?\s*([0-9]{1,2}|[a-z])\s*\}?\s*\\o+f(?![a-zA-Z])\s*([0-9a-zA-Z])/g, '\\sqrt[$1]{$2}');
 }
 
 /** The index of each \sqrt in order: its text, or null for a square root. */

@@ -20,6 +20,7 @@ test('root indices are listed in order, null for a square root', () => {
   assert.equal(plainRootToSqrt('\\stackrel{3}{\\sqrt{64}}+\\sqrt{16}'), '{\\sqrt[3]{64}}+\\sqrt{16}');
   assert.equal(plainRootToSqrt('\\overset{5}{\\sqrt {32}}'), '{\\sqrt[5]{32}}');
   assert.equal(plainRootToSqrt('\\stackrel{!}{=}'), '\\stackrel{!}{=}', 'other uses are left alone');
+  assert.equal(plainRootToSqrt('{\\root 6}{\\oof{64}}'), '\\sqrt[6]{64}', 'a doubled o in of');
 });
 
 test('the index from the second look is added when the rest of the formula agrees', () => {

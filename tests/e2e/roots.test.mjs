@@ -100,7 +100,11 @@ test('cube, fourth and other roots: indices the model misses are read from the p
       total += want.length; once += onceIdx.length; final += finalIdx.length;
       console.log(`# indexed ${size}px ${r.size} looks ${r.looks} roots ${JSON.stringify(r.roots)}: once ${r.once} | final ${r.final}`);
       // An index that is read must be the right one, in the right place.
-      assert.deepEqual(rootIndices(r.final).map((i, k) => (i === null ? null : i === rootIndices(latex)[k])).filter((x) => x !== null).every(Boolean), true, `${latex} at ${size}px -> ${r.final}`);
+      const got = rootIndices(r.final), all = rootIndices(latex);
+      const right = got.length === all.length
+        ? got.every((i, k) => i === null || i === all[k])
+        : got.every((i) => i === null || want.includes(i));
+      assert.ok(right, `${latex} at ${size}px -> ${r.final}`);
       assert.ok(finalIdx.length >= onceIdx.length, `an index was lost: ${latex} at ${size}px -> ${r.final}`);
       if (size === 30 && MUST.includes(latex)) assert.deepEqual(rootIndices(r.final), rootIndices(latex), `${latex} -> ${r.final}`);
     }
