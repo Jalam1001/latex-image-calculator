@@ -1,0 +1,53 @@
+name: Fetch model and evaluation assets
+
+# Manually run. Downloads the pix2tex MFR GGUF model and a fixed sample of
+# handwritten evaluation images, verifies them, and commits them to the repo
+# so the web app can serve the model from the same origin (GitHub Pages) and
+# the evaluation is reproducible offline.
+
+on:
+  workflow_dispatch:
+    inputs:
+      handwritten_count:
+        description: Number of handwritten samples to fetch
+        default: '16'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Download GGUF models
+        run: |
+          mkdir -p models
+          base=https://huggingface.co/cstr/pix2tex-mfr-gguf/resolve/main
+          for f in pix2tex-mfr-q4_k.gguf pix2tex-mfr-q8_0.gguf; do
+            curl -fsSL --retry 3 -o "models/$f" "$base/$f"
+          done
+          curl -fsSL --retry 3 -o models/MODEL_CARD.md "$base/README.md"
+          ls -la models
+          # GGUF magic check
+          for f in models/*.gguf; do head -c 4 "$f" | grep -q GGUF || { echo "bad file $f"; exit 1; }; done
+          (cd models && sha256sum *.gguf | tee SHA256SUMS)
+
+      - name: Download handwritten evaluation sample
+        run: |
+          rm -rf eval/handwritten && mkdir -p eval/handwritten
+          node scripts/fetch-handwritten.mjs deepcopy/MathWriting-human \
+            "${{ inputs.handwritten_count }}" eval/handwritten
+
+      - name: Commit assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models eval/handwritten
+          git diff --cached --quiet && { echo "no changes"; exit 0; }
+          git commit -m "Add pix2tex MFR GGUF models and handwritten eval sample"
+          git push
