@@ -1,0 +1,226 @@
+[
+  {
+    "id": "p01",
+    "file": "p01.png",
+    "latex": "3+4\\times5=23",
+    "category": "arithmetic",
+    "fontPx": 30
+  },
+  {
+    "id": "p02",
+    "file": "p02.png",
+    "latex": "(12-7)\\div5=1",
+    "category": "arithmetic",
+    "fontPx": 38
+  },
+  {
+    "id": "p03",
+    "file": "p03.png",
+    "latex": "2.5\\times4-3=7",
+    "category": "arithmetic",
+    "fontPx": 46
+  },
+  {
+    "id": "p04",
+    "file": "p04.png",
+    "latex": "2x+3=7",
+    "category": "algebra",
+    "fontPx": 30
+  },
+  {
+    "id": "p05",
+    "file": "p05.png",
+    "latex": "x^{2}-5x+6=0",
+    "category": "algebra",
+    "fontPx": 38
+  },
+  {
+    "id": "p06",
+    "file": "p06.png",
+    "latex": "y=mx+b",
+    "category": "algebra",
+    "fontPx": 46
+  },
+  {
+    "id": "p07",
+    "file": "p07.png",
+    "latex": "(a+b)^{2}=a^{2}+2ab+b^{2}",
+    "category": "algebra",
+    "fontPx": 30
+  },
+  {
+    "id": "p08",
+    "file": "p08.png",
+    "latex": "\\frac{1}{2}+\\frac{1}{3}=\\frac{5}{6}",
+    "category": "fractions",
+    "fontPx": 38
+  },
+  {
+    "id": "p09",
+    "file": "p09.png",
+    "latex": "\\frac{x+1}{x-1}",
+    "category": "fractions",
+    "fontPx": 46
+  },
+  {
+    "id": "p10",
+    "file": "p10.png",
+    "latex": "\\frac{a}{b}\\cdot\\frac{c}{d}=\\frac{ac}{bd}",
+    "category": "fractions",
+    "fontPx": 30
+  },
+  {
+    "id": "p11",
+    "file": "p11.png",
+    "latex": "\\sqrt{x^{2}+y^{2}}",
+    "category": "exponents-roots",
+    "fontPx": 38
+  },
+  {
+    "id": "p12",
+    "file": "p12.png",
+    "latex": "x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}",
+    "category": "exponents-roots",
+    "fontPx": 46
+  },
+  {
+    "id": "p13",
+    "file": "p13.png",
+    "latex": "\\sqrt[3]{27}=3",
+    "category": "exponents-roots",
+    "fontPx": 30
+  },
+  {
+    "id": "p14",
+    "file": "p14.png",
+    "latex": "e^{i\\pi}+1=0",
+    "category": "exponents-roots",
+    "fontPx": 38
+  },
+  {
+    "id": "p15",
+    "file": "p15.png",
+    "latex": "\\alpha+\\beta=\\gamma",
+    "category": "greek",
+    "fontPx": 46
+  },
+  {
+    "id": "p16",
+    "file": "p16.png",
+    "latex": "\\Delta=\\lambda\\mu",
+    "category": "greek",
+    "fontPx": 30
+  },
+  {
+    "id": "p17",
+    "file": "p17.png",
+    "latex": "\\sigma^{2}=\\frac{1}{n}\\sum_{i=1}^{n}(x_{i}-\\mu)^{2}",
+    "category": "greek",
+    "fontPx": 38
+  },
+  {
+    "id": "p18",
+    "file": "p18.png",
+    "latex": "\\sin^{2}\\theta+\\cos^{2}\\theta=1",
+    "category": "trigonometry",
+    "fontPx": 46
+  },
+  {
+    "id": "p19",
+    "file": "p19.png",
+    "latex": "\\tan x=\\frac{\\sin x}{\\cos x}",
+    "category": "trigonometry",
+    "fontPx": 30
+  },
+  {
+    "id": "p20",
+    "file": "p20.png",
+    "latex": "\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta",
+    "category": "trigonometry",
+    "fontPx": 38
+  },
+  {
+    "id": "p21",
+    "file": "p21.png",
+    "latex": "\\frac{dy}{dx}=3x^{2}",
+    "category": "differential",
+    "fontPx": 46
+  },
+  {
+    "id": "p22",
+    "file": "p22.png",
+    "latex": "\\frac{\\partial f}{\\partial x}",
+    "category": "differential",
+    "fontPx": 30
+  },
+  {
+    "id": "p23",
+    "file": "p23.png",
+    "latex": "f'(x)=\\lim_{h\\to0}\\frac{f(x+h)-f(x)}{h}",
+    "category": "differential",
+    "fontPx": 38
+  },
+  {
+    "id": "p24",
+    "file": "p24.png",
+    "latex": "\\int_{0}^{\\pi}\\sin x\\,dx=2",
+    "category": "integrals",
+    "fontPx": 46
+  },
+  {
+    "id": "p25",
+    "file": "p25.png",
+    "latex": "\\int x^{2}dx=\\frac{x^{3}}{3}+C",
+    "category": "integrals",
+    "fontPx": 30
+  },
+  {
+    "id": "p26",
+    "file": "p26.png",
+    "latex": "\\int_{a}^{b}f(x)dx",
+    "category": "integrals",
+    "fontPx": 38
+  },
+  {
+    "id": "p27",
+    "file": "p27.png",
+    "latex": "\\sum_{n=1}^{\\infty}\\frac{1}{n^{2}}=\\frac{\\pi^{2}}{6}",
+    "category": "summations",
+    "fontPx": 46
+  },
+  {
+    "id": "p28",
+    "file": "p28.png",
+    "latex": "\\sum_{k=0}^{n}k=\\frac{n(n+1)}{2}",
+    "category": "summations",
+    "fontPx": 30
+  },
+  {
+    "id": "p29",
+    "file": "p29.png",
+    "latex": "\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}",
+    "category": "matrices",
+    "fontPx": 38
+  },
+  {
+    "id": "p30",
+    "file": "p30.png",
+    "latex": "\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}",
+    "category": "matrices",
+    "fontPx": 46
+  },
+  {
+    "id": "p31",
+    "file": "p31.png",
+    "latex": "\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc",
+    "category": "matrices",
+    "fontPx": 30
+  },
+  {
+    "id": "p32",
+    "file": "p32.png",
+    "latex": "A=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}",
+    "category": "matrices",
+    "fontPx": 38
+  }
+]

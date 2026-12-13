@@ -1,0 +1,25 @@
+{
+  "name": "latex-image-calculator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local, offline image-to-LaTeX math recognition in the browser (CrispEmbed WebAssembly + pix2text MFR).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "vendor": "node scripts/vendor-katex.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/unit/ && node --test tests/engine/",
+    "test:unit": "node --test tests/unit/",
+    "test:engine": "node --test tests/engine/",
+    "test:e2e": "node --test tests/e2e/",
+    "eval:printed": "node eval/generate-printed.mjs",
+    "eval": "node eval/run-bench.mjs"
+  },
+  "devDependencies": {
+    "@cortex-js/compute-engine": "0.173.0",
+    "jpeg-js": "0.4.4",
+    "katex": "0.19.1",
+    "playwright": "1.66.0",
+    "pngjs": "7.0.0"
+  }
+}

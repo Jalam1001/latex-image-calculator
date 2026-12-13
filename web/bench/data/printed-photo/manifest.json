@@ -1,0 +1,226 @@
+[
+  {
+    "id": "p01p",
+    "file": "p01.jpg",
+    "latex": "3+4\\times5=23",
+    "category": "arithmetic",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p02p",
+    "file": "p02.jpg",
+    "latex": "(12-7)\\div5=1",
+    "category": "arithmetic",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p03p",
+    "file": "p03.jpg",
+    "latex": "2.5\\times4-3=7",
+    "category": "arithmetic",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p04p",
+    "file": "p04.jpg",
+    "latex": "2x+3=7",
+    "category": "algebra",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p05p",
+    "file": "p05.jpg",
+    "latex": "x^{2}-5x+6=0",
+    "category": "algebra",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p06p",
+    "file": "p06.jpg",
+    "latex": "y=mx+b",
+    "category": "algebra",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p07p",
+    "file": "p07.jpg",
+    "latex": "(a+b)^{2}=a^{2}+2ab+b^{2}",
+    "category": "algebra",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p08p",
+    "file": "p08.jpg",
+    "latex": "\\frac{1}{2}+\\frac{1}{3}=\\frac{5}{6}",
+    "category": "fractions",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p09p",
+    "file": "p09.jpg",
+    "latex": "\\frac{x+1}{x-1}",
+    "category": "fractions",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p10p",
+    "file": "p10.jpg",
+    "latex": "\\frac{a}{b}\\cdot\\frac{c}{d}=\\frac{ac}{bd}",
+    "category": "fractions",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p11p",
+    "file": "p11.jpg",
+    "latex": "\\sqrt{x^{2}+y^{2}}",
+    "category": "exponents-roots",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p12p",
+    "file": "p12.jpg",
+    "latex": "x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}",
+    "category": "exponents-roots",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p13p",
+    "file": "p13.jpg",
+    "latex": "\\sqrt[3]{27}=3",
+    "category": "exponents-roots",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p14p",
+    "file": "p14.jpg",
+    "latex": "e^{i\\pi}+1=0",
+    "category": "exponents-roots",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p15p",
+    "file": "p15.jpg",
+    "latex": "\\alpha+\\beta=\\gamma",
+    "category": "greek",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p16p",
+    "file": "p16.jpg",
+    "latex": "\\Delta=\\lambda\\mu",
+    "category": "greek",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p17p",
+    "file": "p17.jpg",
+    "latex": "\\sigma^{2}=\\frac{1}{n}\\sum_{i=1}^{n}(x_{i}-\\mu)^{2}",
+    "category": "greek",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p18p",
+    "file": "p18.jpg",
+    "latex": "\\sin^{2}\\theta+\\cos^{2}\\theta=1",
+    "category": "trigonometry",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p19p",
+    "file": "p19.jpg",
+    "latex": "\\tan x=\\frac{\\sin x}{\\cos x}",
+    "category": "trigonometry",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p20p",
+    "file": "p20.jpg",
+    "latex": "\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta",
+    "category": "trigonometry",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p21p",
+    "file": "p21.jpg",
+    "latex": "\\frac{dy}{dx}=3x^{2}",
+    "category": "differential",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p22p",
+    "file": "p22.jpg",
+    "latex": "\\frac{\\partial f}{\\partial x}",
+    "category": "differential",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p23p",
+    "file": "p23.jpg",
+    "latex": "f'(x)=\\lim_{h\\to0}\\frac{f(x+h)-f(x)}{h}",
+    "category": "differential",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p24p",
+    "file": "p24.jpg",
+    "latex": "\\int_{0}^{\\pi}\\sin x\\,dx=2",
+    "category": "integrals",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p25p",
+    "file": "p25.jpg",
+    "latex": "\\int x^{2}dx=\\frac{x^{3}}{3}+C",
+    "category": "integrals",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p26p",
+    "file": "p26.jpg",
+    "latex": "\\int_{a}^{b}f(x)dx",
+    "category": "integrals",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p27p",
+    "file": "p27.jpg",
+    "latex": "\\sum_{n=1}^{\\infty}\\frac{1}{n^{2}}=\\frac{\\pi^{2}}{6}",
+    "category": "summations",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p28p",
+    "file": "p28.jpg",
+    "latex": "\\sum_{k=0}^{n}k=\\frac{n(n+1)}{2}",
+    "category": "summations",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p29p",
+    "file": "p29.jpg",
+    "latex": "\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}",
+    "category": "matrices",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p30p",
+    "file": "p30.jpg",
+    "latex": "\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}",
+    "category": "matrices",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p31p",
+    "file": "p31.jpg",
+    "latex": "\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc",
+    "category": "matrices",
+    "note": "simulated phone photo"
+  },
+  {
+    "id": "p32p",
+    "file": "p32.jpg",
+    "latex": "A=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}",
+    "category": "matrices",
+    "note": "simulated phone photo"
+  }
+]

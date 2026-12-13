@@ -1,0 +1,35 @@
+name: Reference eval (original pix2text-mfr)
+
+# Manual diagnostic only. Runs the original ONNX pix2text-mfr model on the
+# benchmark images so its output can be compared with the in-browser GGUF
+# engine. Not used by the app.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install reference runtime
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.4.1
+          python -m pip install transformers==4.44.2 "optimum[onnxruntime]==1.22.0" pillow==10.4.0
+      - name: Run reference model
+        run: python eval/reference/pix2text_reference.py web/bench/data eval/results/reference-pix2text-onnx.json
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add eval/results/reference-pix2text-onnx.json
+          git diff --cached --quiet && { echo "no changes"; exit 0; }
+          git commit -m "Add reference pix2text-mfr ONNX results"
+          git pull --rebase
+          git push

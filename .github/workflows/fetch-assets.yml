@@ -26,28 +26,28 @@ jobs:
 
       - name: Download GGUF models
         run: |
-          mkdir -p models
+          mkdir -p web/models
           base=https://huggingface.co/cstr/pix2tex-mfr-gguf/resolve/main
           for f in pix2tex-mfr-q4_k.gguf pix2tex-mfr-q8_0.gguf; do
-            curl -fsSL --retry 3 -o "models/$f" "$base/$f"
+            curl -fsSL --retry 3 -o "web/models/$f" "$base/$f"
           done
-          curl -fsSL --retry 3 -o models/MODEL_CARD.md "$base/README.md"
-          ls -la models
+          curl -fsSL --retry 3 -o web/models/MODEL_CARD.md "$base/README.md"
+          ls -la web/models
           # GGUF magic check
-          for f in models/*.gguf; do head -c 4 "$f" | grep -q GGUF || { echo "bad file $f"; exit 1; }; done
-          (cd models && sha256sum *.gguf | tee SHA256SUMS)
+          for f in web/models/*.gguf; do head -c 4 "$f" | grep -q GGUF || { echo "bad file $f"; exit 1; }; done
+          (cd web/models && sha256sum *.gguf | tee SHA256SUMS)
 
       - name: Download handwritten evaluation sample
         run: |
-          rm -rf eval/handwritten && mkdir -p eval/handwritten
+          rm -rf web/bench/data/handwritten && mkdir -p web/bench/data/handwritten
           node scripts/fetch-handwritten.mjs deepcopy/MathWriting-human \
-            "${{ inputs.handwritten_count }}" eval/handwritten
+            "${{ inputs.handwritten_count }}" web/bench/data/handwritten
 
       - name: Commit assets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add models eval/handwritten
+          git add web/models web/bench/data/handwritten
           git diff --cached --quiet && { echo "no changes"; exit 0; }
           git commit -m "Add pix2tex MFR GGUF models and handwritten eval sample"
           git push
