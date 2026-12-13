@@ -1,5 +1,7 @@
 # LaTeX Image Calculator
 
+Live site: https://jalam1001.github.io/latex-image-calculator/
+
 Version 0.1.0: a mobile-first web app that turns a photo or screenshot of a
 mathematical expression into editable LaTeX, entirely on the device. The
 recognition model runs in the browser through WebAssembly; nothing is sent to

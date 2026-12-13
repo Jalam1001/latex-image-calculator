@@ -172,6 +172,12 @@ camera. A separate check served the app under `/latex-image-calculator/`
 without COOP/COEP headers, as GitHub Pages does: the service worker made the
 page cross-origin isolated after one reload and recognition worked.
 
+The live site at https://jalam1001.github.io/latex-image-calculator/ was
+checked on 2026-12-13 in a cloud Chromium browser: it loaded after the
+service worker's one reload, the Q8_0 model loaded, and an uploaded image of
+the quadratic formula came back as `x=\frac{-b\pm\sqrt{b^{2}-4ac}}{2a}` and
+rendered with KaTeX (3.36 s with 1 thread on that machine).
+
 ## Android APK in an emulator
 
 The workflow `android.yml` builds the APK, installs it in an Android 14
