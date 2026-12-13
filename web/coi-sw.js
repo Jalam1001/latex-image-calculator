@@ -22,7 +22,7 @@
 'use strict';
 
 // GENERATED-PRECACHE-START
-const VERSION = '0.2.1-a18119f990';
+const VERSION = '0.2.1-3de54ae9af';
 const PRECACHE = [
   './',
   'css/app.css',
@@ -47,9 +47,11 @@ const PRECACHE = [
   'js/input/sources.js',
   'js/latex/normalize.js',
   'js/latex/render.js',
+  'js/latex/root-index.js',
   'js/platform/isolation.js',
   'js/preprocess/image-ops.js',
   'js/recognition/engine-core.js',
+  'js/recognition/read.js',
   'js/recognition/recognizer.js',
   'js/recognition/worker.js',
   'js/ui/history.js',

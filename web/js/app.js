@@ -11,7 +11,7 @@ import { Camera, decodeImage, wireDropAndPaste } from './input/sources.js';
 import { Cropper } from './crop/cropper.js';
 import { preprocess } from './preprocess/image-ops.js';
 import { Recognizer, MODELS, threadsSupported } from './recognition/recognizer.js';
-import { toEditable, balanceGroups, trimRepeatedTail, unwrapLayout } from './latex/normalize.js';
+import { readFormula } from './recognition/read.js';
 import { renderLatex } from './latex/render.js';
 import { ComputeClient } from './compute/client.js';
 import { DIGIT_CHOICES } from './compute/calculator.js';
@@ -285,25 +285,26 @@ ui.recognize.addEventListener('click', async () => {
     ui.preInfo.textContent = `${pre.image.width}×${pre.image.height} px, steps: ${pre.steps.join(', ')}`;
     const rec = await ensureRecognizer();
     ui.timing.textContent = 'Running the model…';
-    const r = await rec.recognize(pre.image);
+    const r = await readFormula(pre.image, (img) => rec.recognize(img), {
+      onSecondLook: () => { ui.timing.textContent = 'Taking a second look at the root…'; },
+    });
     const total = performance.now() - t0;
-    ui.raw.textContent = r.latex;
-    if (!r.latex.trim()) {
+    ui.raw.textContent = r.raw;
+    if (!r.raw.trim()) {
       showMessage('The model returned no LaTeX for this crop. Make the box tighter around a single equation and try again.');
       ui.timing.textContent = '';
       return;
     }
     ui.timing.textContent = `Recognized in ${fmtMs(total)} (model ${fmtMs(r.ms)}, preparing the image ${fmtMs(tPre)})`;
-    const loop = trimRepeatedTail(r.latex);
-    const unwrapped = unwrapLayout(toEditable(loop.raw));
-    const fixed = balanceGroups(unwrapped.latex);
-    setLatex(fixed.latex);
-    if ((loop.trimmed || fixed.added || unwrapped.changed) && ui.message.hidden) {
-      showMessage(loop.trimmed
+    setLatex(r.latex);
+    if ((r.trimmed || r.added || r.unwrapped || r.rootIndex) && ui.message.hidden) {
+      showMessage(r.trimmed
         ? 'The recognizer started repeating itself near the end, so the repeated part was removed. Check the end of the expression against the picture, or crop it into smaller parts.'
-        : fixed.added
-          ? `The recognized LaTeX ended before ${fixed.added === 1 ? 'a group was' : `${fixed.added} groups were`} closed, so the closing ${fixed.added === 1 ? 'brace was' : 'braces were'} added. Check the end of the expression against the picture.`
-          : 'A frame or label text around the formula was left out. Check the formula against the picture.', 'note');
+        : r.added
+          ? `The recognized LaTeX ended before ${r.added === 1 ? 'a group was' : `${r.added} groups were`} closed, so the closing ${r.added === 1 ? 'brace was' : 'braces were'} added. Check the end of the expression against the picture.`
+          : r.rootIndex
+            ? 'The small number on a root was found on a second look. Check the root against the picture.'
+            : 'A frame or label text around the formula was left out. Check the formula against the picture.', 'note');
     }
   } catch (e) {
     showMessage(e.message || String(e));

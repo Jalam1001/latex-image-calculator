@@ -10,6 +10,7 @@ released, because of the two problems fixed here.
 ### Fixed
 - Long expressions were cut off during recognition: the decoder stopped after 200 output tokens, leaving LaTeX such as `…\times\frac{1}{4` that could not render. The limit is now 512, the model's own maximum (engine patch `0002`, built by the new `engine.yml` workflow). If the recognizer still stops with groups open, the app closes them and says so.
 - Long results no longer run off the side of a phone screen: the decimal result wraps.
+- A cube root (or another root with a small index) in a wide formula was read as a square root: the model squeezes the picture into a square and the small 3 disappears. When a wide formula comes back with a plain square root, the app now takes a second look with space added above and below, and takes the root's index from it only when the rest of the formula reads the same. Example: ln(25)/ln(5) + cube root of 125 + 7!/(5! 2!) now gives 28.
 - A fraction in the result is no longer crossed by a scroll bar line.
 - A formula photographed inside a drawn frame or card no longer comes back wrapped in `\fbox`, `array` rows or small-caps label text: the frame is cropped away before recognition, and any box, caption or one-column layout left in the LaTeX is removed, with a note to check the result.
 

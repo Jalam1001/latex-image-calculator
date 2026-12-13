@@ -426,6 +426,20 @@ export const DEFAULT_OPTIONS = Object.freeze({
  * Full preprocessing: RGBA (or gray) crop -> clean grayscale image for the
  * recognizer. Returns { image, steps, inverted, box }.
  */
+/**
+ * White space added above and below so the picture is no wider than
+ * `aspect` times its height. The model squeezes pictures into a square, so
+ * this keeps small parts of a wide formula (a root's index) from vanishing.
+ */
+export function padToAspect(gray, aspect) {
+  const { width: w, height: h } = gray;
+  const H = Math.ceil(w / aspect);
+  if (H <= h) return gray;
+  const data = new Uint8Array(w * H).fill(255);
+  data.set(gray.data, Math.floor((H - h) / 2) * w);
+  return { width: w, height: H, data };
+}
+
 export function preprocess(input, options = {}) {
   const o = { ...DEFAULT_OPTIONS, ...options };
   const steps = [];
