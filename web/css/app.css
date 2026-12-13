@@ -300,9 +300,10 @@ textarea.lcd-src:focus-visible { outline: none; border-bottom-color: var(--ink);
 }
 .tool:active { background: rgba(255, 255, 255, 0.35); }
 .tool .ico { width: 15px; height: 15px; }
-.tool.digits { cursor: default; padding-right: 0.45rem; }
+.tool.digits { display: inline-flex; align-items: center; white-space: nowrap; cursor: default; padding-right: 0.45rem; }
 .tool.digits select {
-  display: block;
+  display: inline-block;
+  width: auto;
   min-height: 0;
   line-height: 1.2;
   padding: 0 0.1rem;
