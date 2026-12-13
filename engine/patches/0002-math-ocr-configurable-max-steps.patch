@@ -1,0 +1,36 @@
+diff --git a/src/math_ocr.cpp b/src/math_ocr.cpp
+index bbf94109..c68deecf 100644
+--- a/src/math_ocr.cpp
++++ b/src/math_ocr.cpp
+@@ -991,11 +991,21 @@ struct MathOcrBeam {
+     std::vector<std::vector<float>> kv_v;
+ };
+ 
++
++// MATH_OCR_MAX_STEPS overrides the decoder's output length limit (upstream
++// default 200 tokens), up to the model's max_position_embeddings. Long
++// expressions need more than 200 tokens and were cut off mid-formula.
++static int math_ocr_max_steps(int max_seq_len) {
++    int n = 200;
++    if (const char * e = std::getenv("MATH_OCR_MAX_STEPS")) { int v = atoi(e); if (v > 0) n = v; }
++    return std::min(max_seq_len, n);
++}
++
+ static std::vector<int> run_decoder_beam_scalar(math_ocr_context * ctx, int beam_width) {
+     const auto & hp = ctx->hparams;
+     const int V = hp.vocab_size;
+     const int n_dec = hp.dec_layers;
+-    const int max_steps = std::min(hp.max_seq_len, 200);
++    const int max_steps = math_ocr_max_steps(hp.max_seq_len);
+ 
+     ctx->ds.allocated = false;
+     ensure_dec_scratch(ctx, hp.max_seq_len);
+@@ -1214,7 +1224,7 @@ static std::vector<int> run_decoder_graph(math_ocr_context * ctx) {
+     const int n_dec = hp.dec_layers;
+     const int n_enc = ctx->n_enc_tokens;
+ 
+-    int max_steps = std::min(hp.max_seq_len, 200);
++    int max_steps = math_ocr_max_steps(hp.max_seq_len);
+ 
+     // Allocate persistent KV cache on device (or reset if already allocated)
+     if (!alloc_dec_kv_cache(ctx, max_steps, n_enc)) {

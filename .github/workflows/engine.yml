@@ -1,0 +1,45 @@
+name: Build recognizer engine
+
+# Rebuilds the CrispEmbed WebAssembly engine (web/engine/) from the pinned
+# commit plus engine/patches/, with Emscripten 6.0.2, and commits the result
+# to the branch that ran it when the files changed.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['dev/**']
+    paths:
+      - 'engine/**'
+      - '.github/workflows/engine.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: engine-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Emscripten 6.0.2
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ninja-build
+          git clone --depth 1 https://github.com/emscripten-core/emsdk "$HOME/emsdk"
+          "$HOME/emsdk/emsdk" install 6.0.2
+          "$HOME/emsdk/emsdk" activate 6.0.2
+      - name: Build engine
+        run: |
+          source "$HOME/emsdk/emsdk_env.sh"
+          bash engine/build.sh "$RUNNER_TEMP/engine-build"
+      - name: Commit engine if it changed
+        run: |
+          git add web/engine
+          if git diff --cached --quiet; then echo "engine unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild recognizer engine with engine/patches"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
