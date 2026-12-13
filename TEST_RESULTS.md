@@ -1,9 +1,32 @@
 # Test results
 
-Version 0.2.1 (calculator) first, then version 0.1.0 (recognition).
-Nothing on this page was run on a physical phone or tablet.
+Version 2.0 (calculator, developed as 0.2.1) first, then version 0.1.0
+(recognition). Nothing on this page was run on a physical phone or tablet; the
+owner's own practical tests of 2.0 on his devices (complex arithmetic,
+logarithms, factorials, cube roots, fourth roots) are reported by him, not
+measured here.
 
-# Version 0.2.1 — calculator
+# Version 2.0 — calculator
+
+## Root indices (cube, fourth and other roots)
+
+`tests/e2e/roots.test.mjs` typesets formulas with KaTeX in headless Chromium
+at 20, 30 and 44 px, prepares each picture as the app does and reads it with
+the real model in Node. 10 formulas hold 13 root indices (3, 4, 5, 6, 7, n);
+7 more formulas hold only square roots. Run of 2026-12-13 on commit ec7a9e2:
+
+| Text size | Indices read by the model alone | Indices read by 2.0 |
+|---|---|---|
+| 20 px | 4 of 13 | 6 of 13 |
+| 30 px | 6 of 13 | 12 of 13 |
+| 44 px | 3 of 13 | 13 of 13 |
+
+No square root gained an index at any size, and every index that was read
+was the right one. At 20 px most index marks are under 10 pixels tall, which
+the app does not try to read. The two formulas from the owner's phone tests
+are fixtures in `tests/fixtures/` and are checked in `tests/engine/root-index.test.mjs`:
+ln(25)/ln(5) + ∛125 + 7!/(5! 2!) = 28 and ∜625 + (3⁵ − 2⁶)/7 + log₃ 81 =
+34.5714285714286.
 
 Date: 2026-12-13.
 

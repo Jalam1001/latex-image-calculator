@@ -3,7 +3,7 @@
 Live site: https://jalam1001.github.io/latex-image-calculator/
 Android app: https://jalam1001.github.io/latex-image-calculator/latex-image-calculator.apk
 
-Version 0.2.1: a mobile-first scientific calculator that takes its input
+Version 2.0: a mobile-first scientific calculator that takes its input
 four ways (a camera photo, an uploaded image or screenshot, plain English, or
 LaTeX) and computes the result, entirely on the device. The recognition model
 and the math engine run in the browser; nothing is sent to a server and no
@@ -24,6 +24,12 @@ Calculator (new in 0.2):
 - Math keys that insert LaTeX at the cursor, a history of recent calculations kept on the device, copy result and use result.
 - Plain-language messages for errors, division by zero and letters without values (algebra and equation solving are planned for 0.5).
 - Installable web app with an offline copy of the app; the recognition model is saved after its first download.
+
+Roots with a small index (new in 2.0):
+
+- The recognition model often reads a cube or fourth root as a square root, because it shrinks the picture to 384×384 and the small 3 or 4 disappears. Version 2.0 checks every root the model read as a square root against the picture itself: it finds each root sign and any small number in its crook, and reads that number alone in a close-up, where the model reads digits well. A root with no small number stays a square root, with no extra reading.
+- Second-pass recognition: when the model writes a root only half (for example `\root 4 \of`) or the number of roots does not match the picture, the picture is read a second time with the small numbers painted out, and the numbers are put back from the close-ups. When the root signs cannot be matched one to one (handwriting, roots stacked in a fraction), a second reading of the whole picture with space added above and below is used instead. A note under the answer says when a root's index was found this way, so it can be checked against the picture.
+- Measured on formulas typeset with KaTeX at three text sizes (13 root indices in 10 formulas): 12 of 13 read at normal size and 13 of 13 at large size, against 6 and 3 for the model alone; 6 of 13 at small size, where indices under about 10 pixels tall are not read. No square root gained an index at any size. Each index read this way costs one more model run.
 
 Image to LaTeX (from 0.1):
 
@@ -131,9 +137,9 @@ gradle -p android assembleDebug
 
 The APK is signed with a test key kept in the repository
 (`android/debug.keystore`), so Android asks you to allow installs from your
-browser or file manager. From 0.2.1 on, every build uses this same key, so a
+browser or file manager. Every build since 0.2 uses this same key, so a
 new version installs over the previous one. Version 0.1.0 was signed with a
-different key: uninstall it once before installing 0.2.1.
+different key: uninstall it once before installing 2.0.
 
 Android WebView does not give a page SharedArrayBuffer from COOP/COEP
 headers alone. On WebView versions that support androidx.webkit's
@@ -205,7 +211,8 @@ More detail: [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md),
 
 ## Known limitations
 
-- Handwriting recognition is weak (12.5% exact on the MathWriting sample), because pix2text-mfr was trained mostly on printed formulas. This is the model, not the port: the original model gives the same results on the same images.
+- Handwriting recognition is weak (12.5% exact on the MathWriting sample), because pix2text-mfr was trained mostly on printed formulas. This is the model, not the port: the original model gives the same results on the same images. Use printed formulas: book photos and screenshots work well; handwritten formulas are best typed as LaTeX or plain English. The root-index check is built for printed root signs and is not reliable on handwriting.
+- Very small root indices (under about 10 pixels tall in the picture) can still be missed; take the photo closer or check the root in the LaTeX line before the answer.
 - Matrices come out as `\begin{matrix}` inside `\left( \right)`; the app rewrites them to `pmatrix`/`bmatrix`, but larger or unusual layouts are untested.
 - One expression per crop. The model does not handle paragraphs or several equations.
 - Phone performance, real camera photos and memory on Android are not yet measured.

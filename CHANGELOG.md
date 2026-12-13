@@ -2,10 +2,13 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
-## [0.2.1] — 2026-12-13
+## [2.0] — 2026-12-13
 
-The first published 0.2 release. 0.2.0 was built and deployed but not
-released, because of the two problems fixed here.
+Released as Version 2.0 (tag `v2.0`) after the owner's practical tests:
+complex arithmetic, logarithms, factorials, cube roots and fourth roots. It is
+the 0.2 scientific calculator; it was developed and tested as 0.2.1, which was
+never released on its own. 0.2.0 was built and deployed but not released,
+because of the first two problems fixed here.
 
 ### Fixed
 - Long expressions were cut off during recognition: the decoder stopped after 200 output tokens, leaving LaTeX such as `…\times\frac{1}{4` that could not render. The limit is now 512, the model's own maximum (engine patch `0002`, built by the new `engine.yml` workflow). If the recognizer still stops with groups open, the app closes them and says so.
@@ -25,7 +28,7 @@ released, because of the two problems fixed here.
 - On a narrow phone or with large system text, the tabs show icons alone and the Recognize button drops its icon, so nothing is cut off; the crop box has thin corner marks instead of large handles.
 - One text scale, one button corner radius and one button style throughout.
 - On a touch screen the crop frame has side margins, and a swipe there or on the dark space beside the picture scrolls the page; only a touch on the picture moves the crop.
-- Version 0.2.1 (APK version code 3).
+- Version 2.0 (APK version code 4, version name 2.0, package version 2.0.0).
 
 ## [0.2.0] — 2026-12-13 (not released)
 
