@@ -16,4 +16,6 @@ First release: image-to-LaTeX proof of concept.
 - Unit tests, engine tests with the real WebAssembly engine and model in Node, and browser end-to-end tests in headless Chromium; CI and GitHub Pages workflows.
 - Preprocessing keeps only the expression in a loose crop (dark edges, edge lines, other rows and far-off blocks are dropped). Found from a real APK report where a photographed phone screen came out as garbage.
 - Android APK: a WebView app that serves the web app, engine and models from the APK with cross-origin-isolation headers, with camera permission handling and the file picker, and no internet permission. CI builds it and checks recognition in an Android 14 emulator.
+- Look: dark charcoal theme with gold mode buttons, a sage LCD-style LaTeX panel, an off-white formula card and a large steel-blue Recognize button; new app icon. Same page for the web app and the APK.
+- APK: the layout fits the screen with large system font sizes; multithreaded engine on WebView versions that support the cross-origin-isolated allowlist.
 - Documentation: README, ARCHITECTURE, ROADMAP, TEST_RESULTS, THIRD_PARTY, PRD.

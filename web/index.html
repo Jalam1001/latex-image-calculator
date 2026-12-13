@@ -4,42 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Turn a photo or screenshot of an equation into editable LaTeX, entirely on your device.">
-  <meta name="theme-color" content="#1d3557">
+  <meta name="theme-color" content="#14171c">
+  <meta name="color-scheme" content="dark">
   <title>LaTeX Image Calculator</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
   <header class="top">
-    <h1>LaTeX Image Calculator</h1>
+    <h1 class="brand">LaTeX Image Calculator</h1>
     <div id="engine-status" class="status" role="status" aria-live="polite">Recognizer not loaded</div>
   </header>
 
   <main>
     <section class="card" id="input-card" aria-labelledby="input-h">
-      <h2 id="input-h">1. Image</h2>
-      <div class="row">
-        <button id="btn-camera" class="primary" type="button">Camera</button>
-        <label class="button" for="file-input">Upload image</label>
+      <h2 id="input-h" class="label">Image</h2>
+      <div class="tabs">
+        <button id="btn-camera" class="tab active" type="button">Camera</button>
+        <label class="tab button" for="file-input">Upload image</label>
         <input id="file-input" type="file" accept="image/*" hidden>
       </div>
       <p class="hint" id="drop-hint">You can also paste a screenshot or drop an image here.</p>
 
       <div id="camera-panel" hidden>
-        <video id="camera-video" playsinline muted></video>
-        <div class="row">
+        <div class="frame"><video id="camera-video" playsinline muted></video></div>
+        <div class="actions">
           <button id="btn-capture" class="primary" type="button">Take picture</button>
-          <button id="btn-camera-cancel" type="button">Cancel</button>
+          <button id="btn-camera-cancel" class="secondary" type="button">Cancel</button>
         </div>
       </div>
 
       <div id="crop-panel" hidden>
         <p class="hint">Drag the yellow box around one equation. Drag outside it to draw a new box.</p>
-        <canvas id="crop-canvas" aria-label="Image crop area. Arrow keys move the box, Shift with arrow keys resizes it."></canvas>
-        <div class="row">
+        <div class="frame"><canvas id="crop-canvas" aria-label="Image crop area. Arrow keys move the box, Shift with arrow keys resizes it."></canvas></div>
+        <div class="chips">
+          <button id="btn-rotate" class="chip" type="button">Rotate</button>
+          <button id="btn-fullcrop" class="chip" type="button">Whole image</button>
+        </div>
+        <div class="actions">
           <button id="btn-recognize" class="primary" type="button">Recognize</button>
-          <button id="btn-rotate" type="button">Rotate</button>
-          <button id="btn-fullcrop" type="button">Whole image</button>
         </div>
         <details id="preview-details">
           <summary>What the recognizer sees</summary>
@@ -50,16 +54,16 @@
     </section>
 
     <section class="card" aria-labelledby="latex-h">
-      <h2 id="latex-h">2. LaTeX</h2>
-      <p class="hint">Recognized LaTeX appears here. You can correct it, or type LaTeX directly.</p>
-      <textarea id="latex" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="\frac{a}{b} = \sqrt{x^2+1}"></textarea>
-      <div class="row">
-        <button id="btn-copy" type="button">Copy LaTeX</button>
-        <button id="btn-clear" class="danger" type="button">Clear all</button>
+      <h2 id="latex-h" class="label">LaTeX</h2>
+      <textarea id="latex" class="lcd" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="\frac{a}{b} = \sqrt{x^2+1}" aria-describedby="latex-hint"></textarea>
+      <p class="hint" id="latex-hint">Recognized LaTeX appears here. You can correct it, or type LaTeX directly.</p>
+      <div class="chips">
+        <button id="btn-copy" class="chip" type="button">Copy LaTeX</button>
+        <button id="btn-clear" class="chip danger" type="button">Clear all</button>
       </div>
+      <div id="rendered" class="rendered" aria-live="polite"></div>
       <p id="timing" class="timing" aria-live="polite"></p>
       <div id="message" class="message" role="alert" hidden></div>
-      <div id="rendered" class="rendered" aria-live="polite"></div>
       <details id="raw-details">
         <summary>Raw model output</summary>
         <pre id="raw-output"></pre>
@@ -67,7 +71,7 @@
     </section>
 
     <section class="card" aria-labelledby="settings-h">
-      <details>
+      <details class="settings">
         <summary id="settings-h">Recognizer settings</summary>
         <label>Model
           <select id="sel-model"></select>
@@ -88,7 +92,7 @@
   </main>
 
   <footer>
-    <p>Recognition runs entirely in your browser with WebAssembly. Images never leave your device.</p>
+    <p>Recognition runs entirely on your device with WebAssembly. Images never leave it.</p>
     <p><a href="bench.html">Run the benchmark on this device</a></p>
     <p id="version"></p>
   </footer>

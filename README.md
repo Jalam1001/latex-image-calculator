@@ -112,11 +112,17 @@ The APK is signed with a debug key, so Android asks you to allow installs
 from your browser or file manager. Each CI build has a different debug key,
 so uninstall the old version before installing a newer build.
 
-In the emulator's Android System WebView (Chrome 113) the page was not
-cross-origin isolated, so the APK ran the single-threaded engine. The
-webpage in Chrome uses the multithreaded engine, so on the same phone the
-webpage may be faster than the APK. The Settings panel shows which engine
-is in use.
+Android WebView does not give a page SharedArrayBuffer from COOP/COEP
+headers alone. On WebView versions that support androidx.webkit's
+cross-origin-isolated allowlist (androidx.webkit 1.18), the APK allowlists
+its own asset origin and sends a `Document-Isolation-Policy` header, so the
+multithreaded engine can run. Older WebViews, including the emulator's
+(Chrome 113), keep the single-threaded engine. The status line at the top
+shows the thread count in use.
+
+The page also fits the screen when the phone's font size is turned up:
+WebView scales all text by the system font size, and CI checks the layout in
+the emulator at font sizes 1.0, 1.3 and 2.0.
 
 ## Rebuilding the engine
 
@@ -168,7 +174,7 @@ More detail: [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md),
 - Phone performance, real camera photos and memory on Android are not yet measured.
 - The first recognition after loading takes longer than later ones (thread start-up and memory allocation).
 - The webpage has no offline install yet (the PWA is planned); the browser caches the files after the first visit. The APK works offline.
-- The APK ran single-threaded in the emulator's WebView; whether a current WebView on the phone allows the multithreaded engine is not yet known.
+- Whether the APK gets the multithreaded engine on a real phone depends on its WebView version; it is not yet confirmed on a device.
 
 ## Licenses
 

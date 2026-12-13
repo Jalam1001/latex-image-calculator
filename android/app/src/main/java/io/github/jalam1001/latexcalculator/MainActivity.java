@@ -22,8 +22,12 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
+import androidx.webkit.Profile;
+import androidx.webkit.ProfileStore;
 import androidx.webkit.WebViewAssetLoader;
+import androidx.webkit.WebViewFeature;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -32,9 +36,12 @@ import java.util.Map;
  * Hosts the web app from the APK's assets in a WebView.
  *
  * The page is served from https://appassets.androidplatform.net/ (a secure
- * origin, so camera and clipboard work) with COOP/COEP headers, which makes
- * it cross-origin isolated so the multithreaded engine can run. If the
- * WebView does not grant isolation, the app falls back to its
+ * origin, so camera and clipboard work). WebView does not make a page
+ * cross-origin isolated from COOP/COEP alone, so on WebView versions that
+ * support it the app's own origin is put on the cross-origin-isolated
+ * allowlist and every response carries a Document-Isolation-Policy header.
+ * The page then gets SharedArrayBuffer and the multithreaded engine runs.
+ * If the WebView is too old for that, the app falls back to its
  * single-threaded engine, exactly as it does in a browser.
  *
  * Nothing is fetched from the network: the app has no INTERNET permission.
@@ -81,7 +88,10 @@ public class MainActivity extends Activity {
                 .addPathHandler("/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();
 
+        allowIsolation();
+
         webView = new WebView(this);
+        webView.setBackgroundColor(0xFF121418);
         FrameLayout root = new FrameLayout(this);
         root.addView(webView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
@@ -94,6 +104,11 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
+        // Honour the page's width=device-width viewport so it is laid out at
+        // the phone's width. Text keeps the system font size (textZoom is left
+        // at its default), and the page's CSS wraps it to fit.
+        s.setUseWideViewPort(true);
+        s.setLoadWithOverviewMode(true);
 
         if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
             WebView.setWebContentsDebuggingEnabled(true);
@@ -154,6 +169,22 @@ public class MainActivity extends Activity {
         }
     }
 
+    /**
+     * Lets our own asset origin (and only it) use SharedArrayBuffer, which
+     * the multithreaded engine needs. Supported by recent WebView versions;
+     * older ones keep the single-threaded engine.
+     */
+    private static void allowIsolation() {
+        try {
+            if (!WebViewFeature.isFeatureSupported(WebViewFeature.CROSS_ORIGIN_ISOLATED_ALLOWLIST)) return;
+            Profile profile = ProfileStore.getInstance().getProfile(Profile.DEFAULT_PROFILE_NAME);
+            if (profile == null) return;
+            profile.setCrossOriginIsolatedAllowlist(Collections.singleton("https://" + HOST));
+        } catch (RuntimeException ignored) {
+            // Any failure here only means the single-threaded engine is used.
+        }
+    }
+
     /** Serves an asset with isolation headers and a correct MIME type. */
     private WebResourceResponse serve(Uri url) {
         String scheme = url.getScheme();
@@ -175,6 +206,7 @@ public class MainActivity extends Activity {
         h.put("Cross-Origin-Opener-Policy", "same-origin");
         h.put("Cross-Origin-Embedder-Policy", "require-corp");
         h.put("Cross-Origin-Resource-Policy", "same-origin");
+        h.put("Document-Isolation-Policy", "isolate-and-require-corp");
         h.put("Cache-Control", "no-cache");
         r.setResponseHeaders(h);
         return r;

@@ -16,7 +16,7 @@ def syncWebAssets = tasks.register('syncWebAssets', Sync) {
 
 android {
     namespace 'io.github.jalam1001.latexcalculator'
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
         applicationId 'io.github.jalam1001.latexcalculator'
@@ -54,5 +54,5 @@ android {
 tasks.named('preBuild') { dependsOn syncWebAssets }
 
 dependencies {
-    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.webkit:webkit:1.18.0'
 }
