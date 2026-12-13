@@ -92,12 +92,12 @@ function ensureRecognizer() {
   recognizer = new Recognizer({ baseUrl: BASE, model: settings.model, threads: settings.threads });
   recognizer.onProgress = (loaded, total) => {
     ui.status.textContent = total
-      ? `Downloading model ${Math.round((100 * loaded) / total)}% (${fmtMB(loaded)} of ${fmtMB(total)})`
+      ? `Downloading model ${Math.round((100 * loaded) / total)}%`
       : `Downloading model ${fmtMB(loaded)}`;
   };
   ui.status.textContent = 'Starting recognizer…';
   loading = recognizer.load().then((info) => {
-    ui.status.textContent = `Recognizer ready (${info.model.toUpperCase()}, ${info.threads} thread${info.threads > 1 ? 's' : ''})`;
+    ui.status.textContent = `Ready (${info.model.toUpperCase()}, ${info.threads} thread${info.threads > 1 ? 's' : ''})`;
     ui.engineDetails.textContent = `Engine: CrispEmbed WebAssembly, ${info.variant === 'threads' ? 'multithreaded' : 'single-threaded'} build, `
       + `${info.threads} thread(s). Model ${fmtMB(info.modelBytes)} loaded in ${fmtMs(info.loadMs)} (engine init ${fmtMs(info.initMs)}). `
       + `WebAssembly memory ${fmtMB(info.heapBytes)}.`;
