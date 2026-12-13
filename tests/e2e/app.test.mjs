@@ -53,7 +53,8 @@ test('upload, crop, recognize and render a printed formula (multithreaded engine
   assert.equal(await page.evaluate(() => crossOriginIsolated), true);
   const latex = await recognize(page, imgPath('p12'));
   assert.ok(score(latex, item('p12').latex).normalized, `got ${latex}`);
-  assert.match(await page.textContent('#engine-status'), /threads\)/);
+  // The thread count depends on the machine's cores; the build must be the threaded one.
+  assert.match(await page.textContent('#engine-details'), /multithreaded build/);
   assert.match(await page.textContent('#timing'), /Recognized in .* \(model\)/);
   await page.waitForSelector('#rendered .katex');
   assert.deepEqual(errors, []);
@@ -68,6 +69,7 @@ test('falls back to the single-threaded engine without cross-origin isolation', 
   const latex = await recognize(page, imgPath('p05'));
   assert.ok(score(latex, item('p05').latex).normalized, `got ${latex}`);
   assert.match(await page.textContent('#engine-status'), /1 thread\)/);
+  assert.match(await page.textContent('#engine-details'), /single-threaded build/);
   await context.close();
 });
 
