@@ -1,9 +1,9 @@
 # Test results
 
-Version 0.2.0 (calculator) first, then version 0.1.0 (recognition).
+Version 0.2.1 (calculator) first, then version 0.1.0 (recognition).
 Nothing on this page was run on a physical phone or tablet.
 
-# Version 0.2.0 — calculator
+# Version 0.2.1 — calculator
 
 Date: 2026-12-13.
 
@@ -69,18 +69,29 @@ world” give a message.
 
 | Suite | Command | Tests | Result |
 |---|---|---|---|
-| Unit, engine, calculator and offline-list tests (Node 22) | `npm test` | 65 | pass |
+| Unit, engine, calculator and offline-list tests (Node 22) | `npm test` | 68 | pass |
 | Browser end-to-end, recognition and calculator (headless Chromium) | `npm run test:e2e` | 17 | pass |
 | Reference values with mpmath, NumPy, SciPy, SymPy | `npm run reference` | 119 cases | pass |
 | Android APK in an emulator (CI only) | `node tests/android/webview-smoke.mjs` | 2 images, 4 calculations | pass |
 
-In the GitHub Actions run for commit ca91a53 the debug APK was installed on
+In the GitHub Actions run for commit 6e6aa00 the debug APK was installed on
 an Android 14 x86_64 emulator (system WebView, Chrome 113, which runs the
-recognizer on 1 thread). It read p12 (quadratic formula) in 8.75 s and p05 in
-6.40 s, both correct, and calculated √2 + 3 → 4.4142135623731,
+recognizer on 1 thread). It read p12 (quadratic formula) in 7.84 s and p05 in
+5.09 s, both correct, and calculated √2 + 3 → 4.4142135623731,
 (1+2i)(3−i) → 5 + 5i, 1/2 + 1/3 = 5/6 → True and the words "log base 2 of 8"
 → 3, with no page errors. Emulator timings are not phone timings, and the APK
 has not been run on a physical phone or tablet.
+
+## Long expressions (0.2.1)
+
+On a phone, a long formula came back cut off (`…\times\frac{1}{4`). The
+engine stopped after 200 output tokens. With the rebuilt engine and a limit
+of 512, an engine test (`tests/engine/engine.test.mjs`) recognizes four
+benchmark formulas placed side by side and gets more than 200 spaced tokens
+back; with the old limit the same image stopped at 160. That image is
+unclear to the model, so its output ends in a repeated block, which is the
+case `trimRepeatedTail()` removes in the app. The 32 printed and selected
+handwritten engine checks give the same results as before.
 
 The browser tests for 0.2 cover: typed LaTeX calculated as you type with
 exact and decimal forms; complex numbers; degrees and 30 digits, kept after a
