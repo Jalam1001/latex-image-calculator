@@ -79,7 +79,7 @@ test('plain English input fills the LaTeX box and calculates', async () => {
 
 test('math keys insert LaTeX at the cursor', async () => {
   const { page, context } = await openApp();
-  await page.click('#keys-details summary');
+  await page.click('#btn-keys');
   await page.click('#keypad button[aria-label="square root"]');
   await page.locator('#keypad button', { hasText: /^9$/ }).click();
   assert.equal(await page.inputValue('#latex'), '\\sqrt{9}');

@@ -17,7 +17,7 @@ import { ComputeClient } from './compute/client.js';
 import { DIGIT_CHOICES } from './compute/calculator.js';
 import { resultPieces } from './compute/format.js';
 import { englishToLatex, ENGLISH_EXAMPLES } from './english/english.js';
-import { buildKeypad } from './ui/keypad.js';
+import { buildKeypad, deleteBack } from './ui/keypad.js';
 import { loadHistory, addHistory, clearHistory } from './ui/history.js';
 
 export const APP_VERSION = '0.2.1';
@@ -33,16 +33,19 @@ const ui = {
   status: $('engine-status'),
   camera: $('btn-camera'), capture: $('btn-capture'), cameraCancel: $('btn-camera-cancel'),
   cameraPanel: $('camera-panel'), video: $('camera-video'),
-  file: $('file-input'), inputCard: $('input-card'),
+  file: $('file-input'), imageTab: $('btn-image'), imagePanel: $('image-panel'), pick: $('btn-pick'), pickAgain: $('btn-pick-again'),
   wordsTab: $('btn-words'), wordsPanel: $('words-panel'), words: $('words'), wordsGo: $('btn-words-go'), wordExamples: $('word-examples'),
+  keysTab: $('btn-keys'), keysPanel: $('keys-panel'),
   cropPanel: $('crop-panel'), cropCanvas: $('crop-canvas'),
-  recognize: $('btn-recognize'), rotate: $('btn-rotate'), fullcrop: $('btn-fullcrop'),
+  recognize: $('btn-recognize'), recognizeLabel: $('btn-recognize').querySelector('.label'),
+  rotate: $('btn-rotate'), fullcrop: $('btn-fullcrop'),
   preCanvas: $('pre-canvas'), preInfo: $('pre-info'),
-  latex: $('latex'), copy: $('btn-copy'), clear: $('btn-clear'), keypad: $('keypad'),
+  latex: $('latex'), copy: $('btn-copy'), clear: $('btn-clear'), back: $('btn-back'), keypad: $('keypad'),
   timing: $('timing'), message: $('message'), rendered: $('rendered'), raw: $('raw-output'),
   result: $('result'), calc: $('btn-calc'), copyResult: $('btn-copy-result'), useResult: $('btn-use-result'),
   angleRad: $('angle-rad'), angleDeg: $('angle-deg'), digits: $('sel-digits'),
-  history: $('history'), historyClear: $('btn-history-clear'),
+  history: $('history'), historyClear: $('btn-history-clear'), historyDetails: $('history-details'), showHistory: $('btn-show-history'),
+  settingsDetails: $('settings-details'), showSettings: $('btn-show-settings'),
   model: $('sel-model'), threads: $('sel-threads'), engineDetails: $('engine-details'), offline: $('offline-status'),
 };
 
@@ -128,19 +131,34 @@ ui.threads.addEventListener('change', () => {
   resetRecognizer();
 });
 
-// ---------- input panels ----------
+// ---------- input methods: one shown at a time ----------
 const cropper = new Cropper(ui.cropCanvas);
 const camera = new Camera(ui.video);
 
-function setActiveTab(tab) {
-  ui.camera.classList.toggle('active', tab === 'camera');
-  ui.wordsTab.classList.toggle('active', tab === 'words');
-  ui.wordsTab.setAttribute('aria-expanded', String(tab === 'words'));
+const MODES = {
+  camera: [ui.camera, ui.cameraPanel],
+  image: [ui.imageTab, ui.imagePanel],
+  words: [ui.wordsTab, ui.wordsPanel],
+  keys: [ui.keysTab, ui.keysPanel],
+};
+let mode = 'keys';
+
+function setMode(next) {
+  if (mode === 'camera' && next !== 'camera') camera.stop();
+  mode = next;
+  for (const [name, [tab, panel]] of Object.entries(MODES)) {
+    const on = name === next;
+    tab.classList.toggle('active', on);
+    tab.setAttribute('aria-selected', String(on));
+    panel.hidden = !on;
+  }
 }
 
+function pickImage() { ui.file.click(); }
+
 function showImage(img) {
-  stopCamera();
-  closeWords();
+  setMode('image');
+  ui.pick.hidden = true;
   ui.cropPanel.hidden = false;
   cropper.setImage(img);
   showMessage('');
@@ -161,46 +179,48 @@ ui.file.addEventListener('change', () => {
   if (f) loadBlob(f);
   ui.file.value = '';
 });
-wireDropAndPaste(ui.inputCard, loadBlob);
+wireDropAndPaste(document.body, loadBlob);
+
+ui.imageTab.addEventListener('click', () => {
+  showMessage('');
+  const hasImage = !ui.cropPanel.hidden;
+  setMode('image');
+  if (!hasImage) pickImage();
+});
+ui.pick.addEventListener('click', pickImage);
+ui.pickAgain.addEventListener('click', pickImage);
 
 function stopCamera() {
   camera.stop();
-  ui.cameraPanel.hidden = true;
-  if (ui.camera.classList.contains('active')) setActiveTab(null);
+  if (mode === 'camera') setMode('keys');
 }
 
 ui.camera.addEventListener('click', async () => {
   showMessage('');
-  closeWords();
-  ui.cameraPanel.hidden = false;
-  setActiveTab('camera');
+  setMode('camera');
   ensureRecognizer().catch((e) => showMessage(e.message));
   try {
     await camera.start();
   } catch (e) {
-    ui.cameraPanel.hidden = true;
-    setActiveTab(null);
+    stopCamera();
     showMessage(e.message);
   }
 });
 ui.capture.addEventListener('click', () => {
-  try { showImage(camera.capture()); } catch (e) { showMessage(e.message); }
+  try {
+    const img = camera.capture();
+    camera.stop();
+    showImage(img);
+  } catch (e) { showMessage(e.message); }
 });
 ui.cameraCancel.addEventListener('click', stopCamera);
 ui.rotate.addEventListener('click', () => cropper.rotate());
 ui.fullcrop.addEventListener('click', () => cropper.resetRect());
+ui.keysTab.addEventListener('click', () => setMode('keys'));
 
 // ---------- words ----------
-function closeWords() {
-  ui.wordsPanel.hidden = true;
-  if (ui.wordsTab.classList.contains('active')) setActiveTab(null);
-}
-
 ui.wordsTab.addEventListener('click', () => {
-  if (!ui.wordsPanel.hidden) { closeWords(); return; }
-  stopCamera();
-  ui.wordsPanel.hidden = false;
-  setActiveTab('words');
+  setMode('words');
   ui.words.focus();
 });
 
@@ -242,7 +262,7 @@ ui.recognize.addEventListener('click', async () => {
   if (busy) return;
   busy = true;
   ui.recognize.disabled = true;
-  ui.recognize.textContent = 'Recognizing…';
+  ui.recognizeLabel.textContent = 'Recognizing…';
   showMessage('');
   try {
     const t0 = performance.now();
@@ -276,7 +296,7 @@ ui.recognize.addEventListener('click', async () => {
   } finally {
     busy = false;
     ui.recognize.disabled = false;
-    ui.recognize.textContent = 'Recognize';
+    ui.recognizeLabel.textContent = 'Recognize';
   }
 });
 
@@ -301,6 +321,8 @@ function onEdited() {
 }
 ui.latex.addEventListener('input', onEdited);
 buildKeypad(ui.keypad, ui.latex, onEdited);
+ui.back.addEventListener('pointerdown', (e) => e.preventDefault()); // keep the keyboard closed
+ui.back.addEventListener('click', () => { deleteBack(ui.latex); onEdited(); });
 
 ui.copy.addEventListener('click', () => copyText(ui.latex.value, 'LaTeX', () => ui.latex.select()));
 
@@ -320,6 +342,7 @@ ui.clear.addEventListener('click', () => {
   stopCamera();
   cropper.clear();
   ui.cropPanel.hidden = true;
+  ui.pick.hidden = false;
   ui.latex.value = '';
   ui.words.value = '';
   ui.rendered.textContent = '';
@@ -353,7 +376,7 @@ function showResult(r) {
   ui.result.textContent = '';
   ui.result.className = 'result';
   if (!r) {
-    ui.result.append(el('p', 'result-empty', 'The result of the LaTeX above appears here.'));
+    ui.result.append(el('p', 'result-empty', '0'));
     return;
   }
   if (!r.ok) {
@@ -393,8 +416,7 @@ async function calculate({ record }) {
   const latex = ui.latex.value;
   const seq = ++calcSeq;
   if (!latex.trim()) { showResult(null); return; }
-  ui.calc.disabled = true;
-  ui.calc.textContent = 'Calculating…';
+  ui.calc.classList.add('busy');
   try {
     const r = await compute.evaluate(latex, { angle: settings.angle, digits: settings.digits });
     if (seq !== calcSeq) return; // a newer edit superseded this one
@@ -406,10 +428,7 @@ async function calculate({ record }) {
   } catch (e) {
     if (seq === calcSeq) showResult({ ok: false, kind: 'error', message: e.message || String(e) });
   } finally {
-    if (seq === calcSeq) {
-      ui.calc.disabled = false;
-      ui.calc.textContent = 'Calculate';
-    }
+    if (seq === calcSeq) ui.calc.classList.remove('busy');
   }
 }
 
@@ -462,7 +481,7 @@ function renderHistory() {
       ui.latex.value = h.latex;
       updateRender();
       calculate({ record: false });
-      ui.latex.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      ui.latex.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
     li.append(b);
     ui.history.append(li);
@@ -470,6 +489,14 @@ function renderHistory() {
 }
 renderHistory();
 ui.historyClear.addEventListener('click', () => { history = clearHistory(); renderHistory(); });
+
+// The header buttons open History and Settings at the bottom of the page.
+function openSheet(details) {
+  details.open = true;
+  details.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+ui.showHistory.addEventListener('click', () => openSheet(ui.historyDetails));
+ui.showSettings.addEventListener('click', () => openSheet(ui.settingsDetails));
 
 // Load the calculator engine in the background so the first result is quick.
 compute.start().catch((e) => showResult({ ok: false, kind: 'error', message: e.message }));

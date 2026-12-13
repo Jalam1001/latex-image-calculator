@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="A scientific calculator that reads a photo or screenshot of an equation, plain English or LaTeX, entirely on your device.">
-  <meta name="theme-color" content="#0f1115">
+  <meta name="theme-color" content="#16181c">
   <meta name="color-scheme" content="dark">
   <title>LaTeX Image Calculator</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -13,140 +13,169 @@
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
   <link rel="stylesheet" href="css/app.css">
 </head>
-<body>
+<body class="calc">
+  <!-- Icons, drawn once and reused. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.7"/><path d="M21 15.5l-5-5L5.5 20"/></symbol>
+      <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10"/><path d="M17 15l2 2 3-4"/></symbol>
+      <symbol id="i-keys" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="8" y="5.5" width="8" height="3.5" rx="0.5"/><path d="M8.5 12.5h.01M12 12.5h.01M15.5 12.5h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01M8.5 18.5h.01M12 18.5h.01M15.5 18.5h.01"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 3.5V8h4.5"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></symbol>
+      <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/></symbol>
+      <symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5-6z"/><path d="M12 10l4 4M16 10l-4 4"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+    </defs>
+  </svg>
+
   <header class="top">
-    <h1 class="brand">LaTeX Image Calculator</h1>
-    <div id="engine-status" class="status" role="status" aria-live="polite">Recognizer not loaded</div>
+    <div class="brand-box">
+      <h1 class="brand">LaTeX Image Calculator</h1>
+      <div id="engine-status" class="status" role="status" aria-live="polite">Recognizer not loaded</div>
+    </div>
+    <div class="top-actions">
+      <div class="segmented" role="radiogroup" aria-label="Angle unit">
+        <button id="angle-rad" class="seg" type="button" role="radio" aria-checked="true" data-angle="rad">Rad</button>
+        <button id="angle-deg" class="seg" type="button" role="radio" aria-checked="false" data-angle="deg">Deg</button>
+      </div>
+      <button id="btn-show-history" class="icon-btn" type="button" aria-label="History" title="History"><svg class="ico"><use href="#i-history"/></svg></button>
+      <button id="btn-show-settings" class="icon-btn" type="button" aria-label="Settings" title="Settings"><svg class="ico"><use href="#i-settings"/></svg></button>
+    </div>
   </header>
 
-  <main>
-    <section class="card" id="input-card" aria-labelledby="input-h">
-      <h2 id="input-h" class="label">Input</h2>
-      <div class="tabs">
-        <button id="btn-camera" class="tab" type="button">Camera</button>
-        <label class="tab button" for="file-input" aria-label="Upload image">Upload</label>
-        <button id="btn-words" class="tab" type="button" aria-controls="words-panel" aria-expanded="false">Words</button>
-        <input id="file-input" type="file" accept="image/*" hidden>
-      </div>
-      <p class="hint" id="drop-hint">Take a photo, upload or paste a screenshot, or type in words. You can also type LaTeX below.</p>
-
-      <div id="words-panel" hidden>
-        <label class="field-label" for="words">Type the calculation in words or as you would on a calculator</label>
-        <input id="words" class="words" type="text" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false"
-               placeholder="square root of 2 plus 3">
-        <div class="actions">
-          <button id="btn-words-go" class="primary" type="button">Calculate words</button>
+  <main class="app">
+    <!-- Left column on a wide screen: the display and what you do with it. -->
+    <div class="col col-main">
+      <section id="display" class="display" aria-label="Display">
+        <label class="sr-only" for="latex">LaTeX</label>
+        <textarea id="latex" class="lcd-src" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" inputmode="text"
+                  placeholder="Type LaTeX, or use the camera, an image, words or the keys"></textarea>
+        <div id="rendered" class="rendered" aria-live="polite"></div>
+        <div id="result" class="result" aria-live="polite">
+          <p class="result-empty">0</p>
         </div>
-        <p class="hint">Examples, tap to try:</p>
-        <div class="chips" id="word-examples"></div>
-      </div>
-
-      <div id="camera-panel" hidden>
-        <div class="frame"><video id="camera-video" playsinline muted></video></div>
-        <div class="actions">
-          <button id="btn-capture" class="primary" type="button">Take picture</button>
-          <button id="btn-camera-cancel" class="secondary" type="button">Cancel</button>
+        <div class="display-tools">
+          <button id="btn-copy" class="tool" type="button" aria-label="Copy LaTeX" title="Copy LaTeX"><svg class="ico"><use href="#i-copy"/></svg><span>TeX</span></button>
+          <button id="btn-copy-result" class="tool" type="button" aria-label="Copy result" title="Copy result"><svg class="ico"><use href="#i-copy"/></svg><span>=</span></button>
+          <button id="btn-use-result" class="tool" type="button" aria-label="Use the result in a new calculation" title="Use result">Ans</button>
+          <label class="tool digits" title="Significant digits">
+            <select id="sel-digits" aria-label="Significant digits shown"></select><span aria-hidden="true">dig</span>
+          </label>
         </div>
-      </div>
+      </section>
 
-      <div id="crop-panel" hidden>
-        <p class="hint">Drag the yellow box around one equation. Drag outside it to draw a new box.</p>
-        <div class="frame"><canvas id="crop-canvas" aria-label="Image crop area. Arrow keys move the box, Shift with arrow keys resizes it."></canvas></div>
-        <div class="chips">
-          <button id="btn-rotate" class="chip" type="button">Rotate</button>
-          <button id="btn-fullcrop" class="chip" type="button">Whole image</button>
-        </div>
-        <div class="actions">
-          <button id="btn-recognize" class="primary" type="button">Recognize</button>
-        </div>
-        <details id="preview-details">
-          <summary>What the recognizer sees</summary>
-          <canvas id="pre-canvas"></canvas>
-          <p class="hint" id="pre-info"></p>
-        </details>
-      </div>
-    </section>
-
-    <section class="card" id="latex-card" aria-labelledby="latex-h">
-      <h2 id="latex-h" class="label">LaTeX</h2>
-      <textarea id="latex" class="lcd" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="\frac{1}{3}+\sqrt{2}" aria-describedby="latex-hint"></textarea>
-      <p class="hint" id="latex-hint">Every input ends up here. Edit it or type LaTeX; the result updates as you type.</p>
-      <details id="keys-details" class="keys-details">
-        <summary>Math keys</summary>
-        <div class="keypad" id="keypad" role="group" aria-label="Math keys that insert LaTeX"></div>
-      </details>
-      <div class="chips">
-        <button id="btn-copy" class="chip" type="button">Copy LaTeX</button>
-        <button id="btn-clear" class="chip danger" type="button">Clear all</button>
-      </div>
-      <div id="rendered" class="rendered" aria-live="polite"></div>
-      <p id="timing" class="timing" aria-live="polite"></p>
       <div id="message" class="message" role="alert" hidden></div>
-      <details id="raw-details">
-        <summary>Raw model output</summary>
-        <pre id="raw-output"></pre>
-      </details>
-    </section>
+      <p id="timing" class="timing" aria-live="polite"></p>
 
-    <section class="card" id="result-card" aria-labelledby="result-h">
-      <h2 id="result-h" class="label">Result</h2>
-      <div class="mode-row">
-        <div class="segmented" role="radiogroup" aria-label="Angle unit">
-          <button id="angle-rad" class="seg" type="button" role="radio" aria-checked="true" data-angle="rad">Rad</button>
-          <button id="angle-deg" class="seg" type="button" role="radio" aria-checked="false" data-angle="deg">Deg</button>
+      <div class="calc-row">
+        <button id="btn-clear" class="key fn danger" type="button" aria-label="Clear everything" title="Clear everything">AC</button>
+        <button id="btn-back" class="key fn" type="button" aria-label="Delete" title="Delete"><svg class="ico"><use href="#i-back"/></svg></button>
+        <button id="btn-calc" class="key equals" type="button" aria-label="Calculate">=</button>
+      </div>
+
+      <section id="history-card" class="sheet" aria-labelledby="history-h">
+        <details id="history-details">
+          <summary id="history-h">History</summary>
+          <ol id="history" class="history"></ol>
+          <div class="sheet-foot">
+            <span class="hint">Tap an entry to use it again. Kept on this device only.</span>
+            <button id="btn-history-clear" class="chip danger" type="button">Clear</button>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <!-- Right column on a wide screen: one input method at a time. -->
+    <div class="col col-side">
+      <nav class="modes" role="tablist" aria-label="Input method">
+        <button id="btn-camera" class="mode" type="button" role="tab" aria-selected="false" aria-controls="camera-panel" aria-label="Camera" title="Camera"><svg class="ico"><use href="#i-camera"/></svg></button>
+        <button id="btn-image" class="mode" type="button" role="tab" aria-selected="false" aria-controls="image-panel" aria-label="Image or screenshot" title="Image or screenshot"><svg class="ico"><use href="#i-image"/></svg></button>
+        <button id="btn-words" class="mode" type="button" role="tab" aria-selected="false" aria-controls="words-panel" aria-label="Words" title="Words"><svg class="ico"><use href="#i-text"/></svg></button>
+        <button id="btn-keys" class="mode active" type="button" role="tab" aria-selected="true" aria-controls="keys-panel" aria-label="Math keys" title="Math keys"><svg class="ico"><use href="#i-keys"/></svg></button>
+        <input id="file-input" type="file" accept="image/*" hidden>
+      </nav>
+
+      <section id="keys-panel" class="panel" role="tabpanel" aria-label="Math keys">
+        <div class="keypad" id="keypad" role="group" aria-label="Math keys that insert LaTeX"></div>
+      </section>
+
+      <section id="words-panel" class="panel" role="tabpanel" aria-label="Words" hidden>
+        <div class="words-row">
+          <input id="words" class="words" type="text" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false"
+                 aria-label="Calculation in words" placeholder="square root of 2 plus 3">
+          <button id="btn-words-go" class="go" type="button" aria-label="Calculate words" title="Calculate"><svg class="ico"><use href="#i-go"/></svg></button>
         </div>
-        <label class="digits-label">Digits
-          <select id="sel-digits" aria-label="Significant digits shown"></select>
-        </label>
-      </div>
-      <div id="result" class="result" aria-live="polite">
-        <p class="result-empty">The result of the LaTeX above appears here.</p>
-      </div>
-      <div class="actions">
-        <button id="btn-calc" class="primary" type="button">Calculate</button>
-      </div>
-      <div class="chips">
-        <button id="btn-copy-result" class="chip" type="button">Copy result</button>
-        <button id="btn-use-result" class="chip" type="button">Use result</button>
-      </div>
-    </section>
+        <details id="examples-details" class="examples">
+          <summary>Examples <svg class="ico chev"><use href="#i-chevron"/></svg></summary>
+          <div class="chips" id="word-examples"></div>
+        </details>
+      </section>
 
-    <section class="card" id="history-card" aria-labelledby="history-h">
-      <details id="history-details" class="settings">
-        <summary id="history-h">History</summary>
-        <p class="hint">Tap an entry to put it back in the LaTeX box. Kept on this device only.</p>
-        <ol id="history" class="history"></ol>
-        <div class="chips"><button id="btn-history-clear" class="chip danger" type="button">Clear history</button></div>
-      </details>
-    </section>
+      <section id="camera-panel" class="panel" role="tabpanel" aria-label="Camera" hidden>
+        <div class="frame"><video id="camera-video" playsinline muted></video></div>
+        <div class="shutter-row">
+          <button id="btn-camera-cancel" class="icon-btn" type="button" aria-label="Close the camera" title="Close"><svg class="ico"><use href="#i-close"/></svg></button>
+          <button id="btn-capture" class="shutter" type="button" aria-label="Take picture" title="Take picture"></button>
+          <span class="icon-btn spacer" aria-hidden="true"></span>
+        </div>
+      </section>
 
-    <section class="card" aria-labelledby="settings-h">
-      <details class="settings">
-        <summary id="settings-h">Recognizer settings</summary>
-        <label>Model
-          <select id="sel-model"></select>
-        </label>
-        <label>CPU threads
-          <select id="sel-threads">
-            <option value="0">Automatic</option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="4">4</option>
-            <option value="6">6</option>
-            <option value="8">8</option>
-          </select>
-        </label>
-        <p class="hint" id="engine-details"></p>
-        <p class="hint" id="offline-status"></p>
-      </details>
-    </section>
+      <section id="image-panel" class="panel" role="tabpanel" aria-label="Image" hidden>
+        <button id="btn-pick" class="pick" type="button">
+          <svg class="ico big"><use href="#i-image"/></svg>
+          <span>Choose an image or screenshot</span>
+          <span class="hint">or paste one</span>
+        </button>
+        <div id="crop-panel" hidden>
+          <div class="frame"><canvas id="crop-canvas" aria-label="Image crop area. Drag the box around one equation. Arrow keys move it, Shift with arrow keys resizes it."></canvas></div>
+          <div class="crop-tools">
+            <button id="btn-pick-again" class="icon-btn" type="button" aria-label="Choose another image" title="Choose another image"><svg class="ico"><use href="#i-image"/></svg></button>
+            <button id="btn-rotate" class="icon-btn" type="button" aria-label="Rotate" title="Rotate"><svg class="ico"><use href="#i-rotate"/></svg></button>
+            <button id="btn-fullcrop" class="icon-btn" type="button" aria-label="Whole image" title="Whole image"><svg class="ico"><use href="#i-expand"/></svg></button>
+            <button id="btn-recognize" class="primary" type="button"><svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg><span class="label">Recognize</span></button>
+          </div>
+          <details id="preview-details" class="more">
+            <summary>What the recognizer sees</summary>
+            <canvas id="pre-canvas"></canvas>
+            <p class="hint" id="pre-info"></p>
+            <p class="hint">Raw model output</p>
+            <pre id="raw-output"></pre>
+          </details>
+        </div>
+      </section>
+
+      <section id="settings-card" class="sheet" aria-labelledby="settings-h">
+        <details id="settings-details">
+          <summary id="settings-h">Settings</summary>
+          <div class="settings">
+            <label>Recognition model
+              <select id="sel-model"></select>
+            </label>
+            <label>CPU threads
+              <select id="sel-threads">
+                <option value="0">Automatic</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="4">4</option>
+                <option value="6">6</option>
+                <option value="8">8</option>
+              </select>
+            </label>
+          </div>
+          <p class="hint" id="engine-details"></p>
+          <p class="hint" id="offline-status"></p>
+          <p class="hint">Recognition and calculation run entirely on your device. Images and calculations never leave it.</p>
+          <p class="hint"><a href="bench.html">Recognition benchmark</a> · <span id="version"></span></p>
+        </details>
+      </section>
+    </div>
   </main>
-
-  <footer>
-    <p>Recognition and calculation run entirely on your device. Images and calculations never leave it.</p>
-    <p><a href="bench.html">Run the recognition benchmark on this device</a></p>
-    <p id="version"></p>
-  </footer>
 
   <script type="module" src="js/app.js"></script>
 </body>

@@ -27,7 +27,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Browser end-to-end tests
         run: npm run test:e2e
-      - name: Phone-width screenshots (headless Chromium, 412 px wide)
+      - name: Screenshots at phone and tablet sizes (headless Chromium)
         if: always()
         run: node eval/screenshots.mjs screenshots --log
       - uses: actions/upload-artifact@v4

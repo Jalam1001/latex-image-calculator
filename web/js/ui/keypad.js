@@ -1,15 +1,18 @@
 // Math keys that insert LaTeX at the cursor of the LaTeX box. A key's text
 // may contain "|" to mark where the cursor goes after insertion.
 
+// Laid out like a scientific calculator, five keys a row: functions on top,
+// the number block at the bottom where the thumb rests. Delete, clear and
+// equals sit in their own row under the display.
 export const KEYS = Object.freeze([
-  { label: '7', ins: '7' }, { label: '8', ins: '8' }, { label: '9', ins: '9' }, { label: '÷', ins: '\\div ', aria: 'divide' }, { label: '(', ins: '(' },
-  { label: '4', ins: '4' }, { label: '5', ins: '5' }, { label: '6', ins: '6' }, { label: '×', ins: '\\times ', aria: 'times' }, { label: ')', ins: ')' },
-  { label: '1', ins: '1' }, { label: '2', ins: '2' }, { label: '3', ins: '3' }, { label: '−', ins: '-', aria: 'minus' }, { label: 'a/b', ins: '\\frac{|}{}', aria: 'fraction' },
-  { label: '0', ins: '0' }, { label: '.', ins: '.' }, { label: 'EE', ins: '\\times10^{|}', aria: 'times ten to the power' }, { label: '+', ins: '+' }, { label: 'xⁿ', ins: '^{|}', aria: 'power' },
-  { label: 'x²', ins: '^{2}', aria: 'squared' }, { label: '√', ins: '\\sqrt{|}', aria: 'square root' }, { label: 'ⁿ√', ins: '\\sqrt[|]{}', aria: 'nth root' }, { label: 'π', ins: '\\pi ', aria: 'pi' }, { label: 'e', ins: 'e' },
-  { label: 'sin', ins: '\\sin(|)' }, { label: 'cos', ins: '\\cos(|)' }, { label: 'tan', ins: '\\tan(|)' }, { label: 'ln', ins: '\\ln(|)' }, { label: 'log', ins: '\\log_{10}(|)', aria: 'log base 10' },
-  { label: 'sin⁻¹', ins: '\\arcsin(|)', aria: 'arcsine' }, { label: 'cos⁻¹', ins: '\\arccos(|)', aria: 'arccosine' }, { label: 'tan⁻¹', ins: '\\arctan(|)', aria: 'arctangent' }, { label: 'i', ins: 'i', aria: 'imaginary unit' }, { label: '|x|', ins: '\\left|{|}\\right|', aria: 'absolute value' },
-  { label: 'n!', ins: '!', aria: 'factorial' }, { label: '°', ins: '^{\\circ}', aria: 'degrees' }, { label: '%', ins: '\\%', aria: 'percent' }, { label: '⌫', del: true, aria: 'delete' }, { label: 'AC', clear: true, aria: 'clear the LaTeX box' },
+  { label: 'sin', ins: '\\sin(|)', fn: true }, { label: 'cos', ins: '\\cos(|)', fn: true }, { label: 'tan', ins: '\\tan(|)', fn: true }, { label: 'ln', ins: '\\ln(|)', fn: true }, { label: 'log', ins: '\\log_{10}(|)', aria: 'log base 10', fn: true },
+  { label: 'sin⁻¹', ins: '\\arcsin(|)', aria: 'arcsine', fn: true }, { label: 'cos⁻¹', ins: '\\arccos(|)', aria: 'arccosine', fn: true }, { label: 'tan⁻¹', ins: '\\arctan(|)', aria: 'arctangent', fn: true }, { label: 'eˣ', ins: 'e^{|}', aria: 'e to the power', fn: true }, { label: '10ˣ', ins: '10^{|}', aria: 'ten to the power', fn: true },
+  { label: 'x²', ins: '^{2}', aria: 'squared', fn: true }, { label: 'xⁿ', ins: '^{|}', aria: 'power', fn: true }, { label: '√', ins: '\\sqrt{|}', aria: 'square root', fn: true }, { label: 'ⁿ√', ins: '\\sqrt[|]{}', aria: 'nth root', fn: true }, { label: 'a/b', ins: '\\frac{|}{}', aria: 'fraction', fn: true },
+  { label: 'π', ins: '\\pi ', aria: 'pi', fn: true }, { label: 'e', ins: 'e', fn: true }, { label: 'n!', ins: '!', aria: 'factorial', fn: true }, { label: '°', ins: '^{\\circ}', aria: 'degrees', fn: true }, { label: '%', ins: '\\%', aria: 'percent', fn: true },
+  { label: '7', ins: '7' }, { label: '8', ins: '8' }, { label: '9', ins: '9' }, { label: '÷', ins: '\\div ', aria: 'divide', op: true }, { label: '(', ins: '(', op: true },
+  { label: '4', ins: '4' }, { label: '5', ins: '5' }, { label: '6', ins: '6' }, { label: '×', ins: '\\times ', aria: 'times', op: true }, { label: ')', ins: ')', op: true },
+  { label: '1', ins: '1' }, { label: '2', ins: '2' }, { label: '3', ins: '3' }, { label: '−', ins: '-', aria: 'minus', op: true }, { label: 'i', ins: 'i', aria: 'imaginary unit', op: true },
+  { label: '0', ins: '0' }, { label: '.', ins: '.' }, { label: 'EE', ins: '\\times10^{|}', aria: 'times ten to the power' }, { label: '+', ins: '+', op: true }, { label: '|x|', ins: '\\left|{|}\\right|', aria: 'absolute value', op: true },
 ]);
 
 /** Insert `text` into a textarea at its selection; "|" marks the new cursor. */
@@ -46,7 +49,7 @@ export function buildKeypad(container, textarea, onChange) {
   for (const k of KEYS) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'key' + (/^[0-9.]$/.test(k.label) ? ' num' : '') + (k.clear ? ' danger' : '');
+    b.className = 'key' + (k.fn ? ' fn' : k.op ? ' op' : ' num');
     b.textContent = k.label;
     if (k.aria) b.setAttribute('aria-label', k.aria);
     // Keep the phone keyboard closed and the textarea's selection intact.

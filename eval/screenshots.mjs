@@ -1,6 +1,7 @@
-// Phone-width screenshots of the web app (412 x 915 CSS pixels, the size of
-// a common Android phone) in headless Chromium. Used by CI to show each
-// stage; these are not screenshots from a physical phone.
+// Screenshots of the web app in headless Chromium at three sizes: a common
+// Android phone (412 x 915 CSS pixels), and a Samsung Galaxy Tab A9 held
+// upright (800 x 1340) and sideways (1340 x 800). Used by CI to show each
+// stage; these are not screenshots from a physical device.
 //   node eval/screenshots.mjs <output-dir> [--log]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,68 +11,72 @@ import { launchBrowser } from './browser.mjs';
 const WEB = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../web');
 const out = path.resolve(process.argv[2] || 'screenshots');
 fs.mkdirSync(out, { recursive: true });
+const LOG = process.argv.includes('--log');
 
 const srv = await startServer({ port: 0, root: WEB, coi: true });
+const url = `http://127.0.0.1:${srv.address().port}/`;
 const browser = await launchBrowser();
-const context = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-const page = await context.newPage();
 const errors = [];
-page.on('pageerror', (e) => errors.push(e.message));
-await page.goto(`http://127.0.0.1:${srv.address().port}/`);
 
-const shot = async (name, selector) => {
-  if (selector) await page.locator(selector).scrollIntoViewIfNeeded();
-  await page.waitForTimeout(300);
-  await page.screenshot({ path: path.join(out, `${name}.png`) });
-  console.log(`${name}.png`);
-  if (process.argv.includes('--log')) {
-    // A small JPEG copy in the log, for reviewers who cannot download artifacts.
-    const jpg = await page.screenshot({ type: 'jpeg', quality: 70 });
-    console.log(`SHOT ${name} ${jpg.toString('base64')}`);
-  }
-};
-const waitResult = () => page.waitForSelector('#result .result-value, #result .result-error', { timeout: 30000 });
+const SIZES = [
+  { name: 'phone', viewport: { width: 412, height: 915 }, deviceScaleFactor: 2 },
+  { name: 'tablet', viewport: { width: 800, height: 1340 }, deviceScaleFactor: 1.5 },
+  { name: 'landscape', viewport: { width: 1340, height: 800 }, deviceScaleFactor: 1.5 },
+];
 
-await shot('01-start');
+for (const size of SIZES) {
+  const context = await browser.newContext({ viewport: size.viewport, deviceScaleFactor: size.deviceScaleFactor, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  page.on('pageerror', (e) => errors.push(`${size.name}: ${e.message}`));
+  await page.goto(url);
+  await page.waitForSelector('#keypad .key');
 
-await page.click('#btn-words');
-await page.fill('#words', 'square root of 2 plus 3');
-await page.click('#btn-words-go');
-await waitResult();
-await shot('02-words');
-await shot('03-words-result', '#result-card');
+  const shot = async (name, selector) => {
+    if (selector) await page.locator(selector).scrollIntoViewIfNeeded();
+    else await page.evaluate(() => scrollTo(0, 0));
+    await page.waitForTimeout(300);
+    const file = `${size.name}-${name}`;
+    await page.screenshot({ path: path.join(out, `${file}.png`) });
+    console.log(`${file}.png`);
+    if (LOG) {
+      // A small JPEG copy in the log, for reviewers who cannot download artifacts.
+      const jpg = await page.screenshot({ type: 'jpeg', quality: 60, scale: 'css' });
+      console.log(`SHOT ${file} ${jpg.toString('base64')}`);
+    }
+  };
+  const waitResult = () => page.waitForSelector('#result .result-value, #result .result-error', { timeout: 30000 });
 
-await page.fill('#latex', '\\int_0^1 x^2\\,dx+\\frac{2}{3}');
-await waitResult();
-await page.click('#keys-details summary');
-await shot('04-math-keys', '#keys-details');
+  await shot('01-start');
 
-await page.fill('#latex', '\\sqrt{8}+\\frac{1}{2}');
-await page.waitForSelector('#result .result-exact');
-await shot('05-exact-and-decimal', '#result-card');
+  await page.fill('#latex', '\\int_0^1 x^2\\,dx+\\sqrt{8}+\\frac{1}{2}');
+  await page.waitForSelector('#result .result-exact');
+  await shot('02-keys-result');
 
-await page.fill('#latex', 'e^{i\\pi/3}\\cdot(2+i)');
-await waitResult();
-await shot('06-complex', '#result-card');
+  await page.click('#btn-words');
+  await page.fill('#words', 'square root of 2 plus 3');
+  await page.click('#btn-words-go');
+  await waitResult();
+  await page.click('#examples-details summary');
+  await shot('03-words');
 
-await page.click('#angle-deg');
-await page.fill('#latex', '\\sin(30)+\\cos(60)');
-await page.click('#btn-calc');
-await waitResult();
-await shot('07-degrees', '#result-card');
+  await page.click('#angle-deg');
+  await page.fill('#latex', 'e^{i\\pi/3}\\cdot(2+i)+\\sin(30)');
+  await waitResult();
+  await page.click('#btn-image');
+  await page.setInputFiles('#file-input', path.join(WEB, 'bench/data/printed/p08.png'));
+  await page.waitForSelector('#crop-panel:not([hidden])');
+  await page.waitForFunction(() => /ready/i.test(document.getElementById('engine-status').textContent), null, { timeout: 180000 });
+  await shot('04-image-crop', size.name === 'phone' ? '#crop-panel' : undefined);
+  await page.click('#btn-recognize');
+  await page.waitForFunction(() => document.getElementById('btn-recognize').textContent === 'Recognize' && document.getElementById('latex').value.includes('frac'), null, { timeout: 180000 });
+  await waitResult();
+  await shot('05-image-result');
 
-await page.setInputFiles('#file-input', path.join(WEB, 'bench/data/printed/p08.png'));
-await page.waitForSelector('#crop-panel:not([hidden])');
-await page.waitForFunction(() => /ready/i.test(document.getElementById('engine-status').textContent), null, { timeout: 180000 });
-await shot('08-image-crop', '#crop-panel');
-await page.click('#btn-recognize');
-await page.waitForFunction(() => document.getElementById('btn-recognize').textContent === 'Recognize' && document.getElementById('latex').value.includes('frac'), null, { timeout: 180000 });
-await waitResult();
-await shot('09-image-result', '#latex-card');
-await shot('10-image-result-2', '#result-card');
-
-await page.click('#history-details summary');
-await shot('11-history', '#history-card');
+  await page.click('#btn-show-history');
+  await page.waitForTimeout(600);
+  await shot('06-history', '#history-card');
+  await context.close();
+}
 
 await browser.close();
 srv.close();
