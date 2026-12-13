@@ -69,12 +69,18 @@ world” give a message.
 
 | Suite | Command | Tests | Result |
 |---|---|---|---|
-| Unit, engine, calculator and offline-list tests (Node 22) | `npm test` | 64 | pass |
-| Browser end-to-end, recognition and calculator (headless Chromium) | `npm run test:e2e` | CI_E2E | CI_E2E_RESULT |
+| Unit, engine, calculator and offline-list tests (Node 22) | `npm test` | 65 | pass |
+| Browser end-to-end, recognition and calculator (headless Chromium) | `npm run test:e2e` | 17 | pass |
 | Reference values with mpmath, NumPy, SciPy, SymPy | `npm run reference` | 119 cases | pass |
-| Android APK in an emulator (CI only) | `node tests/android/webview-smoke.mjs` | 2 images, 4 calculations | CI_APK |
+| Android APK in an emulator (CI only) | `node tests/android/webview-smoke.mjs` | 2 images, 4 calculations | pass |
 
-APK_DETAILS
+In the GitHub Actions run for commit ca91a53 the debug APK was installed on
+an Android 14 x86_64 emulator (system WebView, Chrome 113, which runs the
+recognizer on 1 thread). It read p12 (quadratic formula) in 8.75 s and p05 in
+6.40 s, both correct, and calculated √2 + 3 → 4.4142135623731,
+(1+2i)(3−i) → 5 + 5i, 1/2 + 1/3 = 5/6 → True and the words "log base 2 of 8"
+→ 3, with no page errors. Emulator timings are not phone timings, and the APK
+has not been run on a physical phone or tablet.
 
 The browser tests for 0.2 cover: typed LaTeX calculated as you type with
 exact and decimal forms; complex numbers; degrees and 30 digits, kept after a
