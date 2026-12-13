@@ -18,4 +18,5 @@ First release: image-to-LaTeX proof of concept.
 - Android APK: a WebView app that serves the web app, engine and models from the APK with cross-origin-isolation headers, with camera permission handling and the file picker, and no internet permission. CI builds it and checks recognition in an Android 14 emulator.
 - Look: dark charcoal theme with gold mode buttons, a sage LCD-style LaTeX panel, an off-white formula card and a large steel-blue Recognize button; new app icon. Same page for the web app and the APK.
 - APK: the layout fits the screen with large system font sizes; multithreaded engine on WebView versions that support the cross-origin-isolated allowlist.
+- Engine documentation (docs/ENGINE.md) and an integration guide (docs/INTEGRATION.md) with tested Node and browser examples (examples/).
 - Documentation: README, ARCHITECTURE, ROADMAP, TEST_RESULTS, THIRD_PARTY, PRD.

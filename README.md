@@ -158,10 +158,17 @@ web/                 the app (static files, deployed as is)
   vendor/katex/      KaTeX 0.19.1
   bench/data/        evaluation images and ground truth
 engine/              engine build script, pinned commit, patches
+docs/                engine documentation and integration guide
+examples/            minimal Node and browser integrations of the engine
 eval/                benchmark runner, image generator, equivalence check, results
 tests/               unit, engine, browser and Android emulator tests
 android/             Android WebView app that packs web/ into an APK
 ```
+
+The recognition engine, model, dependencies and build are documented in
+[docs/ENGINE.md](docs/ENGINE.md), and how to use the image-to-LaTeX engine in
+another application in [docs/INTEGRATION.md](docs/INTEGRATION.md), with
+working examples in `examples/`.
 
 More detail: [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md),
 [CHANGELOG.md](CHANGELOG.md), [TEST_RESULTS.md](TEST_RESULTS.md).

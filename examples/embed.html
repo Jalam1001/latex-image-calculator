@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Smallest browser integration of the image-to-LaTeX engine.
+     Serve the repository root over http(s) (for example
+     `node scripts/serve.mjs --root .`) and open /examples/embed.html.
+     It uses web/js/recognition/recognizer.js, which runs the engine in a
+     Web Worker and picks the multithreaded build when the page is
+     cross-origin isolated. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image to LaTeX: minimal example</title>
+</head>
+<body>
+  <p><input id="file" type="file" accept="image/*"> <span id="status">loading recognizer…</span></p>
+  <pre id="out"></pre>
+  <script type="module">
+    import { Recognizer } from '../web/js/recognition/recognizer.js';
+    import { preprocess } from '../web/js/preprocess/image-ops.js';
+    import { toEditable } from '../web/js/latex/normalize.js';
+
+    const $ = (id) => document.getElementById(id);
+    // baseUrl is the folder that holds js/, engine/ and models/.
+    const rec = new Recognizer({ baseUrl: new URL('../web/', location.href).href, model: 'q8_0' });
+    const info = await rec.load();
+    $('status').textContent = `ready (${info.variant}, ${info.threads} thread${info.threads > 1 ? 's' : ''})`;
+
+    $('file').addEventListener('change', async () => {
+      const bitmap = await createImageBitmap($('file').files[0]);
+      const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+      const g = canvas.getContext('2d');
+      g.drawImage(bitmap, 0, 0);
+      const rgba = g.getImageData(0, 0, bitmap.width, bitmap.height);   // crop here if needed
+      const { image } = preprocess(rgba);
+      const { latex, ms } = await rec.recognize(image);
+      $('out').textContent = `${toEditable(latex)}\n\n${Math.round(ms)} ms`;
+    });
+  </script>
+</body>
+</html>
