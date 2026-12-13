@@ -18,6 +18,7 @@ is not part of this release.
 - Editable LaTeX with live KaTeX rendering, direct LaTeX input, copy to clipboard, clear and reset.
 - Recognition time display (model time, total time, preprocessing time) and plain-language error messages.
 - A benchmark page (`bench.html`) that runs the whole evaluation set on the device you open it on.
+- An offline Android APK: the same web app, engine and models packed into a WebView app with no internet permission.
 
 ## Results in short
 
@@ -68,7 +69,8 @@ summary table. On a phone, open `bench.html` on the deployed site instead.
 
 The workflow `.github/workflows/pages.yml` publishes the `web/` folder. It
 runs on version tags (`v*`) and on demand. GitHub Pages has to be switched on
-once for the repository, with GitHub Actions as the source:
+once for the repository, with GitHub Actions as the source (Settings > Pages >
+Source: GitHub Actions, or from the command line):
 
 ```
 gh api -X POST repos/Jalam1001/latex-image-calculator/pages -f build_type=workflow
@@ -82,6 +84,35 @@ GitHub Pages cannot send the `Cross-Origin-Opener-Policy` and
 `web/coi-sw.js`, a small service worker, adds them; the page reloads once on
 the first visit to activate it. Without it the app still works with one
 thread.
+
+## Android APK
+
+`android/` holds a small Android app (one Java activity) that serves the
+`web/` folder from the APK's assets at `https://appassets.androidplatform.net/`
+with COOP/COEP headers and shows it in a WebView. It handles the camera
+permission and the file picker, and it has no `INTERNET` permission, so
+recognition is fully offline. The APK is about 53 MB because both models
+are inside it.
+
+The workflow `.github/workflows/android.yml` builds it, installs it in an
+Android 14 emulator and recognizes two printed formulas through the real
+interface (`tests/android/webview-smoke.mjs`). On a version tag it attaches
+`latex-image-calculator-0.1.0.apk` to the GitHub release. To build it
+yourself you need JDK 17 and the Android SDK (platform 35):
+
+```
+gradle -p android assembleDebug
+```
+
+The APK is signed with a debug key, so Android asks you to allow installs
+from your browser or file manager. Each CI build has a different debug key,
+so uninstall the old version before installing a newer build.
+
+In the emulator's Android System WebView (Chrome 113) the page was not
+cross-origin isolated, so the APK ran the single-threaded engine. The
+webpage in Chrome uses the multithreaded engine, so on the same phone the
+webpage may be faster than the APK. The Settings panel shows which engine
+is in use.
 
 ## Rebuilding the engine
 
@@ -118,7 +149,8 @@ web/                 the app (static files, deployed as is)
   bench/data/        evaluation images and ground truth
 engine/              engine build script, pinned commit, patches
 eval/                benchmark runner, image generator, equivalence check, results
-tests/               unit, engine and browser tests
+tests/               unit, engine, browser and Android emulator tests
+android/             Android WebView app that packs web/ into an APK
 ```
 
 More detail: [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md),
@@ -131,7 +163,8 @@ More detail: [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md),
 - One expression per crop. The model does not handle paragraphs or several equations.
 - Phone performance, real camera photos and memory on Android are not yet measured.
 - The first recognition after loading takes longer than later ones (thread start-up and memory allocation).
-- No offline install yet (the PWA is planned); the browser caches the files after the first visit.
+- The webpage has no offline install yet (the PWA is planned); the browser caches the files after the first visit. The APK works offline.
+- The APK ran single-threaded in the emulator's WebView; whether a current WebView on the phone allows the multithreaded engine is not yet known.
 
 ## Licenses
 

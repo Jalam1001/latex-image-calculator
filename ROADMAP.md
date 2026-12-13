@@ -32,7 +32,7 @@ backgrounded, and heat over many recognitions.
 - WebGPU: CrispEmbed has an experimental WebGPU build that upstream reports at about 2.6× faster than WebAssembly CPU for this model on an Apple M1. Chrome on Android supports WebGPU on recent Qualcomm and Exynos GPUs; worth testing on the S26.
 - Cache the model in the Origin Private File System so later visits skip the download.
 
-## Android APK (proposed)
+## Android APK
 
-- First step: a Trusted Web Activity or WebView wrapper around the same web app, serving the files from the APK with cross-origin isolation, so all recognition code is shared.
-- Later, if WebView speed is not enough: CrispEmbed through the Android NDK with the Vulkan backend, behind the same recognizer interface.
+- Done in 0.1.0: a WebView wrapper that serves the same web app from the APK, offline.
+- Proposed: in the emulator's WebView the page was not cross-origin isolated, so the APK runs one thread. If the phone's WebView behaves the same and the APK is too slow, run CrispEmbed natively through the Android NDK (with the Vulkan backend) behind the same recognizer interface, or use a Trusted Web Activity, which runs in Chrome.

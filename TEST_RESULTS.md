@@ -161,6 +161,7 @@ weakness of this model.
 | Unit (normalize, preprocessing, crop geometry) | `npm run test:unit` | 22 | pass |
 | Engine (real WASM build + real Q8_0 model in Node, single thread) | `npm run test:engine` | 13 | pass |
 | Browser end-to-end (headless Chromium) | `npm run test:e2e` | 8 | pass |
+| Android APK in an emulator (CI only) | `node tests/android/webview-smoke.mjs` | 2 images | pass |
 
 The end-to-end tests cover: upload → crop → recognize → KaTeX render with the
 multithreaded engine; the single-threaded fallback without cross-origin
@@ -170,6 +171,25 @@ clear and reset; a non-image file; and camera capture with Chromium's fake
 camera. A separate check served the app under `/latex-image-calculator/`
 without COOP/COEP headers, as GitHub Pages does: the service worker made the
 page cross-origin isolated after one reload and recognition worked.
+
+## Android APK in an emulator
+
+The workflow `android.yml` builds the APK, installs it in an Android 14
+emulator (x86_64, Google APIs image, 4 cores, on a GitHub Actions runner)
+and drives the app's real interface through the WebView's DevTools
+connection: it loads a benchmark image into the file input, presses
+Recognize and checks the LaTeX and the KaTeX rendering.
+
+| Image | Result | Model time |
+|---|---|---|
+| p12 (quadratic formula) | `x=\frac{-b\pm\sqrt{b^{2}-4ac}}{2a}`, correct | 21.9 s |
+| p05 | `x^{2}-5x+6=0`, correct | 13.6 s |
+
+The WebView (Android System WebView, Chrome 113) reported
+`crossOriginIsolated: false` and no `SharedArrayBuffer`, so the app used
+the single-threaded engine, as designed. There were no page errors. The
+times come from an emulated phone with software graphics inside a cloud
+virtual machine and say nothing about the speed of a real phone.
 
 ## Tests that need the physical Samsung Galaxy S26
 
@@ -182,3 +202,4 @@ None of these has been run.
 5. Memory: Chrome's task manager or `chrome://memory-internals` while recognizing, and whether the tab survives switching to other apps.
 6. Heat and slowdown over 20+ recognitions in a row (the benchmark's p90 shows this).
 7. Cross-origin isolation on Android Chrome: the Settings panel shows whether the multithreaded engine is in use.
+8. The APK: install it, then repeat tests 1 to 4 in the app, and note in the Settings panel whether it runs the single-threaded or multithreaded engine.
