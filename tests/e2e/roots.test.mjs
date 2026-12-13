@@ -34,18 +34,25 @@ test.before(async () => {
   server = await startServer({ port: 0, root: WEB, coi: false });
   browser = await launchBrowser({});
   page = await browser.newPage({ deviceScaleFactor: 1 });
-  await page.goto(`http://127.0.0.1:${server.address().port}/`);
+  // A page on the same origin that does not run the app (the app reloads
+  // itself once to install its service worker).
+  await page.goto(`http://127.0.0.1:${server.address().port}/no-such-page`);
   await page.evaluate(async () => {
-    window.katexLib = (await import('./vendor/katex/katex.mjs')).default;
-    document.body.innerHTML = '<div id="f" style="display:inline-block;padding:18px;background:#fff;color:#000;font-size:30px"></div>';
-    document.body.style.cssText = 'margin:0;background:#fff';
+    document.documentElement.innerHTML = '<head></head><body style="margin:0;background:#fff"><div id="f" style="display:inline-block;padding:18px;background:#fff;color:#000;font-size:30px"></div></body>';
+    const css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = '/vendor/katex/katex.min.css';
+    await new Promise((resolve) => { css.onload = resolve; css.onerror = resolve; document.head.append(css); });
+    window.katexLib = (await import('/vendor/katex/katex.mjs')).default;
   });
   ctx = await loadEngine();
 });
 test.after(async () => { ctx?.engine.dispose(); await browser?.close(); server?.close(); });
 
 async function picture(latex) {
-  await page.evaluate((src) => window.katexLib.render(src, document.getElementById('f'), { displayMode: false, throwOnError: true }), latex);
+  await page.evaluate(async (src) => {
+    window.katexLib.render(src, document.getElementById('f'), { displayMode: false, throwOnError: true });
+    await document.fonts.ready;
+  }, latex);
   const png = PNG.sync.read(await page.locator('#f').screenshot());
   return { width: png.width, height: png.height, data: new Uint8ClampedArray(png.data) };
 }
