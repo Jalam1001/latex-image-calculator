@@ -1,0 +1,58 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The app is the same static web app that GitHub Pages serves (../../web),
+// packed into the APK as assets so it runs fully offline.
+def webDir = file('../../web')
+def webAssetsOut = layout.buildDirectory.dir('generated/webassets')
+
+def syncWebAssets = tasks.register('syncWebAssets', Sync) {
+    from(webDir) {
+        exclude 'coi-sw.js'          // the APK sets isolation headers itself
+    }
+    into webAssetsOut.map { it.dir('www') }
+}
+
+android {
+    namespace 'io.github.jalam1001.latexcalculator'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.jalam1001.latexcalculator'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += webAssetsOut
+        }
+    }
+
+    androidResources {
+        // Store the model and engine uncompressed so they load quickly.
+        noCompress += ['gguf', 'wasm']
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Signed with the debug key so the APK can be sideloaded as is.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.named('preBuild') { dependsOn syncWebAssets }
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
