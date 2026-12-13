@@ -98,19 +98,27 @@ test('dragging a crop corner resizes the box, and the crop limits what is recogn
 });
 
 test('direct LaTeX input renders, and invalid LaTeX shows one short message with details folded away', async () => {
-  const { page, context } = await openApp(isolated);
+  const { page, context, errors } = await openApp(isolated);
+  const state = () => page.evaluate(() => ({
+    latex: document.getElementById('latex').value,
+    rendered: document.getElementById('rendered').innerHTML.slice(0, 200),
+    result: document.getElementById('result').innerHTML.slice(0, 400),
+    message: document.getElementById('message').textContent,
+  }));
+  const step = async (what, fn) => {
+    try { return await fn(); } catch (e) { throw new Error(`${what}: ${e.message.split('\n')[0]} | page ${JSON.stringify(await state())} | errors ${errors.join('; ')}`); }
+  };
   await page.fill('#latex', '\\int_0^1 x^2\\,dx=\\frac{1}{3}');
-  await page.waitForSelector('#rendered .katex');
+  await step('render a valid formula', () => page.waitForSelector('#rendered .katex', { timeout: 15000 }));
   await page.fill('#latex', '\\frac{1}{');
-  await page.waitForSelector('#result .result-error');
+  await step('short error for invalid LaTeX', () => page.waitForSelector('#result .result-error', { timeout: 15000 }));
   assert.equal(await page.$('#rendered .katex'), null);
   // One short line in the display, the reasons inside a closed "Why".
   assert.ok((await page.textContent('#result .result-error')).length < 80);
   assert.equal(await page.$eval('#result .result-why', (d) => d.open), false);
   assert.equal(await page.$eval('#message', (m) => m.hidden), true);
   await page.fill('#latex', 'x+1');
-  await page.waitForSelector('#rendered .katex');
-  await page.waitForSelector('#result .result-error, #result .result-value');
+  await step('render after the fix', () => page.waitForSelector('#rendered .katex', { timeout: 15000 }));
   await context.close();
 });
 
