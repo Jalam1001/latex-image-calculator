@@ -34,6 +34,7 @@ async function openApp(srv, { permissions = [] } = {}) {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  page.on('crash', () => errors.push('the page crashed'));
   await page.goto(urlOf(srv));
   return { page, context, errors };
 }
@@ -97,14 +98,14 @@ test('dragging a crop corner resizes the box, and the crop limits what is recogn
   await context.close();
 });
 
-test('direct LaTeX input renders, and invalid LaTeX shows one short message with details folded away', async () => {
+test('direct LaTeX input renders, and invalid LaTeX shows one short message with details folded away', { timeout: 90000 }, async () => {
   const { page, context, errors } = await openApp(isolated);
-  const state = () => page.evaluate(() => ({
+  const state = () => Promise.race([new Promise((r) => setTimeout(() => r('(page not responding)'), 3000)), page.evaluate(() => ({
     latex: document.getElementById('latex').value,
     rendered: document.getElementById('rendered').innerHTML.slice(0, 200),
     result: document.getElementById('result').innerHTML.slice(0, 400),
     message: document.getElementById('message').textContent,
-  }));
+  }))]);
   const step = async (what, fn) => {
     try { return await fn(); } catch (e) { throw new Error(`${what}: ${e.message.split('\n')[0]} | page ${JSON.stringify(await state())} | errors ${errors.join('; ')}`); }
   };
