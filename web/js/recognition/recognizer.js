@@ -2,8 +2,8 @@
 // the UI talks to for inference; it hides which backend variant runs.
 
 export const MODELS = Object.freeze({
-  q4_k: { file: 'models/pix2tex-mfr-q4_k.gguf', label: 'Q4_K (17.6 MB, faster download)' },
-  q8_0: { file: 'models/pix2tex-mfr-q8_0.gguf', label: 'Q8_0 (31.7 MB, closest to the original)' },
+  q4_k: { file: 'models/pix2tex-mfr-q4_k.gguf', label: 'Q4_K (17.6 MB, smaller download, slightly less accurate)' },
+  q8_0: { file: 'models/pix2tex-mfr-q8_0.gguf', label: 'Q8_0 (31.7 MB, most accurate, default)' },
 });
 
 /** Can this page run the multithreaded build? */
@@ -25,9 +25,9 @@ export class Recognizer {
    * @param {number} [o.threads] 0 or undefined = automatic
    * @param {object} [o.env]     engine environment variables
    */
-  constructor({ baseUrl, model = 'q4_k', threads = 0, env = null } = {}) {
+  constructor({ baseUrl, model = 'q8_0', threads = 0, env = null } = {}) {
     this.baseUrl = baseUrl;
-    this.modelKey = MODELS[model] ? model : 'q4_k';
+    this.modelKey = MODELS[model] ? model : 'q8_0';
     this.wantThreads = threads;
     this.env = env;
     this.worker = null;

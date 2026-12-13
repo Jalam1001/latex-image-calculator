@@ -1,0 +1,17 @@
+diff --git a/src/math_ocr.cpp b/src/math_ocr.cpp
+index d63bf67..bbf9410 100644
+--- a/src/math_ocr.cpp
++++ b/src/math_ocr.cpp
+@@ -1322,7 +1322,11 @@ static std::vector<int> run_decoder_graph(math_ocr_context * ctx) {
+ 
+         // Greedy argmax with no-repeat-ngram blocking (prevents TOOO→TOO loops).
+         // Ban any token that would complete an already-seen trigram.
+-        const int no_repeat_ngram = 3;
++        // MATH_OCR_NO_REPEAT_NGRAM overrides the n-gram size (0 disables):
++        // LaTeX legitimately repeats trigrams such as "^ { 2", which the
++        // default blocking turns into wrong digits.
++        int no_repeat_ngram = 3;
++        if (const char * e = std::getenv("MATH_OCR_NO_REPEAT_NGRAM")) no_repeat_ngram = atoi(e);
+         int best = -1;
+         {
+             std::unordered_set<int> banned;

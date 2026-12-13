@@ -6,7 +6,7 @@ import { ensureIsolation } from './platform/isolation.js';
 import { decodeImage } from './input/sources.js';
 import { preprocess } from './preprocess/image-ops.js';
 import { Recognizer, MODELS, threadsSupported } from './recognition/recognizer.js';
-import { compact, score } from './latex/normalize.js';
+import { toEditable, score } from './latex/normalize.js';
 
 const BASE = new URL('../', import.meta.url).href;
 const $ = (id) => document.getElementById(id);
@@ -14,7 +14,7 @@ const q = new URLSearchParams(location.search);
 
 if (await ensureIsolation(new URL('coi-sw.js', BASE).href)) await new Promise(() => {});
 
-for (const [k, m] of Object.entries(MODELS)) $('sel-model').add(new Option(m.label, k, false, k === (q.get('model') || 'q4_k')));
+for (const [k, m] of Object.entries(MODELS)) $('sel-model').add(new Option(m.label, k, false, k === (q.get('model') || 'q8_0')));
 $('sel-threads').value = q.get('threads') || '0';
 if (q.get('sets')) {
   const want = q.get('sets').split(',');
@@ -114,12 +114,12 @@ async function run() {
         const tPre = performance.now() - t0;
         if (first) { await rec.recognize(pre.image); first = false; } // warm up threads and caches
         const r = await rec.recognize(pre.image);
-        const latex = compact(r.latex);
+        const latex = toEditable(r.latex);
         const res = {
           set, id: item.id, file: item.file, category: item.category || null,
           truth: item.latex, raw: r.latex, latex, ms: r.ms, preMs: tPre,
           totalMs: performance.now() - t0, input: { width: rgba.width, height: rgba.height },
-          model: { width: pre.image.width, height: pre.image.height }, score: score(r.latex, item.latex),
+          model: { width: pre.image.width, height: pre.image.height }, score: score(latex, item.latex),
         };
         state.results.push(res);
         addRow(res, url);

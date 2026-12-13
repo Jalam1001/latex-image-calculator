@@ -4,7 +4,9 @@
     "--model",
     "q8_0",
     "--threads",
-    "4"
+    "4",
+    "--label",
+    "q8_0-t4"
   ],
   "done": true,
   "error": null,
@@ -12,10 +14,10 @@
     "cmd": "ready",
     "variant": "threads",
     "threads": 4,
-    "initMs": 68.62999999988824,
+    "initMs": 74.39500000001863,
     "modelBytes": 31715296,
     "heapBytes": 169082880,
-    "loadMs": 300.5349999999162,
+    "loadMs": 298.1549999997951,
     "model": "q8_0",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
     "hardwareConcurrency": 4,
@@ -37,9 +39,9 @@
       "truth": "3+4\\times5=23",
       "raw": "3 + 4 \\times 5 = 2 3",
       "latex": "3+4\\times 5=23",
-      "ms": 946.4699999999721,
-      "preMs": 13.899999999906868,
-      "totalMs": 3008.530000000028,
+      "ms": 992.0750000001863,
+      "preMs": 18.604999999981374,
+      "totalMs": 3170.6999999997206,
       "input": {
         "width": 271,
         "height": 76
@@ -68,9 +70,9 @@
       "truth": "(12-7)\\div5=1",
       "raw": "( 1 2 - 7 ) \\div 5 = 1",
       "latex": "(12-7)\\div 5=1",
-      "ms": 919.5700000000652,
-      "preMs": 13.145000000018626,
-      "totalMs": 933.2749999999069,
+      "ms": 943.6949999998324,
+      "preMs": 23.104999999981374,
+      "totalMs": 967.4199999999255,
       "input": {
         "width": 370,
         "height": 88
@@ -99,9 +101,9 @@
       "truth": "2.5\\times4-3=7",
       "raw": "2 . 5 \\times 4 - 3 = 7",
       "latex": "2.5\\times 4-3=7",
-      "ms": 930.2349999998696,
-      "preMs": 8.949999999953434,
-      "totalMs": 939.6000000000931,
+      "ms": 990.0400000000373,
+      "preMs": 11.484999999869615,
+      "totalMs": 1002.7050000000745,
       "input": {
         "width": 413,
         "height": 99
@@ -130,15 +132,15 @@
       "truth": "2x+3=7",
       "raw": "2 x + 3 = 7",
       "latex": "2x+3=7",
-      "ms": 910.0849999999627,
-      "preMs": 7.100000000093132,
-      "totalMs": 917.8300000000745,
+      "ms": 982.4900000002235,
+      "preMs": 10.549999999813735,
+      "totalMs": 993.5749999997206,
       "input": {
         "width": 212,
         "height": 79
       },
       "model": {
-        "width": 172,
+        "width": 173,
         "height": 35
       },
       "score": {
@@ -161,9 +163,9 @@
       "truth": "x^{2}-5x+6=0",
       "raw": "x ^ { 2 } - 5 x + 6 = 0",
       "latex": "x^{2}-5x+6=0",
-      "ms": 896.4599999999627,
-      "preMs": 7,
-      "totalMs": 904.7900000000373,
+      "ms": 918.179999999702,
+      "preMs": 11,
+      "totalMs": 929.7750000003725,
       "input": {
         "width": 358,
         "height": 91
@@ -192,9 +194,9 @@
       "truth": "y=mx+b",
       "raw": "y = m x + b",
       "latex": "y=mx+b",
-      "ms": 883.4299999999348,
-      "preMs": 16.305000000167638,
-      "totalMs": 900.4699999999721,
+      "ms": 941.8500000000931,
+      "preMs": 8.785000000149012,
+      "totalMs": 951.4199999999255,
       "input": {
         "width": 322,
         "height": 102
@@ -221,11 +223,11 @@
       "file": "p07.png",
       "category": "algebra",
       "truth": "(a+b)^{2}=a^{2}+2ab+b^{2}",
-      "raw": "( a + b ) ^ { 2 } = a ^ { 3 } + 2 a b + b ^ { 4 }",
-      "latex": "(a+b)^{2}=a^{3}+2ab+b^{4}",
-      "ms": 932.5300000000279,
-      "preMs": 7.7350000001024455,
-      "totalMs": 940.7550000001211,
+      "raw": "( a + b ) ^ { 2 } = a ^ { 2 } + 2 a b + b ^ { 2 }",
+      "latex": "(a+b)^{2}=a^{2}+2ab+b^{2}",
+      "ms": 977.839999999851,
+      "preMs": 8.474999999627471,
+      "totalMs": 986.839999999851,
       "input": {
         "width": 417,
         "height": 79
@@ -235,15 +237,15 @@
         "height": 49
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.10526315789473684,
-        "editDistance": 2
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "different"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -252,11 +254,11 @@
       "file": "p08.png",
       "category": "fractions",
       "truth": "\\frac{1}{2}+\\frac{1}{3}=\\frac{5}{6}",
-      "raw": "\\frac { 1 } { 2 } + \\frac { 2 1 } 3 = \\frac 5 6",
-      "latex": "\\frac{1}{2}+\\frac{21}3=\\frac 56",
-      "ms": 932.6499999999069,
-      "preMs": 6.274999999906868,
-      "totalMs": 940.75,
+      "raw": "\\frac { 1 } { 2 } + \\frac { 1 } { 3 } = \\frac { 5 } { 6 }",
+      "latex": "\\frac{1}{2}+\\frac{1}{3}=\\frac{5}{6}",
+      "ms": 975.5800000000745,
+      "preMs": 6.8950000000186265,
+      "totalMs": 983.0749999997206,
       "input": {
         "width": 244,
         "height": 90
@@ -266,15 +268,15 @@
         "height": 70
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.2727272727272727,
-        "editDistance": 3
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "different"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -285,9 +287,9 @@
       "truth": "\\frac{x+1}{x-1}",
       "raw": "\\frac { x + 1 } { x - 1 }",
       "latex": "\\frac{x+1}{x-1}",
-      "ms": 911.8449999999721,
-      "preMs": 6.940000000176951,
-      "totalMs": 919.2650000001304,
+      "ms": 969.4699999997392,
+      "preMs": 7.490000000223517,
+      "totalMs": 977.5400000000373,
       "input": {
         "width": 130,
         "height": 105
@@ -314,11 +316,11 @@
       "file": "p10.png",
       "category": "fractions",
       "truth": "\\frac{a}{b}\\cdot\\frac{c}{d}=\\frac{ac}{bd}",
-      "raw": "\\frac { a } { b } \\cdot \\frac { c } { d } = \\frac a { b d }",
-      "latex": "\\frac{a}{b}\\cdot\\frac{c}{d}=\\frac a{bd}",
-      "ms": 923.1400000001304,
-      "preMs": 6.310000000055879,
-      "totalMs": 929.9250000000466,
+      "raw": "\\frac { a } { b } \\cdot \\frac { c } { d } = \\frac { a c } { b d }",
+      "latex": "\\frac{a}{b}\\cdot\\frac{c}{d}=\\frac{ac}{bd}",
+      "ms": 1042.9900000002235,
+      "preMs": 9.444999999832362,
+      "totalMs": 1052.929999999702,
       "input": {
         "width": 195,
         "height": 78
@@ -328,15 +330,15 @@
         "height": 48
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.17647058823529413,
-        "editDistance": 3
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "different"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -345,11 +347,11 @@
       "file": "p11.png",
       "category": "exponents-roots",
       "truth": "\\sqrt{x^{2}+y^{2}}",
-      "raw": "\\sqrt { x ^ { 2 } + y ^ { \\2 } }",
-      "latex": "\\sqrt{x^{2}+y^{\\2}}",
-      "ms": 922.2249999998603,
-      "preMs": 6.5200000000186265,
-      "totalMs": 929.1949999998324,
+      "raw": "\\sqrt { x ^ { 2 } + y ^ { 2 } }",
+      "latex": "\\sqrt{x^{2}+y^{2}}",
+      "ms": 950.7400000002235,
+      "preMs": 8.865000000223517,
+      "totalMs": 960.0649999999441,
       "input": {
         "width": 234,
         "height": 90
@@ -359,15 +361,15 @@
         "height": 66
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.1,
-        "editDistance": 1
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -378,9 +380,9 @@
       "truth": "x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}",
       "raw": "x = \\frac { - b \\pm \\sqrt { b ^ { 2 } - 4 a c } } { 2 a }",
       "latex": "x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}",
-      "ms": 926.7800000000279,
-      "preMs": 9.470000000204891,
-      "totalMs": 936.690000000177,
+      "ms": 1038.720000000205,
+      "preMs": 8.979999999981374,
+      "totalMs": 1048.2250000000931,
       "input": {
         "width": 396,
         "height": 110
@@ -409,9 +411,9 @@
       "truth": "\\sqrt[3]{27}=3",
       "raw": "\\sqrt [ 3 ] { 2 7 } = 3",
       "latex": "\\sqrt[3]{27}=3",
-      "ms": 893.6850000000559,
-      "preMs": 5.560000000055879,
-      "totalMs": 899.5949999999721,
+      "ms": 965.1299999998882,
+      "preMs": 7.160000000149012,
+      "totalMs": 972.7549999998882,
       "input": {
         "width": 176,
         "height": 76
@@ -440,9 +442,9 @@
       "truth": "e^{i\\pi}+1=0",
       "raw": "e ^ { i \\pi } + 1 = 0",
       "latex": "e^{i\\pi}+1=0",
-      "ms": 919.8449999999721,
-      "preMs": 6.739999999990687,
-      "totalMs": 927.0649999999441,
+      "ms": 938.214999999851,
+      "preMs": 7.964999999850988,
+      "totalMs": 946.5699999998324,
       "input": {
         "width": 262,
         "height": 91
@@ -471,9 +473,9 @@
       "truth": "\\alpha+\\beta=\\gamma",
       "raw": "\\alpha + \\beta = \\gamma",
       "latex": "\\alpha+\\beta=\\gamma",
-      "ms": 923.2250000000931,
-      "preMs": 7.855000000214204,
-      "totalMs": 931.5850000001956,
+      "ms": 946.5649999999441,
+      "preMs": 6.7299999999813735,
+      "totalMs": 953.7299999999814,
       "input": {
         "width": 291,
         "height": 102
@@ -502,9 +504,9 @@
       "truth": "\\Delta=\\lambda\\mu",
       "raw": "\\Delta = \\lambda \\mu",
       "latex": "\\Delta=\\lambda\\mu",
-      "ms": 920.3300000000745,
-      "preMs": 5.679999999934807,
-      "totalMs": 926.4949999998789,
+      "ms": 962.2749999999069,
+      "preMs": 5.615000000223517,
+      "totalMs": 968.2949999999255,
       "input": {
         "width": 166,
         "height": 79
@@ -531,11 +533,11 @@
       "file": "p17.png",
       "category": "greek",
       "truth": "\\sigma^{2}=\\frac{1}{n}\\sum_{i=1}^{n}(x_{i}-\\mu)^{2}",
-      "raw": "\\sigma ^ { 2 } = \\frac { 1 } { n } \\sum _ { i = 1 } ^ { n _ { } } ( x _ { { i } } - \\mu ) ^ { { 2 \\L } }",
-      "latex": "\\sigma^{2}=\\frac{1}{n}\\sum_{i=1}^{n_{}}(x_{{i}}-\\mu)^{{2\\L}}",
-      "ms": 979.9699999999721,
-      "preMs": 8.589999999850988,
-      "totalMs": 989.0349999999162,
+      "raw": "\\sigma ^ { 2 } = \\frac { 1 } { n } \\sum _ { i = 1 } ^ { n } ( x _ { i } - \\mu ) ^ { 2 }",
+      "latex": "\\sigma^{2}=\\frac{1}{n}\\sum_{i=1}^{n}(x_{i}-\\mu)^{2}",
+      "ms": 1028.0500000002794,
+      "preMs": 10.93500000005588,
+      "totalMs": 1039.5849999999627,
       "input": {
         "width": 471,
         "height": 91
@@ -545,15 +547,15 @@
         "height": 69
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.4,
-        "editDistance": 10
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -562,11 +564,11 @@
       "file": "p18.png",
       "category": "trigonometry",
       "truth": "\\sin^{2}\\theta+\\cos^{2}\\theta=1",
-      "raw": "\\operatorname { s i n } ^ { 2 } \\theta + \\operatorname { c o s } ^* { 2 \\! } \\mathbf { \\theta } = 1",
-      "latex": "\\operatorname{sin}^{2}\\theta+\\operatorname{cos}^*{2\\!}\\mathbf{\\theta}=1",
-      "ms": 943.3500000000931,
-      "preMs": 9.580000000074506,
-      "totalMs": 953.4599999999627,
+      "raw": "\\operatorname { s i n } ^ { 2 } \\theta + \\operatorname { c o s } ^ { 2 } \\theta = 1",
+      "latex": "\\sin^{2}\\theta+\\cos^{2}\\theta=1",
+      "ms": 1054.75,
+      "preMs": 9.455000000074506,
+      "totalMs": 1065.0600000000559,
       "input": {
         "width": 479,
         "height": 102
@@ -576,15 +578,15 @@
         "height": 65
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.18181818181818182,
-        "editDistance": 2
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "different"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -593,11 +595,11 @@
       "file": "p19.png",
       "category": "trigonometry",
       "truth": "\\tan x=\\frac{\\sin x}{\\cos x}",
-      "raw": "\\operatorname { t a n } x = \\frac { \\operatorname { s i n } { x } } { \\normalsize \\operatorname * { c o s } { { x _ { } } } \\normalsize }",
-      "latex": "\\operatorname{tan}x=\\frac{\\operatorname{sin}{x}}{\\normalsize\\operatorname*{cos}{{x_{}}}\\normalsize}",
-      "ms": 1002.2650000001304,
-      "preMs": 11,
-      "totalMs": 1013.7700000000186,
+      "raw": "\\operatorname { t a n } x = \\frac { \\operatorname { s i n } x } { \\operatorname { c o s } x }",
+      "latex": "\\tan x=\\frac{\\sin x}{\\cos x}",
+      "ms": 982.9599999999627,
+      "preMs": 7.069999999832362,
+      "totalMs": 990.5499999998137,
       "input": {
         "width": 233,
         "height": 79
@@ -607,15 +609,15 @@
         "height": 54
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 1.3333333333333333,
-        "editDistance": 16
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -624,11 +626,11 @@
       "file": "p20.png",
       "category": "trigonometry",
       "truth": "\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta",
-      "raw": "\\operatorname { c o s } ( \\alpha + \\beta ) = \\operatorname { C o s \\, } \\alpha \\operatorname * { c O s } \\beta - \\operatorname* { s i n } \\gamma \\operatornamemathop { s e i n \\, }",
-      "latex": "\\operatorname{cos}(\\alpha+\\beta)=\\operatorname{Cos\\,}\\alpha\\operatorname*{cOs}\\beta-\\operatorname*{sin}\\gamma\\operatornamemathop{sein\\,}",
-      "ms": 1016.0849999999627,
-      "preMs": 11.895000000018626,
-      "totalMs": 1028.4199999999255,
+      "raw": "\\operatorname { c o s } ( \\alpha + \\beta ) = \\operatorname { c o s } \\alpha \\operatorname { c o s } \\beta - \\operatorname { s i n } \\alpha \\operatorname { s i n } \\beta",
+      "latex": "\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta",
+      "ms": 1041.8100000000559,
+      "preMs": 9.489999999757856,
+      "totalMs": 1051.8849999997765,
       "input": {
         "width": 771,
         "height": 91
@@ -638,15 +640,15 @@
         "height": 59
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 1.5625,
-        "editDistance": 25
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -657,22 +659,22 @@
       "truth": "\\frac{dy}{dx}=3x^{2}",
       "raw": "{ \\frac { d y } { d x } } = 3 x ^ { 2 }",
       "latex": "{\\frac{dy}{dx}}=3x^{2}",
-      "ms": 917.0449999999255,
-      "preMs": 7.619999999878928,
-      "totalMs": 925.1100000001024,
+      "ms": 969.0249999999069,
+      "preMs": 10.970000000204891,
+      "totalMs": 980.5200000000186,
       "input": {
         "width": 258,
         "height": 104
       },
       "model": {
         "width": 219,
-        "height": 89
+        "height": 90
       },
       "score": {
         "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.14285714285714285,
-        "editDistance": 2
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
@@ -686,11 +688,11 @@
       "file": "p22.png",
       "category": "differential",
       "truth": "\\frac{\\partial f}{\\partial x}",
-      "raw": "\\frac { \\partial f } { \\bar { \\imath } x }",
-      "latex": "\\frac{\\partial f}{\\bar{\\imath}x}",
-      "ms": 898.9950000001118,
-      "preMs": 4.699999999953434,
-      "totalMs": 904.1550000000279,
+      "raw": "\\frac { \\partial f } { \\partial x }",
+      "latex": "\\frac{\\partial f}{\\partial x}",
+      "ms": 1042.7450000001118,
+      "preMs": 8.645000000018626,
+      "totalMs": 1051.9050000002608,
       "input": {
         "width": 82,
         "height": 79
@@ -700,15 +702,15 @@
         "height": 59
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.2222222222222222,
-        "editDistance": 2
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -717,11 +719,11 @@
       "file": "p23.png",
       "category": "differential",
       "truth": "f'(x)=\\lim_{h\\to0}\\frac{f(x+h)-f(x)}{h}",
-      "raw": "f ^ { \\prime } ( x ) = \\operatorname* { l i m } _ { h \\to 0 } \\frac { f ( x + h ) - f ( { x } ) } { h }",
-      "latex": "f^{\\prime}(x)=\\operatorname*{lim}_{h\\to 0}\\frac{f(x+h)-f({x})}{h}",
-      "ms": 972.2549999998882,
-      "preMs": 7.675000000046566,
-      "totalMs": 980.3649999999907,
+      "raw": "f ^ { \\prime } ( x ) = \\operatorname* { l i m } _ { h \\to 0 } \\frac { f ( x + h ) - f ( x ) } { h }",
+      "latex": "f^{\\prime}(x)=\\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}",
+      "ms": 1050.0600000000559,
+      "preMs": 10.444999999832362,
+      "totalMs": 1061.1450000000186,
       "input": {
         "width": 549,
         "height": 95
@@ -732,14 +734,14 @@
       },
       "score": {
         "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.2413793103448276,
-        "editDistance": 7
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -749,10 +751,10 @@
       "category": "integrals",
       "truth": "\\int_{0}^{\\pi}\\sin x\\,dx=2",
       "raw": "\\int _ { 0 } ^ { \\pi } \\operatorname { s i n } x \\, d x = 2",
-      "latex": "\\int_{0}^{\\pi}\\operatorname{sin}x\\,dx=2",
-      "ms": 920.7549999998882,
-      "preMs": 7.75,
-      "totalMs": 929.035000000149,
+      "latex": "\\int_{0}^{\\pi}\\sin x\\,dx=2",
+      "ms": 970.2199999997392,
+      "preMs": 10.799999999813735,
+      "totalMs": 981.5299999997951,
       "input": {
         "width": 400,
         "height": 102
@@ -762,7 +764,7 @@
         "height": 85
       },
       "score": {
-        "exact": false,
+        "exact": true,
         "normalized": true,
         "tokenErrorRate": 0,
         "editDistance": 0
@@ -779,11 +781,11 @@
       "file": "p25.png",
       "category": "integrals",
       "truth": "\\int x^{2}dx=\\frac{x^{3}}{3}+C",
-      "raw": "\\int x ^ { 2 } d x = \\frac { x ^ 3 } 3 + C",
-      "latex": "\\int x^{2}dx=\\frac{x^3}3+C",
-      "ms": 930.5749999999534,
-      "preMs": 8.044999999925494,
-      "totalMs": 939.1099999998696,
+      "raw": "\\int x ^ { 2 } d x = \\frac { x ^ { 3 } } { 3 } + C",
+      "latex": "\\int x^{2}dx=\\frac{x^{3}}{3}+C",
+      "ms": 964.2199999997392,
+      "preMs": 8.800000000279397,
+      "totalMs": 973.4900000002235,
       "input": {
         "width": 305,
         "height": 83
@@ -793,7 +795,7 @@
         "height": 62
       },
       "score": {
-        "exact": false,
+        "exact": true,
         "normalized": true,
         "tokenErrorRate": 0,
         "editDistance": 0
@@ -812,9 +814,9 @@
       "truth": "\\int_{a}^{b}f(x)dx",
       "raw": "\\int _ { a } ^ { b } f ( x ) d x",
       "latex": "\\int_{a}^{b}f(x)dx",
-      "ms": 950.1649999998044,
-      "preMs": 8.050000000046566,
-      "totalMs": 960.7450000001118,
+      "ms": 946.3499999996275,
+      "preMs": 7.105000000447035,
+      "totalMs": 954.4000000003725,
       "input": {
         "width": 239,
         "height": 97
@@ -841,11 +843,11 @@
       "file": "p27.png",
       "category": "summations",
       "truth": "\\sum_{n=1}^{\\infty}\\frac{1}{n^{2}}=\\frac{\\pi^{2}}{6}",
-      "raw": "\\sum _ { n = 1 } ^ { \\infty } \\frac { 1 } { n ^ { 2 } } = \\frac \\pi ^ { 3 } { 6 }",
-      "latex": "\\sum_{n=1}^{\\infty}\\frac{1}{n^{2}}=\\frac\\pi^{3}{6}",
-      "ms": 962.8849999997765,
-      "preMs": 10.385000000009313,
-      "totalMs": 973.7449999998789,
+      "raw": "\\sum _ { n = 1 } ^ { \\infty } \\frac { 1 } { n ^ { 2 } } = \\frac { \\pi ^ { 2 } } { 6 }",
+      "latex": "\\sum_{n=1}^{\\infty}\\frac{1}{n^{2}}=\\frac{\\pi^{2}}{6}",
+      "ms": 1005.8999999999069,
+      "preMs": 11.31000000005588,
+      "totalMs": 1017.7400000002235,
       "input": {
         "width": 370,
         "height": 109
@@ -855,15 +857,15 @@
         "height": 96
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.125,
-        "editDistance": 3
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -874,9 +876,9 @@
       "truth": "\\sum_{k=0}^{n}k=\\frac{n(n+1)}{2}",
       "raw": "\\sum _ { k = 0 } ^ { n } k = \\frac { n ( n + 1 ) } { 2 }",
       "latex": "\\sum_{k=0}^{n}k=\\frac{n(n+1)}{2}",
-      "ms": 913.1950000000652,
-      "preMs": 8.035000000149012,
-      "totalMs": 921.9000000001397,
+      "ms": 995.6349999997765,
+      "preMs": 8.705000000074506,
+      "totalMs": 1004.8250000001863,
       "input": {
         "width": 295,
         "height": 83
@@ -903,11 +905,11 @@
       "file": "p29.png",
       "category": "matrices",
       "truth": "\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}",
-      "raw": "\\left( \\begin{matrix} { 1 } & { 2 } \\\\ { 3 } &{matrixend{matrixapprox} \\right)",
-      "latex": "\\left(\\begin{matrix}{1}&{2}\\\\{3}&{matrixend{matrixapprox}\\right)",
-      "ms": 927.2449999998789,
-      "preMs": 7.34499999997206,
-      "totalMs": 935.0550000001676,
+      "raw": "\\left( \\begin{matrix} { 1 } & { 2 } \\\\ { 3 } & { 4 } \\\\ \\end{matrix} \\right)",
+      "latex": "\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}",
+      "ms": 993.8500000000931,
+      "preMs": 8.944999999832362,
+      "totalMs": 1004.2299999999814,
       "input": {
         "width": 204,
         "height": 143
@@ -917,15 +919,15 @@
         "height": 137
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 2.1818181818181817,
-        "editDistance": 24
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -934,11 +936,11 @@
       "file": "p30.png",
       "category": "matrices",
       "truth": "\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}",
-      "raw": "\\left[ \\begin{matrix} { a } & { b } \\\\ { c } & [ d ]",
-      "latex": "\\left[\\begin{matrix}{a}&{b}\\\\{c}&[d]",
-      "ms": 903.5200000000186,
-      "preMs": 7.079999999841675,
-      "totalMs": 911.7249999998603,
+      "raw": "\\left[ \\begin{matrix} { a } & { b } \\\\ { c } & { d } \\\\ \\end{matrix} \\right]",
+      "latex": "\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}",
+      "ms": 978.375,
+      "preMs": 11.120000000111759,
+      "totalMs": 990.1000000000931,
       "input": {
         "width": 219,
         "height": 166
@@ -948,15 +950,15 @@
         "height": 166
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.18181818181818182,
-        "editDistance": 2
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -965,11 +967,11 @@
       "file": "p31.png",
       "category": "matrices",
       "truth": "\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc",
-      "raw": "\\operatorname* { d e t } \\left( \\begin{matrix} { a } & { b } \\\\ { c } &* { \\ d } \\\\ \\end{matrixend{array} \\right) = a d - b c",
-      "latex": "\\operatorname*{det}\\left(\\begin{matrix}{a}&{b}\\\\{c}&*{\\ d}\\\\\\end{matrixend{array}\\right)=ad-bc",
-      "ms": 1006.2250000000931,
-      "preMs": 7.949999999953434,
-      "totalMs": 1014.8599999998696,
+      "raw": "\\operatorname* { d e t } \\left( \\begin{matrix} { a } & { b } \\\\ { c } & { d } \\\\ \\end{matrix} \\right) = a d - b c",
+      "latex": "\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc",
+      "ms": 1039.9250000002794,
+      "preMs": 10.800000000279397,
+      "totalMs": 1051.2800000002608,
       "input": {
         "width": 390,
         "height": 120
@@ -979,15 +981,15 @@
         "height": 106
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 1.5,
-        "editDistance": 27
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -996,11 +998,11 @@
       "file": "p32.png",
       "category": "matrices",
       "truth": "A=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}",
-      "raw": "A = \\left( \\begin{matrix} { 1 } & { 0 } & [ 0 ] { 0 ] } \\\\ { 0 \\, } &{matrixoperator { 1 \\, } \\begingroup \\end{matrixotright)",
-      "latex": "A=\\left(\\begin{matrix}{1}&{0}&[0]{0]}\\\\{0\\,}&{matrixoperator{1\\,}\\begingroup\\end{matrixotright)",
-      "ms": 979.3199999998324,
-      "preMs": 14.485000000102445,
-      "totalMs": 994.4950000001118,
+      "raw": "A = \\left( \\begin{matrix} { 1 } & { 0 } & { 0 } \\\\ { 0 } & { 1 } & { 0 } \\\\ { 0 } & { 0 } & { 1 } \\\\ \\end{matrix} \\right)",
+      "latex": "A=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}",
+      "ms": 1049.7900000000373,
+      "preMs": 12.910000000149012,
+      "totalMs": 1063.3100000000559,
       "input": {
         "width": 382,
         "height": 198
@@ -1010,15 +1012,15 @@
         "height": 206
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 1.608695652173913,
-        "editDistance": 37
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -1029,9 +1031,9 @@
       "truth": "3+4\\times5=23",
       "raw": "3 + 4 \\times 5 = 2 3",
       "latex": "3+4\\times 5=23",
-      "ms": 889.7000000001863,
-      "preMs": 23.834999999962747,
-      "totalMs": 914.5249999999069,
+      "ms": 944.2399999997579,
+      "preMs": 24.915000000037253,
+      "totalMs": 969.6650000000373,
       "input": {
         "width": 772,
         "height": 317
@@ -1060,9 +1062,9 @@
       "truth": "(12-7)\\div5=1",
       "raw": "( 1 2 - 7 ) \\div 5 = 1",
       "latex": "(12-7)\\div 5=1",
-      "ms": 923.6000000000931,
-      "preMs": 38.88500000000931,
-      "totalMs": 963.0250000001397,
+      "ms": 942.3500000000931,
+      "preMs": 38.360000000335276,
+      "totalMs": 981.6350000002421,
       "input": {
         "width": 1085,
         "height": 378
@@ -1091,9 +1093,9 @@
       "truth": "2.5\\times4-3=7",
       "raw": "2 . 5 \\times 4 - 3 = 7",
       "latex": "2.5\\times 4-3=7",
-      "ms": 929.1100000001024,
-      "preMs": 48.55499999993481,
-      "totalMs": 978.3850000000093,
+      "ms": 917.8499999996275,
+      "preMs": 53.99500000011176,
+      "totalMs": 972.4150000000373,
       "input": {
         "width": 1245,
         "height": 438
@@ -1122,15 +1124,15 @@
       "truth": "2x+3=7",
       "raw": "2 x + 3 = 7",
       "latex": "2x+3=7",
-      "ms": 905.8549999999814,
-      "preMs": 23.28499999991618,
-      "totalMs": 929.5549999999348,
+      "ms": 939.3599999998696,
+      "preMs": 24.75,
+      "totalMs": 964.5600000000559,
       "input": {
         "width": 657,
         "height": 359
       },
       "model": {
-        "width": 356,
+        "width": 357,
         "height": 79
       },
       "score": {
@@ -1153,9 +1155,9 @@
       "truth": "x^{2}-5x+6=0",
       "raw": "x ^ { 2 } - 5 x + 6 = 0",
       "latex": "x^{2}-5x+6=0",
-      "ms": 936.5300000000279,
-      "preMs": 43.54000000003725,
-      "totalMs": 980.6450000000186,
+      "ms": 949.1949999998324,
+      "preMs": 42.984999999869615,
+      "totalMs": 993.0499999998137,
       "input": {
         "width": 1138,
         "height": 424
@@ -1184,9 +1186,9 @@
       "truth": "y=mx+b",
       "raw": "y = m x + b",
       "latex": "y=mx+b",
-      "ms": 899.4250000000466,
-      "preMs": 48.68000000016764,
-      "totalMs": 948.6000000000931,
+      "ms": 918.054999999702,
+      "preMs": 44.614999999757856,
+      "totalMs": 963.214999999851,
       "input": {
         "width": 1051,
         "height": 488
@@ -1213,11 +1215,11 @@
       "file": "p07.jpg",
       "category": "algebra",
       "truth": "(a+b)^{2}=a^{2}+2ab+b^{2}",
-      "raw": "( a + b ) ^ { 2 } = a ^ { \\2 } + 2 a b + b ^ { 3 }",
-      "latex": "(a+b)^{2}=a^{\\2}+2ab+b^{3}",
-      "ms": 952.839999999851,
-      "preMs": 22.864999999990687,
-      "totalMs": 976.2249999998603,
+      "raw": "( a + b ) ^ { 2 } = a ^ { 2 } + 2 a b + b ^ { 2 }",
+      "latex": "(a+b)^{2}=a^{2}+2ab+b^{2}",
+      "ms": 961.0800000000745,
+      "preMs": 24.375,
+      "totalMs": 986.0049999998882,
       "input": {
         "width": 895,
         "height": 249
@@ -1227,15 +1229,15 @@
         "height": 69
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.10526315789473684,
-        "editDistance": 2
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -1244,11 +1246,11 @@
       "file": "p08.jpg",
       "category": "fractions",
       "truth": "\\frac{1}{2}+\\frac{1}{3}=\\frac{5}{6}",
-      "raw": "\\frac { 1 } { 2 } + \\frac { \\mathrm { 1 ~ } } { 3 } = \\frac 5 6",
-      "latex": "\\frac{1}{2}+\\frac{\\mathrm{1~}}{3}=\\frac 56",
-      "ms": 947.1700000001583,
-      "preMs": 18.41000000014901,
-      "totalMs": 966.0750000001863,
+      "raw": "\\frac { 1 } { 2 } + \\frac { 1 } { 3 } = \\frac { 5 } { 6 }",
+      "latex": "\\frac{1}{2}+\\frac{1}{3}=\\frac{5}{6}",
+      "ms": 1050.7099999999627,
+      "preMs": 17.944999999832362,
+      "totalMs": 1069.1349999997765,
       "input": {
         "width": 544,
         "height": 294
@@ -1258,15 +1260,15 @@
         "height": 116
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.2727272727272727,
-        "editDistance": 3
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "different"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -1277,16 +1279,16 @@
       "truth": "\\frac{x+1}{x-1}",
       "raw": "\\frac { x + 1 } { x - 1 }",
       "latex": "\\frac{x+1}{x-1}",
-      "ms": 890.7299999999814,
-      "preMs": 14.43999999994412,
-      "totalMs": 905.6450000000186,
+      "ms": 921.9500000001863,
+      "preMs": 12.650000000372529,
+      "totalMs": 935.0250000003725,
       "input": {
         "width": 300,
         "height": 356
       },
       "model": {
         "width": 138,
-        "height": 133
+        "height": 134
       },
       "score": {
         "exact": true,
@@ -1306,29 +1308,29 @@
       "file": "p10.jpg",
       "category": "fractions",
       "truth": "\\frac{a}{b}\\cdot\\frac{c}{d}=\\frac{ac}{bd}",
-      "raw": "\\frac { a } { b } \\cdot \\frac { c } { d } = \\frac [ b ] { b d }",
-      "latex": "\\frac{a}{b}\\cdot\\frac{c}{d}=\\frac[b]{bd}",
-      "ms": 900.440000000177,
-      "preMs": 14.25,
-      "totalMs": 915.0449999999255,
+      "raw": "\\frac { a } { b } \\cdot \\frac { c } { d } = \\frac { a c } { b d }",
+      "latex": "\\frac{a}{b}\\cdot\\frac{c}{d}=\\frac{ac}{bd}",
+      "ms": 997.3100000000559,
+      "preMs": 15.135000000242144,
+      "totalMs": 1013.0450000003912,
       "input": {
         "width": 467,
         "height": 274
       },
       "model": {
-        "width": 243,
+        "width": 244,
         "height": 81
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.23529411764705882,
-        "editDistance": 4
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -1337,11 +1339,11 @@
       "file": "p11.jpg",
       "category": "exponents-roots",
       "truth": "\\sqrt{x^{2}+y^{2}}",
-      "raw": "\\sqrt { x ^ { 2 } + y ^ { \\2 } }",
-      "latex": "\\sqrt{x^{2}+y^{\\2}}",
-      "ms": 868.3400000000838,
-      "preMs": 18.699999999953434,
-      "totalMs": 887.5499999998137,
+      "raw": "\\sqrt { x ^ { 2 } + y ^ { 2 } }",
+      "latex": "\\sqrt{x^{2}+y^{2}}",
+      "ms": 958.1899999999441,
+      "preMs": 21.169999999925494,
+      "totalMs": 979.8950000000186,
       "input": {
         "width": 580,
         "height": 327
@@ -1351,15 +1353,15 @@
         "height": 111
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.1,
-        "editDistance": 1
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -1370,9 +1372,9 @@
       "truth": "x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}",
       "raw": "x = \\frac { - b \\pm \\sqrt { b ^ { 2 } - 4 a c } } { 2 a }",
       "latex": "x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}",
-      "ms": 907.0400000000373,
-      "preMs": 34.875,
-      "totalMs": 942.4499999999534,
+      "ms": 957.5150000001304,
+      "preMs": 39.80500000016764,
+      "totalMs": 998.0499999998137,
       "input": {
         "width": 1014,
         "height": 413
@@ -1400,10 +1402,10 @@
       "category": "exponents-roots",
       "truth": "\\sqrt[3]{27}=3",
       "raw": "\\root 3 \\of { 2 7 } = 3",
-      "latex": "\\root 3\\of{27}=3",
-      "ms": 869.0749999999534,
-      "preMs": 16.085000000195578,
-      "totalMs": 885.5750000001863,
+      "latex": "\\sqrt[3]{27}=3",
+      "ms": 909.9750000000931,
+      "preMs": 15.654999999795109,
+      "totalMs": 926.3149999999441,
       "input": {
         "width": 465,
         "height": 295
@@ -1413,15 +1415,15 @@
         "height": 80
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.3,
-        "editDistance": 3
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -1432,9 +1434,9 @@
       "truth": "e^{i\\pi}+1=0",
       "raw": "e ^ { i \\pi } + 1 = 0",
       "latex": "e^{i\\pi}+1=0",
-      "ms": 893.3950000000186,
-      "preMs": 22.880000000121072,
-      "totalMs": 916.690000000177,
+      "ms": 908.6549999997951,
+      "preMs": 27.24500000011176,
+      "totalMs": 936.4650000003166,
       "input": {
         "width": 714,
         "height": 364
@@ -1463,9 +1465,9 @@
       "truth": "\\alpha+\\beta=\\gamma",
       "raw": "\\alpha + \\beta = \\gamma",
       "latex": "\\alpha+\\beta=\\gamma",
-      "ms": 909.0800000000745,
-      "preMs": 29.334999999962747,
-      "totalMs": 939.0300000000279,
+      "ms": 935.8100000000559,
+      "preMs": 29.170000000391155,
+      "totalMs": 965.6350000002421,
       "input": {
         "width": 817,
         "height": 420
@@ -1494,9 +1496,9 @@
       "truth": "\\Delta=\\lambda\\mu",
       "raw": "\\Delta = \\lambda \\mu",
       "latex": "\\Delta=\\lambda\\mu",
-      "ms": 922.5849999999627,
-      "preMs": 21.145000000018626,
-      "totalMs": 944.2749999999069,
+      "ms": 937.7949999999255,
+      "preMs": 16.90499999979511,
+      "totalMs": 955.1899999999441,
       "input": {
         "width": 480,
         "height": 335
@@ -1523,11 +1525,11 @@
       "file": "p17.jpg",
       "category": "greek",
       "truth": "\\sigma^{2}=\\frac{1}{n}\\sum_{i=1}^{n}(x_{i}-\\mu)^{2}",
-      "raw": "\\sigma ^ { 2 } = \\frac { 1 } { n } \\sum _ { i = 1 } ^ { n _ { 1 1 } } ( x _ { { i } } - \\mu ) ^ { { 2 \\L } }",
-      "latex": "\\sigma^{2}=\\frac{1}{n}\\sum_{i=1}^{n_{11}}(x_{{i}}-\\mu)^{{2\\L}}",
-      "ms": 991.7600000000093,
-      "preMs": 48.52499999990687,
-      "totalMs": 1040.969999999972,
+      "raw": "\\sigma ^ { 2 } = \\frac { 1 } { n } \\sum _ { i = 1 } ^ { n } ( x _ { i } - \\mu ) ^ { 2 }",
+      "latex": "\\sigma^{2}=\\frac{1}{n}\\sum_{i=1}^{n}(x_{i}-\\mu)^{2}",
+      "ms": 1043.625,
+      "preMs": 48.885000000242144,
+      "totalMs": 1093.1650000000373,
       "input": {
         "width": 1401,
         "height": 397
@@ -1537,15 +1539,15 @@
         "height": 146
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.48,
-        "editDistance": 12
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -1554,11 +1556,11 @@
       "file": "p18.jpg",
       "category": "trigonometry",
       "truth": "\\sin^{2}\\theta+\\cos^{2}\\theta=1",
-      "raw": "\\operatorname { s i n } ^ { 2 } \\theta + \\operatorname { c o s } ^* { 2 \\! } \\mathbf { \\theta } = 1",
-      "latex": "\\operatorname{sin}^{2}\\theta+\\operatorname{cos}^*{2\\!}\\mathbf{\\theta}=1",
-      "ms": 934.1100000001024,
-      "preMs": 55.95999999996275,
-      "totalMs": 991.0400000000373,
+      "raw": "\\operatorname { s i n } ^ { 2 } \\theta + \\operatorname { c o s } ^ { 2 } \\theta = 1",
+      "latex": "\\sin^{2}\\theta+\\cos^{2}\\theta=1",
+      "ms": 942.1499999999069,
+      "preMs": 58.234999999869615,
+      "totalMs": 1001.0400000000373,
       "input": {
         "width": 1464,
         "height": 457
@@ -1568,15 +1570,15 @@
         "height": 147
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.18181818181818182,
-        "editDistance": 2
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "different"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -1585,11 +1587,11 @@
       "file": "p19.jpg",
       "category": "trigonometry",
       "truth": "\\tan x=\\frac{\\sin x}{\\cos x}",
-      "raw": "\\operatorname { t a n } x = \\frac { \\operatorname { s i n } { x } } { \\normalsize \\operatorname * { c o s } { { x _ { } } } \\normalsize }",
-      "latex": "\\operatorname{tan}x=\\frac{\\operatorname{sin}{x}}{\\normalsize\\operatorname*{cos}{{x_{}}}\\normalsize}",
-      "ms": 963.1950000000652,
-      "preMs": 28.830000000074506,
-      "totalMs": 992.5600000000559,
+      "raw": "\\operatorname { t a n } x = \\frac { \\operatorname { s i n } x } { \\operatorname { c o s } x }",
+      "latex": "\\tan x=\\frac{\\sin x}{\\cos x}",
+      "ms": 949.0450000003912,
+      "preMs": 24.75,
+      "totalMs": 974.3199999998324,
       "input": {
         "width": 731,
         "height": 364
@@ -1599,15 +1601,15 @@
         "height": 115
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 1.3333333333333333,
-        "editDistance": 16
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -1616,11 +1618,11 @@
       "file": "p20.jpg",
       "category": "trigonometry",
       "truth": "\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta",
-      "raw": "\\operatorname { c o s } ( \\alpha + \\beta ) = \\operatorname { C o s \\, } \\alpha \\operatorname * { c e s } \\beta - \\operatorname* { s i n } \\gamma \\operatornamemathop { s e i n \\, }",
-      "latex": "\\operatorname{cos}(\\alpha+\\beta)=\\operatorname{Cos\\,}\\alpha\\operatorname*{ces}\\beta-\\operatorname*{sin}\\gamma\\operatornamemathop{sein\\,}",
-      "ms": 997.9350000000559,
-      "preMs": 64.93000000016764,
-      "totalMs": 1063.5,
+      "raw": "\\operatorname { c o s } ( \\alpha + \\beta ) = \\operatorname { c o s } \\alpha \\operatorname { c o s } \\beta - \\operatorname { s i n } \\alpha \\operatorname { s i n } \\beta",
+      "latex": "\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta",
+      "ms": 1038.5100000002421,
+      "preMs": 65.85499999998137,
+      "totalMs": 1105.1349999997765,
       "input": {
         "width": 2484,
         "height": 430
@@ -1630,15 +1632,15 @@
         "height": 84
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 1.5625,
-        "editDistance": 25
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -1649,9 +1651,9 @@
       "truth": "\\frac{dy}{dx}=3x^{2}",
       "raw": "{ \\frac { d y } { d x } } = 3 x ^ { 2 }",
       "latex": "{\\frac{dy}{dx}}=3x^{2}",
-      "ms": 934.8100000000559,
-      "preMs": 19.99500000011176,
-      "totalMs": 955.3349999999627,
+      "ms": 948.5900000003166,
+      "preMs": 19.610000000335276,
+      "totalMs": 968.6550000002608,
       "input": {
         "width": 543,
         "height": 321
@@ -1662,9 +1664,9 @@
       },
       "score": {
         "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.14285714285714285,
-        "editDistance": 2
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
@@ -1678,11 +1680,11 @@
       "file": "p22.jpg",
       "category": "differential",
       "truth": "\\frac{\\partial f}{\\partial x}",
-      "raw": "\\frac { \\partial f } { \\bar { \\imath } x }",
-      "latex": "\\frac{\\partial f}{\\bar{\\imath}x}",
-      "ms": 902.0749999999534,
-      "preMs": 9.044999999925494,
-      "totalMs": 911.5100000000093,
+      "raw": "\\frac { \\partial f } { \\partial x }",
+      "latex": "\\frac{\\partial f}{\\partial x}",
+      "ms": 922.5150000001304,
+      "preMs": 9.919999999925494,
+      "totalMs": 932.9849999998696,
       "input": {
         "width": 179,
         "height": 253
@@ -1692,15 +1694,15 @@
         "height": 85
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.2222222222222222,
-        "editDistance": 2
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -1709,11 +1711,11 @@
       "file": "p23.jpg",
       "category": "differential",
       "truth": "f'(x)=\\lim_{h\\to0}\\frac{f(x+h)-f(x)}{h}",
-      "raw": "f ^ { \\prime } ( x ) = \\operatorname* { l i m } _ { h \\to 0 } \\frac { f ( x + h ) - f ( { x } ) } { h }",
-      "latex": "f^{\\prime}(x)=\\operatorname*{lim}_{h\\to 0}\\frac{f(x+h)-f({x})}{h}",
-      "ms": 970.5400000000373,
-      "preMs": 33.90500000002794,
-      "totalMs": 1005.0100000000093,
+      "raw": "f ^ { \\prime } ( x ) = \\operatorname* { l i m } _ { h \\to 0 } \\frac { f ( x + h ) - f ( x ) } { h }",
+      "latex": "f^{\\prime}(x)=\\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}",
+      "ms": 1014.5249999999069,
+      "preMs": 37.85000000009313,
+      "totalMs": 1053.0500000002794,
       "input": {
         "width": 1247,
         "height": 316
@@ -1724,14 +1726,14 @@
       },
       "score": {
         "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.2413793103448276,
-        "editDistance": 7
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -1741,20 +1743,20 @@
       "category": "integrals",
       "truth": "\\int_{0}^{\\pi}\\sin x\\,dx=2",
       "raw": "\\int _ { 0 } ^ { \\pi } \\operatorname { s i n } x \\, d x = 2",
-      "latex": "\\int_{0}^{\\pi}\\operatorname{sin}x\\,dx=2",
-      "ms": 931.1800000001676,
-      "preMs": 29.010000000009313,
-      "totalMs": 960.684999999823,
+      "latex": "\\int_{0}^{\\pi}\\sin x\\,dx=2",
+      "ms": 976.0099999997765,
+      "preMs": 32.3800000003539,
+      "totalMs": 1008.9250000002794,
       "input": {
         "width": 941,
         "height": 352
       },
       "model": {
-        "width": 574,
+        "width": 575,
         "height": 135
       },
       "score": {
-        "exact": false,
+        "exact": true,
         "normalized": true,
         "tokenErrorRate": 0,
         "editDistance": 0
@@ -1771,11 +1773,11 @@
       "file": "p25.jpg",
       "category": "integrals",
       "truth": "\\int x^{2}dx=\\frac{x^{3}}{3}+C",
-      "raw": "\\textstyle \\int x ^ { 2 } d x = { \\frac { x ^ 3 } { 3 } } + C",
-      "latex": "\\textstyle\\int x^{2}dx={\\frac{x^3}{3}}+C",
-      "ms": 967.9250000000466,
-      "preMs": 21.324999999953434,
-      "totalMs": 989.7549999998882,
+      "raw": "\\textstyle \\int x ^ { 2 } d x = { \\frac { x ^ { 3 } } { 3 } } + C",
+      "latex": "\\textstyle\\int x^{2}dx={\\frac{x^{3}}{3}}+C",
+      "ms": 969.3100000000559,
+      "preMs": 21.399999999906868,
+      "totalMs": 991.2900000000373,
       "input": {
         "width": 743,
         "height": 297
@@ -1786,9 +1788,9 @@
       },
       "score": {
         "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.125,
-        "editDistance": 2
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
@@ -1804,9 +1806,9 @@
       "truth": "\\int_{a}^{b}f(x)dx",
       "raw": "\\int _ { a } ^ { b } f ( x ) d x",
       "latex": "\\int_{a}^{b}f(x)dx",
-      "ms": 952.5,
-      "preMs": 25.545000000158325,
-      "totalMs": 978.9950000001118,
+      "ms": 933.1800000001676,
+      "preMs": 21.274999999906868,
+      "totalMs": 955.0699999998324,
       "input": {
         "width": 602,
         "height": 358
@@ -1833,11 +1835,11 @@
       "file": "p27.jpg",
       "category": "summations",
       "truth": "\\sum_{n=1}^{\\infty}\\frac{1}{n^{2}}=\\frac{\\pi^{2}}{6}",
-      "raw": "\\sum _ { n = 1 } ^ { \\infty } \\frac { 1 } { n ^ { 2 } } = \\frac \\pi ^ { 3 } { 6 }",
-      "latex": "\\sum_{n=1}^{\\infty}\\frac{1}{n^{2}}=\\frac\\pi^{3}{6}",
-      "ms": 971.7350000001024,
-      "preMs": 33.825000000186265,
-      "totalMs": 1006.2299999999814,
+      "raw": "\\sum _ { n = 1 } ^ { \\infty } \\frac { 1 } { n ^ { 2 } } = \\frac { \\pi ^ { 2 } } { 6 }",
+      "latex": "\\sum_{n=1}^{\\infty}\\frac{1}{n^{2}}=\\frac{\\pi^{2}}{6}",
+      "ms": 975.9550000000745,
+      "preMs": 43.15500000026077,
+      "totalMs": 1019.7349999998696,
       "input": {
         "width": 963,
         "height": 416
@@ -1847,15 +1849,15 @@
         "height": 167
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.125,
-        "editDistance": 3
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -1866,9 +1868,9 @@
       "truth": "\\sum_{k=0}^{n}k=\\frac{n(n+1)}{2}",
       "raw": "\\sum _ { k = 0 } ^ { n } k = \\frac { n ( n + 1 ) } { 2 }",
       "latex": "\\sum_{k=0}^{n}k=\\frac{n(n+1)}{2}",
-      "ms": 981.8300000000745,
-      "preMs": 24.945000000065193,
-      "totalMs": 1007.2650000001304,
+      "ms": 953.445000000298,
+      "preMs": 26.885000000242144,
+      "totalMs": 980.8250000001863,
       "input": {
         "width": 792,
         "height": 327
@@ -1895,11 +1897,11 @@
       "file": "p29.jpg",
       "category": "matrices",
       "truth": "\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}",
-      "raw": "\\left( \\begin{matrix} { 1 } & { 2 } \\\\ { 3 } &{matrixend{matrixapprox 0",
-      "latex": "\\left(\\begin{matrix}{1}&{2}\\\\{3}&{matrixend{matrixapprox0",
-      "ms": 924.6399999998976,
-      "preMs": 28.53499999991618,
-      "totalMs": 953.7649999998976,
+      "raw": "\\left( \\begin{matrix} { 1 } & { 2 } \\\\ { 3 } & { 4 } \\\\ \\end{matrix} \\right)",
+      "latex": "\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}",
+      "ms": 948.8250000001863,
+      "preMs": 30.759999999776483,
+      "totalMs": 980.2749999999069,
       "input": {
         "width": 565,
         "height": 580
@@ -1909,15 +1911,15 @@
         "height": 258
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 2.1818181818181817,
-        "editDistance": 24
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -1926,11 +1928,11 @@
       "file": "p30.jpg",
       "category": "matrices",
       "truth": "\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}",
-      "raw": "\\left[ \\begin{matrix} { a } & { b } \\\\ { c } &{matrixend{matrixoperator { \\right] }",
-      "latex": "\\left[\\begin{matrix}{a}&{b}\\\\{c}&{matrixend{matrixoperator{\\right]}",
-      "ms": 955.535000000149,
-      "preMs": 37.949999999953434,
-      "totalMs": 994.0600000000559,
+      "raw": "\\left[ \\begin{matrix} { a } & { b } \\\\ { c } & { d } \\\\ \\end{matrix} \\right]",
+      "latex": "\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}",
+      "ms": 952.5800000000745,
+      "preMs": 38.55499999970198,
+      "totalMs": 991.7599999997765,
       "input": {
         "width": 624,
         "height": 694
@@ -1940,15 +1942,15 @@
         "height": 318
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 2.1818181818181817,
-        "editDistance": 24
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -1957,11 +1959,11 @@
       "file": "p31.jpg",
       "category": "matrices",
       "truth": "\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc",
-      "raw": "\\operatorname* { d e t } \\left( \\begin{matrix} { a } & { b } \\\\ { c } &end{matrixend{array} \\right) = a d - b c",
-      "latex": "\\operatorname*{det}\\left(\\begin{matrix}{a}&{b}\\\\{c}&end{matrixend{array}\\right)=ad-bc",
-      "ms": 963.2450000001118,
-      "preMs": 56.35000000009313,
-      "totalMs": 1020.2350000001024,
+      "raw": "\\operatorname* { d e t } \\left( \\begin{matrix} { a } & { b } \\\\ { c } & { d } \\\\ \\end{matrix} \\right) = a d - b c",
+      "latex": "\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc",
+      "ms": 978.964999999851,
+      "preMs": 51.375,
+      "totalMs": 1031.0400000000373,
       "input": {
         "width": 1144,
         "height": 516
@@ -1971,15 +1973,15 @@
         "height": 214
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 1.4444444444444444,
-        "editDistance": 26
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -1988,11 +1990,11 @@
       "file": "p32.jpg",
       "category": "matrices",
       "truth": "A=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}",
-      "raw": "A = \\left( \\begin{matrix} { 1 } & { 0 } & [ 0 ] { } \\\\ { 0 \\, } & \\end{matrixoperator { \\left. 1 } } &{matrixmatrix} \\begin { 0 { } } \\\\ \\endgroup \\begingrojubsets \\beginGE & { 1 \\right. } \\\\ 1end{array} \\right)",
-      "latex": "A=\\left(\\begin{matrix}{1}&{0}&[0]{}\\\\{0\\,}&\\end{matrixoperator{\\left.1}}&{matrixmatrix}\\begin{0{}}\\\\\\endgroup\\begingrojubsets\\beginGE&{1\\right.}\\\\1end{array}\\right)",
-      "ms": 1057.1099999998696,
-      "preMs": 84.26000000000931,
-      "totalMs": 1142.1650000000373,
+      "raw": "A = \\left( \\begin{matrix} { 1 } & { 0 } & { 0 } \\\\ { 0 } & { 1 } & { 0 } \\\\ { 0 } & { 0 } & { 1 } \\\\ \\end{matrix} \\right)",
+      "latex": "A=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}",
+      "ms": 1013.0800000000745,
+      "preMs": 85.6999999997206,
+      "totalMs": 1099.5999999996275,
       "input": {
         "width": 1152,
         "height": 876
@@ -2002,15 +2004,15 @@
         "height": 427
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 2.652173913043478,
-        "editDistance": 61
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -2021,9 +2023,9 @@
       "truth": "\\overline{X}+X_{\\xi}",
       "raw": "\\overline { { X } } + X _ { E }",
       "latex": "\\overline{{X}}+X_{E}",
-      "ms": 890.2199999999721,
-      "preMs": 5.834999999962747,
-      "totalMs": 896.4450000000652,
+      "ms": 980.0550000001676,
+      "preMs": 7.514999999664724,
+      "totalMs": 988.0649999999441,
       "input": {
         "width": 324,
         "height": 115
@@ -2052,9 +2054,9 @@
       "truth": "\\int\\frac{1}{x}dx=lnx+C",
       "raw": "\\int \\frac { 1 } { x } d x = \\ln x + c",
       "latex": "\\int\\frac{1}{x}dx=\\ln x+c",
-      "ms": 911.7200000002049,
-      "preMs": 9.239999999990687,
-      "totalMs": 921.4200000001583,
+      "ms": 984.6450000000186,
+      "preMs": 9.995000000111759,
+      "totalMs": 995.2700000000186,
       "input": {
         "width": 512,
         "height": 132
@@ -2083,9 +2085,9 @@
       "truth": "\\nabla_{\\vec{\\theta}}=D_{d}\\nabla",
       "raw": "\\overrightarrow { \\theta } = \\theta \\Delta V",
       "latex": "\\overrightarrow{\\theta}=\\theta\\Delta V",
-      "ms": 918.75,
-      "preMs": 6.800000000046566,
-      "totalMs": 925.9250000000466,
+      "ms": 940.0450000003912,
+      "preMs": 8.554999999701977,
+      "totalMs": 949.0849999999627,
       "input": {
         "width": 363,
         "height": 109
@@ -2114,9 +2116,9 @@
       "truth": "\\sqrt[2]{x^{3}}",
       "raw": "\\sqrt { x ^ { 3 } }",
       "latex": "\\sqrt{x^{3}}",
-      "ms": 872.8950000000186,
-      "preMs": 10.270000000018626,
-      "totalMs": 883.6200000001118,
+      "ms": 954.964999999851,
+      "preMs": 11.790000000037253,
+      "totalMs": 967.2700000000186,
       "input": {
         "width": 404,
         "height": 194
@@ -2145,9 +2147,9 @@
       "truth": "t^{\\prime}=\\gamma(1-av)t",
       "raw": "t = \\gamma ( 1 - a v ) t",
       "latex": "t=\\gamma(1-av)t",
-      "ms": 886.0699999998324,
-      "preMs": 9.125,
-      "totalMs": 895.625,
+      "ms": 942.9950000001118,
+      "preMs": 8.040000000037253,
+      "totalMs": 951.5299999997951,
       "input": {
         "width": 442,
         "height": 99
@@ -2174,11 +2176,11 @@
       "file": "hw-06.jpg",
       "category": null,
       "truth": "\\phi(ln(x))=y(x)",
-      "raw": "\\phi \\left( \\ln ( x ) \\right) = y \\left[ x \\right]",
-      "latex": "\\phi\\left(\\ln(x)\\right)=y\\left[x\\right]",
-      "ms": 946.1149999999907,
-      "preMs": 8.715000000083819,
-      "totalMs": 955.3200000000652,
+      "raw": "\\phi \\left( \\ln ( x ) \\right) = y \\left( x \\right)",
+      "latex": "\\phi\\left(\\ln(x)\\right)=y\\left(x\\right)",
+      "ms": 988.7449999996461,
+      "preMs": 10.725000000093132,
+      "totalMs": 1000.0800000000745,
       "input": {
         "width": 424,
         "height": 101
@@ -2190,8 +2192,8 @@
       "score": {
         "exact": false,
         "normalized": false,
-        "tokenErrorRate": 0.3076923076923077,
-        "editDistance": 4
+        "tokenErrorRate": 0.15384615384615385,
+        "editDistance": 2
       },
       "equivalence": {
         "applicable": true,
@@ -2205,11 +2207,11 @@
       "file": "hw-07.jpg",
       "category": null,
       "truth": "\\alpha_{j}=-E[S_{j}-T_{j}]",
-      "raw": "\\alpha _ { j } = - [ [ s _ { i } - i j ]",
-      "latex": "\\alpha_{j}=-[[s_{i}-ij]",
-      "ms": 915.8950000000186,
-      "preMs": 9.165000000037253,
-      "totalMs": 925.6000000000931,
+      "raw": "\\alpha _ { j } = - [ [ s _ { j } - 1 ] ]",
+      "latex": "\\alpha_{j}=-[[s_{j}-1]]",
+      "ms": 947.8849999997765,
+      "preMs": 12.430000000167638,
+      "totalMs": 961,
       "input": {
         "width": 512,
         "height": 114
@@ -2227,7 +2229,7 @@
       "equivalence": {
         "applicable": true,
         "equivalent": false,
-        "method": "invalid"
+        "method": "different"
       }
     },
     {
@@ -2236,11 +2238,11 @@
       "file": "hw-08.jpg",
       "category": null,
       "truth": "W=\\frac{\\tilde{W}}{\\frac{dz}{d\\zeta}}=\\frac{\\tilde{W}}{1-\\frac{1}{\\zeta^{2}}}",
-      "raw": "\\lim _ { i = \\frac { w } { \\frac{matrix} { a _ { 2 } } { a ^ { 2 _ { 3 } } } _ { } } = \\sum _ { 1 } ^ { \\infty } }",
-      "latex": "\\lim_{i=\\frac{w}{\\frac{matrix}{a_{2}}{a^{2_{3}}}_{}}=\\sum_{1}^{\\infty}}",
-      "ms": 998.625,
-      "preMs": 11.429999999934807,
-      "totalMs": 1010.7050000000745,
+      "raw": "\\lim _ { i = \\frac { w } { \\frac { a _ { 2 } } { a _ { 3 } } } } = \\frac { \\frac { \\pi } { 1 - \\frac { 1 } { 3 } z } }",
+      "latex": "\\lim_{i=\\frac{w}{\\frac{a_{2}}{a_{3}}}}=\\frac{\\frac{\\pi}{1-\\frac{1}{3}z}}",
+      "ms": 1030.6899999999441,
+      "preMs": 13.544999999925494,
+      "totalMs": 1044.9350000000559,
       "input": {
         "width": 512,
         "height": 189
@@ -2252,8 +2254,8 @@
       "score": {
         "exact": false,
         "normalized": false,
-        "tokenErrorRate": 0.9142857142857143,
-        "editDistance": 32
+        "tokenErrorRate": 0.5757575757575758,
+        "editDistance": 19
       },
       "equivalence": {
         "applicable": false,
@@ -2267,11 +2269,11 @@
       "file": "hw-09.jpg",
       "category": null,
       "truth": "a_{1}\\equiv a_{2}(modn)",
-      "raw": "\\alpha _ { 1 } \\rightarrow \\alpha _* { 2 } ( \\infty \\cup 1 )",
-      "latex": "\\alpha_{1}\\rightarrow\\alpha_*{2}(\\infty\\cup 1)",
-      "ms": 932.8149999999441,
-      "preMs": 10.625,
-      "totalMs": 943.9899999999907,
+      "raw": "\\alpha _ { 1 } \\rightarrow \\alpha _ { 2 } ( \\infty )",
+      "latex": "\\alpha_{1}\\rightarrow\\alpha_{2}(\\infty)",
+      "ms": 1002.8100000000559,
+      "preMs": 11.839999999850988,
+      "totalMs": 1015.1499999999069,
       "input": {
         "width": 512,
         "height": 96
@@ -2283,13 +2285,13 @@
       "score": {
         "exact": false,
         "normalized": false,
-        "tokenErrorRate": 0.6153846153846154,
-        "editDistance": 8
+        "tokenErrorRate": 0.5384615384615384,
+        "editDistance": 7
       },
       "equivalence": {
         "applicable": true,
         "equivalent": false,
-        "method": "invalid"
+        "method": "different"
       }
     },
     {
@@ -2300,9 +2302,9 @@
       "truth": "\\frac{c}{a}cosh^{-1}(1+\\frac{ad}{c^{2}})",
       "raw": "\\frac { c } { a } \\cosh ^ { - 1 } \\left( 1 + \\frac { a d } { c ^ { 2 } } \\right)",
       "latex": "\\frac{c}{a}\\cosh^{-1}\\left(1+\\frac{ad}{c^{2}}\\right)",
-      "ms": 955.1099999998696,
-      "preMs": 9.665000000037253,
-      "totalMs": 965.25,
+      "ms": 1023.5749999997206,
+      "preMs": 11.109999999869615,
+      "totalMs": 1035.214999999851,
       "input": {
         "width": 479,
         "height": 139
@@ -2331,9 +2333,9 @@
       "truth": "\\Rightarrow b=1-\\frac{n-1}{n}b",
       "raw": "b = 1 - \\frac { n - 1 } { n } b",
       "latex": "b=1-\\frac{n-1}{n}b",
-      "ms": 937.8249999999534,
-      "preMs": 11.15500000002794,
-      "totalMs": 949.4799999999814,
+      "ms": 954.2000000001863,
+      "preMs": 10.944999999832362,
+      "totalMs": 965.6749999998137,
       "input": {
         "width": 512,
         "height": 151
@@ -2360,11 +2362,11 @@
       "file": "hw-12.jpg",
       "category": null,
       "truth": "tr(A^{k})=\\sum_{i}\\lambda_{i}^{k}",
-      "raw": "\\tan ^ { k } ( A ^ { K } ) = \\sum _ { i } ^ { \\kappa } x _ { j } ^* { k _ { c } }",
-      "latex": "\\tan^{k}(A^{K})=\\sum_{i}^{\\kappa}x_{j}^*{k_{c}}",
-      "ms": 954.4500000001863,
-      "preMs": 9.235000000102445,
-      "totalMs": 964.1699999999255,
+      "raw": "\\tan ^ { k } ( A ^ { k } ) = \\sum _ { i } ^ { k } x _ { i } ^ { k }",
+      "latex": "\\tan^{k}(A^{k})=\\sum_{i}^{k}x_{i}^{k}",
+      "ms": 1016.5550000001676,
+      "preMs": 11.214999999850988,
+      "totalMs": 1029.4399999999441,
       "input": {
         "width": 512,
         "height": 143
@@ -2376,8 +2378,8 @@
       "score": {
         "exact": false,
         "normalized": false,
-        "tokenErrorRate": 0.8125,
-        "editDistance": 13
+        "tokenErrorRate": 0.375,
+        "editDistance": 6
       },
       "equivalence": {
         "applicable": true,
@@ -2391,11 +2393,11 @@
       "file": "hw-13.jpg",
       "category": null,
       "truth": "\\vec{F}=q\\vec{v}\\times\\vec{B}",
-      "raw": "\\overrightarrow { F } = \\overrightarrow { 1 ^ { v } } \\times \\overrightarrow 3",
-      "latex": "\\overrightarrow{F}=\\overrightarrow{1^{v}}\\times\\overrightarrow 3",
-      "ms": 909.5449999999255,
-      "preMs": 10.890000000130385,
-      "totalMs": 921.0550000001676,
+      "raw": "\\overrightarrow { F } = \\overrightarrow { 1 ^ { v } } \\times \\overrightarrow { B }",
+      "latex": "\\overrightarrow{F}=\\overrightarrow{1^{v}}\\times\\overrightarrow{B}",
+      "ms": 1000.3349999999627,
+      "preMs": 12.614999999757856,
+      "totalMs": 1013.5399999995716,
       "input": {
         "width": 490,
         "height": 200
@@ -2407,8 +2409,8 @@
       "score": {
         "exact": false,
         "normalized": false,
-        "tokenErrorRate": 0.8888888888888888,
-        "editDistance": 8
+        "tokenErrorRate": 0.7777777777777778,
+        "editDistance": 7
       },
       "equivalence": {
         "applicable": true,
@@ -2422,11 +2424,11 @@
       "file": "hw-14.jpg",
       "category": null,
       "truth": "\\frac{BO_{2}}{BE}=\\frac{1}{2}",
-      "raw": "\\frac { B O _ { 2 } } { B E } = \\frac { 1 } { 2 ^ { 2 \\cdot } }",
-      "latex": "\\frac{BO_{2}}{BE}=\\frac{1}{2^{2\\cdot}}",
-      "ms": 937.9150000000373,
-      "preMs": 10.824999999953434,
-      "totalMs": 949.2799999997951,
+      "raw": "\\frac { B O _ { 2 } } { B E } = \\frac { 1 } { 2 }",
+      "latex": "\\frac{BO_{2}}{BE}=\\frac{1}{2}",
+      "ms": 974.7999999998137,
+      "preMs": 10.31499999994412,
+      "totalMs": 985.6349999997765,
       "input": {
         "width": 391,
         "height": 196
@@ -2436,15 +2438,15 @@
         "height": 240
       },
       "score": {
-        "exact": false,
-        "normalized": false,
-        "tokenErrorRate": 0.4666666666666667,
-        "editDistance": 7
+        "exact": true,
+        "normalized": true,
+        "tokenErrorRate": 0,
+        "editDistance": 0
       },
       "equivalence": {
         "applicable": true,
-        "equivalent": false,
-        "method": "invalid"
+        "equivalent": true,
+        "method": "same"
       }
     },
     {
@@ -2453,11 +2455,11 @@
       "file": "hw-15.jpg",
       "category": null,
       "truth": "B_{\\mu\\nu}-B_{\\mu\\nu}^{(0)}",
-      "raw": "B _ { \\mu v } - B _ { n v } ^ { ( 0 ) }",
-      "latex": "B_{\\mu v}-B_{nv}^{(0)}",
-      "ms": 915.6550000000279,
-      "preMs": 13.300000000046566,
-      "totalMs": 931.3850000000093,
+      "raw": "B _ { \\mu v } - B _ { \\mu v } ^ { ( 0 ) }",
+      "latex": "B_{\\mu v}-B_{\\mu v}^{(0)}",
+      "ms": 952.035000000149,
+      "preMs": 12.665000000037253,
+      "totalMs": 965.2900000000373,
       "input": {
         "width": 512,
         "height": 218
@@ -2469,8 +2471,8 @@
       "score": {
         "exact": false,
         "normalized": false,
-        "tokenErrorRate": 0.15789473684210525,
-        "editDistance": 3
+        "tokenErrorRate": 0.10526315789473684,
+        "editDistance": 2
       },
       "equivalence": {
         "applicable": true,
@@ -2486,9 +2488,9 @@
       "truth": "\\sqrt{2}W+X",
       "raw": "\\sqrt { 2 } W + X",
       "latex": "\\sqrt{2}W+X",
-      "ms": 903.7099999999627,
-      "preMs": 5.955000000074506,
-      "totalMs": 910.0750000001863,
+      "ms": 953.964999999851,
+      "preMs": 9.079999999608845,
+      "totalMs": 963.5849999999627,
       "input": {
         "width": 230,
         "height": 61
@@ -2515,11 +2517,11 @@
       "file": "hw-17.jpg",
       "category": null,
       "truth": "J_{\\hat{n}}",
-      "raw": "\\sqrt { m }",
-      "latex": "\\sqrt{m}",
-      "ms": 875.6999999999534,
-      "preMs": 6.4500000001862645,
-      "totalMs": 882.5800000000745,
+      "raw": "\\sqrt { n }",
+      "latex": "\\sqrt{n}",
+      "ms": 959.2299999999814,
+      "preMs": 6.720000000204891,
+      "totalMs": 966.375,
       "input": {
         "width": 92,
         "height": 83
@@ -2531,8 +2533,8 @@
       "score": {
         "exact": false,
         "normalized": false,
-        "tokenErrorRate": 1,
-        "editDistance": 6
+        "tokenErrorRate": 0.8333333333333334,
+        "editDistance": 5
       },
       "equivalence": {
         "applicable": true,
@@ -2546,11 +2548,11 @@
       "file": "hw-18.jpg",
       "category": null,
       "truth": "I=\\frac{P_{0}}{\\Omega|r|^{2}}",
-      "raw": "I = \\frac { p } { \\Omega ^ { 2 + 1 } l ^ { z } }",
-      "latex": "I=\\frac{p}{\\Omega^{2+1}l^{z}}",
-      "ms": 909.1049999999814,
-      "preMs": 10.184999999823049,
-      "totalMs": 919.8299999998417,
+      "raw": "I = \\frac { p } { \\Omega ^ { 2 + 1 } l ^ { 2 } }",
+      "latex": "I=\\frac{p}{\\Omega^{2+1}l^{2}}",
+      "ms": 1036.1099999998696,
+      "preMs": 17.045000000391155,
+      "totalMs": 1053.7150000003166,
       "input": {
         "width": 512,
         "height": 157
@@ -2577,11 +2579,11 @@
       "file": "hw-19.jpg",
       "category": null,
       "truth": "F_{ii}F_{jj}-F_{ij}^{2}\\ge0",
-      "raw": "F _ { i } F _ { 1 i } - F _* { i j } ^ { 2 } \\geq 0",
-      "latex": "F_{i}F_{1i}-F_*{ij}^{2}\\geq 0",
-      "ms": 946.8649999999907,
-      "preMs": 10.270000000018626,
-      "totalMs": 957.6100000001024,
+      "raw": "F _ { i i } F _ { i i } - F _ { i } ^ { 2 } \\geq 0",
+      "latex": "F_{ii}F_{ii}-F_{i}^{2}\\geq 0",
+      "ms": 1002.1200000001118,
+      "preMs": 13.754999999888241,
+      "totalMs": 1016.4599999999627,
       "input": {
         "width": 512,
         "height": 159
@@ -2593,8 +2595,8 @@
       "score": {
         "exact": false,
         "normalized": false,
-        "tokenErrorRate": 0.2608695652173913,
-        "editDistance": 6
+        "tokenErrorRate": 0.21739130434782608,
+        "editDistance": 5
       },
       "equivalence": {
         "applicable": true,
@@ -2610,9 +2612,9 @@
       "truth": "(x+200)^{2}(x+58)",
       "raw": "( x + 2 0 0 ) ^ { 2 } ( x + 5 8 )",
       "latex": "(x+200)^{2}(x+58)",
-      "ms": 947.1599999999162,
-      "preMs": 10.31499999994412,
-      "totalMs": 957.9949999998789,
+      "ms": 972.6450000000186,
+      "preMs": 10.584999999962747,
+      "totalMs": 983.9199999999255,
       "input": {
         "width": 512,
         "height": 137
@@ -2641,9 +2643,9 @@
       "truth": "\\forall n\\in N,|n|_{*}\\le1",
       "raw": "H _ { n } \\in N , | n | _ { x } \\leq 1",
       "latex": "H_{n}\\in N,|n|_{x}\\leq 1",
-      "ms": 963.684999999823,
-      "preMs": 11.335000000195578,
-      "totalMs": 975.4899999999907,
+      "ms": 980.8000000002794,
+      "preMs": 11.240000000223517,
+      "totalMs": 992.5550000001676,
       "input": {
         "width": 512,
         "height": 162
@@ -2672,9 +2674,9 @@
       "truth": "\\Omega=]0,1[",
       "raw": "[ 2 = ] 0 , 1 [",
       "latex": "[2=]0,1[",
-      "ms": 905.1899999999441,
-      "preMs": 9.84499999997206,
-      "totalMs": 915.5100000000093,
+      "ms": 947.2099999999627,
+      "preMs": 12.104999999981374,
+      "totalMs": 959.9550000000745,
       "input": {
         "width": 450,
         "height": 137
@@ -2701,11 +2703,11 @@
       "file": "hw-23.jpg",
       "category": null,
       "truth": "y^{\\prime\\prime}=(y_{1}^{\\prime\\prime},...,y_{N}^{\\prime\\prime})",
-      "raw": "y ^ { \\prime \\prime } = ( y _ { 1 } ^ { 1 1 } , \\cdots , y _* { N } ^* { 1 \\prime ~ }",
-      "latex": "y^{\\prime\\prime}=(y_{1}^{11},\\cdots,y_*{N}^*{1\\prime~}",
-      "ms": 964.2249999998603,
-      "preMs": 10.765000000130385,
-      "totalMs": 975.6000000000931,
+      "raw": "y ^ { \\prime \\prime } = ( y _ { 1 } ^ { 1 1 } , \\ldots , y _ { N } ^ { 1 1 }",
+      "latex": "y^{\\prime\\prime}=(y_{1}^{11},\\ldots,y_{N}^{11}",
+      "ms": 993.5249999999069,
+      "preMs": 12.160000000149012,
+      "totalMs": 1006.2800000002608,
       "input": {
         "width": 512,
         "height": 149
@@ -2717,8 +2719,8 @@
       "score": {
         "exact": false,
         "normalized": false,
-        "tokenErrorRate": 0.21428571428571427,
-        "editDistance": 6
+        "tokenErrorRate": 0.17857142857142858,
+        "editDistance": 5
       },
       "equivalence": {
         "applicable": true,
@@ -2734,9 +2736,9 @@
       "truth": "(U(z),0,0)",
       "raw": "\\left( v ( z ) , 0 , 0 \\right)",
       "latex": "\\left(v(z),0,0\\right)",
-      "ms": 935.0800000000745,
-      "preMs": 11.254999999888241,
-      "totalMs": 946.75,
+      "ms": 948.4849999998696,
+      "preMs": 10.970000000204891,
+      "totalMs": 959.964999999851,
       "input": {
         "width": 512,
         "height": 135
@@ -2761,68 +2763,68 @@
   "summary": {
     "printed": {
       "n": 32,
-      "exact": 14,
-      "normalized": 16,
-      "meanTokenErrorRate": 0.3229969757888528,
+      "exact": 30,
+      "normalized": 32,
+      "meanTokenErrorRate": 0,
       "modelMs": {
         "n": 32,
-        "mean": 934.8860937499776,
-        "median": 926.7800000000279,
-        "p90": 979.9699999999721,
-        "min": 883.4299999999348,
-        "max": 1016.0849999999627
+        "mean": 989.047499999986,
+        "median": 982.4900000002235,
+        "p90": 1042.9900000002235,
+        "min": 918.179999999702,
+        "max": 1054.75
       },
       "totalMs": {
         "n": 32,
-        "mean": 1008.150000000016,
-        "median": 935.0550000001676,
-        "p90": 1013.7700000000186,
-        "min": 899.5949999999721,
-        "max": 3008.530000000028
+        "mean": 1067.0992187499942,
+        "median": 990.5499999998137,
+        "p90": 1061.1450000000186,
+        "min": 929.7750000003725,
+        "max": 3170.6999999997206
       }
     },
     "printed-photo": {
       "n": 32,
-      "exact": 13,
-      "normalized": 14,
-      "meanTokenErrorRate": 0.4339890456240332,
+      "exact": 29,
+      "normalized": 32,
+      "meanTokenErrorRate": 0,
       "modelMs": {
         "n": 32,
-        "mean": 935.7825000000448,
-        "median": 934.1100000001024,
-        "p90": 981.8300000000745,
-        "min": 868.3400000000838,
-        "max": 1057.1099999998696
+        "mean": 959.6984375000175,
+        "median": 949.1949999998324,
+        "p90": 1014.5249999999069,
+        "min": 908.6549999997951,
+        "max": 1050.7099999999627
       },
       "totalMs": {
         "n": 32,
-        "mean": 968.9492187500073,
-        "median": 966.0750000001863,
-        "p90": 1020.2350000001024,
-        "min": 885.5750000001863,
-        "max": 1142.1650000000373
+        "mean": 993.6303125000122,
+        "median": 981.6350000002421,
+        "p90": 1069.1349999997765,
+        "min": 926.3149999999441,
+        "max": 1105.1349999997765
       }
     },
     "handwritten": {
       "n": 24,
-      "exact": 2,
-      "normalized": 2,
-      "meanTokenErrorRate": 0.3858597309970308,
+      "exact": 3,
+      "normalized": 3,
+      "meanTokenErrorRate": 0.3073986501939877,
       "modelMs": {
         "n": 24,
-        "mean": 926.430208333312,
-        "median": 932.8149999999441,
-        "p90": 963.684999999823,
-        "min": 872.8950000000186,
-        "max": 998.625
+        "mean": 978.6843749999922,
+        "median": 980.0550000001676,
+        "p90": 1023.5749999997206,
+        "min": 940.0450000003912,
+        "max": 1036.1099999998696
       },
       "totalMs": {
         "n": 24,
-        "mean": 936.6962500000276,
-        "median": 943.9899999999907,
-        "p90": 975.4899999999907,
-        "min": 882.5800000000745,
-        "max": 1010.7050000000745
+        "mean": 990.4162499999705,
+        "median": 988.0649999999441,
+        "p90": 1035.214999999851,
+        "min": 949.0849999999627,
+        "max": 1053.7150000003166
       }
     }
   }

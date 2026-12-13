@@ -1,0 +1,37 @@
+name: Deploy to GitHub Pages
+
+# Runs on release tags and on demand. Pages must first be enabled for the
+# repository with "GitHub Actions" as the source (see README).
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare site
+        run: |
+          (cd web/models && sha256sum -c SHA256SUMS)
+          (cd web/engine && sha256sum -c SHA256SUMS)
+          touch web/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,184 @@
+# Test results — version 0.1.0
+
+Date: 2026-12-13. All numbers on this page were measured; none were run on a
+phone. Raw predictions for every image are in `eval/results/*.json`.
+
+## Test environment
+
+- Machine: cloud container, Intel Xeon 2.1 GHz, 4 cores, 15 GB RAM, Linux x86-64. Not a phone.
+- Browser: headless Chromium 158 (Playwright 1.66), cross-origin isolated, multithreaded engine unless stated.
+- Node.js 22.23 for the unit and engine tests.
+- Engine: CrispEmbed 5180e26 + `engine/patches/0001`, Emscripten 6.0.2, WebAssembly SIMD.
+
+## Evaluation set (88 images)
+
+| Set | Images | What it is |
+|---|---|---|
+| printed | 32 | Expressions typeset with KaTeX in Chromium at 30, 38 and 46 px, black on white (`eval/generate-printed.mjs`) |
+| printed-photo | 32 | The same 32 expressions made to look like phone photos: paper tint, uneven lighting, ±2.5° rotation, blur, noise, JPEG at quality 0.7. Simulated, not real photos |
+| handwritten | 24 | Evenly spaced samples from the MathWriting test split (Google, CC BY-NC-SA 4.0), real human handwriting |
+
+Printed categories (`eval/expressions.json`): arithmetic 3, algebra 4,
+fractions 3, exponents and roots 4, Greek letters 3, trigonometry 3,
+differential expressions 3, integrals 3, summations 2, matrices 4.
+
+## Metrics
+
+- **Exact match**: same token sequence as the ground truth.
+- **Normalized match**: same after presentation-only rewrites that do not change the rendered result (`\frac12` = `\frac{1}{2}`, `\left(` = `(`, `\operatorname{sin}` = `\sin`, `f'` = `f^{\prime}`, `pmatrix` = `\left(\begin{array}`, outer grouping braces). Code: `canonicalTokens()` in `web/js/latex/normalize.js`.
+- **Math-equivalent**: Cortex Compute Engine 0.173 parses both and they are the same expression or equal (relations compared side by side, numeric sampling as a fallback). "Applicable" means both sides could be parsed.
+- **Token error rate (TER)**: token edit distance after normalization divided by ground-truth length.
+- **Model ms**: time inside the engine for one recognition, after one warm-up recognition. **Total ms** adds image decoding and preprocessing.
+
+## Main result: Q8_0 model, 4 threads, preprocessing on (the app's default)
+
+| Set | Images | Exact match | Normalized match | Math-equivalent | Mean TER | Model ms median | p90 | Total ms median |
+|---|---|---|---|---|---|---|---|---|
+| printed | 32 | 30 (93.8%) | 32 (100.0%) | 32/32 (100.0%) | 0.000 | 982 | 1043 | 991 |
+| printed-photo | 32 | 29 (90.6%) | 32 (100.0%) | 31/32 (96.9%) | 0.000 | 949 | 1015 | 982 |
+| handwritten | 24 | 3 (12.5%) | 3 (12.5%) | 4/20 (20.0%) | 0.307 | 980 | 1024 | 988 |
+
+Printed and simulated-photo results by category (64 images):
+
+| Category | Images | Exact | Normalized | Math-equivalent |
+|---|---|---|---|---|
+| arithmetic | 6 | 6 | 6 | 6/6 |
+| algebra | 8 | 8 | 8 | 8/8 |
+| fractions | 6 | 6 | 6 | 6/6 |
+| exponents and roots | 8 | 8 | 8 | 8/8 |
+| Greek letters | 6 | 6 | 6 | 6/6 |
+| trigonometry | 6 | 6 | 6 | 6/6 |
+| differential | 6 | 2 | 6 | 6/6 |
+| integrals | 6 | 5 | 6 | 5/6 |
+| summations | 4 | 4 | 4 | 4/4 |
+| matrices | 8 | 8 | 8 | 8/8 |
+
+The non-exact printed outputs are notation only: `{\frac{dy}{dx}}=3x^{2}`
+(extra grouping braces), `f^{\prime}(x)` for `f'(x)`, and
+`\textstyle\int x^{2}dx={\frac{x^{3}}{3}}+C`. The one "not equivalent" is that
+last integral, which the equivalence checker could not match because of the
+extra `\textstyle` and braces; it renders the same.
+
+## Model and preprocessing comparison (4 threads)
+
+| Configuration | printed normalized | photo normalized | handwritten normalized | handwritten TER | Model ms median (printed) | Model download | WASM memory |
+|---|---|---|---|---|---|---|---|
+| Q8_0, preprocessing on (default) | 32/32 | 32/32 | 3/24 | 0.307 | 982 | 30.2 MiB | 335 MiB |
+| Q4_K, preprocessing on | 31/32 | 31/32 | 3/24 | 0.332 | 1061 | 16.8 MiB | 319 MiB |
+| Q8_0, raw input | 31/32 | 31/32 | 3/24 | 0.359 | 934 | 30.2 MiB | 335 MiB |
+| Q4_K, raw input | 31/32 | 32/32 | 3/24 | 0.342 | 1034 | 16.8 MiB | 319 MiB |
+
+Q8_0 is the default: it was the most accurate and, on this CPU, slightly
+faster than Q4_K. Preprocessing helps a little here; it matters more for real
+photos with shadows, which this set only imitates.
+
+Aspect-preserving padding (`MATH_OCR_PAD=1`) was tested before the engine fix
+and was much worse (4/32 printed), so the engine's default squash resize is
+used.
+
+## Speed by thread count (Q8_0, printed set)
+
+| Threads | Model ms median | p90 |
+|---|---|---|
+| 1 | 3220 | 3390 |
+| 2 | 1708 | 1756 |
+| 4 | 982 | 1043 |
+
+Loading: model fetch and engine start 0.25–0.35 s from a local server
+(engine init 70–90 ms for Q8_0, 45 ms for Q4_K), plus the network download on
+first visit. The first recognition after loading is slower than later ones;
+the benchmark excludes one warm-up run. In the app, the timing line shows
+the time of each recognition as it happens.
+
+Memory: the WebAssembly heap is 335 MiB with Q8_0 and 319 MiB with Q4_K
+while recognizing (reported by the engine as WebAssembly memory size).
+Whole-page memory (`performance.measureUserAgentSpecificMemory`) was not
+available in this headless run; `bench.html` records it on browsers that
+support it.
+
+## The engine bug found and fixed
+
+The first benchmark run scored only 50% on printed expressions, with
+errors such as `(a+b)^{2}=a^{3}+2ab+b^{4}` and garbled matrices. To tell
+whether that was the model or the port, the workflow
+`.github/workflows/reference-eval.yml` ran the original
+breezedeus/pix2text-mfr model with Hugging Face Transformers and ONNX
+Runtime on the same images (`eval/results/reference-pix2text-onnx.json`).
+The original model got those expressions right. The cause was CrispEmbed's
+decoder blocking any repeated three-token sequence, which LaTeX needs
+(`^ { 2` twice). After the patch (`engine/patches/`), the browser engine
+matches the original model:
+
+| Set (raw input, Q8_0) | Original model, normalized | Browser engine, normalized | Same output |
+|---|---|---|---|
+| printed | 31/32 | 31/32 | 32/32 |
+| printed-photo | 31/32 | 31/32 | 32/32 |
+| handwritten | 4/24 | 3/24 | 15/24 |
+
+The handwritten differences come from different image decoding and resizing
+(Pillow versus the browser) on hard images; neither side is clearly better.
+Pre-fix results are kept in `eval/results/archive-ngram3/`.
+
+## Handwritten results (Q8_0, preprocessing on)
+
+| ID | Ground truth | Recognized | Normalized match | TER |
+|---|---|---|---|---|
+| hw-01 | `\overline{X}+X_{\xi}` | `\overline{{X}}+X_{E}` | no | 0.17 |
+| hw-02 | `\int\frac{1}{x}dx=lnx+C` | `\int\frac{1}{x}dx=\ln x+c` | no | 0.25 |
+| hw-03 | `\nabla_{\vec{\theta}}=D_{d}\nabla` | `\overrightarrow{\theta}=\theta\Delta V` | no | 0.82 |
+| hw-04 | `\sqrt[2]{x^{3}}` | `\sqrt{x^{3}}` | no (equivalent) | 0.33 |
+| hw-05 | `t^{\prime}=\gamma(1-av)t` | `t=\gamma(1-av)t` | no | 0.17 |
+| hw-06 | `\phi(ln(x))=y(x)` | `\phi\left(\ln(x)\right)=y\left(x\right)` | no | 0.15 |
+| hw-07 | `\alpha_{j}=-E[S_{j}-T_{j}]` | `\alpha_{j}=-[[s_{j}-1]]` | no | 0.33 |
+| hw-08 | `W=\frac{\tilde{W}}{\frac{dz}{d\zeta}}=\frac{\tilde{W}}{1-\frac{1}{\zeta^{2}}}` | `\lim_{i=\frac{w}{\frac{a_{2}}{a_{3}}}}=\frac{\frac{\pi}{1-\frac{1}{3}z}}` | no | 0.58 |
+| hw-09 | `a_{1}\equiv a_{2}(modn)` | `\alpha_{1}\rightarrow\alpha_{2}(\infty)` | no | 0.54 |
+| hw-10 | `\frac{c}{a}cosh^{-1}(1+\frac{ad}{c^{2}})` | `\frac{c}{a}\cosh^{-1}\left(1+\frac{ad}{c^{2}}\right)` | no | 0.15 |
+| hw-11 | `\Rightarrow b=1-\frac{n-1}{n}b` | `b=1-\frac{n-1}{n}b` | no | 0.08 |
+| hw-12 | `tr(A^{k})=\sum_{i}\lambda_{i}^{k}` | `\tan^{k}(A^{k})=\sum_{i}^{k}x_{i}^{k}` | no | 0.38 |
+| hw-13 | `\vec{F}=q\vec{v}\times\vec{B}` | `\overrightarrow{F}=\overrightarrow{1^{v}}\times\overrightarrow{B}` | no | 0.78 |
+| hw-14 | `\frac{BO_{2}}{BE}=\frac{1}{2}` | `\frac{BO_{2}}{BE}=\frac{1}{2}` | yes | 0.00 |
+| hw-15 | `B_{\mu\nu}-B_{\mu\nu}^{(0)}` | `B_{\mu v}-B_{\mu v}^{(0)}` | no | 0.11 |
+| hw-16 | `\sqrt{2}W+X` | `\sqrt{2}W+X` | yes | 0.00 |
+| hw-17 | `J_{\hat{n}}` | `\sqrt{n}` | no | 0.83 |
+| hw-18 | `I=\frac{P_{0}}{\Omega|r|^{2}}` | `I=\frac{p}{\Omega^{2+1}l^{2}}` | no | 0.69 |
+| hw-19 | `F_{ii}F_{jj}-F_{ij}^{2}\ge0` | `F_{ii}F_{ii}-F_{i}^{2}\geq 0` | no | 0.22 |
+| hw-20 | `(x+200)^{2}(x+58)` | `(x+200)^{2}(x+58)` | yes | 0.00 |
+| hw-21 | `\forall n\in N,|n|_{*}\le1` | `H_{n}\in N,|n|_{x}\leq 1` | no | 0.25 |
+| hw-22 | `\Omega=]0,1[` | `[2=]0,1[` | no | 0.29 |
+| hw-23 | `y^{\prime\prime}=(y_{1}^{\prime\prime},...,y_{N}^{\prime\prime})` | `y^{\prime\prime}=(y_{1}^{11},\ldots,y_{N}^{11}` | no | 0.18 |
+| hw-24 | `(U(z),0,0)` | `\left(v(z),0,0\right)` | no | 0.10 |
+
+Some misses are labelling style rather than recognition errors: MathWriting
+writes `lnx` and `cosh` as letters (hw-02, hw-06, hw-10), where the model
+writes `\ln` and `\cosh`. Counting those, about 6 of 24 would be usable as
+recognized; the rest need correction in the editor. Handwriting is the main
+weakness of this model.
+
+## Automated tests
+
+| Suite | Command | Tests | Result |
+|---|---|---|---|
+| Unit (normalize, preprocessing, crop geometry) | `npm run test:unit` | 22 | pass |
+| Engine (real WASM build + real Q8_0 model in Node, single thread) | `npm run test:engine` | 13 | pass |
+| Browser end-to-end (headless Chromium) | `npm run test:e2e` | 8 | pass |
+
+The end-to-end tests cover: upload → crop → recognize → KaTeX render with the
+multithreaded engine; the single-threaded fallback without cross-origin
+isolation; resizing the crop with the mouse and an empty crop giving a clear
+message; direct LaTeX input and an invalid-LaTeX message; copy to clipboard;
+clear and reset; a non-image file; and camera capture with Chromium's fake
+camera. A separate check served the app under `/latex-image-calculator/`
+without COOP/COEP headers, as GitHub Pages does: the service worker made the
+page cross-origin isolated after one reload and recognition worked.
+
+## Tests that need the physical Samsung Galaxy S26
+
+None of these has been run.
+
+1. Recognition time against the 2-second target: open `bench.html` on the deployed site in Chrome on the phone, keep the defaults (Q8_0, automatic threads), press Run, and copy the summary. Run it twice, the second time with the model cached. Repeat with Q4_K.
+2. Real camera photos: photograph about 10 printed expressions (textbook, screen) and 10 handwritten ones with the app's camera button, recognize each, and note whether the result was correct, nearly correct or wrong.
+3. Camera behaviour: permission prompt, rear camera chosen, focus, capture quality, orientation after rotating the phone.
+4. Touch cropping: moving and resizing the crop box with a finger, rotate button.
+5. Memory: Chrome's task manager or `chrome://memory-internals` while recognizing, and whether the tab survives switching to other apps.
+6. Heat and slowdown over 20+ recognitions in a row (the benchmark's p90 shows this).
+7. Cross-origin isolation on Android Chrome: the Settings panel shows whether the multithreaded engine is in use.

@@ -16,7 +16,7 @@ import { equivalence } from './equivalence.mjs';
 const ROOT = new URL('..', import.meta.url).pathname;
 const args = process.argv.slice(2);
 const get = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
-const model = get('--model', 'q4_k');
+const model = get('--model', 'q8_0');
 const threads = get('--threads', '0');
 const sets = get('--sets', 'printed,printed-photo,handwritten');
 const env = get('--env', '');

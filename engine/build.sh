@@ -35,6 +35,12 @@ git fetch --depth 1 origin "$COMMIT" 2>/dev/null || git fetch origin
 git checkout --quiet "$COMMIT"
 git submodule update --init --recursive --depth 1
 
+# Local patches (see engine/patches/README.md). Applied idempotently.
+for p in "$HERE"/patches/*.patch; do
+  if git apply --check "$p" 2>/dev/null; then git apply "$p"; echo "applied $(basename "$p")";
+  else git apply --reverse --check "$p" 2>/dev/null && echo "already applied $(basename "$p")" || { echo "patch failed: $p" >&2; exit 1; }; fi
+done
+
 ./build-wasm.sh --clean
 ./build-wasm.sh --threads --clean
 

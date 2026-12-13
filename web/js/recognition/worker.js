@@ -45,7 +45,7 @@ function main() {
     print: keepLog,
     printErr: keepLog,
     locateFile: (f) => BASE + f,
-    preRun: [(mod) => { Object.assign(mod.ENV, pendingEnv); }],
+    preRun: [(mod) => { Object.assign(mod.ENV, LicEngineCore.ENV_DEFAULTS, pendingEnv); }],
   });
 
   let engine = null;

@@ -40,6 +40,14 @@ export class Cropper {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
   }
 
+  /** Set the crop box in image pixels (clamped to the image). */
+  setRect(r) {
+    if (!this.source) return;
+    this.rect = clampRect(r, this.width, this.height);
+    this.draw();
+    this.onChange?.(this.rect);
+  }
+
   resetRect() {
     if (!this.source) return;
     this.rect = defaultRect(this.width, this.height);

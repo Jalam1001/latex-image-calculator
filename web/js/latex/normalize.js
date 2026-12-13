@@ -46,6 +46,78 @@ export function compact(latex) {
   return joinTokens(tokenize(latex));
 }
 
+/** Read one TeX argument at tokens[i]: a brace group or a single token. */
+function readArg(tokens, i) {
+  if (tokens[i] === '{') {
+    const end = closeBrace(tokens, i);
+    if (end < 0) return null;
+    return { inner: tokens.slice(i + 1, end), next: end + 1 };
+  }
+  if (i < tokens.length) return { inner: [tokens[i]], next: i + 1 };
+  return null;
+}
+
+/**
+ * Rewrite model output into equivalent LaTeX that KaTeX renders and people
+ * expect to edit. Pure syntax rewrites; nothing depends on the content.
+ *   \root 3 \of {27}                 -> \sqrt[3]{27}   (KaTeX has no \root)
+ *   \operatorname*{lim}, \mathrm{sin} -> \lim, \sin
+ *   \ensuremath{x}                    -> x              (not in KaTeX)
+ *   \left(\begin{matrix}..\end{matrix}\right) -> \begin{pmatrix}..\end{pmatrix}
+ *   {1} cells, trailing \\ in matrices -> removed
+ */
+export function tidy(latex) {
+  const t = tokenize(latex);
+  const out = [];
+  for (let i = 0; i < t.length; i++) {
+    if (t[i] === '\\root') {
+      const idx = readArg(t, i + 1);
+      if (idx && t[idx.next] === '\\of') {
+        const rad = readArg(t, idx.next + 1);
+        if (rad) {
+          out.push('\\sqrt', '[', ...idx.inner, ']', '{', ...rad.inner, '}');
+          i = rad.next - 1;
+          continue;
+        }
+      }
+    }
+    if (WRAPPERS.has(t[i]) || t[i] === '\\operatorname') {
+      let j = i + 1;
+      if (t[i] === '\\operatorname' && t[j] === '*') j++;
+      if (t[j] === '{') {
+        const end = closeBrace(t, j);
+        const inner = end > 0 ? t.slice(j + 1, end) : [];
+        if (inner.length && inner.every((x) => /^[a-zA-Z]$/.test(x)) && NAMED_OPS.has(inner.join(''))) {
+          out.push('\\' + inner.join(''));
+          i = end;
+          continue;
+        }
+      }
+    }
+    if (t[i] === '\\ensuremath' && t[i + 1] === '{') {
+      const end = closeBrace(t, i + 1);
+      if (end > 0) { out.push(...t.slice(i + 2, end)); i = end; continue; }
+    }
+    out.push(t[i]);
+  }
+  let s = joinTokens(out);
+  const DELIM_ENV = { '(': 'pmatrix', '[': 'bmatrix', '|': 'vmatrix', '\\{': 'Bmatrix', '\\|': 'Vmatrix' };
+  const CLOSE = { '(': ')', '[': ']', '|': '|', '\\{': '\\}', '\\|': '\\|' };
+  s = s.replace(/\\left(\(|\[|\||\\\{|\\\|)\s*\\begin\{matrix\}([\s\S]*?)\\end\{matrix\}\s*\\right(\)|\]|\||\\\}|\\\|)/g,
+    (m, open, body, close) => (CLOSE[open] === close ? `\\begin{${DELIM_ENV[open]}}${body}\\end{${DELIM_ENV[open]}}` : m));
+  s = s.replace(/\\\\\s*(\\end\{(?:[pbvVB]?matrix|array)\})/g, '$1');
+  s = s.replace(/\\begin\{([pbvVB]?matrix)\}([\s\S]*?)\\end\{\1\}/g, (m, env, body) => {
+    const cells = body.replace(/(^|&|\\\\)(\s*)\{([^{}&\\]+|\\[a-zA-Z]+)\}(?=\s*(?:&|\\\\|$))/g, '$1$2$3');
+    return `\\begin{${env}}${cells}\\end{${env}}`;
+  });
+  return s;
+}
+
+/** Model output -> the LaTeX shown in the editor: compact() then tidy(). */
+export function toEditable(raw) {
+  return tidy(compact(raw));
+}
+
 const DROP = new Set([
   '\\left', '\\right', '\\big', '\\Big', '\\bigg', '\\Bigg',
   '\\bigl', '\\bigr', '\\Bigl', '\\Bigr', '\\biggl', '\\biggr', '\\Biggl', '\\Biggr',
@@ -104,7 +176,7 @@ function closeBrace(tokens, i) {
  * Only rewrites that do not change the rendered mathematics are applied.
  */
 export function canonicalTokens(latex) {
-  let t = tokenize(canonicalEnvironments(latex)).map((x) => ALIAS.get(x) ?? x).filter((x) => !DROP.has(x));
+  let t = tokenize(canonicalEnvironments(tidy(latex))).map((x) => ALIAS.get(x) ?? x).filter((x) => !DROP.has(x));
 
   // \mathrm { s i n } / \operatorname { sin } -> \sin ; \mathrm { d } -> d
   const out = [];
@@ -157,6 +229,23 @@ export function canonicalTokens(latex) {
       out3.push(t[i]);
     }
     t = out3;
+  }
+
+  // A brace group that is not a command argument or a script only groups:
+  // {\frac{dy}{dx}}=... renders like \frac{dy}{dx}=...
+  changed = true;
+  while (changed) {
+    changed = false;
+    for (let i = 0; i < t.length; i++) {
+      if (t[i] !== '{') continue;
+      const prev = t[i - 1];
+      if (prev === '^' || prev === '_' || prev === '}' || prev === ']' || (prev && /^\\[a-zA-Z]+$/.test(prev))) continue;
+      const end = closeBrace(t, i);
+      if (end < 0) continue;
+      t = [...t.slice(0, i), ...t.slice(i + 1, end), ...t.slice(end + 1)];
+      changed = true;
+      break;
+    }
   }
 
   // Order of a single sub- and superscript does not matter: x ^ 2 _ i -> x _ i ^ 2

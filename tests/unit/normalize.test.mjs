@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { tokenize, compact, canonicalTokens, editDistance, score } from '../../web/js/latex/normalize.js';
+
+test('tokenize splits commands, escaped symbols and characters', () => {
+  assert.deepEqual(tokenize('\\frac{a}{b}\\,x^2'), ['\\frac', '{', 'a', '}', '{', 'b', '}', '\\,', 'x', '^', '2']);
+  assert.deepEqual(tokenize('  \\alpha  +\\beta '), ['\\alpha', '+', '\\beta']);
+  assert.deepEqual(tokenize(''), []);
+  assert.deepEqual(tokenize(null), []);
+});
+
+test('compact turns spaced model output into editable LaTeX', () => {
+  assert.equal(compact('\\frac { S ^ { 2 } } { \\sigma ^ { 2 } }'), '\\frac{S^{2}}{\\sigma^{2}}');
+  assert.equal(compact('2 . 5 \\times 4 - 3 = 7'), '2.5\\times 4-3=7');
+  // a space stays where TeX needs one after a command word
+  assert.equal(compact('\\sin x + \\pi r'), '\\sin x+\\pi r');
+});
+
+test('canonical comparison ignores presentation-only differences', () => {
+  const same = (a, b) => assert.deepEqual(canonicalTokens(a), canonicalTokens(b), `${a}  vs  ${b}`);
+  same('\\frac{1}{2}', '\\frac 1 2');
+  same('\\dfrac{a}{b}', '\\frac{a}{b}');
+  same('\\left( x \\right)', '(x)');
+  same('\\operatorname{sin} x', '\\sin x');
+  same('\\mathrm { c o s } x', '\\cos x');
+  same("f'(x)", 'f^{\\prime}(x)');
+  same('x^{2}_{i}', 'x_{i}^{2}');
+  same('a \\le b', 'a\\leq b');
+  same('\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}', '\\left(\\begin{array}{cc}1&2\\\\3&4\\end{array}\\right)');
+});
+
+test('canonical comparison keeps real differences', () => {
+  const differ = (a, b) => assert.notDeepEqual(canonicalTokens(a), canonicalTokens(b), `${a}  vs  ${b}`);
+  differ('x^{2}', 'x^{3}');
+  differ('\\frac{1}{2}', '\\frac{2}{1}');
+  differ('\\sin x', '\\cos x');
+  differ('\\begin{pmatrix}1&2\\end{pmatrix}', '\\begin{bmatrix}1&2\\end{bmatrix}');
+});
+
+test('editDistance is Levenshtein over tokens', () => {
+  assert.equal(editDistance([], []), 0);
+  assert.equal(editDistance(['a'], []), 1);
+  assert.equal(editDistance(['a', 'b', 'c'], ['a', 'x', 'c']), 1);
+  assert.equal(editDistance(['a', 'b'], ['b', 'a']), 2);
+});
+
+test('score reports exact, normalized and token error rate', () => {
+  const s1 = score('x ^ { 2 }', 'x^{2}');
+  assert.equal(s1.exact, true);
+  assert.equal(s1.normalized, true);
+  assert.equal(s1.tokenErrorRate, 0);
+  const s2 = score('\\frac 1 2', '\\frac{1}{2}');
+  assert.equal(s2.exact, false);
+  assert.equal(s2.normalized, true);
+  const s3 = score('x^{3}', 'x^{2}');
+  assert.equal(s3.normalized, false);
+  assert.ok(s3.tokenErrorRate > 0 && s3.tokenErrorRate < 1);
+});
+
+test('tidy rewrites model syntax into KaTeX-friendly LaTeX', async () => {
+  const { tidy, toEditable } = await import('../../web/js/latex/normalize.js');
+  assert.equal(toEditable('\\root 3 \\of { 2 7 } = 3'), '\\sqrt[3]{27}=3');
+  assert.equal(toEditable('\\operatorname* { l i m } _ { h \\to 0 }'), '\\lim_{h\\to 0}');
+  assert.equal(toEditable('\\operatorname { s i n } x'), '\\sin x');
+  assert.equal(toEditable('\\left( \\begin{matrix} { 1 } & { 2 } \\\\ { 3 } & { 4 } \\\\ \\end{matrix} \\right)'), '\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}');
+  assert.equal(toEditable('\\left[ \\begin{matrix} { a } & { b } \\\\ { c } & { d } \\end{matrix} \\right]'), '\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}');
+  assert.equal(tidy('\\mathrm{\\ensuremath{ac}}'), '\\mathrm{ac}');
+  // mismatched delimiters stay as they are
+  assert.equal(tidy('\\left(\\begin{matrix}1\\end{matrix}\\right]'), '\\left(\\begin{matrix}1\\end{matrix}\\right]');
+  // unrelated LaTeX is unchanged
+  assert.equal(tidy('\\frac{a}{b}+x^{2}'), '\\frac{a}{b}+x^{2}');
+});
+
+test('outer grouping braces do not count as a difference', () => {
+  assert.deepEqual(canonicalTokens('{\\frac{dy}{dx}}=3x^{2}'), canonicalTokens('\\frac{dy}{dx}=3x^{2}'));
+  assert.notDeepEqual(canonicalTokens('x^{ab}'), canonicalTokens('x^{a}b'));
+  assert.notDeepEqual(canonicalTokens('\\frac{ab}{c}'), canonicalTokens('\\frac{a}{bc}'));
+});

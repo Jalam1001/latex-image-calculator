@@ -71,8 +71,11 @@ export function ensureDarkOnLight(gray) {
  */
 export function flattenIllumination(gray, cells = 12) {
   const { width: w, height: h, data } = gray;
-  const gx = Math.max(1, Math.min(cells, Math.floor(w / 8)));
-  const gy = Math.max(1, Math.min(cells, Math.floor(h / 8)));
+  // Cells must be much larger than a pen stroke, or a thick stroke that
+  // fills a whole cell would be mistaken for paper and erased.
+  const minCell = 32;
+  const gx = Math.max(1, Math.min(cells, Math.floor(w / minCell)));
+  const gy = Math.max(1, Math.min(cells, Math.floor(h / minCell)));
   const bg = new Float32Array(gx * gy);
   const hist = new Uint32Array(256);
   for (let cy = 0; cy < gy; cy++) {
@@ -201,7 +204,8 @@ export function preprocess(input, options = {}) {
   steps.push('contrast');
   let box = null;
   if (o.trim) {
-    const thr = Math.min(otsu(g), 200);
+    // otsu() returns the last background-side level; ink is strictly darker than thr.
+    const thr = Math.min(otsu(g), 200) + 1;
     box = contentBox(g, thr);
     if (!box) {
       const err = new Error('No writing found in the selected area. Adjust the crop so it covers the equation.');

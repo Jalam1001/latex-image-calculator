@@ -5,8 +5,8 @@
 // environments can set CHROMIUM_NO_SANDBOX=1.
 import { chromium } from 'playwright';
 
-export async function launchBrowser() {
-  const opts = { headless: true, args: [] };
+export async function launchBrowser({ args = [] } = {}) {
+  const opts = { headless: true, args: [...args] };
   if (process.env.CHROMIUM_PATH) opts.executablePath = process.env.CHROMIUM_PATH;
   if (process.env.CHROMIUM_NO_SANDBOX) opts.args.push('--no-sandbox', '--no-zygote');
   return chromium.launch(opts);

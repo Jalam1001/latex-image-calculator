@@ -14,6 +14,11 @@
 
   const MODEL_PATH = '/model.gguf';
 
+  // Engine environment defaults, applied in the module's preRun (before the
+  // engine reads them). The upstream decoder blocks repeated trigrams, which
+  // corrupts LaTeX such as a^{2}+b^{2}; 0 turns that off (engine/patches/).
+  const ENV_DEFAULTS = Object.freeze({ MATH_OCR_NO_REPEAT_NGRAM: '0' });
+
   function create(Module, modelBytes, options) {
     const threads = Math.max(1, (options && options.threads) | 0 || 1);
     if (!modelBytes || modelBytes.byteLength < 1024) {
@@ -86,7 +91,7 @@
     return (typeof performance !== 'undefined' ? performance : Date).now();
   }
 
-  const api = { create };
+  const api = { create, ENV_DEFAULTS };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.LicEngineCore = api;
 })(typeof self !== 'undefined' ? self : this);

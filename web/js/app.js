@@ -6,7 +6,7 @@ import { Camera, decodeImage, wireDropAndPaste } from './input/sources.js';
 import { Cropper } from './crop/cropper.js';
 import { preprocess } from './preprocess/image-ops.js';
 import { Recognizer, MODELS, threadsSupported } from './recognition/recognizer.js';
-import { compact } from './latex/normalize.js';
+import { toEditable } from './latex/normalize.js';
 import { renderLatex } from './latex/render.js';
 
 export const APP_VERSION = '0.1.0';
@@ -35,7 +35,7 @@ $('version').textContent = `Version ${APP_VERSION}`;
 
 // ---------- settings ----------
 const settings = {
-  model: localStorage.getItem('lic-model') || 'q4_k',
+  model: localStorage.getItem('lic-model') || 'q8_0',
   threads: Number(localStorage.getItem('lic-threads') || 0),
 };
 for (const [k, m] of Object.entries(MODELS)) ui.model.add(new Option(m.label, k, false, k === settings.model));
@@ -188,7 +188,7 @@ ui.recognize.addEventListener('click', async () => {
       ui.timing.textContent = '';
       return;
     }
-    ui.latex.value = compact(r.latex);
+    ui.latex.value = toEditable(r.latex);
     ui.timing.textContent = `Recognized in ${fmtMs(r.ms)} (model) · ${fmtMs(total)} total including preprocessing ${fmtMs(tPre)}`;
     updateRender();
   } catch (e) {
