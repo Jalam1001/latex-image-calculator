@@ -48,8 +48,9 @@ for (const size of SIZES) {
 
   await shot('01-start');
 
-  await page.fill('#latex', '\\int_0^1 x^2\\,dx+\\sqrt{8}+\\frac{1}{2}');
-  await page.waitForSelector('#result .result-exact');
+  await page.fill('#latex', '\\frac{\\sqrt{8}}{3}+\\frac{1}{2}');
+  await waitResult();
+  await page.waitForTimeout(500); // the exact form follows the decimal
   await shot('02-keys-result');
 
   await page.click('#btn-words');
