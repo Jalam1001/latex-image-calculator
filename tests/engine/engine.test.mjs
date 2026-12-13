@@ -87,3 +87,23 @@ test('a loose crop with a dark edge, an edge line, a bubble and icons still give
   const latex = toEditable(r.latex);
   assert.ok(score(latex, item.latex).normalized, `got ${latex}`);
 });
+
+test('the decoder is not cut off at 200 tokens (MATH_OCR_MAX_STEPS)', () => {
+  // Four benchmark formulas side by side: an unclear, very long line. With
+  // the upstream limit of 200 model tokens the output stopped at about 160
+  // spaced tokens; with 512 it runs well past that.
+  const imgs = ['p20', 'p17', 'p27', 'p12'].map((id) => decodeImageFile(path.join(WEB, 'bench', 'data', 'printed', byId(printed, id).file)));
+  const H = Math.max(...imgs.map((i) => i.height));
+  const W = imgs.reduce((a, i) => a + i.width + 30, 0);
+  const data = new Uint8ClampedArray(W * H * 4).fill(255);
+  let x0 = 0;
+  for (const im of imgs) {
+    const top = Math.floor((H - im.height) / 2);
+    for (let y = 0; y < im.height; y++) data.set(im.data.subarray(y * im.width * 4, (y + 1) * im.width * 4), ((top + y) * W + x0) * 4);
+    x0 += im.width + 30;
+  }
+  const { image } = preprocess({ width: W, height: H, data });
+  const r = ctx.engine.recognizeGray(image.data, image.width, image.height);
+  const n = r.latex.trim().split(/\s+/).length;
+  assert.ok(n > 200, `only ${n} tokens: ${r.latex.slice(-80)}`);
+});

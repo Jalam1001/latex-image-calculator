@@ -113,6 +113,17 @@ the blocking off. After the fix, the browser engine's output matches the
 original pix2text-mfr model (Transformers + ONNX Runtime) on all 64 printed
 benchmark images. Details in TEST_RESULTS.md.
 
+### Engine patch: output length
+
+The decoder stopped after 200 output tokens, a fixed limit in CrispEmbed, so
+a long expression came back cut off mid-formula. Patch `0002` lets
+`MATH_OCR_MAX_STEPS` raise it, and the app sets 512, the model's
+`max_position_embeddings`. Decoding stops earlier as soon as the model
+writes its end token, so short formulas are not slower. If the output still
+ends with groups open, `balanceGroups()` in `js/latex/normalize.js` closes
+them and the page says so. The engine is rebuilt by the `engine.yml`
+workflow (Emscripten 6.0.2), which commits `web/engine/` to the branch.
+
 ## Model
 
 pix2text-mfr (Pix2Text V1.0 free formula recognition model): DeiT encoder

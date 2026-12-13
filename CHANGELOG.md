@@ -2,7 +2,20 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
-## [0.2.0] — 2026-12-13
+## [0.2.1] — 2026-12-13
+
+The first published 0.2 release. 0.2.0 was built and deployed but not
+released, because of the two problems fixed here.
+
+### Fixed
+- Long expressions were cut off during recognition: the decoder stopped after 200 output tokens, leaving LaTeX such as `…\times\frac{1}{4` that could not render. The limit is now 512, the model's own maximum (engine patch `0002`, built by the new `engine.yml` workflow). If the recognizer still stops with groups open, the app closes them and says so.
+- Long results no longer run off the side of a phone screen: the decimal result wraps.
+
+### Changed
+- Compact layout for phones: slim header with a one-line status, flat panels, normal-case buttons, smaller labels and status text, messages shown inline with a coloured edge instead of a large box, dark result panel.
+- Version 0.2.1 (APK version code 3).
+
+## [0.2.0] — 2026-12-13 (not released)
 
 Scientific calculator: the four inputs now lead to a computed result.
 

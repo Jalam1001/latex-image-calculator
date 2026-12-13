@@ -288,3 +288,57 @@ export function score(prediction, truth) {
     editDistance: dist,
   };
 }
+
+/**
+ * Closes groups that the recognizer left open at the end of its output (it
+ * can stop mid-formula): unmatched "{" get a "}" each, and an unmatched
+ * \begin{env} gets its \end{env}, innermost first. Escaped braces \{ \} are
+ * not groups. Returns { latex, added } where added counts what was appended.
+ */
+export function balanceGroups(latex) {
+  const stack = [];
+  const re = /\\begin\{([a-zA-Z*]+)\}|\\end\{([a-zA-Z*]+)\}|\\[{}]|\\[a-zA-Z]+|\\.|[{}]/g;
+  let m;
+  while ((m = re.exec(latex))) {
+    const t = m[0];
+    if (m[1]) stack.push(`\\end{${m[1]}}`);
+    else if (m[2]) { if (stack.length && stack[stack.length - 1] === t) stack.pop(); }
+    else if (t === '{') stack.push('}');
+    else if (t === '}') { if (stack.length && stack[stack.length - 1] === '}') stack.pop(); }
+  }
+  if (!stack.length) return { latex, added: 0 };
+  return { latex: latex + stack.reverse().join(''), added: stack.length };
+}
+
+/**
+ * The recognizer can fall into a loop on a long, unclear picture and repeat
+ * the same few tokens until its length limit, such as
+ * "\operatorname { l o g }" over and over. Only for output long enough to
+ * have hit the limit (at least minTokens spaced tokens, space tokens not
+ * counted): if it ends with one block of 1 to 12 tokens repeated at least 4
+ * times in a row, possibly cut off part-way, keep one copy.
+ */
+export function trimRepeatedTail(raw, minTokens = 300) {
+  const toks = raw.trim().split(/\s+/).filter((t) => t && !/^(\\[ ,;:!]|~|\\quad|\\qquad)$/.test(t));
+  if (toks.length < minTokens) return { raw, trimmed: false };
+  const same = (a, b, k) => { for (let j = 0; j < k; j++) if (toks[a + j] !== toks[b + j]) return false; return true; };
+  for (let k = 1; k <= 12; k++) {
+    for (let p = 0; p < k; p++) {
+      // the last p tokens are a cut-off start of the block
+      const end = toks.length - p;
+      if (end < 4 * k) continue;
+      let partialOk = true;
+      for (let j = 0; j < p; j++) if (toks[end + j] !== toks[end - k + j]) { partialOk = false; break; }
+      if (!partialOk) continue;
+      let reps = 1;
+      while (end - (reps + 1) * k >= 0 && same(end - (reps + 1) * k, end - k, k)) reps++;
+      if (reps >= 4) {
+        // walk back to where the repetition starts, then keep one period
+        let start = end - reps * k;
+        while (start > 0 && toks[start - 1] === toks[start - 1 + k]) start--;
+        return { raw: toks.slice(0, start + k).join(' '), trimmed: true };
+      }
+    }
+  }
+  return { raw, trimmed: false };
+}

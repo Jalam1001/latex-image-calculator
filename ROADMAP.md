@@ -15,7 +15,7 @@ TEST_RESULTS.md: recognition time against the 2-second target, real camera
 photos of printed and handwritten maths, memory, behaviour after the page is
 backgrounded, and heat over many recognitions.
 
-## 0.2.0 — Scientific calculator (this release)
+## 0.2 — Scientific calculator (0.2.1 is the current release)
 
 Arithmetic, scientific functions, complex numbers, plain English input and
 LaTeX computation, with all four inputs feeding one engine; installable

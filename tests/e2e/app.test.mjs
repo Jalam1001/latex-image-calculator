@@ -55,7 +55,7 @@ test('upload, crop, recognize and render a printed formula (multithreaded engine
   assert.ok(score(latex, item('p12').latex).normalized, `got ${latex}`);
   // The thread count depends on the machine's cores; the build must be the threaded one.
   assert.match(await page.textContent('#engine-details'), /multithreaded build/);
-  assert.match(await page.textContent('#timing'), /Recognized in .* \(model\)/);
+  assert.match(await page.textContent('#timing'), /Recognized in .* \(model /);
   await page.waitForSelector('#rendered .katex');
   assert.deepEqual(errors, []);
   await context.close();

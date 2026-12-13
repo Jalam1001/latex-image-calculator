@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="A scientific calculator that reads a photo or screenshot of an equation, plain English or LaTeX, entirely on your device.">
-  <meta name="theme-color" content="#14171c">
+  <meta name="theme-color" content="#0f1115">
   <meta name="color-scheme" content="dark">
   <title>LaTeX Image Calculator</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -28,7 +28,7 @@
         <button id="btn-words" class="tab" type="button" aria-controls="words-panel" aria-expanded="false">Words</button>
         <input id="file-input" type="file" accept="image/*" hidden>
       </div>
-      <p class="hint" id="drop-hint">Take a picture, upload or paste a screenshot, type in words, or type LaTeX in the box below.</p>
+      <p class="hint" id="drop-hint">Take a photo, upload or paste a screenshot, or type in words. You can also type LaTeX below.</p>
 
       <div id="words-panel" hidden>
         <label class="field-label" for="words">Type the calculation in words or as you would on a calculator</label>
@@ -70,7 +70,7 @@
     <section class="card" id="latex-card" aria-labelledby="latex-h">
       <h2 id="latex-h" class="label">LaTeX</h2>
       <textarea id="latex" class="lcd" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="\frac{1}{3}+\sqrt{2}" aria-describedby="latex-hint"></textarea>
-      <p class="hint" id="latex-hint">Every input ends up here as LaTeX. Correct it or type LaTeX directly; the result updates as you type.</p>
+      <p class="hint" id="latex-hint">Every input ends up here. Edit it or type LaTeX; the result updates as you type.</p>
       <details id="keys-details" class="keys-details">
         <summary>Math keys</summary>
         <div class="keypad" id="keypad" role="group" aria-label="Math keys that insert LaTeX"></div>

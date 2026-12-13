@@ -11,7 +11,7 @@ import { Camera, decodeImage, wireDropAndPaste } from './input/sources.js';
 import { Cropper } from './crop/cropper.js';
 import { preprocess } from './preprocess/image-ops.js';
 import { Recognizer, MODELS, threadsSupported } from './recognition/recognizer.js';
-import { toEditable } from './latex/normalize.js';
+import { toEditable, balanceGroups, trimRepeatedTail } from './latex/normalize.js';
 import { renderLatex } from './latex/render.js';
 import { ComputeClient } from './compute/client.js';
 import { DIGIT_CHOICES } from './compute/calculator.js';
@@ -20,7 +20,7 @@ import { englishToLatex, ENGLISH_EXAMPLES } from './english/english.js';
 import { buildKeypad } from './ui/keypad.js';
 import { loadHistory, addHistory, clearHistory } from './ui/history.js';
 
-export const APP_VERSION = '0.2.0';
+export const APP_VERSION = '0.2.1';
 const BASE = new URL('../', import.meta.url).href; // web root
 const $ = (id) => document.getElementById(id);
 
@@ -77,7 +77,7 @@ showAngle();
 function showMessage(text, kind = 'error') {
   ui.message.hidden = !text;
   ui.message.textContent = text || '';
-  ui.message.className = 'message' + (kind === 'info' ? ' info' : '');
+  ui.message.className = 'message' + (kind === 'error' ? '' : ` ${kind}`);
 }
 
 function fmtMs(ms) { return ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${Math.round(ms)} ms`; }
@@ -261,8 +261,15 @@ ui.recognize.addEventListener('click', async () => {
       ui.timing.textContent = '';
       return;
     }
-    ui.timing.textContent = `Recognized in ${fmtMs(r.ms)} (model) · ${fmtMs(total)} total including preprocessing ${fmtMs(tPre)}`;
-    setLatex(toEditable(r.latex));
+    ui.timing.textContent = `Recognized in ${fmtMs(total)} (model ${fmtMs(r.ms)}, preparing the image ${fmtMs(tPre)})`;
+    const loop = trimRepeatedTail(r.latex);
+    const fixed = balanceGroups(toEditable(loop.raw));
+    setLatex(fixed.latex);
+    if ((loop.trimmed || fixed.added) && ui.message.hidden) {
+      showMessage(loop.trimmed
+        ? 'The recognizer started repeating itself near the end, so the repeated part was removed. Check the end of the expression against the picture, or crop it into smaller parts.'
+        : `The recognized LaTeX ended before ${fixed.added === 1 ? 'a group was' : `${fixed.added} groups were`} closed, so the closing ${fixed.added === 1 ? 'brace was' : 'braces were'} added. Check the end of the expression against the picture.`, 'note');
+    }
   } catch (e) {
     showMessage(e.message || String(e));
     ui.timing.textContent = '';

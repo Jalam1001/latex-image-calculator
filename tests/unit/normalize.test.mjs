@@ -76,3 +76,26 @@ test('outer grouping braces do not count as a difference', () => {
   assert.notDeepEqual(canonicalTokens('x^{ab}'), canonicalTokens('x^{a}b'));
   assert.notDeepEqual(canonicalTokens('\\frac{ab}{c}'), canonicalTokens('\\frac{a}{bc}'));
 });
+
+import { balanceGroups } from '../../web/js/latex/normalize.js';
+
+test('balanceGroups closes groups left open when recognition stops early', () => {
+  assert.deepEqual(balanceGroups('a\\times\\frac{1}{4'), { latex: 'a\\times\\frac{1}{4}', added: 1 });
+  assert.deepEqual(balanceGroups('\\sqrt{x^{2'), { latex: '\\sqrt{x^{2}}', added: 2 });
+  assert.deepEqual(balanceGroups('\\begin{pmatrix}1&2'), { latex: '\\begin{pmatrix}1&2\\end{pmatrix}', added: 1 });
+  assert.deepEqual(balanceGroups('\\{a\\}+x^{2}'), { latex: '\\{a\\}+x^{2}', added: 0 });
+  assert.deepEqual(balanceGroups('\\frac{a}{b}}'), { latex: '\\frac{a}{b}}', added: 0 });
+});
+
+import { trimRepeatedTail } from '../../web/js/latex/normalize.js';
+
+test('trimRepeatedTail keeps one copy of a loop at the end of long output', () => {
+  const loop = 'x = ' + Array(80).fill('a + b').join(' + ') + ' ' + Array(20).fill('\\operatorname { l o g }').join(' ') + ' \\operatorname {';
+  const r = trimRepeatedTail(loop);
+  assert.equal(r.trimmed, true);
+  assert.ok(r.raw.endsWith('a + b \\operatorname { l o g }'), r.raw.slice(-60));
+  // Short output and legitimate repeats are left alone.
+  const terms = Array(15).fill('x ^ { 2 } +').join(' ') + ' 1';
+  assert.deepEqual(trimRepeatedTail(terms), { raw: terms, trimmed: false });
+  assert.equal(trimRepeatedTail('a ^ { 2 } + b ^ { 2 }').trimmed, false);
+});
