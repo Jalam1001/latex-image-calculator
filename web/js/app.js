@@ -20,7 +20,7 @@ import { englishToLatex, ENGLISH_EXAMPLES } from './english/english.js';
 import { buildKeypad, deleteBack } from './ui/keypad.js';
 import { loadHistory, addHistory, clearHistory } from './ui/history.js';
 
-export const APP_VERSION = '2.0';
+export const APP_VERSION = '0.2.1';
 const BASE = new URL('../', import.meta.url).href; // web root
 const $ = (id) => document.getElementById(id);
 

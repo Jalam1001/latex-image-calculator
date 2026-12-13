@@ -1,12 +1,12 @@
 # Test results
 
-Version 2.0 (calculator, developed as 0.2.1) first, then version 0.1.0
+Version 0.2.1 (calculator) first, then version 0.1.0
 (recognition). Nothing on this page was run on a physical phone or tablet; the
-owner's own practical tests of 2.0 on their devices (complex arithmetic,
+owner's own practical tests of 0.2.1 on their devices (complex arithmetic,
 logarithms, factorials, cube roots, fourth roots) are reported by the owner, not
 measured here.
 
-# Version 2.0 — calculator
+# Version 0.2.1 — calculator
 
 ## Root indices (cube, fourth and other roots)
 
@@ -15,7 +15,7 @@ at 20, 30 and 44 px, prepares each picture as the app does and reads it with
 the real model in Node. 10 formulas hold 13 root indices (3, 4, 5, 6, 7, n);
 7 more formulas hold only square roots. Run of 2026-12-13 on commit ec7a9e2:
 
-| Text size | Indices read by the model alone | Indices read by 2.0 |
+| Text size | Indices read by the model alone | Indices read by 0.2.1 |
 |---|---|---|
 | 20 px | 4 of 13 | 6 of 13 |
 | 30 px | 6 of 13 | 12 of 13 |

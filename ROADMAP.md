@@ -15,16 +15,15 @@ TEST_RESULTS.md: recognition time against the 2-second target, real camera
 photos of printed and handwritten maths, memory, behaviour after the page is
 backgrounded, and heat over many recognitions.
 
-## 0.2 — Scientific calculator (released as Version 2.0, tag v2.0)
+## 0.2 — Scientific calculator (released as 0.2.0 and 0.2.1, tags v0.2.0 and v0.2.1)
 
 Arithmetic, scientific functions, complex numbers, plain English input and
 LaTeX computation, with all four inputs feeding one engine; installable
-offline web app; roots with a small index read from the picture. Released as
-Version 2.0 on the owner's decision. See CHANGELOG.md for the full list.
+offline web app; roots with a small index read from the picture. See CHANGELOG.md for the full list.
 
 ### Open items for 0.2 on a real phone or tablet
 
-The owner tested the web app on their own phone and a Samsung Galaxy Tab A9 before the 2.0 release. Still to check: the result
+The owner tested the web app on their own phone and a Samsung Galaxy Tab A9 before the 0.2.1 release. Still to check: the result
 appears quickly while typing on a phone, the math keys are easy to hit, the
 web app installs from Chrome's menu and opens offline, and the APK installs
 over 0.1.0 after uninstalling it once.

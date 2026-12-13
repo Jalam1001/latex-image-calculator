@@ -1,6 +1,6 @@
 {
   "name": "latex-image-calculator",
-  "version": "2.0.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Local, offline image-to-LaTeX math recognition in the browser (CrispEmbed WebAssembly + pix2text MFR).",
   "license": "MIT",
