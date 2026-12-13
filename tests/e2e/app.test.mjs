@@ -97,14 +97,19 @@ test('dragging a crop corner resizes the box, and the crop limits what is recogn
   await context.close();
 });
 
-test('direct LaTeX input renders, and invalid LaTeX shows a clear message', async () => {
+test('direct LaTeX input renders, and invalid LaTeX shows one short message with details folded away', async () => {
   const { page, context } = await openApp(isolated);
   await page.fill('#latex', '\\int_0^1 x^2\\,dx=\\frac{1}{3}');
   await page.waitForSelector('#rendered .katex');
   await page.fill('#latex', '\\frac{1}{');
-  await page.waitForFunction(() => /cannot be rendered yet/.test(document.getElementById('message').textContent));
+  await page.waitForSelector('#rendered .render-error');
+  await page.waitForSelector('#result .result-error');
+  // One short line in the display, the reasons inside a closed "Why".
+  assert.ok((await page.textContent('#result .result-error')).length < 80);
+  assert.equal(await page.$eval('#result .result-why', (d) => d.open), false);
+  assert.equal(await page.$eval('#message', (m) => m.hidden), true);
   await page.fill('#latex', 'x+1');
-  await page.waitForFunction(() => document.getElementById('message').textContent === '');
+  await page.waitForFunction(() => !document.querySelector('#rendered .render-error'));
   await context.close();
 });
 

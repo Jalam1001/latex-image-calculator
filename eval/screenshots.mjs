@@ -1,5 +1,5 @@
-// Screenshots of the web app in headless Chromium at three sizes: a common
-// Android phone (412 x 915 CSS pixels), and a Samsung Galaxy Tab A9 held
+// Screenshots of the web app in headless Chromium: a common Android phone
+// (412 x 915 CSS pixels), a small phone with large text, and a Samsung Galaxy Tab A9 held
 // upright (800 x 1340) and sideways (1340 x 800). Used by CI to show each
 // stage; these are not screenshots from a physical device.
 //   node eval/screenshots.mjs <output-dir> [--log]
@@ -20,6 +20,9 @@ const errors = [];
 
 const SIZES = [
   { name: 'phone', viewport: { width: 412, height: 915 }, deviceScaleFactor: 2 },
+  // A 320 px wide phone with the system text size at 150%, as Android's
+  // large text setting enlarges text but not the rest of the page.
+  { name: 'phone-bigtext', viewport: { width: 320, height: 711 }, deviceScaleFactor: 2.25, fontScale: 1.5 },
   { name: 'tablet', viewport: { width: 800, height: 1340 }, deviceScaleFactor: 1.5 },
   { name: 'landscape', viewport: { width: 1340, height: 800 }, deviceScaleFactor: 1.5 },
 ];
@@ -30,6 +33,12 @@ for (const size of SIZES) {
   page.on('pageerror', (e) => errors.push(`${size.name}: ${e.message}`));
   await page.goto(url);
   await page.waitForSelector('#keypad .key');
+  if (size.fontScale) {
+    await page.evaluate((f) => {
+      const px = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      document.documentElement.style.fontSize = `${px * f}px`;
+    }, size.fontScale);
+  }
 
   const shot = async (name, selector) => {
     if (selector) await page.locator(selector).scrollIntoViewIfNeeded();
@@ -57,7 +66,7 @@ for (const size of SIZES) {
   await page.fill('#words', 'square root of 2 plus 3');
   await page.click('#btn-words-go');
   await waitResult();
-  await page.click('#examples-details summary');
+  await page.click('#btn-examples');
   await shot('03-words');
 
   await page.click('#angle-deg');
@@ -67,7 +76,7 @@ for (const size of SIZES) {
   await page.setInputFiles('#file-input', path.join(WEB, 'bench/data/printed/p08.png'));
   await page.waitForSelector('#crop-panel:not([hidden])');
   await page.waitForFunction(() => /ready/i.test(document.getElementById('engine-status').textContent), null, { timeout: 180000 });
-  await shot('04-image-crop', size.name === 'phone' ? '#crop-panel' : undefined);
+  await shot('04-image-crop', size.name.startsWith('phone') ? '#crop-panel' : undefined);
   await page.click('#btn-recognize');
   await page.waitForFunction(() => document.getElementById('btn-recognize').textContent === 'Recognize' && document.getElementById('latex').value.includes('frac'), null, { timeout: 180000 });
   await waitResult();
@@ -76,6 +85,10 @@ for (const size of SIZES) {
   await page.click('#btn-show-history');
   await page.waitForTimeout(600);
   await shot('06-history', '#history-card');
+
+  await page.fill('#latex', '\\fbox{\\begin{array}{l}{\\textsc{note}}\\\\{x+');
+  await page.waitForSelector('#result .result-error');
+  await shot('07-error');
   await context.close();
 }
 

@@ -11,7 +11,7 @@ import { Camera, decodeImage, wireDropAndPaste } from './input/sources.js';
 import { Cropper } from './crop/cropper.js';
 import { preprocess } from './preprocess/image-ops.js';
 import { Recognizer, MODELS, threadsSupported } from './recognition/recognizer.js';
-import { toEditable, balanceGroups, trimRepeatedTail } from './latex/normalize.js';
+import { toEditable, balanceGroups, trimRepeatedTail, unwrapLayout } from './latex/normalize.js';
 import { renderLatex } from './latex/render.js';
 import { ComputeClient } from './compute/client.js';
 import { DIGIT_CHOICES } from './compute/calculator.js';
@@ -34,7 +34,7 @@ const ui = {
   camera: $('btn-camera'), capture: $('btn-capture'), cameraCancel: $('btn-camera-cancel'),
   cameraPanel: $('camera-panel'), video: $('camera-video'),
   file: $('file-input'), imageTab: $('btn-image'), imagePanel: $('image-panel'), pick: $('btn-pick'), pickAgain: $('btn-pick-again'),
-  wordsTab: $('btn-words'), wordsPanel: $('words-panel'), words: $('words'), wordsGo: $('btn-words-go'), wordExamples: $('word-examples'),
+  wordsTab: $('btn-words'), wordsPanel: $('words-panel'), words: $('words'), wordsGo: $('btn-words-go'), wordExamples: $('word-examples'), examples: $('btn-examples'), examplesPanel: $('examples-panel'),
   keysTab: $('btn-keys'), keysPanel: $('keys-panel'),
   cropPanel: $('crop-panel'), cropCanvas: $('crop-canvas'),
   recognize: $('btn-recognize'), recognizeLabel: $('btn-recognize').querySelector('.btn-label'),
@@ -240,9 +240,20 @@ for (const ex of ENGLISH_EXAMPLES) {
   b.type = 'button';
   b.className = 'chip example';
   b.textContent = ex;
-  b.addEventListener('click', () => { ui.words.value = ex; runWords(); });
+  b.addEventListener('click', () => {
+    showExamples(false);
+    setMode('words');
+    ui.words.value = ex;
+    runWords();
+  });
   ui.wordExamples.append(b);
 }
+function showExamples(on) {
+  ui.examplesPanel.hidden = !on;
+  ui.examples.classList.toggle('active', on);
+  ui.examples.setAttribute('aria-expanded', String(on));
+}
+ui.examples.addEventListener('click', () => showExamples(ui.examplesPanel.hidden));
 
 // ---------- recognition ----------
 function drawGray(gray, canvas) {
@@ -283,12 +294,15 @@ ui.recognize.addEventListener('click', async () => {
     }
     ui.timing.textContent = `Recognized in ${fmtMs(total)} (model ${fmtMs(r.ms)}, preparing the image ${fmtMs(tPre)})`;
     const loop = trimRepeatedTail(r.latex);
-    const fixed = balanceGroups(toEditable(loop.raw));
+    const unwrapped = unwrapLayout(toEditable(loop.raw));
+    const fixed = balanceGroups(unwrapped.latex);
     setLatex(fixed.latex);
-    if ((loop.trimmed || fixed.added) && ui.message.hidden) {
+    if ((loop.trimmed || fixed.added || unwrapped.changed) && ui.message.hidden) {
       showMessage(loop.trimmed
         ? 'The recognizer started repeating itself near the end, so the repeated part was removed. Check the end of the expression against the picture, or crop it into smaller parts.'
-        : `The recognized LaTeX ended before ${fixed.added === 1 ? 'a group was' : `${fixed.added} groups were`} closed, so the closing ${fixed.added === 1 ? 'brace was' : 'braces were'} added. Check the end of the expression against the picture.`, 'note');
+        : fixed.added
+          ? `The recognized LaTeX ended before ${fixed.added === 1 ? 'a group was' : `${fixed.added} groups were`} closed, so the closing ${fixed.added === 1 ? 'brace was' : 'braces were'} added. Check the end of the expression against the picture.`
+          : 'A frame or label text around the formula was left out. Check the formula against the picture.', 'note');
     }
   } catch (e) {
     showMessage(e.message || String(e));
@@ -301,10 +315,12 @@ ui.recognize.addEventListener('click', async () => {
 });
 
 // ---------- LaTeX editing ----------
+// Why the formula could not be drawn, shown with the result's details.
+let renderProblem = '';
 function updateRender() {
   const res = renderLatex(ui.latex.value, ui.rendered);
-  if (!res.ok) showMessage(`This LaTeX cannot be rendered yet: ${res.message}. Correct it in the box above.`);
-  else if (ui.message.textContent.startsWith('This LaTeX cannot be rendered')) showMessage('');
+  renderProblem = res.ok ? '' : res.message;
+  if (!res.ok) ui.rendered.append(el('p', 'render-error', 'This LaTeX can’t be drawn yet.'));
 }
 
 /** Put LaTeX in the box (from any input method), render and calculate it. */
@@ -381,20 +397,33 @@ function showResult(r) {
     return;
   }
   if (!r.ok) {
-    ui.result.classList.add(r.kind === 'empty' ? 'is-empty' : 'is-error');
-    ui.result.append(el('p', r.kind === 'empty' ? 'result-empty' : 'result-error', r.message));
+    if (r.kind === 'empty') {
+      ui.result.classList.add('is-empty');
+      ui.result.append(el('p', 'result-empty', r.message));
+      return;
+    }
+    // One short, calm line; the full explanation stays folded away.
+    ui.result.classList.add('is-error');
+    const { headline, more } = shortError(r);
+    ui.result.append(el('p', 'result-error', headline));
+    const why = [more, renderProblem && `Drawing it: ${renderProblem}.`].filter(Boolean);
+    if (why.length) {
+      const d = el('details', 'result-why');
+      d.append(el('summary', '', 'Why'));
+      for (const w of why) d.append(el('p', '', w));
+      ui.result.append(d);
+    }
     return;
   }
   if (r.exactLatex) {
     const ex = el('div', 'result-exact');
-    ex.append(el('span', 'result-tag', r.exactIsWhole ? 'Exact' : 'Exact form'));
+    ex.title = r.exactIsWhole ? 'Exact' : 'Exact form';
     const m = el('div', 'result-math');
-    katexInto(m, r.exactLatex);
+    katexInto(m, `${r.kind === 'check' ? '' : '='}${r.exactLatex}`);
     ex.append(m);
     ui.result.append(ex);
   }
   const main = el('div', 'result-main');
-  if (r.exactLatex) main.append(el('span', 'result-tag', r.kind === 'check' ? 'Answer' : 'Decimal'));
   const big = el('div', 'result-value');
   big.dataset.text = r.approxText;
   big.append(el('span', 'rv-rel', r.exactLatex && r.kind !== 'check' ? '\u2248 ' : '= '));
@@ -409,8 +438,19 @@ function showResult(r) {
   ui.result.append(main);
   if (r.detail) ui.result.append(el('p', 'result-detail', r.detail));
   for (const n of r.notes || []) ui.result.append(el('p', 'result-note', n));
-  const meta = el('p', 'result-meta', `${r.angle === 'deg' ? 'Degrees' : 'Radians'} · ${r.digits} digits · computed in ${fmtMs(r.ms)}`);
+  const meta = el('p', 'result-meta', `${r.angle === 'deg' ? 'Deg' : 'Rad'} · ${r.digits} digits · ${fmtMs(r.ms)}`);
   ui.result.append(meta);
+}
+
+/** A short first line for a calculation that failed, and the rest of the explanation. */
+function shortError(r) {
+  const msg = String(r.message || '');
+  if (r.kind === 'error' && /cannot be calculated|failed/.test(msg)) {
+    return { headline: 'Can’t calculate this yet. Check the LaTeX above.', more: msg };
+  }
+  const cut = msg.search(/\.\s/);
+  if (cut > 0 && cut < msg.length - 2) return { headline: msg.slice(0, cut + 1), more: msg.slice(cut + 2) };
+  return { headline: msg, more: '' };
 }
 
 async function calculate({ record }) {

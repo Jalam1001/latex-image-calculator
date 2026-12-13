@@ -99,3 +99,30 @@ test('trimRepeatedTail keeps one copy of a loop at the end of long output', () =
   assert.deepEqual(trimRepeatedTail(terms), { raw: terms, trimmed: false });
   assert.equal(trimRepeatedTail('a ^ { 2 } + b ^ { 2 }').trimmed, false);
 });
+
+test('unwrapLayout removes a frame, a caption row and small-caps label text', async () => {
+  const { unwrapLayout } = await import('../../web/js/latex/normalize.js');
+  const framed = String.raw`\fbox{\begin{array}{l}{\scriptstyle{\textsc{exact form}}}\\{(2+i)(\frac{1}{2}+\frac{\sqrt{3}}{2}i)}\end{array}}`;
+  assert.equal(unwrapLayout(framed).latex, String.raw`(2+i)(\frac{1}{2}+\frac{\sqrt{3}}{2}i)`);
+  const labelled = String.raw`\begin{aligned}{^{r_{\textsc{gaactFond}}}(2+i)(\frac{1}{2}+\frac{\sqrt{3}}{2}i)}\\{_{\textsc{bectMAL}}}\\\end{aligned}`;
+  assert.equal(unwrapLayout(labelled).latex, String.raw`(2+i)(\frac{1}{2}+\frac{\sqrt{3}}{2}i)`);
+  const words = unwrapLayout(String.raw`\begin{array}{l}{\mathrm{exact~form}}\\{x+1}\\{\mathrm{decimal}}\end{array}`);
+  assert.equal(words.latex, 'x+1');
+  assert.equal(words.dropped, 2);
+  assert.equal(unwrapLayout(String.raw`\boxed{3}`).latex, '3');
+});
+
+test('unwrapLayout leaves mathematics alone: matrices, vectors, two-row arrays, plain expressions', async () => {
+  const { unwrapLayout } = await import('../../web/js/latex/normalize.js');
+  for (const s of [
+    String.raw`\left(\begin{array}{c}1\\2\end{array}\right)`,
+    String.raw`\begin{pmatrix}1&2\\3&4\end{pmatrix}`,
+    String.raw`\begin{array}{l}x+1\\y-2\end{array}`,
+    String.raw`x^{2}+\frac{1}{2}`,
+    String.raw`\sqrt{2}+\text{if }x`,
+  ]) {
+    const r = unwrapLayout(s);
+    assert.equal(r.latex, s);
+    assert.equal(r.changed, false);
+  }
+});

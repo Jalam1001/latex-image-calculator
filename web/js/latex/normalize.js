@@ -342,3 +342,121 @@ export function trimRepeatedTail(raw, minTokens = 300) {
   }
   return { raw, trimmed: false };
 }
+
+// ---------- Layout the recognizer copied from the picture ----------
+
+/** Index of the } matching the { at s[i], or -1. Escaped braces are skipped. */
+function matchBrace(s, i) {
+  let depth = 0;
+  for (let j = i; j < s.length; j++) {
+    const c = s[j];
+    if (c === '\\') { j++; continue; }
+    if (c === '{') depth++;
+    else if (c === '}' && --depth === 0) return j;
+  }
+  return -1;
+}
+
+/** Replace every \name{...} for the given names with fn(content). */
+function replaceGroups(s, names, fn) {
+  const re = new RegExp(`\\\\(${names.join('|')})(?![a-zA-Z])\\s*\\{`, 'g');
+  for (let guard = 0; guard < 50; guard++) {
+    re.lastIndex = 0;
+    const m = re.exec(s);
+    if (!m) break;
+    const open = m.index + m[0].length - 1;
+    const close = matchBrace(s, open);
+    if (close < 0) { s = s.slice(0, m.index) + s.slice(open + 1); continue; } // cut off: drop the command
+    s = s.slice(0, m.index) + fn(s.slice(open + 1, close)) + s.slice(close + 1);
+  }
+  return s;
+}
+
+/** Remove braces that enclose the whole string. */
+function stripOuterBraces(s) {
+  s = s.trim();
+  while (s.startsWith('{') && matchBrace(s, 0) === s.length - 1) s = s.slice(1, -1).trim();
+  return s;
+}
+
+/** Split on \\ outside braces. */
+function splitRows(body) {
+  const rows = [];
+  let depth = 0, start = 0;
+  for (let j = 0; j < body.length; j++) {
+    const c = body[j];
+    if (c === '\\') {
+      if (depth === 0 && body[j + 1] === '\\') { rows.push(body.slice(start, j)); start = j + 2; }
+      j++;
+      continue;
+    }
+    if (c === '{') depth++;
+    else if (c === '}') depth--;
+  }
+  rows.push(body.slice(start));
+  return rows;
+}
+
+/** Tidy one row: empty groups and scripts go, as does a script with no base at the start. */
+function cleanRow(row) {
+  let s = row;
+  for (let k = 0; k < 10; k++) {
+    const t = s.replace(/[_^]\s*\{\s*\}/g, '').replace(/\{\s*\}/g, '').replace(/~/g, ' ');
+    if (t === s) break;
+    s = t;
+  }
+  s = stripOuterBraces(s);
+  // A sub- or superscript with nothing before it.
+  for (let k = 0; k < 4; k++) {
+    const m = /^[_^]\s*/.exec(s);
+    if (!m) break;
+    let rest = s.slice(m[0].length);
+    if (rest.startsWith('{')) { const e = matchBrace(rest, 0); rest = e < 0 ? '' : rest.slice(e + 1); } else rest = rest.slice(1);
+    s = stripOuterBraces(rest);
+  }
+  return s.trim();
+}
+
+/** Words only, such as the caption "EXACT FORM" read as \mathrm{exact~form}. */
+function isLabelRow(row) {
+  const bare = row.replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}~\s]/g, '');
+  return /^[a-zA-Z]{3,}$/.test(bare);
+}
+
+const BOX_COMMANDS = ['fbox', 'boxed', 'framebox', 'mbox', 'hbox'];
+const CAPTION_COMMANDS = ['textsc', 'textsf', 'texttt', 'textbf', 'textit', 'textup', 'textmd', 'emph'];
+const SIZE_SWITCHES = /\\(scriptscriptstyle|scriptstyle|scriptsize|tiny|small|footnotesize|normalsize|large|Large|tt|bf|it|sf|sc)(?![a-zA-Z])\s*/g;
+
+/**
+ * A picture of a boxed answer or a labelled card (a screenshot of a
+ * calculator's result, a framed formula in a book) can make the recognizer
+ * copy the layout: \fbox{...}, a one-column array whose rows are a caption
+ * and the formula, small-caps caption text, size switches. None of that is
+ * mathematics, so:
+ *  - \fbox, \boxed, \framebox, \mbox, \hbox are replaced by their content;
+ *  - \textsc, \textsf, \texttt, \textbf, \textit, \textup, \textmd, \emph
+ *    groups (caption text) are removed, as are size switches like \scriptstyle;
+ *  - when the whole input is a one-column array (or aligned, gathered,
+ *    gather, align without &), rows that are empty or only words are
+ *    dropped, and a single remaining row replaces the environment.
+ * Returns { latex, changed, dropped } where dropped counts removed rows.
+ * Matrices (rows with &) and anything inside \left...\right are kept.
+ */
+export function unwrapLayout(latex) {
+  const before = String(latex ?? '');
+  let s = replaceGroups(before, BOX_COMMANDS, (inner) => inner);
+  s = replaceGroups(s, CAPTION_COMMANDS, () => '');
+  s = s.replace(SIZE_SWITCHES, '');
+  let dropped = 0;
+  const env = /^\\begin\{(array|aligned|gathered|gather\*?|align\*?)\}\s*(\{[^{}]*\})?([\s\S]*)\\end\{\1\}$/.exec(stripOuterBraces(s));
+  if (env && !/(^|[^\\])&/.test(env[3])) {
+    const rows = splitRows(env[3]).map(cleanRow);
+    const kept = rows.filter((r) => r && !isLabelRow(r));
+    dropped = rows.filter(Boolean).length - kept.length;
+    if (kept.length === 1) s = kept[0];
+    else if (kept.length > 1 && dropped) s = `\\begin{${env[1]}}${env[2] || ''}${kept.join('\\\\')}\\end{${env[1]}}`;
+  }
+  s = cleanRow(s);
+  if (!s.trim() && before.trim()) return { latex: before, changed: false, dropped: 0 };
+  return { latex: s, changed: s !== before, dropped };
+}

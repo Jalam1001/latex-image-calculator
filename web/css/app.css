@@ -37,7 +37,11 @@
   --ok: #81c995;
   --note: #e6b450;
   --danger: #f28b82;
-  --radius: 14px;
+  --radius: 14px;     /* panels: display, input strip, sheets, image frame */
+  --radius-btn: 10px; /* every button: keys, tabs, tools, chips' corners aside */
+  --fs-xs: 0.68rem;   /* captions under icons, the result's meta line */
+  --fs-s: 0.78rem;    /* hints, small buttons, notes */
+  --fs-m: 0.9rem;     /* body text, inputs */
   --mono: ui-monospace, "Roboto Mono", "SF Mono", Menlo, Consolas, monospace;
   --key-h: 42px;
   font-size: 15px;
@@ -110,10 +114,10 @@ a { color: var(--amber-hi); }
 
 button, .button, select {
   font: inherit;
-  font-size: 0.9rem;
+  font-size: var(--fs-m);
   min-height: 40px;
   padding: 0.35rem 0.8rem;
-  border-radius: 10px;
+  border-radius: var(--radius-btn);
   border: 1px solid var(--line-hi);
   background: var(--key);
   color: var(--text);
@@ -157,7 +161,7 @@ button.primary:active { background: var(--amber-hi); }
 .chip {
   min-height: 34px;
   padding: 0.25rem 0.7rem;
-  font-size: 0.82rem;
+  font-size: var(--fs-s);
   background: transparent;
   border-radius: 999px;
 }
@@ -193,9 +197,17 @@ main.app {
   flex-direction: column;
   gap: 0.55rem;
 }
-/* On a phone the two columns are one: their parts flow in order, with
-   History and Settings moved to the end. */
+/* On a phone the two columns are one: their parts flow in this order. The
+   input strip comes first, so the first thing people see is how to enter a
+   problem; History and Settings go to the end. */
 .col { display: contents; }
+.modes { order: 1; }
+.examples-panel { order: 2; }
+.display { order: 3; }
+.message { order: 4; }
+.timing { order: 5; }
+.calc-row { order: 6; }
+.panel { order: 7; }
 #history-card { order: 10; }
 #settings-card { order: 11; }
 
@@ -232,6 +244,7 @@ textarea.lcd-src:focus-visible { outline: none; border-bottom-color: var(--ink);
 .rendered {
   overflow-x: auto;
   overflow-y: hidden;
+  scrollbar-width: none;
   font-size: 1.1rem;
   padding: 0.15rem 0;
   color: var(--ink);
@@ -249,7 +262,24 @@ textarea.lcd-src:focus-visible { outline: none; border-bottom-color: var(--ink);
   color: var(--ink-muted);
   opacity: 0.6;
 }
-.result-error { margin: 0; text-align: left; font-size: 0.85rem; color: #6b1d16; }
+.result-error {
+  margin: 0;
+  text-align: left;
+  font-size: var(--fs-m);
+  font-weight: 500;
+  color: var(--ink);
+  padding-left: 0.5rem;
+  border-left: 3px solid #a4562c;
+}
+.result-why { text-align: left; margin-top: 0.15rem; }
+.result-why > summary {
+  min-height: 28px;
+  font-size: var(--fs-s);
+  color: var(--ink-muted);
+  width: fit-content;
+}
+.result-why p { margin: 0.15rem 0 0; font-size: var(--fs-s); color: var(--ink-muted); }
+.render-error { margin: 0; font-size: var(--fs-s); color: var(--ink-muted); font-style: italic; }
 .result.is-empty .result-empty { font-family: inherit; font-size: 0.85rem; text-align: left; opacity: 1; }
 .result-tag {
   display: block;
@@ -259,7 +289,13 @@ textarea.lcd-src:focus-visible { outline: none; border-bottom-color: var(--ink);
   text-transform: uppercase;
   color: var(--ink-muted);
 }
-.result-exact, .result-main { overflow-x: auto; overflow-y: hidden; }
+.result-exact, .result-main, .history-q {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none; /* a scroll bar drawn over a fraction reads as a stray line */
+}
+.rendered::-webkit-scrollbar, .result-exact::-webkit-scrollbar,
+.result-main::-webkit-scrollbar, .history-q::-webkit-scrollbar { display: none; }
 .result-exact { margin-bottom: 0.1rem; }
 .result-math { font-size: 1.05rem; }
 .result-math .katex-display { margin: 0.05rem 0; text-align: right; }
@@ -278,7 +314,7 @@ textarea.lcd-src:focus-visible { outline: none; border-bottom-color: var(--ink);
 .result-value .rv-op { white-space: pre; }
 .result-detail { margin: 0.2rem 0 0; font-size: 0.82rem; text-align: right; }
 .result-note { margin: 0.2rem 0 0; font-size: 0.76rem; color: var(--ink-muted); text-align: left; }
-.result-meta { margin: 0.15rem 0 0; font-size: 0.66rem; color: var(--ink-muted); }
+.result-meta { margin: 0.15rem 0 0; font-size: var(--fs-xs); color: var(--ink-muted); }
 
 .display-tools {
   display: flex;
@@ -291,12 +327,12 @@ textarea.lcd-src:focus-visible { outline: none; border-bottom-color: var(--ink);
   min-height: 30px;
   padding: 0.1rem 0.5rem;
   gap: 0.2rem;
-  font-size: 0.74rem;
+  font-size: var(--fs-s);
   font-weight: 600;
   color: var(--ink);
   background: rgba(255, 255, 255, 0.18);
   border: 1px solid rgba(27, 36, 22, 0.22);
-  border-radius: 8px;
+  border-radius: var(--radius-btn);
 }
 .tool:active { background: rgba(255, 255, 255, 0.35); }
 .tool .ico { width: 15px; height: 15px; }
@@ -310,7 +346,7 @@ textarea.lcd-src:focus-visible { outline: none; border-bottom-color: var(--ink);
   border: 0;
   background: transparent;
   color: var(--ink);
-  font-size: 0.74rem;
+  font-size: var(--fs-s);
   font-weight: 600;
 }
 .tool.digits option { color: #000; }
@@ -320,12 +356,12 @@ textarea.lcd-src:focus-visible { outline: none; border-bottom-color: var(--ink);
   margin: 0;
   padding: 0.1rem 0 0.1rem 0.6rem;
   border-left: 3px solid var(--danger);
-  font-size: 0.82rem;
+  font-size: var(--fs-s);
 }
 .message.info { border-left-color: var(--ok); }
 .message.note { border-left-color: var(--note); }
 
-.timing { font-size: 0.74rem; color: var(--muted); margin: -0.2rem 0 0; }
+.timing { font-size: var(--fs-xs); color: var(--muted); margin: -0.2rem 0 0; }
 .timing:empty { display: none; }
 
 /* ---------- Keys ---------- */
@@ -333,7 +369,7 @@ textarea.lcd-src:focus-visible { outline: none; border-bottom-color: var(--ink);
 .key {
   min-height: var(--key-h);
   padding: 0.2rem 0.1rem;
-  border-radius: 10px;
+  border-radius: var(--radius-btn);
   border: 1px solid var(--line);
   border-bottom-width: 2px;
   font-size: 0.95rem;
@@ -371,22 +407,44 @@ textarea.lcd-src:focus-visible { outline: none; border-bottom-color: var(--ink);
 
 .modes {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.35rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.25rem;
   padding: 0.25rem;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
 }
 .mode {
-  min-height: 38px;
-  padding: 0;
+  min-height: 44px;
+  padding: 0.25rem 0.1rem 0.2rem;
+  flex-direction: column;
+  gap: 0.1rem;
   border: 0;
   background: transparent;
   color: var(--muted);
-  border-radius: 9px;
+  border-radius: var(--radius-btn);
+  min-width: 0;
+}
+.mode .ico { width: 20px; height: 20px; }
+.mode-label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .mode.active { background: var(--amber); color: var(--on-amber); }
+/* Examples opens a list; it is not an input method, so it lights up differently. */
+.mode.mode-extra.active { background: var(--key); color: var(--amber-hi); }
+
+.examples-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.1rem 0.5rem 0.5rem;
+}
 
 .panel { min-width: 0; }
 
@@ -397,9 +455,9 @@ input.words {
   min-width: 0;
   min-height: 44px;
   font: inherit;
-  font-size: 0.95rem;
+  font-size: var(--fs-m);
   padding: 0.4rem 0.7rem;
-  border-radius: 10px;
+  border-radius: var(--radius-btn);
   border: 1px solid var(--line-hi);
   background: var(--panel);
   color: var(--text);
@@ -410,24 +468,7 @@ input.words::placeholder { color: #6b7380; }
   background: var(--amber); border-color: var(--amber); color: var(--on-amber);
 }
 
-.examples { margin-top: 0.45rem; }
-.examples > summary {
-  list-style: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
-  min-height: 34px;
-  padding: 0 0.6rem 0 0.75rem;
-  border: 1px solid var(--line-hi);
-  border-radius: 999px;
-  font-size: 0.8rem;
-  color: var(--muted);
-  cursor: pointer;
-}
-.examples > summary::-webkit-details-marker { display: none; }
-.examples .chev { width: 16px; height: 16px; transition: transform 0.15s; }
-.examples[open] .chev { transform: rotate(180deg); }
-.chip.example { font-size: 0.8rem; }
+.chip.example { font-size: var(--fs-s); }
 
 /* Image */
 .pick {
@@ -436,15 +477,16 @@ input.words::placeholder { color: #6b7380; }
   flex-direction: column;
   gap: 0.3rem;
   border: 1.5px dashed var(--line-hi);
+  border-radius: var(--radius);
   background: var(--panel);
   color: var(--text);
-  font-size: 0.88rem;
+  font-size: var(--fs-m);
 }
-.pick .hint { margin: 0; font-size: 0.75rem; color: var(--muted); }
+.pick .hint { margin: 0; font-size: var(--fs-s); color: var(--muted); }
 body.drop .pick, body.drop #crop-panel .frame { outline: 2px dashed var(--amber); outline-offset: 2px; }
 
 .frame {
-  border-radius: 12px;
+  border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line);
   background: #0a0b0e;
@@ -495,7 +537,7 @@ video { max-height: 55vh; object-fit: contain; }
 .sheet {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 0 0.75rem;
   min-width: 0;
 }
@@ -555,6 +597,33 @@ pre {
   margin: 0.2rem 0 0;
 }
 pre:empty { display: none; }
+
+/* ---------- Phone: tighter, so large system text still fits ---------- */
+
+@media (max-width: 599px) {
+  .top { padding: 0.35rem 0.6rem; }
+  main.app { padding: 0.5rem 0.5rem 1.25rem; gap: 0.45rem; }
+  .display { padding: 0.45rem 0.6rem 0.4rem; }
+  textarea.lcd-src { font-size: 0.82rem; min-height: 2.6rem; }
+  .result-value, .result-empty { font-size: 1.6rem; }
+  .display-tools { gap: 0.25rem; margin-top: 0.2rem; }
+  .tool { min-height: 28px; padding: 0 0.4rem; font-size: var(--fs-xs); }
+  .tool .ico { width: 14px; height: 14px; }
+  .tool.digits select { font-size: var(--fs-xs); }
+  .calc-row { gap: 0.35rem; }
+  .keypad { gap: 0.3rem; }
+  .crop-tools .icon-btn { width: 42px; min-width: 42px; height: 42px; }
+}
+
+/* A narrow phone, or a phone with large text and display size. */
+@media (max-width: 360px) {
+  :root { font-size: 14px; --key-h: 40px; }
+  .seg { padding: 0.1rem 0.4rem; }
+  .top-actions .icon-btn { width: 36px; min-width: 36px; }
+  .mode .ico { width: 18px; height: 18px; }
+  .key.num, .key.op { font-size: 1rem; }
+  .key.fn { font-size: 0.8rem; }
+}
 
 /* ---------- Tablet: same layout, a little larger ---------- */
 

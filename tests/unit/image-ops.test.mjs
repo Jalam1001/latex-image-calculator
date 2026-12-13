@@ -91,3 +91,61 @@ test('preprocess trims to the ink with a margin and reports its steps', () => {
 test('preprocess rejects an empty crop with a clear message', () => {
   assert.throws(() => preprocess(gray(100, 100)), (e) => e.code === 'EMPTY_IMAGE' && /No writing found/.test(e.message));
 });
+
+function outline(g, x0, y0, w, h, t, v = 0) {
+  rect(g, x0, y0, w, t, v); rect(g, x0, y0 + h - t, w, t, v);
+  rect(g, x0, y0, t, h, v); rect(g, x0 + w - t, y0, t, h, v);
+  return g;
+}
+// Three "symbols" in a row: 40 px high, from x = 120 to 290.
+function expression(g, y = 100) {
+  for (const x of [120, 180, 240]) rect(g, x, y, 30 + (x === 240 ? 20 : 0), 40, 0);
+  return g;
+}
+
+test('preprocess keeps what is inside a drawn box, without the box or a small label above it', () => {
+  const img = outline(expression(gray(400, 240)), 20, 40, 360, 160, 3);
+  rect(img, 40, 70, 100, 10, 0); // a label such as "EXACT FORM"
+  const r = preprocess(img);
+  assert.ok(r.steps.includes('isolate'), r.steps.join(','));
+  // Only the expression (170 x 40) and its margin remain.
+  assert.ok(r.image.width >= 170 && r.image.width < 220, `width ${r.image.width}`);
+  assert.ok(r.image.height >= 40 && r.image.height < 70, `height ${r.image.height}`);
+});
+
+test('preprocess crops inside the dark edge of a card that runs off the crop', () => {
+  // Dark above and to the left of a light card; the card continues past the right and bottom edges.
+  const img = rect(gray(400, 240, 255), 0, 0, 400, 12, 20);
+  rect(img, 0, 0, 14, 240, 20);
+  expression(img);
+  const r = preprocess(img);
+  assert.ok(r.image.width >= 170 && r.image.width < 220, `width ${r.image.width}`);
+  assert.ok(r.image.height >= 40 && r.image.height < 70, `height ${r.image.height}`);
+});
+
+test('preprocess keeps a radical sign over the expression: it is not a frame', () => {
+  const img = expression(gray(400, 240));
+  rect(img, 100, 85, 210, 3, 0);  // the bar over the radicand
+  rect(img, 100, 85, 3, 60, 0);   // the stroke down on the left
+  const r = preprocess(img);
+  assert.ok(r.image.height >= 60, `height ${r.image.height}`);
+  assert.ok(r.image.width >= 210, `width ${r.image.width}`);
+});
+
+test('preprocess keeps the limits under a large operator close above or below it', () => {
+  const img = gray(400, 300);
+  rect(img, 150, 100, 60, 80, 0);  // a large operator
+  rect(img, 160, 186, 40, 18, 0);  // its lower limit, a small row just below
+  rect(img, 230, 125, 40, 30, 0);  // the summand
+  const r = preprocess(img);
+  assert.ok(r.image.height >= 104, `height ${r.image.height}`);
+});
+
+test('preprocess keeps both parts of a small fraction: the bar is not a label', () => {
+  const img = gray(200, 120);
+  rect(img, 80, 30, 30, 23, 0);  // numerator
+  rect(img, 75, 55, 40, 1, 0);   // the bar, just below
+  rect(img, 80, 58, 30, 23, 0);  // denominator
+  const r = preprocess(img);
+  assert.ok(r.image.height >= 51, `height ${r.image.height}`);
+});

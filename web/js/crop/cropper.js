@@ -166,14 +166,23 @@ export class Cropper {
     g.rect(ox, oy, this.width * s, this.height * s);
     g.rect(rx, ry, rw, rh);
     g.fill('evenodd');
-    g.strokeStyle = '#ffd400';
-    g.lineWidth = 2 * dpr;
+    // A thin outline with short corner brackets and edge ticks: easy to see
+    // and to grab (the grab area is larger than what is drawn), without
+    // covering the formula.
+    g.strokeStyle = '#e2aa3c';
+    g.lineWidth = 1.5 * dpr;
     g.strokeRect(rx, ry, rw, rh);
-    // Handles
-    const hs = 10 * dpr;
-    g.fillStyle = '#ffd400';
-    for (const [hx, hy] of [[rx, ry], [rx + rw, ry], [rx, ry + rh], [rx + rw, ry + rh], [rx + rw / 2, ry], [rx + rw / 2, ry + rh], [rx, ry + rh / 2], [rx + rw, ry + rh / 2]]) {
-      g.fillRect(hx - hs / 2, hy - hs / 2, hs, hs);
+    g.fillStyle = '#e2aa3c';
+    const t = 3 * dpr;
+    const L = Math.min(16 * dpr, rw / 3, rh / 3);
+    for (const [cx, cy, sx, sy] of [[rx, ry, 1, 1], [rx + rw, ry, -1, 1], [rx, ry + rh, 1, -1], [rx + rw, ry + rh, -1, -1]]) {
+      g.fillRect(sx > 0 ? cx - t / 2 : cx - L + t / 2, cy - t / 2, L, t);
+      g.fillRect(cx - t / 2, sy > 0 ? cy - t / 2 : cy - L + t / 2, t, L);
     }
+    const m = Math.min(12 * dpr, rw / 4, rh / 4);
+    g.fillRect(rx + rw / 2 - m / 2, ry - t / 2, m, t);
+    g.fillRect(rx + rw / 2 - m / 2, ry + rh - t / 2, m, t);
+    g.fillRect(rx - t / 2, ry + rh / 2 - m / 2, t, m);
+    g.fillRect(rx + rw - t / 2, ry + rh / 2 - m / 2, t, m);
   }
 }

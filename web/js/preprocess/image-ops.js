@@ -229,15 +229,38 @@ export function isolateMain(gray, threshold) {
     const horizontal = bw >= 0.33 * w && bw >= 6 * bh && (b.y0 <= 0.02 * h || b.y1 >= 0.98 * h - 1);
     return touches && (vertical || horizontal);
   });
+  // A frame around the content (a box drawn around an answer, the border of
+  // a card in a screenshot): a large, hollow shape with ink along at least
+  // three sides of its bounding box. Only its inside is kept.
+  const frame = boxes.map((b, k) => (edgeLine[k] ? null : frameInterior(label, w, b, k)));
+  const isFrameRect = frame.some(Boolean) && !boxes.every((_, k) => frame[k] || edgeLine[k]);
   const dropEdge = edgeLine.some(Boolean) && !edgeLine.every(Boolean);
-  const isInk = (i) => label[i] !== -1 && !(dropEdge && edgeLine[label[i]]);
+  const skip = boxes.map((_, k) => (dropEdge && edgeLine[k]) || (isFrameRect && !!frame[k]));
+  const isInk = (i) => label[i] !== -1 && !skip[label[i]];
+  let inner = { x0: 0, y0: 0, x1: w, y1: h };
+  if (isFrameRect) {
+    for (const f of frame) {
+      if (!f) continue;
+      inner = { x0: Math.max(inner.x0, f.x0), y0: Math.max(inner.y0, f.y0), x1: Math.min(inner.x1, f.x1), y1: Math.min(inner.y1, f.y1) };
+    }
+  }
 
   const need = 1 + Math.floor(Math.min(w, h) / 200);
   const rows = new Uint32Array(h);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) rows[y] += isInk(y * w + x) ? 1 : 0;
   let bands = groups(rows, need, Math.max(1, Math.round(h * 0.01)));
   if (!bands.length) return null;
-  const span = keepAround(bands, h / 2, (gap, main) => gap <= 0.5 * (main.end - main.start));
+  // Neighbouring rows join the expression when they are close. A much
+  // smaller row with a clear gap (a label such as "Answer" above a result,
+  // a caption below) does not.
+  const span = keepAround(bands, h / 2, (gap, main, nb) => {
+    const mh = main.end - main.start, nh = nb.end - nb.start;
+    // A fraction bar is far thinner than a label and sits close, so it stays;
+    // a label cut off by the edge of the crop can be as thin, so it goes.
+    const cutOff = nb.start === 0 || nb.end === h;
+    if (nh < 0.45 * mh && (nh >= 0.15 * mh || cutOff) && gap > 0.6 * nh && gap >= 0.15 * mh) return false;
+    return gap <= 0.5 * mh;
+  });
 
   const cols = new Uint32Array(w);
   for (let y = span.start; y < span.end; y++) for (let x = 0; x < w; x++) cols[x] += isInk(y * w + x) ? 1 : 0;
@@ -252,12 +275,72 @@ export function isolateMain(gray, threshold) {
   // A margin around what was found, so faint strokes at its ends survive.
   const H = span.end - span.start;
   const px = Math.round(0.4 * H), py = Math.round(0.15 * H);
-  const rx0 = Math.max(0, kept[0].start - px), rx1 = Math.min(w, kept[kept.length - 1].end + px);
-  const ry0 = Math.max(0, span.start - py), ry1 = Math.min(h, span.end + py);
+  const rx0 = Math.max(inner.x0, kept[0].start - px), rx1 = Math.min(inner.x1, kept[kept.length - 1].end + px);
+  // The margin stops halfway to rows that were left out (a label above or below).
+  let ry0 = Math.max(inner.y0, span.start - py), ry1 = Math.min(inner.y1, span.end + py);
+  for (const b of bands) {
+    if (b.end <= span.start) ry0 = Math.max(ry0, Math.ceil((b.end + span.start) / 2));
+    if (b.start >= span.end) ry1 = Math.min(ry1, Math.floor((span.end + b.start) / 2));
+  }
   const rect = { x: rx0, y: ry0, width: rx1 - rx0, height: ry1 - ry0 };
   // Nothing removed: let the normal trim handle it.
-  const everything = !dropEdge && span.start === bands[0].start && span.end === bands[bands.length - 1].end && kept.length === blocks.length;
+  const everything = !dropEdge && !isFrameRect && span.start === bands[0].start && span.end === bands[bands.length - 1].end && kept.length === blocks.length;
   return everything ? null : rect;
+}
+
+/**
+ * If component `k` (bounding box `b`) is a frame, return the rectangle
+ * inside its lines ({x0, y0, x1, y1}, end exclusive); otherwise null.
+ * A frame is large (at least 60% of the crop wide and 45% high), hollow
+ * (ink covers under a third of its box) and has ink along at least three
+ * sides, or two that lie on the edge of the crop: an edge counts when the strip along it holds ink over 70% of its
+ * length. A big bracket or a radical sign fails at least one of these.
+ */
+function frameInterior(label, w, b, k) {
+  const h = label.length / w;
+  const bw = b.x1 - b.x0 + 1, bh = b.y1 - b.y0 + 1;
+  if (bw < 0.6 * w || bh < 0.45 * h || bw < 24 || bh < 24) return null;
+  let mass = 0;
+  const rowHits = new Uint32Array(bh), colHits = new Uint32Array(bw);
+  for (let y = b.y0; y <= b.y1; y++) {
+    for (let x = b.x0; x <= b.x1; x++) {
+      if (label[y * w + x] === k) { mass++; rowHits[y - b.y0]++; colHits[x - b.x0]++; }
+    }
+  }
+  if (mass > 0.33 * bw * bh) return null;
+  const t = Math.max(2, Math.round(0.06 * Math.min(bw, bh)));
+  const covered = (alongX, from, to) => {
+    // Fraction of positions along the side with ink within the strip.
+    let hit = 0;
+    const len = alongX ? bw : bh;
+    for (let i = 0; i < len; i++) {
+      let any = false;
+      for (let d = from; d !== to && !any; d += from < to ? 1 : -1) {
+        const x = alongX ? b.x0 + i : b.x0 + d, y = alongX ? b.y0 + d : b.y0 + i;
+        if (label[y * w + x] === k) any = true;
+      }
+      if (any) hit++;
+    }
+    return hit / len;
+  };
+  const top = covered(true, 0, t) >= 0.7;
+  const bottom = covered(true, bh - 1, bh - 1 - t) >= 0.7;
+  const left = covered(false, 0, t) >= 0.7;
+  const right = covered(false, bw - 1, bw - 1 - t) >= 0.7;
+  // Two sides are enough when both lie on the edge of the crop: the dark
+  // surround of a card whose other edges were cropped away.
+  const sides = top + bottom + left + right;
+  const onEdge = (!top || b.y0 === 0) && (!bottom || b.y1 === h - 1) && (!left || b.x0 === 0) && (!right || b.x1 === w - 1);
+  if (sides < 3 && !(sides === 2 && onEdge)) return null;
+  // Step inside the lines: past the rows/columns mostly covered by the frame.
+  let y0 = 0, y1 = bh, x0 = 0, x1 = bw;
+  if (top) while (y0 < bh / 2 && rowHits[y0] >= 0.5 * bw) y0++;
+  if (bottom) while (y1 > bh / 2 && rowHits[y1 - 1] >= 0.5 * bw) y1--;
+  if (left) while (x0 < bw / 2 && colHits[x0] >= 0.5 * bh) x0++;
+  if (right) while (x1 > bw / 2 && colHits[x1 - 1] >= 0.5 * bh) x1--;
+  // A little more, past anti-aliasing and the inside of rounded corners.
+  const m = Math.max(1, Math.round(0.02 * Math.min(bw, bh)));
+  return { x0: b.x0 + x0 + (left ? m : 0), y0: b.y0 + y0 + (top ? m : 0), x1: b.x0 + x1 - (right ? m : 0), y1: b.y0 + y1 - (bottom ? m : 0) };
 }
 
 /** Runs of indices whose count >= need, joined across gaps <= maxGap. */
@@ -287,8 +370,8 @@ function keepAround(gs, centre, ok) {
   let lo = mi, hi = mi;
   for (let grew = true; grew;) {
     grew = false;
-    if (lo > 0 && ok(gs[lo].start - gs[lo - 1].end, main)) { lo--; grew = true; }
-    if (hi < gs.length - 1 && ok(gs[hi + 1].start - gs[hi].end, main)) { hi++; grew = true; }
+    if (lo > 0 && ok(gs[lo].start - gs[lo - 1].end, main, gs[lo - 1])) { lo--; grew = true; }
+    if (hi < gs.length - 1 && ok(gs[hi + 1].start - gs[hi].end, main, gs[hi + 1])) { hi++; grew = true; }
   }
   return { start: gs[lo].start, end: gs[hi].end };
 }
