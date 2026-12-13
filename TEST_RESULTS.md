@@ -90,8 +90,8 @@ of 512, an engine test (`tests/engine/engine.test.mjs`) recognizes four
 benchmark formulas placed side by side and gets more than 200 spaced tokens
 back; with the old limit the same image stopped at 160. That image is
 unclear to the model, so its output ends in a repeated block, which is the
-case `trimRepeatedTail()` removes in the app. The 32 printed and selected
-handwritten engine checks give the same results as before.
+case `trimRepeatedTail()` removes in the app. The existing engine checks (eight
+printed formulas and one handwritten) still pass.
 
 The browser tests for 0.2 cover: typed LaTeX calculated as you type with
 exact and decimal forms; complex numbers; degrees and 30 digits, kept after a
