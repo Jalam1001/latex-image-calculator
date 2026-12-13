@@ -107,12 +107,10 @@ test('on a touch screen, a swipe on the frame margin scrolls the page, and a swi
   await page.waitForSelector('#crop-panel:not([hidden])');
   await page.$eval('#crop-panel', (el) => el.scrollIntoView({ block: 'center' }));
   const cdp = await context.newCDPSession(page);
+  // A real touch drag, as the browser's own gesture code makes it (scrolls when the page allows).
   const swipe = async (x, y, dy) => {
-    const pt = (yy) => [{ x, y: yy }];
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pt(y) });
-    for (let i = 1; i <= 6; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: pt(y + (dy * i) / 6) });
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    await page.waitForTimeout(400);
+    await cdp.send('Input.synthesizeScrollGesture', { x: Math.round(x), y: Math.round(y), xDistance: 0, yDistance: dy, gestureSourceType: 'touch', speed: 600, preventFling: true });
+    await page.waitForTimeout(300);
   };
   const where = () => page.evaluate(() => {
     const c = window.__lic.cropper; const b = c.canvas.getBoundingClientRect(); const f = c.canvas.parentElement.getBoundingClientRect();
