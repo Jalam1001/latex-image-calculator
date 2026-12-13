@@ -10,11 +10,17 @@ released, because of the two problems fixed here.
 ### Fixed
 - Long expressions were cut off during recognition: the decoder stopped after 200 output tokens, leaving LaTeX such as `…\times\frac{1}{4` that could not render. The limit is now 512, the model's own maximum (engine patch `0002`, built by the new `engine.yml` workflow). If the recognizer still stops with groups open, the app closes them and says so.
 - Long results no longer run off the side of a phone screen: the decimal result wraps.
+- A fraction in the result is no longer crossed by a scroll bar line.
+- A formula photographed inside a drawn frame or card no longer comes back wrapped in `\fbox`, `array` rows or small-caps label text: the frame is cropped away before recognition, and any box, caption or one-column layout left in the LaTeX is removed, with a note to check the result.
 
 ### Changed
 - The interface is redesigned as a calculator, phone first: one LCD-style display holds the LaTeX, the typeset formula and the answer; clear, delete and equals sit under it; icon tabs choose one input method at a time (camera, image, words, math keys); the crop box appears only after an image is chosen; the word examples open from one toggle; history and settings stay closed until asked for. Smaller text throughout.
 - Math keys are laid out like a scientific calculator, five a row, with functions on top and the number block at the bottom.
 - Tablets get the same layout a little larger, with bigger keys on a tall screen held upright; a wide landscape screen shows the display and the input method side by side.
+- The input tabs (camera, image, words, keys) and Examples sit at the very top, so the first thing on screen says how to enter a problem.
+- An error is one short, calm line in the display; the full explanation folds under "Why".
+- On a narrow phone or with large system text, the tabs show icons alone and the Recognize button drops its icon, so nothing is cut off; the crop box has thin corner marks instead of large handles.
+- One text scale, one button corner radius and one button style throughout.
 - Version 0.2.1 (APK version code 3).
 
 ## [0.2.0] — 2026-12-13 (not released)
