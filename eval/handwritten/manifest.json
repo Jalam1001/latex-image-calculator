@@ -13,17 +13,28 @@
   {
     "id": "hw-02",
     "file": "hw-02.jpg",
-    "latex": "\\overline{g}_{\\kappa\\lambda}=\\eta_{\\kappa\\lambda}=",
+    "latex": "\\int\\frac{1}{x}dx=lnx+C",
     "source": {
       "dataset": "deepcopy/MathWriting-human",
       "config": "default",
       "split": "test",
-      "offset": 477
+      "offset": 318
     }
   },
   {
     "id": "hw-03",
     "file": "hw-03.jpg",
+    "latex": "\\nabla_{\\vec{\\theta}}=D_{d}\\nabla",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 636
+    }
+  },
+  {
+    "id": "hw-04",
+    "file": "hw-04.jpg",
     "latex": "\\sqrt[2]{x^{3}}",
     "source": {
       "dataset": "deepcopy/MathWriting-human",
@@ -33,19 +44,30 @@
     }
   },
   {
-    "id": "hw-04",
-    "file": "hw-04.jpg",
-    "latex": "(n-1)\\frac{s^{2}}{\\sigma^{2}}\\sim\\chi_{n-1}^{2}",
+    "id": "hw-05",
+    "file": "hw-05.jpg",
+    "latex": "t^{\\prime}=\\gamma(1-av)t",
     "source": {
       "dataset": "deepcopy/MathWriting-human",
       "config": "default",
       "split": "test",
-      "offset": 1431
+      "offset": 1272
     }
   },
   {
-    "id": "hw-05",
-    "file": "hw-05.jpg",
+    "id": "hw-06",
+    "file": "hw-06.jpg",
+    "latex": "\\phi(ln(x))=y(x)",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 1590
+    }
+  },
+  {
+    "id": "hw-07",
+    "file": "hw-07.jpg",
     "latex": "\\alpha_{j}=-E[S_{j}-T_{j}]",
     "source": {
       "dataset": "deepcopy/MathWriting-human",
@@ -55,19 +77,30 @@
     }
   },
   {
-    "id": "hw-06",
-    "file": "hw-06.jpg",
-    "latex": "P=P(C(Z))",
+    "id": "hw-08",
+    "file": "hw-08.jpg",
+    "latex": "W=\\frac{\\tilde{W}}{\\frac{dz}{d\\zeta}}=\\frac{\\tilde{W}}{1-\\frac{1}{\\zeta^{2}}}",
     "source": {
       "dataset": "deepcopy/MathWriting-human",
       "config": "default",
       "split": "test",
-      "offset": 2385
+      "offset": 2226
     }
   },
   {
-    "id": "hw-07",
-    "file": "hw-07.jpg",
+    "id": "hw-09",
+    "file": "hw-09.jpg",
+    "latex": "a_{1}\\equiv a_{2}(modn)",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 2544
+    }
+  },
+  {
+    "id": "hw-10",
+    "file": "hw-10.jpg",
     "latex": "\\frac{c}{a}cosh^{-1}(1+\\frac{ad}{c^{2}})",
     "source": {
       "dataset": "deepcopy/MathWriting-human",
@@ -77,19 +110,30 @@
     }
   },
   {
-    "id": "hw-08",
-    "file": "hw-08.jpg",
-    "latex": "\\forall x\\exists y[\\varphi(x,y,z)]",
+    "id": "hw-11",
+    "file": "hw-11.jpg",
+    "latex": "\\Rightarrow b=1-\\frac{n-1}{n}b",
     "source": {
       "dataset": "deepcopy/MathWriting-human",
       "config": "default",
       "split": "test",
-      "offset": 3339
+      "offset": 3180
     }
   },
   {
-    "id": "hw-09",
-    "file": "hw-09.jpg",
+    "id": "hw-12",
+    "file": "hw-12.jpg",
+    "latex": "tr(A^{k})=\\sum_{i}\\lambda_{i}^{k}",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 3498
+    }
+  },
+  {
+    "id": "hw-13",
+    "file": "hw-13.jpg",
     "latex": "\\vec{F}=q\\vec{v}\\times\\vec{B}",
     "source": {
       "dataset": "deepcopy/MathWriting-human",
@@ -99,19 +143,30 @@
     }
   },
   {
-    "id": "hw-10",
-    "file": "hw-10.jpg",
-    "latex": "P(f",
+    "id": "hw-14",
+    "file": "hw-14.jpg",
+    "latex": "\\frac{BO_{2}}{BE}=\\frac{1}{2}",
     "source": {
       "dataset": "deepcopy/MathWriting-human",
       "config": "default",
       "split": "test",
-      "offset": 4293
+      "offset": 4134
     }
   },
   {
-    "id": "hw-11",
-    "file": "hw-11.jpg",
+    "id": "hw-15",
+    "file": "hw-15.jpg",
+    "latex": "B_{\\mu\\nu}-B_{\\mu\\nu}^{(0)}",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 4452
+    }
+  },
+  {
+    "id": "hw-16",
+    "file": "hw-16.jpg",
     "latex": "\\sqrt{2}W+X",
     "source": {
       "dataset": "deepcopy/MathWriting-human",
@@ -121,19 +176,30 @@
     }
   },
   {
-    "id": "hw-12",
-    "file": "hw-12.jpg",
-    "latex": "(e-1)n!",
+    "id": "hw-17",
+    "file": "hw-17.jpg",
+    "latex": "J_{\\hat{n}}",
     "source": {
       "dataset": "deepcopy/MathWriting-human",
       "config": "default",
       "split": "test",
-      "offset": 5247
+      "offset": 5088
     }
   },
   {
-    "id": "hw-13",
-    "file": "hw-13.jpg",
+    "id": "hw-18",
+    "file": "hw-18.jpg",
+    "latex": "I=\\frac{P_{0}}{\\Omega|r|^{2}}",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 5406
+    }
+  },
+  {
+    "id": "hw-19",
+    "file": "hw-19.jpg",
     "latex": "F_{ii}F_{jj}-F_{ij}^{2}\\ge0",
     "source": {
       "dataset": "deepcopy/MathWriting-human",
@@ -143,19 +209,30 @@
     }
   },
   {
-    "id": "hw-14",
-    "file": "hw-14.jpg",
-    "latex": "A_{1}\\in R^{m_{1},n}",
+    "id": "hw-20",
+    "file": "hw-20.jpg",
+    "latex": "(x+200)^{2}(x+58)",
     "source": {
       "dataset": "deepcopy/MathWriting-human",
       "config": "default",
       "split": "test",
-      "offset": 6201
+      "offset": 6042
     }
   },
   {
-    "id": "hw-15",
-    "file": "hw-15.jpg",
+    "id": "hw-21",
+    "file": "hw-21.jpg",
+    "latex": "\\forall n\\in N,|n|_{*}\\le1",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 6360
+    }
+  },
+  {
+    "id": "hw-22",
+    "file": "hw-22.jpg",
     "latex": "\\Omega=]0,1[",
     "source": {
       "dataset": "deepcopy/MathWriting-human",
@@ -165,14 +242,25 @@
     }
   },
   {
-    "id": "hw-16",
-    "file": "hw-16.jpg",
-    "latex": "E[h(x,X_{1})]\\equiv0",
+    "id": "hw-23",
+    "file": "hw-23.jpg",
+    "latex": "y^{\\prime\\prime}=(y_{1}^{\\prime\\prime},...,y_{N}^{\\prime\\prime})",
     "source": {
       "dataset": "deepcopy/MathWriting-human",
       "config": "default",
       "split": "test",
-      "offset": 7155
+      "offset": 6996
+    }
+  },
+  {
+    "id": "hw-24",
+    "file": "hw-24.jpg",
+    "latex": "(U(z),0,0)",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 7314
     }
   }
 ]
