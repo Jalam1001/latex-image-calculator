@@ -98,6 +98,45 @@ test('dragging a crop corner resizes the box, and the crop limits what is recogn
   await context.close();
 });
 
+test('on a touch screen, a swipe on the frame margin scrolls the page, and a swipe on the picture moves the crop', async () => {
+  const context = await browser.newContext({ viewport: { width: 412, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  await page.goto(urlOf(isolated));
+  await page.click('#btn-image');
+  await page.setInputFiles('#file-input', imgPath('p09'));
+  await page.waitForSelector('#crop-panel:not([hidden])');
+  await page.$eval('#crop-panel', (el) => el.scrollIntoView({ block: 'center' }));
+  const cdp = await context.newCDPSession(page);
+  const swipe = async (x, y, dy) => {
+    const pt = (yy) => [{ x, y: yy }];
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pt(y) });
+    for (let i = 1; i <= 6; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: pt(y + (dy * i) / 6) });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(400);
+  };
+  const where = () => page.evaluate(() => {
+    const c = window.__lic.cropper; const b = c.canvas.getBoundingClientRect(); const f = c.canvas.parentElement.getBoundingClientRect();
+    const k = b.width / c.canvas.width;
+    return {
+      scroll: window.scrollY, rect: { ...c.rect },
+      margin: { x: (f.left + b.left) / 2, y: b.top + b.height / 2 },
+      box: { x: b.left + (c.t.offsetX + (c.rect.x + c.rect.width / 2) * c.t.scale) * k, y: b.top + (c.t.offsetY + (c.rect.y + c.rect.height / 2) * c.t.scale) * k },
+    };
+  });
+  const a = await where();
+  assert.ok(a.margin.x > 2, 'the frame has a side margin on a touch screen');
+  await swipe(a.margin.x, a.margin.y, -120);
+  let b = await where();
+  if (b.scroll === a.scroll) { await swipe(a.margin.x, a.margin.y, 120); b = await where(); } // already at the bottom
+  assert.notEqual(b.scroll, a.scroll, 'a swipe on the margin scrolls the page');
+  assert.deepEqual(b.rect, a.rect, 'a swipe on the margin leaves the crop alone');
+  await swipe(b.box.x, b.box.y, 30);
+  const c = await where();
+  assert.equal(c.scroll, b.scroll, 'a swipe on the picture does not scroll the page');
+  assert.notDeepEqual(c.rect, b.rect, 'a swipe on the crop box moves it');
+  await context.close();
+});
+
 test('direct LaTeX input renders, and invalid LaTeX shows one short message with details folded away', async () => {
   const { page, context } = await openApp(isolated);
   await page.fill('#latex', '\\int_0^1 x^2\\,dx');

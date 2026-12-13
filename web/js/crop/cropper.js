@@ -21,6 +21,12 @@ export class Cropper {
     canvas.addEventListener('pointercancel', (e) => this.#up(e));
     canvas.addEventListener('keydown', (e) => this.#key(e));
     canvas.tabIndex = 0;
+    // On a touch screen only touches on the picture (and just around it, so
+    // handles on its edge stay easy to grab) move the crop. A touch on the dark
+    // space beside the picture or on the frame's side margins scrolls the page.
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1 && this.#onImage(e.touches[0].clientX, e.touches[0].clientY)) e.preventDefault();
+    }, { passive: false });
     new ResizeObserver(() => this.draw()).observe(canvas);
   }
 
@@ -97,8 +103,20 @@ export class Cropper {
     return (22 * dpr) / this.t.scale;
   }
 
+  /** Whether a point on the screen is on the picture, or within a finger's reach of it. */
+  #onImage(clientX, clientY) {
+    if (!this.source) return false;
+    const b = this.canvas.getBoundingClientRect();
+    const dpr = this.canvas.width / Math.max(1, b.width);
+    const x = (clientX - b.left) * dpr, y = (clientY - b.top) * dpr;
+    const { scale: s, offsetX: ox, offsetY: oy } = this.t;
+    const pad = 16 * dpr;
+    return x >= ox - pad && x <= ox + this.width * s + pad && y >= oy - pad && y <= oy + this.height * s + pad;
+  }
+
   #down(e) {
     if (!this.source) return;
+    if (e.pointerType !== 'mouse' && !this.#onImage(e.clientX, e.clientY)) return; // let the page scroll
     const p = this.#toImage(e);
     const handle = hitTest(this.rect, p.x, p.y, this.#tolerance()) || 'new';
     this.drag = { handle, start: { ...this.rect }, px: p.x, py: p.y };

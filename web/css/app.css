@@ -502,7 +502,14 @@ video, #crop-canvas { display: block; width: 100%; background: #0a0b0e; }
 video { max-height: 55vh; object-fit: contain; }
 #crop-canvas {
   height: min(42vh, 360px);
-  touch-action: none; /* the cropper handles dragging itself */
+  /* Vertical swipes scroll the page unless they start on the picture
+     (the cropper stops the scroll there). */
+  touch-action: pan-y pinch-zoom;
+}
+/* On touch screens the frame has plain side margins to scroll the page from,
+   so a thumb at the edge of the screen never moves the crop. */
+@media (pointer: coarse) {
+  #crop-panel .frame { padding: 0 1.25rem; background: var(--panel); }
 }
 
 .crop-tools {

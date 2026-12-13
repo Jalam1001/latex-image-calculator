@@ -22,7 +22,7 @@
 'use strict';
 
 // GENERATED-PRECACHE-START
-const VERSION = '0.2.1-072d5d2e00';
+const VERSION = '0.2.1-a18119f990';
 const PRECACHE = [
   './',
   'css/app.css',
