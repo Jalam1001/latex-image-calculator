@@ -21,6 +21,7 @@ released, because of the two problems fixed here.
 - An error is one short, calm line in the display; the full explanation folds under "Why".
 - On a narrow phone or with large system text, the tabs show icons alone and the Recognize button drops its icon, so nothing is cut off; the crop box has thin corner marks instead of large handles.
 - One text scale, one button corner radius and one button style throughout.
+- On a touch screen the crop frame has side margins, and a swipe there or on the dark space beside the picture scrolls the page; only a touch on the picture moves the crop.
 - Version 0.2.1 (APK version code 3).
 
 ## [0.2.0] — 2026-12-13 (not released)
