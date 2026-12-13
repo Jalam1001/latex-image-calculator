@@ -1,0 +1,178 @@
+[
+  {
+    "id": "hw-01",
+    "file": "hw-01.jpg",
+    "latex": "\\overline{X}+X_{\\xi}",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 0
+    }
+  },
+  {
+    "id": "hw-02",
+    "file": "hw-02.jpg",
+    "latex": "\\overline{g}_{\\kappa\\lambda}=\\eta_{\\kappa\\lambda}=",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 477
+    }
+  },
+  {
+    "id": "hw-03",
+    "file": "hw-03.jpg",
+    "latex": "\\sqrt[2]{x^{3}}",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 954
+    }
+  },
+  {
+    "id": "hw-04",
+    "file": "hw-04.jpg",
+    "latex": "(n-1)\\frac{s^{2}}{\\sigma^{2}}\\sim\\chi_{n-1}^{2}",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 1431
+    }
+  },
+  {
+    "id": "hw-05",
+    "file": "hw-05.jpg",
+    "latex": "\\alpha_{j}=-E[S_{j}-T_{j}]",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 1908
+    }
+  },
+  {
+    "id": "hw-06",
+    "file": "hw-06.jpg",
+    "latex": "P=P(C(Z))",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 2385
+    }
+  },
+  {
+    "id": "hw-07",
+    "file": "hw-07.jpg",
+    "latex": "\\frac{c}{a}cosh^{-1}(1+\\frac{ad}{c^{2}})",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 2862
+    }
+  },
+  {
+    "id": "hw-08",
+    "file": "hw-08.jpg",
+    "latex": "\\forall x\\exists y[\\varphi(x,y,z)]",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 3339
+    }
+  },
+  {
+    "id": "hw-09",
+    "file": "hw-09.jpg",
+    "latex": "\\vec{F}=q\\vec{v}\\times\\vec{B}",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 3816
+    }
+  },
+  {
+    "id": "hw-10",
+    "file": "hw-10.jpg",
+    "latex": "P(f",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 4293
+    }
+  },
+  {
+    "id": "hw-11",
+    "file": "hw-11.jpg",
+    "latex": "\\sqrt{2}W+X",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 4770
+    }
+  },
+  {
+    "id": "hw-12",
+    "file": "hw-12.jpg",
+    "latex": "(e-1)n!",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 5247
+    }
+  },
+  {
+    "id": "hw-13",
+    "file": "hw-13.jpg",
+    "latex": "F_{ii}F_{jj}-F_{ij}^{2}\\ge0",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 5724
+    }
+  },
+  {
+    "id": "hw-14",
+    "file": "hw-14.jpg",
+    "latex": "A_{1}\\in R^{m_{1},n}",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 6201
+    }
+  },
+  {
+    "id": "hw-15",
+    "file": "hw-15.jpg",
+    "latex": "\\Omega=]0,1[",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 6678
+    }
+  },
+  {
+    "id": "hw-16",
+    "file": "hw-16.jpg",
+    "latex": "E[h(x,X_{1})]\\equiv0",
+    "source": {
+      "dataset": "deepcopy/MathWriting-human",
+      "config": "default",
+      "split": "test",
+      "offset": 7155
+    }
+  }
+]
