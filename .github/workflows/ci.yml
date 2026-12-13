@@ -28,7 +28,7 @@ jobs:
       - name: Diagnose the invalid-LaTeX check (temporary)
         timeout-minutes: 3
         continue-on-error: true
-        run: node eval/diag-e2e.mjs
+        run: node eval/diag-e2e.mjs tests/e2e/app.test.mjs
       - name: Browser end-to-end tests
         run: npm run test:e2e
       - name: Screenshots at phone and tablet sizes (headless Chromium)
