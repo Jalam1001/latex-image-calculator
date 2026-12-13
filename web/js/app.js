@@ -144,6 +144,7 @@ const MODES = {
 let mode = 'keys';
 
 function setMode(next) {
+  if (next !== mode) showExamples(false);
   if (mode === 'camera' && next !== 'camera') camera.stop();
   mode = next;
   for (const [name, [tab, panel]] of Object.entries(MODES)) {
@@ -320,7 +321,6 @@ let renderProblem = '';
 function updateRender() {
   const res = renderLatex(ui.latex.value, ui.rendered);
   renderProblem = res.ok ? '' : res.message;
-  if (!res.ok) ui.rendered.append(el('p', 'render-error', 'This LaTeX can’t be drawn yet.'));
 }
 
 /** Put LaTeX in the box (from any input method), render and calculate it. */

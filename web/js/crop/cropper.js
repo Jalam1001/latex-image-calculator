@@ -173,16 +173,17 @@ export class Cropper {
     g.lineWidth = 1.5 * dpr;
     g.strokeRect(rx, ry, rw, rh);
     g.fillStyle = '#e2aa3c';
-    const t = 3 * dpr;
-    const L = Math.min(16 * dpr, rw / 3, rh / 3);
+    // Marks sit just inside the box, so they show even when it fills the image.
+    const t = 4 * dpr;
+    const L = Math.min(18 * dpr, rw / 3, rh / 3);
     for (const [cx, cy, sx, sy] of [[rx, ry, 1, 1], [rx + rw, ry, -1, 1], [rx, ry + rh, 1, -1], [rx + rw, ry + rh, -1, -1]]) {
-      g.fillRect(sx > 0 ? cx - t / 2 : cx - L + t / 2, cy - t / 2, L, t);
-      g.fillRect(cx - t / 2, sy > 0 ? cy - t / 2 : cy - L + t / 2, t, L);
+      g.fillRect(sx > 0 ? cx : cx - L, sy > 0 ? cy : cy - t, L, t);
+      g.fillRect(sx > 0 ? cx : cx - t, sy > 0 ? cy : cy - L, t, L);
     }
-    const m = Math.min(12 * dpr, rw / 4, rh / 4);
-    g.fillRect(rx + rw / 2 - m / 2, ry - t / 2, m, t);
-    g.fillRect(rx + rw / 2 - m / 2, ry + rh - t / 2, m, t);
-    g.fillRect(rx - t / 2, ry + rh / 2 - m / 2, t, m);
-    g.fillRect(rx + rw - t / 2, ry + rh / 2 - m / 2, t, m);
+    const m = Math.min(14 * dpr, rw / 4, rh / 4);
+    g.fillRect(rx + rw / 2 - m / 2, ry, m, t);
+    g.fillRect(rx + rw / 2 - m / 2, ry + rh - t, m, t);
+    g.fillRect(rx, ry + rh / 2 - m / 2, t, m);
+    g.fillRect(rx + rw - t, ry + rh / 2 - m / 2, t, m);
   }
 }

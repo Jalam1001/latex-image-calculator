@@ -279,7 +279,6 @@ textarea.lcd-src:focus-visible { outline: none; border-bottom-color: var(--ink);
   width: fit-content;
 }
 .result-why p { margin: 0.15rem 0 0; font-size: var(--fs-s); color: var(--ink-muted); }
-.render-error { margin: 0; font-size: var(--fs-s); color: var(--ink-muted); font-style: italic; }
 .result.is-empty .result-empty { font-family: inherit; font-size: 0.85rem; text-align: left; opacity: 1; }
 .result-tag {
   display: block;
@@ -406,6 +405,7 @@ textarea.lcd-src:focus-visible { outline: none; border-bottom-color: var(--ink);
 /* ---------- Input methods ---------- */
 
 .modes {
+  container: modes / inline-size;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.25rem;
@@ -436,6 +436,13 @@ textarea.lcd-src:focus-visible { outline: none; border-bottom-color: var(--ink);
   white-space: nowrap;
 }
 .mode.active { background: var(--amber); color: var(--on-amber); }
+/* When the words under the icons would be cut off (a narrow phone, or large
+   system text), show the icons alone; each tab keeps its name for screen readers. */
+@container modes (max-width: 18em) {
+  .mode-label { display: none; }
+  .mode { min-height: 42px; }
+  .mode .ico { width: 22px; height: 22px; }
+}
 /* Examples opens a list; it is not an input method, so it lights up differently. */
 .mode.mode-extra.active { background: var(--key); color: var(--amber-hi); }
 
@@ -505,6 +512,8 @@ video { max-height: 55vh; object-fit: contain; }
   align-items: center;
   margin-top: 0.45rem;
 }
+.crop-tools .primary { white-space: nowrap; min-width: 0; padding: 0 0.5rem; }
+.crop-tools .primary .btn-label { overflow: hidden; text-overflow: ellipsis; }
 .crop-tools .icon-btn { width: 44px; min-width: 44px; height: 44px; border: 1px solid var(--line-hi); background: var(--panel); color: var(--text); }
 
 .shutter-row {
