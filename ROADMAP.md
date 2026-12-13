@@ -24,7 +24,7 @@ Version 2.0 on the owner's decision. See CHANGELOG.md for the full list.
 
 ### Open items for 0.2 on a real phone or tablet
 
-The owner tested the web app on his own phone and a Samsung Galaxy Tab A9 before the 2.0 release. Still to check: the result
+The owner tested the web app on their own phone and a Samsung Galaxy Tab A9 before the 2.0 release. Still to check: the result
 appears quickly while typing on a phone, the math keys are easy to hit, the
 web app installs from Chrome's menu and opens offline, and the APK installs
 over 0.1.0 after uninstalling it once.

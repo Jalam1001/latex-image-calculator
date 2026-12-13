@@ -2,8 +2,8 @@
 
 Version 2.0 (calculator, developed as 0.2.1) first, then version 0.1.0
 (recognition). Nothing on this page was run on a physical phone or tablet; the
-owner's own practical tests of 2.0 on his devices (complex arithmetic,
-logarithms, factorials, cube roots, fourth roots) are reported by him, not
+owner's own practical tests of 2.0 on their devices (complex arithmetic,
+logarithms, factorials, cube roots, fourth roots) are reported by the owner, not
 measured here.
 
 # Version 2.0 — calculator
