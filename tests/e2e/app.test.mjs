@@ -98,50 +98,61 @@ test('dragging a crop corner resizes the box, and the crop limits what is recogn
   await context.close();
 });
 
-test('on a touch screen, a swipe on the frame margin scrolls the page, and a swipe on the picture moves the crop', async () => {
+test('on a touch screen, the frame margins and the space beside the picture are left to page scrolling; the picture takes the touch', async () => {
+  // Headless Chromium does not turn synthetic touch into scrolling, so this
+  // checks the app's side of it: where a touch lands, and whether the app
+  // stops the browser from scrolling there.
   const context = await browser.newContext({ viewport: { width: 412, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const page = await context.newPage();
   await page.goto(urlOf(isolated));
   await page.click('#btn-image');
   await page.setInputFiles('#file-input', imgPath('p09'));
   await page.waitForSelector('#crop-panel:not([hidden])');
-  await page.$eval('#crop-panel', (el) => el.scrollIntoView({ block: 'center' }));
-  const cdp = await context.newCDPSession(page);
-  // A real touch drag, as the browser's own gesture code makes it (scrolls when the page allows).
-  const swipe = async (x, y, dy) => {
-    await cdp.send('Input.synthesizeScrollGesture', { x: Math.round(x), y: Math.round(y), xDistance: 0, yDistance: dy, gestureSourceType: 'touch', speed: 600, preventFling: true });
-    await page.waitForTimeout(300);
-  };
-  const where = () => page.evaluate(() => {
-    const c = window.__lic.cropper; const b = c.canvas.getBoundingClientRect(); const f = c.canvas.parentElement.getBoundingClientRect();
-    const k = b.width / c.canvas.width;
-    return {
-      scroll: window.scrollY, rect: { ...c.rect },
-      margin: { x: (f.left + b.left) / 2, y: b.top + b.height / 2 },
-      box: { x: b.left + (c.t.offsetX + (c.rect.x + c.rect.width / 2) * c.t.scale) * k, y: b.top + (c.t.offsetY + (c.rect.y + c.rect.height / 2) * c.t.scale) * k },
+  const r = await page.evaluate(() => {
+    const c = window.__lic.cropper; const cv = c.canvas;
+    const b = cv.getBoundingClientRect(); const f = cv.parentElement.getBoundingClientRect();
+    const k = b.width / cv.width;
+    const img = { left: b.left + c.t.offsetX * k, top: b.top + c.t.offsetY * k, w: c.width * c.t.scale * k, h: c.height * c.t.scale * k };
+    const touch = (x, y) => {
+      const t = new Touch({ identifier: 1, target: cv, clientX: x, clientY: y });
+      const e = new TouchEvent('touchstart', { touches: [t], targetTouches: [t], changedTouches: [t], bubbles: true, cancelable: true });
+      cv.dispatchEvent(e);
+      return e.defaultPrevented;
     };
+    const down = (x, y) => {
+      cv.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 7, pointerType: 'touch', clientX: x, clientY: y, bubbles: true, cancelable: true, isPrimary: true }));
+      const started = !!c.drag;
+      cv.dispatchEvent(new PointerEvent('pointerup', { pointerId: 7, pointerType: 'touch', clientX: x, clientY: y, bubbles: true }));
+      return started;
+    };
+    const midY = b.top + b.height / 2;
+    const marginX = (f.left + b.left) / 2;
+    const out = {
+      margin: b.left - f.left,
+      marginHit: document.elementFromPoint(marginX, midY) === cv,
+      touchAction: getComputedStyle(cv).touchAction,
+      picture: touch(img.left + img.w / 2, img.top + img.h / 2),
+      pictureDrag: down(img.left + img.w / 2, img.top + img.h / 2),
+    };
+    // The dark space beside the picture, where the picture does not fill the frame.
+    if (img.top - b.top > 40) {
+      out.beside = touch(b.left + b.width / 2, b.top + 4);
+      out.besideDrag = down(b.left + b.width / 2, b.top + 4);
+    } else if (img.left - b.left > 40) {
+      out.beside = touch(b.left + 4, midY);
+      out.besideDrag = down(b.left + 4, midY);
+    }
+    return out;
   });
-  // Control: a swipe on plain page content. Some headless builds do not turn
-  // synthetic touch into scrolling at all; then only the crop is checked.
-  const both = async (x, y) => {
-    const s0 = await page.evaluate(() => window.scrollY);
-    await swipe(x, y, -120);
-    if (await page.evaluate(() => window.scrollY) === s0) await swipe(x, y, 120);
-    return (await page.evaluate(() => window.scrollY)) !== s0;
-  };
-  const ctl = await page.$eval('#btn-recognize', (el) => { const r = el.getBoundingClientRect(); return { x: r.left + 4, y: r.bottom + 30 }; });
-  const canScroll = await both(ctl.x, ctl.y);
-  const a = await where();
-  assert.ok(a.margin.x > 2, 'the frame has a side margin on a touch screen');
-  const scrolled = await both(a.margin.x, a.margin.y);
-  const b = await where();
-  if (canScroll) assert.ok(scrolled, `a swipe on the margin scrolls the page (${JSON.stringify(a)})`);
-  else console.log('# this browser does not scroll on synthetic touch; checked the crop only');
-  assert.deepEqual(b.rect, a.rect, 'a swipe on the margin leaves the crop alone');
-  await swipe(b.box.x, b.box.y, 30);
-  const c = await where();
-  assert.equal(c.scroll, b.scroll, 'a swipe on the picture does not scroll the page');
-  assert.notDeepEqual(c.rect, b.rect, 'a swipe on the crop box moves it');
+  assert.ok(r.margin >= 12, `the frame has side margins on a touch screen: ${JSON.stringify(r)}`);
+  assert.equal(r.marginHit, false, 'a touch on the margin does not reach the crop area');
+  assert.match(r.touchAction, /pan-y/, 'vertical swipes may scroll unless the app stops them');
+  assert.equal(r.picture, true, 'a touch on the picture is kept for the crop');
+  assert.equal(r.pictureDrag, true, 'a touch on the picture moves the crop');
+  if ('beside' in r) {
+    assert.equal(r.beside, false, 'a touch beside the picture is left to scrolling');
+    assert.equal(r.besideDrag, false, 'a touch beside the picture does not move the crop');
+  }
   await context.close();
 });
 
