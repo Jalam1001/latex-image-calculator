@@ -40,12 +40,22 @@ test('more digits on request', () => {
   assert.equal(show('\\sqrt{2}', { digits: 30 }).approxText, '1.41421356237309504880168872421');
 });
 
-test('letters without values are kept as algebra, not guessed (0.4)', () => {
-  const r = show('a^2+1');
+test('letters without values are never guessed; an expression with nothing to do is not shown as a result (0.5.1)', () => {
+  // 0.4 showed a^2+1 back as an "Exact" result; 0.5.1 says there is nothing to calculate.
+  for (const src of ['a^2+1', 'abc', 'a+b', 'Pr(A)']) {
+    const r = show(src);
+    assert.equal(r.ok, false, src);
+    assert.match(r.message, /nothing to calculate/, src);
+    assert.equal(r.approxText, undefined, src);
+  }
+  assert.match(show('abc').message, /multiplied/);
+  // Something to do: simplified, and kept as algebra.
+  const r = show('(a+1)^2-a^2');
   assert.equal(r.ok, true);
-  assert.equal(r.kind, 'symbolic');
-  assert.equal(r.resultLatex, 'a^2+1');
-  assert.equal(r.approxText, undefined);
+  assert.equal(r.resultLatex, '2a+1');
+  // A comparison inside a product has no value; P(Z<1.96) is read as a normal probability.
+  assert.equal(show('P(X=3)').ok, false);
+  assert.ok(Math.abs(show('P(Z<1.96)').resultJson - 0.9750021048517795) < 1e-13);
 });
 
 test('a function of x is offered for graphing', () => {
@@ -56,7 +66,8 @@ test('a function of x is offered for graphing', () => {
   }
   // 0.4: an equation with an unknown is solved, and other letters are algebra.
   assert.equal(show('2x+3=7').resultLatex, 'x=2');
-  assert.equal(show('x+y').kind, 'symbolic');
+  assert.equal(show('x+y').ok, false);
+  assert.equal(show('(x+y)^2-x^2').kind, 'symbolic');
 });
 
 test('parse errors are explained in plain words', () => {

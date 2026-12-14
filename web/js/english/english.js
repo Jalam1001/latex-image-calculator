@@ -224,7 +224,7 @@ function classify(raw) {
     if (w in WORDS) { out.push({ ...WORDS[w], text: w }); continue; }
     if (FILLER.has(w) || w === 'a' || w === 'an') continue;
     // "xy" → x·y
-    if (w.length <= 3 && [...w].every((ch) => VARS.has(ch) || ch === 'x')) { for (const ch of w) out.push({ v: ch, text: ch }); continue; }
+    if (w.length <= 3 && !NOT_PRODUCTS.has(w) && [...w].every((ch) => VARS.has(ch) || ch === 'x')) { for (const ch of w) out.push({ v: ch, text: ch }); continue; }
     if (w === 'to') { out.push({ word: 'to', text: w }); continue; } // "add 5 to 7"
     throw new EnglishError(`The word “${w}” is not understood yet.`);
   }
@@ -232,6 +232,12 @@ function classify(raw) {
 }
 
 export class EnglishError extends Error {}
+
+// Short English words made only of variable letters: they are words, never
+// a product such as a·t (0.5.0 read "derivative of sin x at 1" as sin(x)·a·t·1).
+const NOT_PRODUCTS = new Set(['at', 'as', 'am', 'an', 'us', 'up', 'sum', 'put', 'cut', 'map', 'can', 'cap', 'sat', 'pat', 'mat',
+  'bat', 'cat', 'rat', 'tax', 'max', 'was', 'saw', 'dad', 'pad', 'bad', 'run', 'sun', 'bus', 'but', 'nut', 'and', 'any', 'way',
+  'day', 'pay', 'say', 'may', 'buy', 'try', 'dry', 'cry', 'sky', 'van', 'man', 'ran', 'wan', 'yay', 'ways', 'via', 'num']);
 
 // Letters that stand for unknowns ("2x + 3 = 7", "a squared plus b").
 // e and i are the constants; "a" is a variable only next to a symbol.
@@ -403,6 +409,9 @@ class Parser {
     for (;;) {
       const t = this.peek();
       if (!t?.post) break;
+      // "sine of 30 degrees squared" squares the sine: inside a function's
+      // argument, leave squared or cubed after degrees to the function.
+      if (this.fnDepth > 0 && (t.post === 'sq' || t.post === 'cube') && a.t === 'post' && a.op === 'deg') break;
       this.next();
       if (t.post === 'sq') a = { t: 'pow', a, b: { t: 'num', v: '2' } };
       else if (t.post === 'cube') a = { t: 'pow', a, b: { t: 'num', v: '3' } };
@@ -490,7 +499,12 @@ class Parser {
       // A bracketed argument, then postfix such as degrees: sin(30) degrees.
       return this.postfixOps(this.primary());
     }
-    return this.absorbComplex(this.implicitTerm());
+    this.fnDepth = (this.fnDepth ?? 0) + 1;
+    try {
+      return this.absorbComplex(this.implicitTerm());
+    } finally {
+      this.fnDepth--;
+    }
   }
 
   fn2(name) {
@@ -638,7 +652,13 @@ export function englishToLatex(text) {
   if (!src) return { ok: false, message: 'Type a calculation in words, for example “square root of 2 plus 3”.' };
   // A list in braces ("mean of {3, 7, 8}") is words with data, not LaTeX.
   if (!/\\/.test(src) && /^[a-z]{3,}/i.test(src)) {
-    const num = numericInWords(src.toLowerCase().replace(/\s+/g, ' ').replace(/[?.]$/, '').replace(/^(?:please |can you |could you |what is |what's |find |compute |calculate )+(?:the )?/, ''), src, (name, ...args) => `\\operatorname{${name}}(${args.join(',')})`);
+    let num = null;
+    try {
+      num = numericInWords(canonicalWords(src.toLowerCase()).replace(/\s+/g, ' ').replace(/[?.]$/, '').replace(/^(?:please |can you |could you |what is |what's |find |compute |calculate )+(?:the )?/, ''), src, (name, ...args) => `\\operatorname{${name}}(${args.join(',')})`);
+    } catch (e) {
+      if (e instanceof EnglishError) return { ok: false, message: e.message };
+      throw e;
+    }
     if (num) return { ok: true, latex: num };
   }
   if (looksLikeLatex(src)) return { ok: true, latex: src, passthrough: true };
@@ -696,10 +716,28 @@ function bound(text) {
   return exprLatex(s);
 }
 
+/**
+ * Same meaning, fewer spellings (0.5.1): "newton's method" → "newton method",
+ * "from x = 0 to x = 1" → "from 0 to 1", "between x=1 and x=2" → "between 1 and 2",
+ * "x_0 = 3" → "x0 = 3".
+ */
+function canonicalWords(low) {
+  return low
+    .replace(/\b(newton|simpson|euler|lagrange|cramer)'s\b/g, '$1')
+    .replace(/\bnewton[- ]raphson\b/g, 'newton')
+    .replace(/\bnelder[- ]mead\b/g, 'neldermead')
+    .replace(/\brunge[- ]kutta(?: 4| \(4\)| method of order 4| fourth order)?\b/g, 'rk4')
+    .replace(/\bx_\{?0\}?/g, 'x0')
+    .replace(/\bfrom ([a-z]) ?= ?(\S+) to \1 ?= ?/g, 'from $2 to ')
+    .replace(/\bbetween ([a-z]) ?= ?(\S+) and \1 ?= ?/g, 'between $2 and ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function commandToLatex(text) {
   let s = text.trim().replace(/\s+/g, ' ').replace(/[?.]$/, '');
   if (!/[a-z]/i.test(s)) return null;
-  const low = s.toLowerCase().replace(/^(?:please |can you |could you |what is |what's |find |compute |calculate |work out )+(?:the )?/, '');
+  const low = canonicalWords(s.toLowerCase().replace(/^(?:please |can you |could you |what is |what's |find |compute |calculate |work out )+(?:the )?/, ''));
   let m;
   const call = (name, ...args) => `\\operatorname{${name}}(${args.join(',')})`;
 
@@ -743,13 +781,13 @@ function commandToLatex(text) {
   if ((m = /^d\/d([a-z]) (?:of )?(.+)$/.exec(low))) return `\\frac{d}{d${m[1]}}\\left(${exprLatex(m[2])}\\right)`;
 
   // Integrals.
-  if ((m = /^(?:the )?(?:definite |indefinite )?(?:integral|integrate|antiderivative)(?: of)? (.+)$/.exec(low))) {
+  if ((m = /^(?:the )?(?:definite |indefinite )?(?:integral|integrate|antiderivative|area under(?: the (?:curve|graph))?)(?: of)? (?:y ?= ?|f\(x\) ?= ?)?(.+)$/.exec(low))) {
     let body = m[1];
     let lo = null;
     let hi = null;
     let v = null;
     let r;
-    if ((r = / from (.+?) to (.+)$/.exec(body))) { lo = r[1]; hi = r[2]; body = body.slice(0, r.index); }
+    if ((r = / from (.+?) to (.+)$/.exec(body))) { lo = r[1]; hi = r[2]; body = body.slice(0, r.index); } else if ((r = INTERVAL_TAIL.exec(body))) { lo = r[1]; hi = r[2]; body = body.slice(0, r.index); }
     if ((r = / (?:with respect to|wrt|d) ([a-z])$/.exec(body)) || (r = / d([a-z])$/.exec(body))) { v = r[1]; body = body.slice(0, r.index); }
     if (!lo && (r = / from (.+?) to (.+)$/.exec(body))) { lo = r[1]; hi = r[2]; body = body.slice(0, r.index); }
     const f = exprLatex(body);
@@ -771,7 +809,7 @@ function commandToLatex(text) {
   }
 
   // Sums and products: "sum of k^2 for k from 1 to n", "sum from k = 1 to 10 of 1/k".
-  if ((m = /^(?:the )?(sum|product) of (.+?) for ([a-z]) (?:from|=) (.+?) to (.+)$/.exec(low))) {
+  if ((m = /^(?:the )?(sum|product) of (.+?) (?:for|from|as|with|where) ([a-z]) ?(?:=|from|goes from|runs from) ?(.+?) (?:to|until|up to|through) (.+)$/.exec(low))) {
     return `\\${m[1] === 'sum' ? 'sum' : 'prod'}_{${m[3]}=${bound(m[4])}}^{${bound(m[5])}}${wrap(exprLatex(m[2]))}`;
   }
   if ((m = /^(?:the )?(sum|product) from ([a-z]) ?= ?(.+?) to (.+?) of (.+)$/.exec(low))) {
@@ -810,10 +848,227 @@ function pointsLatex(t) {
   return `\\{${pts.map((p) => p.replace(/\s/g, '')).join(',')}\\}`;
 }
 // ODE text is read by the ODE command itself; only function names need backslashes.
-const odeText = (t) => t.trim().replace(/\b(sin|cos|tan|exp|ln|log|sqrt)\b/g, (w) => (w === 'sqrt' ? '\\sqrt' : `\\${w}`));
+const odeText = (t) => t.trim().replace(/\b(sin|cos|tan|exp|ln|log|sqrt)\b/g, (w) => (w === 'sqrt' ? '\\sqrt' : `\\${w}`))
+  .replace(/\bd(\^2)?([a-z])\/d([a-z])(\^2)?/g, (x, p, y, v, q) => `\\frac{d${p ?? ''}${y}}{d${v}${q ?? ''}}`);
+
+// ---------- more ways to say it (0.5.1) ----------
+// The 0.5.0 sentences each had one fixed wording, so "solve x^3-3x-7=0 near 3",
+// "root of x^2-2 in [1, 2]", "use bisection on …", "minimize f starting at (a, b)",
+// "derivative of f at x = 2" or "dy/dt = …" were not read. These read the
+// common wordings; anything else is still refused with a message.
+
+// "… in [1, 2]", "… on the interval (0, 3)", "… for x in [0, 1]" at the end of a sentence.
+const INTERVAL_TAIL = / (?:(?:in|on|over|within|inside|for [a-z] (?:in|on))(?: the)?(?: closed| open)?(?: interval)? )[\[(]\s*([^,\[\]()]+?)\s*,\s*([^,\[\]()]+?)\s*[\])]$/;
+const START_WORDS = '(?:near|close to|around|starting (?:at|from|with)|start(?:ing)? (?:value|point|guess)(?: of)?|from|with (?:an |the )?(?:initial (?:guess|value|point|estimate)|starting (?:value|point|guess)|guess)(?: of)?|initial (?:guess|value|point|estimate)(?: of)?|with x0 ?=|x0 ?=|guess)';
+
+/** The function part of "f(x) = …", "y = …" or "… = 0": LaTeX of lhs - rhs, and its variable. */
+function functionPart(text) {
+  let t = text.trim().replace(/^(?:the )?(?:function |equation |polynomial )?/, '');
+  let declared = null;
+  let m;
+  if ((m = /^[a-z]\s*\(\s*([a-z])\s*\)\s*=\s*(.+)$/.exec(t))) { declared = m[1]; t = m[2]; } else if ((m = /^y\s*=\s*(.+)$/.exec(t))) t = m[1];
+  const sides = t.split(/\s*=\s*|\s+equals\s+/);
+  if (sides.length > 2) throw new EnglishError('There is more than one equals sign.');
+  let f;
+  if (sides.length === 2) {
+    const [l, r] = sides.map((u) => exprLatex(u));
+    f = /^0(?:\.0*)?$/.test(r.trim()) ? l : /^0(?:\.0*)?$/.test(l.trim()) ? r : `${l}-\\left(${r}\\right)`;
+  } else f = exprLatex(t);
+  return { f, v: declared || varOf(f) };
+}
+
+/** "2", "x = 2", "x0 = 2" → LaTeX of the number. */
+function pointValue(t) {
+  return exprLatex(t.trim().replace(/^(?:[a-z]0?|x_0) ?= ?/, ''));
+}
+
+/** Roots: "solve f = 0 near 3", "root of f in [1, 2]", "use bisection on f between 1 and 2", "newton method for f with x0 = 2". */
+function rootInWords(low, call) {
+  let t = low;
+  let method = null;
+  let m;
+  if ((m = /^(?:(?:use|using|apply|applying|by|with|try) )?(?:the )?(newton|bisection|secant)(?: method| iteration| rule| algorithm)?(?: (?:to (?:find|solve|get|compute|approximate)|for|on|to|of|with|in))? (.+)$/.exec(t))) { method = m[1]; t = m[2]; }
+  if ((m = /^(.+?),? (?:using|by|with|via) (?:the )?(newton|bisection|secant)(?: method| iteration| rule| algorithm)?$/.exec(t))) { method = m[2]; t = m[1]; }
+  let rootWords = false;
+  let solveWords = false;
+  if ((m = /^(?:find |compute |approximate |estimate |locate |get )?(?:the |a |an |all (?:the )?)?(?:real |positive |negative )?(?:root|zero|solution)s? (?:of|for|to) (?:the )?(?:equation |function )?(.+)$/.exec(t))) { rootWords = true; t = m[1]; } else if ((m = /^(?:solve|find) (?:the equation )?(.+)$/.exec(t))) { solveWords = true; t = m[1]; }
+  if (!method && !rootWords && !solveWords) return null;
+  if (/'|\bd[a-z]\/d[a-z]/.test(t)) return null; // a differential equation
+  // Where to look: an interval, or one or two starting values.
+  let interval = null; let start = null; let start2 = null;
+  if ((m = INTERVAL_TAIL.exec(` ${t}`))) { interval = [m[1], m[2]]; t = ` ${t}`.slice(0, m.index).trim(); } else if ((m = / (?:between|from) (?:[a-z] ?= ?)?(\S+?) (?:and|to) (?:[a-z] ?= ?)?(\S+)$/.exec(` ${t}`))) { interval = [m[1], m[2]]; t = ` ${t}`.slice(0, m.index).trim(); } else if ((m = new RegExp(` ${START_WORDS} (?:x ?= ?)?(\\S+?)(?:,? and (?:x1 ?= ?)?(\\S+))?$`).exec(` ${t}`))) { start = m[1]; start2 = m[2] ?? null; t = ` ${t}`.slice(0, m.index).trim(); }
+  t = t.replace(/,$/, '').trim();
+  if (!t) return null;
+  // "solve x^2 - 5 = 0" with no method and no starting value is the exact solver's job.
+  if (!method && !interval && !start) return rootWords ? `${functionPart(t).f}=0` : null;
+  const { f, v } = functionPart(t);
+  const p = (u) => pointValue(u);
+  if (method === 'secant' || (start && start2)) {
+    if (interval) return call('secant', f, v, p(interval[0]), p(interval[1]));
+    if (start && start2) return call('secant', f, v, p(start), p(start2));
+    throw new EnglishError('The secant method needs two starting values, for example “secant method for x^2-2 starting at 1 and 2”.');
+  }
+  if (method === 'bisection' || (!method && interval)) {
+    if (!interval) throw new EnglishError('Bisection needs an interval where the function changes sign, for example “bisection on x^2-2 between 1 and 2”.');
+    return call('bisection', f, v, p(interval[0]), p(interval[1]));
+  }
+  // Newton: from the starting value, or from the middle of an interval.
+  if (start) return call('newton', f, v, p(start));
+  if (interval) return call('newton', f, v, `\\frac{${p(interval[0])}+${p(interval[1])}}{2}`);
+  throw new EnglishError('Newton’s method needs a starting value, for example “newton method for x^2-2 starting at 1”.');
+}
+
+/** "simpson rule for x^2 from 0 to 1 with 10 intervals", "trapezoidal rule on [0, 2] for e^x, n = 8". */
+function ruleInWords(low, call) {
+  let m;
+  let t = low;
+  let rule = null;
+  if ((m = /^(?:(?:use|using|apply|applying) )?(?:the )?(?:composite )?(simpson|trapezoid|trapezoidal|trapezium)(?: rule| method)?(?: (?:to (?:integrate|approximate|estimate|find)|for|on|to|of|with))? (.+)$/.exec(t))) { rule = m[1]; t = m[2]; }
+  if ((m = /^(.+?),? (?:using|by|with|via) (?:the )?(?:composite )?(simpson|trapezoid|trapezoidal|trapezium)(?: rule| method)?(.*)$/.exec(t))) { rule = m[2]; t = `${m[1]}${m[3]}`; }
+  if (!rule) return null;
+  let n = null;
+  if ((m = /,? (?:with |and |using )?(?:n ?= ?(\d+)|(\d+) (?:intervals|subintervals|sub-intervals|strips|panels|steps|slices|segments|parts|pieces))$/.exec(t))) { n = m[1] || m[2]; t = t.slice(0, m.index); }
+  t = t.replace(/^(?:evaluate |approximate |estimate |compute )?(?:the )?(?:definite )?(?:integral of|integrate|area under(?: the (?:curve|graph))?(?: of)?) /, '');
+  let lo; let hi;
+  if ((m = / from (.+?) to (.+)$/.exec(t))) { lo = m[1]; hi = m[2]; t = t.slice(0, m.index); } else if ((m = INTERVAL_TAIL.exec(` ${t}`))) { lo = m[1]; hi = m[2]; t = ` ${t}`.slice(0, m.index); } else if ((m = /^(?:on |over |from )?[\[(]\s*([^,\[\]()]+?)\s*,\s*([^,\[\]()]+?)\s*[\])],? (?:for |of )?(.+)$/.exec(t))) { lo = m[1]; hi = m[2]; t = m[3]; }
+  if (lo === undefined) throw new EnglishError('Give the limits, for example “simpson rule for x^2 from 0 to 1 with 10 intervals”.');
+  const f = exprLatex(t.replace(/,$/, ''));
+  const args = [f, varOf(f), bound(lo), bound(hi)];
+  if (n) args.push(n);
+  return call(rule === 'simpson' ? 'simpson' : 'trapz', ...args);
+}
+
+/** "derivative of x^3 at x = 2", "slope of sin x at 1", "second derivative of e^x at 0". */
+function derivativeAtInWords(low, call) {
+  const m = /^(?:the )?(?:value of the )?(?:(first|second|1st|2nd) )?(?:derivative|slope|rate of change|gradient|differentiate)(?: of)? (.+?)(?: (?:with respect to|wrt) [a-z])? (?:at|when|where|for|evaluated at|at the point) (?:([a-z]) ?= ?)?([^ ]+)$/.exec(low);
+  if (!m) return null;
+  const { f, v } = functionPart(m[2]);
+  const args = [f, m[3] || v, pointValue(m[4])];
+  if (m[1] === 'second' || m[1] === '2nd') args.push('2');
+  return call('nderiv', ...args);
+}
+
+/** "minimize (1-x)^2+100(y-x^2)^2 starting at (-1.2, 1)", "minimum of f near (0, 0)", "maximize 3x+2y subject to …". */
+function optimizeInWords(low, call) {
+  let m = /^(?:the )?(?:local |global )?(minimize|minimise|maximize|maximise|minimum|maximum|min|max)(?: value)?(?: of)? (?:the function )?(.+)$/.exec(low);
+  if (!m) return null;
+  const isMax = /^max/.test(m[1]);
+  let t = m[2];
+  // Linear programming.
+  if ((m = /^(?:[a-z] ?= ?)?(.+?),? (?:subject to|such that|with constraints|given|where|s\.t\.) (.+)$/.exec(t)) && /<|>|≤|≥|less than|greater than|at most|at least/.test(m[2])) {
+    const ineq = (c) => {
+      const u = c.trim().replace(/≤|=<|is at most|at most|less than or equal to/g, '<=').replace(/≥|=>|is at least|at least|greater than or equal to/g, '>=');
+      const r = /^(.+?)\s*(<=|>=|<|>|=)\s*(.+)$/.exec(u);
+      if (!r) throw new EnglishError(`“${c.trim()}” should be a constraint such as x + y <= 4.`);
+      // "x, y >= 0" is assumed by the method; keep it so it is shown.
+      const lhs = r[1].includes(',') ? null : exprLatex(r[1]);
+      if (!lhs) return null;
+      return `${lhs}${{ '<=': '\\le ', '>=': '\\ge ', '<': '<', '>': '>', '=': '=' }[r[2]]}${exprLatex(r[3])}`;
+    };
+    const cons = m[2].split(/\s*(?:;|,(?![^()]*\))|\band\b)\s*/).filter((c) => c && /<|>|=|at most|at least/.test(c)).map(ineq).filter(Boolean);
+    return call(isMax ? 'lpmax' : 'lpmin', exprLatex(m[1]), ...cons);
+  }
+  let how = null;
+  if ((m = /^(.+?),? (?:using|by|with|via) (?:the )?(neldermead|bfgs|simplex)(?: method| algorithm)?$/.exec(t))) { how = m[2] === 'simplex' ? 'neldermead' : m[2]; t = m[1]; }
+  // One variable on an interval.
+  if ((m = INTERVAL_TAIL.exec(` ${t}`)) || (m = / (?:between|from|for [a-z] between) (?:[a-z] ?= ?)?(\S+?) (?:and|to) (?:[a-z] ?= ?)?(\S+)$/.exec(` ${t}`))) {
+    const { f, v } = functionPart(` ${t}`.slice(0, m.index));
+    return call(isMax ? 'fmax' : 'fmin', f, v, exprLatex(m[1]), exprLatex(m[2]));
+  }
+  // From a starting point (several variables).
+  m = new RegExp(`^(.+?),? ${START_WORDS} (?:\\(?[a-z](?: ?, ?[a-z])*\\)? ?= ?)?(\\([^()]*\\)|\\S+)$`).exec(t);
+  // No starting point given: start every variable at 0 (shown in the LaTeX
+  // box, so the reader sees where the search began).
+  let origin = false;
+  if (!m) {
+    // "maximum of 3 and 7", "min of 4, 9": the larger or smaller number.
+    if (!/[a-z]/.test(t.replace(/\band\b/g, '')) && /\d/.test(t)) {
+      const nums = t.split(/\s*(?:,|\band\b)\s*/).filter(Boolean);
+      if (nums.length >= 2) return `\\${isMax ? 'max' : 'min'}(${nums.map((u) => exprLatex(u)).join(',')})`;
+    }
+    if (!/[a-z]/.test(t.replace(/\b(?:sin|cos|tan|exp|log|ln|sqrt|abs|pi|e)\b/g, '')) || /\b(?:of|and|the)\b|\{/.test(t)) return null;
+    m = [t, t, null];
+    origin = true;
+  }
+  let body = m[1].trim();
+  let vars = null;
+  const head = /^[a-z]\s*\(\s*([a-z](?:\s*,\s*[a-z])*)\s*\)\s*=\s*(.+)$/.exec(body);
+  if (head) { vars = head[1].split(/\s*,\s*/); body = head[2]; }
+  const f = exprLatex(body);
+  let point = origin ? null : m[2].replace(/^\(|\)$/g, '').split(/\s*,\s*/).map((u) => exprLatex(u));
+  if (!vars) {
+    const letters = [...new Set((f.replace(/\\[a-zA-Z]+/g, ' ').match(/[a-z]/g) || []).filter((c) => c !== 'e' && c !== 'i'))];
+    const order = 'xyzuvwabcdpqrst';
+    vars = letters.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  }
+  if (!vars.length) return null;
+  if (origin) point = vars.map(() => '0');
+  if (vars.length !== point.length) throw new EnglishError(`The function has ${vars.length} variable${vars.length === 1 ? '' : 's'} (${vars.join(', ')}) but the starting point has ${point.length} number${point.length === 1 ? '' : 's'}.`);
+  const args = [f, vars.length === 1 ? vars[0] : `(${vars.join(',')})`, point.length === 1 ? point[0] : `(${point.join(',')})`];
+  if (how && how !== 'bfgs') args.push(how);
+  return call(isMax ? 'maximize' : 'minimize', ...args);
+}
+
+/** "interpolate (0,1), (1,3), (2,7) at 1.5", "spline through … at 2". */
+function interpInWords(low, call) {
+  let m;
+  if ((m = /^(?:the )?(?:natural )?(?:cubic )?spline (?:through |of |for |interpolation (?:of |through )?)?(.+?) at (?:x ?= ?)?(\S+)$/.exec(low))) {
+    const pts = pointsLatex(m[1]);
+    if (pts) return call('spline', pts, exprLatex(m[2]));
+  }
+  if ((m = /^(?:the )?(?:(?:lagrange|newton|polynomial) )?(?:interpolate|interpolation|interpolating polynomial|polynomial)(?: polynomial)? (?:through |of |for |on )?(?:the points )?(.+?)(?:,? (?:at|for|and evaluate (?:it )?at) (?:x ?= ?)?(\S+))?$/.exec(low))) {
+    const pts = pointsLatex(m[1]);
+    if (pts) return m[2] ? call('interp', pts, exprLatex(m[2])) : call('interp', pts);
+  }
+  return null;
+}
+
+/** ODEs in more wordings: "dy/dt = -2y, y(0) = 1 from t = 0 to 3", "y' = y with y(0)=1 to t = 1", "y'' + y = 0, y(0)=1, y'(0)=0 for 0 <= t <= 10". */
+function odeInWords(s, call) {
+  let t = s.toLowerCase().replace(/^(?:please |can you |could you )+/, '').replace(/\s+/g, ' ').trim()
+    .replace(/^(?:solve|find|compute|integrate|approximate) /, '')
+    .replace(/^(?:the )?(?:ode|differential equation|initial value problem|ivp|equation)s? /, '');
+  let method = 'ode';
+  let m;
+  if ((m = /^(.+?),? (?:using|by|with) (?:the )?(euler|rk4|runge[- ]kutta|rk45)(?: method)?(?:,? (?:with )?(?:step|h|step size) ?=? ?(\S+))?$/.exec(t))) { method = m[2].startsWith('euler') ? 'euler' : m[2] === 'rk45' ? 'ode' : 'rk4'; t = m[1] + (m[3] ? ` step ${m[3]}` : ''); }
+  if (!/'|\bd[a-z]\/d[a-z]|d\^2[a-z]\/d[a-z]\^2/.test(t) || !/[a-z]'*\(\s*[^()]+\)\s*=/.test(t)) return null;
+  let step = null;
+  if ((m = /,? (?:with )?(?:step|step size|h) ?=? ?(\S+)$/.exec(t))) { step = m[1]; t = t.slice(0, m.index); }
+  let t0 = null; let t1 = null; let tv = null;
+  const ends = [
+    [/,? (?:and )?(?:find|what is|compute|evaluate|estimate|approximate|give) (?:the value of )?[a-z]\(\s*([^()\s]+?)\s*\)\??$/, (r) => { t1 = r[1]; }],
+    [/,? (?:from|for) ([a-z]) ?= ?(\S+?) to (\S+)$/, (r) => { tv = r[1]; t0 = r[2]; t1 = r[3]; }],
+    [/,? (?:for|on|over) (?:([a-z]) (?:in|from) )?(?:the interval )?[\[(]\s*(\S+?)\s*,\s*(\S+?)\s*[\])]$/, (r) => { tv = r[1] ?? null; t0 = r[2]; t1 = r[3]; }],
+    [/,? (?:for )?(\S+?) ?(?:<=|≤|<) ?([a-z]) ?(?:<=|≤|<) ?(\S+)$/, (r) => { tv = r[2]; t0 = r[1]; t1 = r[3]; }],
+    [/,? (?:for )?([a-z]) from (\S+?) to (\S+)$/, (r) => { tv = r[1]; t0 = r[2]; t1 = r[3]; }],
+    [/,? (?:up to|until|till|to|through|at|for|and find (?:y|the solution) at|evaluate at) (?:([a-z]) ?= ?)?(\S+)$/, (r) => { tv = r[1] ?? null; t1 = r[2]; }],
+  ];
+  for (const [re, take] of ends) { if ((m = re.exec(t))) { take(m); t = t.slice(0, m.index); break; } }
+  if (t1 === null) throw new EnglishError('Say where the solution should end, for example “… up to t = 10”.');
+  const parts = t.split(/,? (?:with|given|where|and|subject to|if) |, ?|;/).map((u) => u.trim()).filter(Boolean);
+  const eqs = []; const ics = [];
+  for (const u of parts) {
+    if (/^[a-z]'*\(\s*[^()]+\)\s*=/.test(u)) ics.push(u); else if (/=/.test(u)) eqs.push(u); else throw new EnglishError(`“${u}” is not an equation or an initial condition.`);
+  }
+  if (!eqs.length || !ics.length) return null;
+  const dv = /d[a-z]\/d([a-z])|d\^2[a-z]\/d([a-z])\^2/.exec(eqs.join(' '));
+  tv = tv || (dv && (dv[1] || dv[2])) || 't';
+  const args = [eqs.length > 1 ? `\\begin{cases}${eqs.map(odeText).join('\\\\')}\\end{cases}` : odeText(eqs[0]), ...ics.map(odeText), tv];
+  if (t0 !== null) args.push(exprLatex(t0));
+  args.push(bound(t1));
+  if (step) args.push(exprLatex(step));
+  return call(method, ...args);
+}
 
 function numericInWords(low, s, call) {
   let m;
+  const more = odeInWords(s, call) ?? derivativeAtInWords(low, call) ?? ruleInWords(low, call) ?? rootInWords(low, call) ?? optimizeInWords(low, call) ?? interpInWords(low, call);
+  if (more) return more;
+  low = low.replace(/^((?:the )?(?:mean|average|median|mode|standard deviation|sd|variance|summary statistics|descriptive statistics|statistics|stats)(?: of| for)?) (?:the )?(?:data|numbers|values|list|sample|data set|dataset)(?: set)?:? /, '$1 ');
+  if ((m = /^(?:the )?(?:mean|average|median|mode|standard deviation|sd|variance|range)(?:(?:,| and|, and) (?:the )?(?:mean|average|median|mode|standard deviation|sd|variance|range))+(?: of| for)? (?:the )?(?:data |numbers |values |list |sample )?(.+)$/.exec(low))) {
+    const l = listLatex(m[1]);
+    if (l) return call('stats', l);
+  }
   const STAT = { mean: 'mean', average: 'mean', median: 'median', mode: 'mode', 'standard deviation': 'sd', sd: 'sd', variance: 'variance', statistics: 'stats', stats: 'stats', 'summary statistics': 'stats', 'descriptive statistics': 'stats' };
   if ((m = /^(?:the )?(mean|average|median|mode|standard deviation|sd|variance|summary statistics|descriptive statistics|statistics|stats)(?: of| for)? (.+)$/.exec(low))) {
     const l = listLatex(m[2]);
@@ -845,6 +1100,10 @@ function numericInWords(low, s, call) {
     const ics = m[2].split(/,? and |, ?/).map(odeText);
     return call('ode', odeText(m[1]), ...ics, 't', exprLatex(m[3]));
   }
+  {
+    const d = distInWords(low, call);
+    if (d) return d;
+  }
   if ((m = new RegExp(`^(?:the )?(?:standard )?normal probability (?:between|from) (.+?) (?:and|to) (.+?)(?: with mean (${NUM_RE}) and (?:standard deviation|sd) (${NUM_RE}))?$`).exec(low))) {
     const a = [bound(m[1]), bound(m[2])]; if (m[3]) a.push(m[3], m[4]);
     return call('normalcdf', ...a);
@@ -854,6 +1113,45 @@ function numericInWords(low, s, call) {
   if ((m = /^(?:a |the )?(?:3d|three dimensional|3-d) (?:plot|graph|surface)(?: of)? (?:z ?= ?)?(.+)$/.exec(low))
     || (m = /^(?:plot|graph) (?:the )?(?:surface|3d) (?:z ?= ?)?(.+)$/.exec(low)) || (m = /^(?:plot|graph) z ?= ?(.+)$/.exec(low))) return call('plot3d', exprLatex(m[1]));
   if ((m = /^(?:a |the )?contour (?:plot|map|lines)(?: of)? (?:z ?= ?)?(.+)$/.exec(low))) return call('contour', exprLatex(m[1]));
+  return null;
+}
+
+// Probabilities in words: "P(Z < 1.96)", "normal cdf from -1 to 1",
+// "probability of at most 3 successes in 10 trials with p = 0.5",
+// "poisson probability of at least 2 events with mean 3".
+function distInWords(low, call) {
+  let m;
+  const N = NUM_RE;
+  const t = low.replace(/\s+/g, ' ').replace(/≤|=</g, '<=').replace(/≥|=>/g, '>=');
+  // Normal: P(Z < a), P(a < Z < b), with optional mean and sd for X.
+  const ms = new RegExp(`(?:,? (?:where|with|for|if) )?(?:x (?:is|~) )?(?:normal(?:ly distributed)?(?: with)? )?(?:mean|mu|μ) ?=? ?(${N}),? (?:and )?(?:standard deviation|sd|sigma|σ) ?=? ?(${N})$`);
+  let body = t; let musd = [];
+  if ((m = ms.exec(t))) { musd = [m[1], m[2]]; body = t.slice(0, m.index).trim(); }
+  const rv = '([zx])';
+  const lt = '(<=|<|less than or equal to|less than|below|under|at most)';
+  const gt = '(>=|>|greater than or equal to|greater than|above|over|at least|more than)';
+  const P = '^(?:the )?(?:p|pr|prob|probability)(?: that)? ?\\(?';
+  const E = ' ?\\)?$';
+  if ((m = new RegExp(`${P}(${N}) ?(?:<=|<) ?${rv} ?(?:<=|<) ?(${N})${E}`).exec(body))) return call('normalcdf', m[1], m[3], ...musd);
+  if ((m = new RegExp(`${P}${rv} ?(?:is )?(?:between) (${N}) and (${N})${E}`).exec(body))) return call('normalcdf', m[2], m[3], ...musd);
+  if ((m = new RegExp(`${P}${rv} ?(?:is )?${lt} ?(${N})${E}`).exec(body)) && (m[1] === 'z' || musd.length)) return call('normalcdf', '-\\infty', m[3], ...musd);
+  if ((m = new RegExp(`${P}${rv} ?(?:is )?${gt} ?(${N})${E}`).exec(body)) && (m[1] === 'z' || musd.length)) return call('normalcdf', m[3], '\\infty', ...musd);
+  if ((m = new RegExp(`^(?:the )?(?:standard )?normal (?:cdf|cumulative probability|distribution|area) (?:between|from) (\\S+?) (?:and|to) (\\S+)$`).exec(body))) return call('normalcdf', bound(m[1]), bound(m[2]), ...musd);
+  if ((m = new RegExp(`^(?:the )?(?:inverse normal|invnorm|normal quantile|z-score|z score) (?:of|for|at) (${N})$`).exec(body))) return call('invnorm', m[1], ...musd);
+  // Binomial and Poisson counts.
+  const kind = '(exactly |at most |at least |no more than |no fewer than |fewer than |less than |more than |up to )?';
+  const count = (fn, k, q, args) => {
+    const n = Number(k);
+    q = (q || 'exactly ').trim();
+    if (q === 'exactly') return call(`${fn}pdf`, ...args, k);
+    if (q === 'at most' || q === 'no more than' || q === 'up to') return call(`${fn}cdf`, ...args, k);
+    if (q === 'fewer than' || q === 'less than') return n - 1 < 0 ? '0' : call(`${fn}cdf`, ...args, String(n - 1));
+    if (q === 'at least' || q === 'no fewer than') return n - 1 < 0 ? '1' : `1-${call(`${fn}cdf`, ...args, String(n - 1))}`;
+    if (q === 'more than') return `1-${call(`${fn}cdf`, ...args, k)}`;
+    return null;
+  };
+  if ((m = new RegExp(`^(?:the )?(?:binomial )?probability (?:of )?(?:getting )?${kind}(\\d+) (?:successes|success|heads|wins)(?: in| out of| from) (\\d+) (?:trials?|tries|tosses|flips|attempts),? (?:with|and|at|if|where) (?:the )?(?:probability (?:of success )?|p ?)(?:=|of|is)? ?(${N})$`).exec(t))) return count('binom', m[2], m[1], [m[3], m[4]]);
+  if ((m = new RegExp(`^(?:the )?(?:poisson )?probability (?:of )?${kind}(\\d+) (?:events?|arrivals?|occurrences?|calls?)(?: when| if| with| at| where)? (?:the )?(?:mean|rate|lambda|average) (?:is )?=? ?(${N})$`).exec(t))) return count('poisson', m[2], m[1], [m[3]]);
   return null;
 }
 

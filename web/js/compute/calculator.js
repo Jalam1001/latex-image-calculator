@@ -14,6 +14,8 @@ import { cleanLatex, numberParts, substitute, headsIn } from './ce-util.js';
 import { Cas, COMMANDS, freeSymbols, matrixRows } from '../cas/cas.js';
 import { runNumeric, runPasted, NUMERIC_COMMANDS } from '../numeric/commands.js';
 import { looksLikeData, parsePasted } from '../numeric/args.js';
+import { plainNames, wordsIn } from './plain.js';
+import { englishToLatex } from '../english/english.js';
 
 export const DIGIT_CHOICES = Object.freeze([10, 15, 20, 30, 50]);
 export const ANGLE_UNITS = Object.freeze(['rad', 'deg']);
@@ -46,6 +48,7 @@ export function prepareLatex(src) {
     .replace(/\\mathrm\{([ei])\}/g, '$1')
     .replace(/\\operatorname\{(sin|cos|tan|cot|sec|csc|ln|log|exp|sinh|cosh|tanh|arcsin|arccos|arctan)\}/g, '\\$1');
   s = spellCommands(s);
+  s = plainNames(s);
   s = s.trim();
   // A recognized "2+3=" or "2+3 = ?" asks for the value of the left side.
   const trailing = /\s*=\s*(\?|\\,|\\;|\\quad|\\square|\\Box|\\_+|_+|\.\.\.|\\ldots|\\cdots)?\s*$/;
@@ -72,6 +75,18 @@ const ANS_RE = new RegExp(`${NOT_AFTER}Ans(?![A-Za-z])`, 'g');
  */
 export function spellCommands(src) {
   let s = String(src ?? '');
+  // "expand (x+1)^3" typed with a space: the command applies to everything
+  // after it, not only to the first bracket (0.5.0 expanded only x+1).
+  const lead = new RegExp(`^\\s*(${COMMAND_WORDS})\\s+(?=\\()`).exec(s);
+  if (lead) {
+    const rest = s.slice(lead[0].length);
+    let depth = 0; let close = -1;
+    for (let i = 0; i < rest.length; i += 1) {
+      if (rest[i] === '(') depth += 1;
+      else if (rest[i] === ')') { depth -= 1; if (depth === 0) { close = i; break; } }
+    }
+    if (close >= 0 && rest.slice(close + 1).trim() && !/^\s*,/.test(rest.slice(close + 1))) s = `${lead[1]}(${rest.trim()})`;
+  }
   s = s.replace(MATHRM_RE, '\\operatorname{$1}');
   s = s.replace(COMMAND_RE, '\\operatorname{$1}');
   s = s.replace(/\\(?:mathrm|operatorname|text)\{\s*Ans\s*\}/g, '\\operatorname{Ans}')
@@ -272,7 +287,23 @@ export class Calculator {
     return this._cas;
   }
 
-  #evaluate(latexInput, env) {
+  #evaluate(latexInput, env, fromWords) {
+    // Words typed in the LaTeX box ("Find the root of x^3-3x-7 near 3") are
+    // read as English, as in the Words tab; letters are never multiplied
+    // into a meaningless product (0.5.0 bug).
+    if (!fromWords && !looksLikeData(latexInput)) {
+      const words = wordsIn(prepareLatex(latexInput).latex);
+      if (words.length) return this.#words(latexInput, words, env);
+      // Probability notation, P(Z<1.96) or P(-1\le Z\le 2): the normal distribution.
+      const prob = String(latexInput).replace(/\\left|\\right/g, '').replace(/\\(?:le|leq|leqslant)\b/g, '<=').replace(/\\(?:ge|geq|geqslant)\b/g, '>=').replace(/\\lt\b/g, '<').replace(/\\gt\b/g, '>').replace(/\s+/g, ' ').trim();
+      if (/^(?:P|Pr|\\Pr) ?\(.*[<>].*\)$/.test(prob)) {
+        const tr = englishToLatex(prob.replace(/^\\Pr/, 'P'));
+        if (tr.ok && /^\\operatorname\{normalcdf\}/.test(tr.latex)) {
+          const r = this.#evaluate(tr.latex, env, true);
+          return { ...r, input: String(latexInput).trim(), fromWords: { text: prob, latex: tr.latex }, notes: [`${prob} was read as ${tr.latex}, a probability of the standard normal distribution.`, ...(r.notes ?? [])] };
+        }
+      }
+    }
     // Pasted columns of numbers: statistics (one column) or regression (two).
     if (looksLikeData(latexInput)) {
       const r = runPasted(parsePasted(latexInput).rows, this);
@@ -301,6 +332,18 @@ export class Calculator {
         ...base, ok: false, kind: 'error',
         message: `This LaTeX cannot be calculated: ${why.join('; ') || 'it could not be read'}. Correct it in the LaTeX box.`,
       };
+    }
+    // \min(f(x)) of one expression with unknowns is not a minimization: it
+    // would only echo f back. Point to the optimizers instead.
+    {
+      const j = expr.json;
+      if (Array.isArray(j) && (j[0] === 'Min' || j[0] === 'Max') && j.length === 2 && !(Array.isArray(j[1]) && ['Set', 'List'].includes(j[1][0])) && expr.unknowns?.length) {
+        const lo = j[0] === 'Min';
+        return {
+          ...base, ok: false, kind: 'error',
+          message: `\\${lo ? 'min' : 'max'} needs two or more numbers to compare. To find the ${lo ? 'smallest' : 'largest'} value of a function, use \\operatorname{${lo ? 'minimize' : 'maximize'}}(f, (x,y), (x_0,y_0)) from a starting point, or \\operatorname{${lo ? 'fmin' : 'fmax'}}(f, x, a, b) on an interval, or write it in words, as in “${lo ? 'minimize' : 'maximize'} … starting at (1, 2)”.`,
+        };
+      }
     }
     const inputLatex = cleanLatex(expr.latex).replace(/\\mathrm\{Ans\}|\\operatorname\{Ans\}/g, '\\mathrm{Ans}');
     Object.assign(base, { inputLatex, preparedLatex: latex });
@@ -375,6 +418,29 @@ export class Calculator {
 
     if (RELATIONS.has(expr.operator) && expr.ops?.length === 2) return this.#relation(expr, base);
     return this.#number(expr, base);
+  }
+
+  /** Input with words: read it as English, or say why it cannot be calculated. */
+  #words(latexInput, words, env) {
+    const text = String(latexInput).trim();
+    // Words inside \text{…} from a picture: read the plain text.
+    const plain = text.replace(/\\(?:text|textrm|mbox|mathrm)\s*\{([^{}]*)\}/g, ' $1 ').replace(/\s+/g, ' ').trim();
+    const tr = englishToLatex(plain);
+    const quoted = [...new Set(words)].slice(0, 3).map((w) => `“${w}”`).join(', ');
+    if (tr.ok && !tr.passthrough && !wordsIn(prepareLatex(tr.latex).latex).length) {
+      const r = this.#evaluate(tr.latex, env, true);
+      return {
+        ...r,
+        input: text,
+        fromWords: { text: plain, latex: tr.latex },
+        notes: [`The words were read as ${tr.latex.length > 120 ? 'the LaTeX shown' : tr.latex}.`, ...(r.notes ?? [])],
+      };
+    }
+    const why = tr.ok ? '' : ` ${tr.message.replace(/^The word “[^”]*” is not understood yet\.\s*/, '')}`;
+    return {
+      input: text, notes: [], ok: false, kind: 'error', words,
+      message: `This cannot be calculated: ${quoted} ${words.length === 1 ? 'is a word' : 'are words'}, not math, and the sentence could not be read.${why} Write only the math here, or put \\cdot between letters that multiply, for example a\\cdot b\\cdot c\\cdot d.`.replace(/\s+/g, ' '),
+    };
   }
 
   /** a := 5, f(x) := x^2 + 1: define a variable or a function. */

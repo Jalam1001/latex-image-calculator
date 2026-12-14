@@ -1,0 +1,8816 @@
+{
+ "about": "Independent problems for the 0.5.1 audit (eval/audit/generate.py). Expected values from SciPy, NumPy, SymPy and mpmath. how: latex = typed in the LaTeX box, words = Words tab, box = English typed in the LaTeX box.",
+ "versions": {
+  "mpmath": "1.3.0",
+  "sympy": "1.14.0"
+ },
+ "count": 682,
+ "cases": [
+  {
+   "id": "scientific-001",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\sqrt{83}+6^{4}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 1305.11043357914
+   }
+  },
+  {
+   "id": "scientific-002",
+   "area": "scientific",
+   "how": "latex",
+   "input": "sqrt(83)+6^4",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 1305.11043357914
+   }
+  },
+  {
+   "id": "scientific-003",
+   "area": "scientific",
+   "how": "words",
+   "input": "square root of 83 plus 6 to the power of 4",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 1305.11043357914
+   }
+  },
+  {
+   "id": "scientific-004",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\sqrt{82}+5^{3}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 134.055385138137
+   }
+  },
+  {
+   "id": "scientific-005",
+   "area": "scientific",
+   "how": "latex",
+   "input": "sqrt(82)+5^3",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 134.055385138137
+   }
+  },
+  {
+   "id": "scientific-006",
+   "area": "scientific",
+   "how": "words",
+   "input": "square root of 82 plus 5 to the power of 3",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 134.055385138137
+   }
+  },
+  {
+   "id": "scientific-007",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\sqrt{15}+3^{4}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 84.8729833462074
+   }
+  },
+  {
+   "id": "scientific-008",
+   "area": "scientific",
+   "how": "latex",
+   "input": "sqrt(15)+3^4",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 84.8729833462074
+   }
+  },
+  {
+   "id": "scientific-009",
+   "area": "scientific",
+   "how": "words",
+   "input": "square root of 15 plus 3 to the power of 4",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 84.8729833462074
+   }
+  },
+  {
+   "id": "scientific-010",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\sqrt{52}+3^{3}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 34.211102550928
+   }
+  },
+  {
+   "id": "scientific-011",
+   "area": "scientific",
+   "how": "latex",
+   "input": "sqrt(52)+3^3",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 34.211102550928
+   }
+  },
+  {
+   "id": "scientific-012",
+   "area": "scientific",
+   "how": "words",
+   "input": "square root of 52 plus 3 to the power of 3",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 34.211102550928
+   }
+  },
+  {
+   "id": "scientific-013",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\sin(0.6)\\cos(2.2)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath (radians)",
+   "check": {
+    "value": -0.3322927264428
+   }
+  },
+  {
+   "id": "scientific-014",
+   "area": "scientific",
+   "how": "latex",
+   "input": "sin(0.6)*cos(2.2)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath (radians)",
+   "check": {
+    "value": -0.3322927264428
+   }
+  },
+  {
+   "id": "scientific-015",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\sin(0.1)\\cos(0.9)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath (radians)",
+   "check": {
+    "value": 0.0620574469541869
+   }
+  },
+  {
+   "id": "scientific-016",
+   "area": "scientific",
+   "how": "latex",
+   "input": "sin(0.1)*cos(0.9)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath (radians)",
+   "check": {
+    "value": 0.0620574469541869
+   }
+  },
+  {
+   "id": "scientific-017",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\sin(1.6)\\cos(0.2)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath (radians)",
+   "check": {
+    "value": 0.979648680433328
+   }
+  },
+  {
+   "id": "scientific-018",
+   "area": "scientific",
+   "how": "latex",
+   "input": "sin(1.6)*cos(0.2)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath (radians)",
+   "check": {
+    "value": 0.979648680433328
+   }
+  },
+  {
+   "id": "scientific-019",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\frac{\\ln 278}{\\ln 7}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 2.89202516181063
+   }
+  },
+  {
+   "id": "scientific-020",
+   "area": "scientific",
+   "how": "latex",
+   "input": "ln(278)/ln(7)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 2.89202516181063
+   }
+  },
+  {
+   "id": "scientific-021",
+   "area": "scientific",
+   "how": "words",
+   "input": "log base 7 of 278",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 2.89202516181063
+   }
+  },
+  {
+   "id": "scientific-022",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\frac{\\ln 499}{\\ln 3}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 5.65495776793404
+   }
+  },
+  {
+   "id": "scientific-023",
+   "area": "scientific",
+   "how": "latex",
+   "input": "ln(499)/ln(3)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 5.65495776793404
+   }
+  },
+  {
+   "id": "scientific-024",
+   "area": "scientific",
+   "how": "words",
+   "input": "log base 3 of 499",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 5.65495776793404
+   }
+  },
+  {
+   "id": "scientific-025",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\frac{\\ln 380}{\\ln 4}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 4.28492780416547
+   }
+  },
+  {
+   "id": "scientific-026",
+   "area": "scientific",
+   "how": "latex",
+   "input": "ln(380)/ln(4)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 4.28492780416547
+   }
+  },
+  {
+   "id": "scientific-027",
+   "area": "scientific",
+   "how": "words",
+   "input": "log base 4 of 380",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 4.28492780416547
+   }
+  },
+  {
+   "id": "scientific-028",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\frac{7!}{1!\\,6!}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 7.0
+   }
+  },
+  {
+   "id": "scientific-029",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\frac{12!}{4!\\,8!}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 495.0
+   }
+  },
+  {
+   "id": "scientific-030",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\frac{12!}{2!\\,10!}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 66.0
+   }
+  },
+  {
+   "id": "scientific-031",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\arctan(1.7)+\\frac{\\pi}{5}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 1.66739079025405
+   }
+  },
+  {
+   "id": "scientific-032",
+   "area": "scientific",
+   "how": "latex",
+   "input": "atan(1.7)+pi/5",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 1.66739079025405
+   }
+  },
+  {
+   "id": "scientific-033",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\arctan(3.3)+\\frac{\\pi}{8}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 1.66926084338243
+   }
+  },
+  {
+   "id": "scientific-034",
+   "area": "scientific",
+   "how": "latex",
+   "input": "atan(3.3)+pi/8",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 1.66926084338243
+   }
+  },
+  {
+   "id": "scientific-035",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\arctan(3.9)+\\frac{\\pi}{8}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 1.71249272185059
+   }
+  },
+  {
+   "id": "scientific-036",
+   "area": "scientific",
+   "how": "latex",
+   "input": "atan(3.9)+pi/8",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 1.71249272185059
+   }
+  },
+  {
+   "id": "scientific-037",
+   "area": "scientific",
+   "how": "latex",
+   "input": "cbrt(57)+log10(4357)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 7.48768869121256
+   }
+  },
+  {
+   "id": "scientific-038",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\sqrt[3]{57}+\\log_{10}(4357)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 7.48768869121256
+   }
+  },
+  {
+   "id": "scientific-039",
+   "area": "scientific",
+   "how": "latex",
+   "input": "cbrt(180)+log10(8689)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 9.58518597050906
+   }
+  },
+  {
+   "id": "scientific-040",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\sqrt[3]{180}+\\log_{10}(8689)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 9.58518597050906
+   }
+  },
+  {
+   "id": "scientific-041",
+   "area": "scientific",
+   "how": "latex",
+   "input": "cbrt(248)+log10(2217)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 9.62852699789727
+   }
+  },
+  {
+   "id": "scientific-042",
+   "area": "scientific",
+   "how": "latex",
+   "input": "\\sqrt[3]{248}+\\log_{10}(2217)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 9.62852699789727
+   }
+  },
+  {
+   "id": "scientific-043",
+   "area": "scientific",
+   "how": "latex",
+   "input": "e^{2}-|-5|",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 2.38905609893065
+   }
+  },
+  {
+   "id": "scientific-044",
+   "area": "scientific",
+   "how": "latex",
+   "input": "exp(2)-abs(-5)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 2.38905609893065
+   }
+  },
+  {
+   "id": "scientific-045",
+   "area": "scientific",
+   "how": "latex",
+   "input": "e^{3}-|-5|",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 15.0855369231877
+   }
+  },
+  {
+   "id": "scientific-046",
+   "area": "scientific",
+   "how": "latex",
+   "input": "exp(3)-abs(-5)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 15.0855369231877
+   }
+  },
+  {
+   "id": "scientific-047",
+   "area": "scientific",
+   "how": "words",
+   "input": "sine of 57 degrees squared plus cosine of 57 degrees",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath (degrees)",
+   "check": {
+    "value": 1.24800735655293
+   }
+  },
+  {
+   "id": "scientific-048",
+   "area": "scientific",
+   "how": "words",
+   "input": "sine of 63 degrees squared plus cosine of 63 degrees",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath (degrees)",
+   "check": {
+    "value": 1.24788312588578
+   }
+  },
+  {
+   "id": "algebra-001",
+   "area": "algebra",
+   "how": "latex",
+   "input": "x^3+4x^2-17x-60=0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     -5.0,
+     -3.0,
+     4.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-002",
+   "area": "algebra",
+   "how": "box",
+   "input": "solve x^3+4x^2-17x-60=0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     -5.0,
+     -3.0,
+     4.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-003",
+   "area": "algebra",
+   "how": "words",
+   "input": "solve x^3+4x^2-17x-60 = 0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     -5.0,
+     -3.0,
+     4.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-004",
+   "area": "algebra",
+   "how": "latex",
+   "input": "x^3-10x^2+27x-18=0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     1.0,
+     3.0,
+     6.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-005",
+   "area": "algebra",
+   "how": "box",
+   "input": "solve x^3-10x^2+27x-18=0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     1.0,
+     3.0,
+     6.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-006",
+   "area": "algebra",
+   "how": "words",
+   "input": "solve x^3-10x^2+27x-18 = 0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     1.0,
+     3.0,
+     6.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-007",
+   "area": "algebra",
+   "how": "latex",
+   "input": "x^3+7x^2+4x-12=0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     -6.0,
+     -2.0,
+     1.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-008",
+   "area": "algebra",
+   "how": "box",
+   "input": "solve x^3+7x^2+4x-12=0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     -6.0,
+     -2.0,
+     1.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-009",
+   "area": "algebra",
+   "how": "words",
+   "input": "solve x^3+7x^2+4x-12 = 0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     -6.0,
+     -2.0,
+     1.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-010",
+   "area": "algebra",
+   "how": "latex",
+   "input": "x^3+2x^2-36x-72=0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     -6.0,
+     -2.0,
+     6.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-011",
+   "area": "algebra",
+   "how": "box",
+   "input": "solve x^3+2x^2-36x-72=0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     -6.0,
+     -2.0,
+     6.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-012",
+   "area": "algebra",
+   "how": "words",
+   "input": "solve x^3+2x^2-36x-72 = 0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     -6.0,
+     -2.0,
+     6.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-013",
+   "area": "algebra",
+   "how": "latex",
+   "input": "x^3-x^2-16x+16=0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     -4.0,
+     1.0,
+     4.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-014",
+   "area": "algebra",
+   "how": "box",
+   "input": "solve x^3-x^2-16x+16=0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     -4.0,
+     1.0,
+     4.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-015",
+   "area": "algebra",
+   "how": "words",
+   "input": "solve x^3-x^2-16x+16 = 0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     -4.0,
+     1.0,
+     4.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-016",
+   "area": "algebra",
+   "how": "latex",
+   "input": "x^3-6x^2+8x=0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     0.0,
+     2.0,
+     4.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-017",
+   "area": "algebra",
+   "how": "box",
+   "input": "solve x^3-6x^2+8x=0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     0.0,
+     2.0,
+     4.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-018",
+   "area": "algebra",
+   "how": "words",
+   "input": "solve x^3-6x^2+8x = 0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy factor (integer roots)",
+   "check": {
+    "list": [
+     0.0,
+     2.0,
+     4.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-019",
+   "area": "algebra",
+   "how": "latex",
+   "input": "x^2+2x-6=0",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy roots",
+   "check": {
+    "list": [
+     -3.64575131106459,
+     1.64575131106459
+    ]
+   }
+  },
+  {
+   "id": "algebra-020",
+   "area": "algebra",
+   "how": "latex",
+   "input": "x^2-2x-16=0",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy roots",
+   "check": {
+    "list": [
+     -3.12310562561766,
+     5.12310562561766
+    ]
+   }
+  },
+  {
+   "id": "algebra-021",
+   "area": "algebra",
+   "how": "latex",
+   "input": "x^2-x-13=0",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy roots",
+   "check": {
+    "list": [
+     -3.14005494464026,
+     4.14005494464026
+    ]
+   }
+  },
+  {
+   "id": "algebra-022",
+   "area": "algebra",
+   "how": "latex",
+   "input": "x^2+2x-11=0",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy roots",
+   "check": {
+    "list": [
+     -4.46410161513775,
+     2.46410161513775
+    ]
+   }
+  },
+  {
+   "id": "algebra-023",
+   "area": "algebra",
+   "how": "latex",
+   "input": "\\begin{cases}5x+5y=-15\\\\x+0y=0\\end{cases}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy linalg.solve",
+   "check": {
+    "vars": {
+     "x": 0.0,
+     "y": -3.0
+    }
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-024",
+   "area": "algebra",
+   "how": "words",
+   "input": "solve 5x+5y = -15 and x+0y = 0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy linalg.solve",
+   "check": {
+    "vars": {
+     "x": 0.0,
+     "y": -3.0
+    }
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-025",
+   "area": "algebra",
+   "how": "latex",
+   "input": "\\begin{cases}x-2y=-1\\\\4x+3y=18\\end{cases}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy linalg.solve",
+   "check": {
+    "vars": {
+     "x": 3.0,
+     "y": 2.0
+    }
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-026",
+   "area": "algebra",
+   "how": "words",
+   "input": "solve x-2y = -1 and 4x+3y = 18",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy linalg.solve",
+   "check": {
+    "vars": {
+     "x": 3.0,
+     "y": 2.0
+    }
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-027",
+   "area": "algebra",
+   "how": "latex",
+   "input": "\\begin{cases}-3x+3y=0\\\\2x-4y=10\\end{cases}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy linalg.solve",
+   "check": {
+    "vars": {
+     "x": -5.0,
+     "y": -5.0
+    }
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-028",
+   "area": "algebra",
+   "how": "words",
+   "input": "solve -3x+3y = 0 and 2x-4y = 10",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy linalg.solve",
+   "check": {
+    "vars": {
+     "x": -5.0,
+     "y": -5.0
+    }
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-029",
+   "area": "algebra",
+   "how": "latex",
+   "input": "\\begin{cases}-5x+3y=-32\\\\3x-3y=24\\end{cases}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy linalg.solve",
+   "check": {
+    "vars": {
+     "x": 4.0,
+     "y": -4.0
+    }
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-030",
+   "area": "algebra",
+   "how": "words",
+   "input": "solve -5x+3y = -32 and 3x-3y = 24",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy linalg.solve",
+   "check": {
+    "vars": {
+     "x": 4.0,
+     "y": -4.0
+    }
+   },
+   "status": "exact"
+  },
+  {
+   "id": "algebra-031",
+   "area": "algebra",
+   "how": "box",
+   "input": "factor x^2+4x+3",
+   "expect": "ok",
+   "tol": 0,
+   "source": "SymPy factor",
+   "status": "exact",
+   "check": {
+    "latexHas": [
+     "x+3",
+     "x+1"
+    ]
+   }
+  },
+  {
+   "id": "algebra-032",
+   "area": "algebra",
+   "how": "box",
+   "input": "factor x^2-16",
+   "expect": "ok",
+   "tol": 0,
+   "source": "SymPy factor",
+   "status": "exact",
+   "check": {
+    "latexHas": [
+     "x-4",
+     "x+4"
+    ]
+   }
+  },
+  {
+   "id": "algebra-033",
+   "area": "algebra",
+   "how": "box",
+   "input": "factor x^2-3x-10",
+   "expect": "ok",
+   "tol": 0,
+   "source": "SymPy factor",
+   "status": "exact",
+   "check": {
+    "latexHas": [
+     "x-5",
+     "x+2"
+    ]
+   }
+  },
+  {
+   "id": "algebra-034",
+   "area": "algebra",
+   "how": "box",
+   "input": "factor x^2-4",
+   "expect": "ok",
+   "tol": 0,
+   "source": "SymPy factor",
+   "status": "exact",
+   "check": {
+    "latexHas": [
+     "x-2",
+     "x+2"
+    ]
+   }
+  },
+  {
+   "id": "derivative-001",
+   "area": "derivative",
+   "how": "latex",
+   "input": "\\operatorname{nderiv}(x^3-4x, x, 1.5)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 2.75
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-002",
+   "area": "derivative",
+   "how": "words",
+   "input": "derivative of x^3-4x at x = 1.5",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 2.75
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-003",
+   "area": "derivative",
+   "how": "box",
+   "input": "the slope of x^3-4x at 1.5",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 2.75
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-004",
+   "area": "derivative",
+   "how": "latex",
+   "input": "\\operatorname{nderiv}(\\sin(1x), x, 1.5)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.0707372016677029
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-005",
+   "area": "derivative",
+   "how": "words",
+   "input": "derivative of sin(1x) at x = 1.5",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.0707372016677029
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-006",
+   "area": "derivative",
+   "how": "words",
+   "input": "second derivative of sin(1x) at x = 1.5",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SymPy diff",
+   "check": {
+    "value": -0.997494986604054
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-007",
+   "area": "derivative",
+   "how": "latex",
+   "input": "\\operatorname{nderiv}(e^{5x}, x, 0.5)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 60.9124698035174
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-008",
+   "area": "derivative",
+   "how": "words",
+   "input": "derivative of e^(5x) at x = 0.5",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 60.9124698035174
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-009",
+   "area": "derivative",
+   "how": "latex",
+   "input": "\\operatorname{nderiv}(\\ln(x^2+2), x, 0)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-010",
+   "area": "derivative",
+   "how": "words",
+   "input": "derivative of ln(x^2+2) at x = 0",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-011",
+   "area": "derivative",
+   "how": "box",
+   "input": "the slope of ln(x^2+2) at 0",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-012",
+   "area": "derivative",
+   "how": "latex",
+   "input": "\\operatorname{nderiv}(\\frac{x}{x^2+5}, x, -2)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.0123456790123457
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-013",
+   "area": "derivative",
+   "how": "words",
+   "input": "derivative of x/(x^2+5) at x = -2",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.0123456790123457
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-014",
+   "area": "derivative",
+   "how": "latex",
+   "input": "\\operatorname{nderiv}(x\\cos(x)+2, x, 0.5)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.637869792588271
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-015",
+   "area": "derivative",
+   "how": "words",
+   "input": "derivative of x*cos(x)+2 at x = 0.5",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.637869792588271
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-016",
+   "area": "derivative",
+   "how": "words",
+   "input": "second derivative of x*cos(x)+2 at x = 0.5",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SymPy diff",
+   "check": {
+    "value": -1.39764235815359
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-017",
+   "area": "derivative",
+   "how": "latex",
+   "input": "\\operatorname{nderiv}(x^3-2x, x, 1)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-018",
+   "area": "derivative",
+   "how": "words",
+   "input": "derivative of x^3-2x at x = 1",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-019",
+   "area": "derivative",
+   "how": "box",
+   "input": "the slope of x^3-2x at 1",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-020",
+   "area": "derivative",
+   "how": "latex",
+   "input": "\\operatorname{nderiv}(\\sin(3x), x, 0)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 3.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-021",
+   "area": "derivative",
+   "how": "words",
+   "input": "derivative of sin(3x) at x = 0",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 3.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-022",
+   "area": "derivative",
+   "how": "latex",
+   "input": "\\operatorname{nderiv}(e^{4x}, x, 1.5)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 1613.71517397094
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-023",
+   "area": "derivative",
+   "how": "words",
+   "input": "derivative of e^(4x) at x = 1.5",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 1613.71517397094
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-024",
+   "area": "derivative",
+   "how": "latex",
+   "input": "\\operatorname{nderiv}(\\ln(x^2+5), x, 1)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.333333333333333
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-025",
+   "area": "derivative",
+   "how": "words",
+   "input": "derivative of ln(x^2+5) at x = 1",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.333333333333333
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-026",
+   "area": "derivative",
+   "how": "box",
+   "input": "the slope of ln(x^2+5) at 1",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.333333333333333
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-027",
+   "area": "derivative",
+   "how": "words",
+   "input": "second derivative of ln(x^2+5) at x = 1",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.222222222222222
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-028",
+   "area": "derivative",
+   "how": "latex",
+   "input": "\\operatorname{nderiv}(\\frac{x}{x^2+4}, x, -1)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.12
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-029",
+   "area": "derivative",
+   "how": "words",
+   "input": "derivative of x/(x^2+4) at x = -1",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.12
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-030",
+   "area": "derivative",
+   "how": "latex",
+   "input": "\\operatorname{nderiv}(x\\cos(x)+5, x, -0.5)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.637869792588271
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "derivative-031",
+   "area": "derivative",
+   "how": "words",
+   "input": "derivative of x*cos(x)+5 at x = -0.5",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SymPy diff",
+   "check": {
+    "value": 0.637869792588271
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-001",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\int_{-1}^{1}x^3-2x\\,dx",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.0
+   }
+  },
+  {
+   "id": "integral-002",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{nint}(x^3-2x, x, -1, 1)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-003",
+   "area": "integral",
+   "how": "words",
+   "input": "integrate x^3-2x from -1 to 1",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.0
+   }
+  },
+  {
+   "id": "integral-004",
+   "area": "integral",
+   "how": "box",
+   "input": "area under x^3-2x from x = -1 to x = 1",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.0
+   }
+  },
+  {
+   "id": "integral-005",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\int_{-0.5}^{2.5}\\sin(2x)\\,dx",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.128320060202457
+   }
+  },
+  {
+   "id": "integral-006",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{nint}(\\sin(2x), x, -0.5, 2.5)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.128320060202457
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-007",
+   "area": "integral",
+   "how": "words",
+   "input": "integrate sin(2x) from -0.5 to 2.5",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.128320060202457
+   }
+  },
+  {
+   "id": "integral-008",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\int_{-0.5}^{2}e^{2x}\\,dx",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 27.1151352959864
+   }
+  },
+  {
+   "id": "integral-009",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{nint}(e^{2x}, x, -0.5, 2)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath quad",
+   "check": {
+    "value": 27.1151352959864
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-010",
+   "area": "integral",
+   "how": "words",
+   "input": "integrate e^(2x) from -0.5 to 2",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 27.1151352959864
+   }
+  },
+  {
+   "id": "integral-011",
+   "area": "integral",
+   "how": "box",
+   "input": "area under e^(2x) from x = -0.5 to x = 2",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 27.1151352959864
+   }
+  },
+  {
+   "id": "integral-012",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\int_{0}^{1}\\ln(x^2+2)\\,dx",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.839451791402316
+   }
+  },
+  {
+   "id": "integral-013",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{nint}(\\ln(x^2+2), x, 0, 1)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.839451791402316
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-014",
+   "area": "integral",
+   "how": "words",
+   "input": "integrate ln(x^2+2) from 0 to 1",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.839451791402316
+   }
+  },
+  {
+   "id": "integral-015",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\int_{-1}^{2}\\frac{x}{x^2+2}\\,dx",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.346573590279973
+   }
+  },
+  {
+   "id": "integral-016",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{nint}(\\frac{x}{x^2+2}, x, -1, 2)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.346573590279973
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-017",
+   "area": "integral",
+   "how": "words",
+   "input": "integrate x/(x^2+2) from -1 to 2",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.346573590279973
+   }
+  },
+  {
+   "id": "integral-018",
+   "area": "integral",
+   "how": "box",
+   "input": "area under x/(x^2+2) from x = -1 to x = 2",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.346573590279973
+   }
+  },
+  {
+   "id": "integral-019",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\int_{-1}^{1}x\\cos(x)+4\\,dx",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 8.0
+   }
+  },
+  {
+   "id": "integral-020",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{nint}(x\\cos(x)+4, x, -1, 1)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath quad",
+   "check": {
+    "value": 8.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-021",
+   "area": "integral",
+   "how": "words",
+   "input": "integrate x*cos(x)+4 from -1 to 1",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 8.0
+   }
+  },
+  {
+   "id": "integral-022",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\int_{-2}^{2.5}x^3-3x\\,dx",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 2.390625
+   }
+  },
+  {
+   "id": "integral-023",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{nint}(x^3-3x, x, -2, 2.5)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath quad",
+   "check": {
+    "value": 2.390625
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-024",
+   "area": "integral",
+   "how": "words",
+   "input": "integrate x^3-3x from -2 to 2.5",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 2.390625
+   }
+  },
+  {
+   "id": "integral-025",
+   "area": "integral",
+   "how": "box",
+   "input": "area under x^3-3x from x = -2 to x = 2.5",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 2.390625
+   }
+  },
+  {
+   "id": "integral-026",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\int_{-1}^{1}\\sin(4x)\\,dx",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.0
+   }
+  },
+  {
+   "id": "integral-027",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{nint}(\\sin(4x), x, -1, 1)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-028",
+   "area": "integral",
+   "how": "words",
+   "input": "integrate sin(4x) from -1 to 1",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.0
+   }
+  },
+  {
+   "id": "integral-029",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\int_{-0.5}^{3}e^{4x}\\,dx",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 40688.6640209302
+   }
+  },
+  {
+   "id": "integral-030",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{nint}(e^{4x}, x, -0.5, 3)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath quad",
+   "check": {
+    "value": 40688.6640209302
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-031",
+   "area": "integral",
+   "how": "words",
+   "input": "integrate e^(4x) from -0.5 to 3",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 40688.6640209302
+   }
+  },
+  {
+   "id": "integral-032",
+   "area": "integral",
+   "how": "box",
+   "input": "area under e^(4x) from x = -0.5 to x = 3",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 40688.6640209302
+   }
+  },
+  {
+   "id": "integral-033",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\int_{-1}^{0.5}\\ln(x^2+3)\\,dx",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 1.76295467973091
+   }
+  },
+  {
+   "id": "integral-034",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{nint}(\\ln(x^2+3), x, -1, 0.5)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath quad",
+   "check": {
+    "value": 1.76295467973091
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-035",
+   "area": "integral",
+   "how": "words",
+   "input": "integrate ln(x^2+3) from -1 to 0.5",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 1.76295467973091
+   }
+  },
+  {
+   "id": "integral-036",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\int_{-2}^{2.5}\\frac{x}{x^2+1}\\,dx",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.185781778216242
+   }
+  },
+  {
+   "id": "integral-037",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{nint}(\\frac{x}{x^2+1}, x, -2, 2.5)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.185781778216242
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-038",
+   "area": "integral",
+   "how": "words",
+   "input": "integrate x/(x^2+1) from -2 to 2.5",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.185781778216242
+   }
+  },
+  {
+   "id": "integral-039",
+   "area": "integral",
+   "how": "box",
+   "input": "area under x/(x^2+1) from x = -2 to x = 2.5",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 0.185781778216242
+   }
+  },
+  {
+   "id": "integral-040",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\int_{-0.5}^{0.5}x\\cos(x)+4\\,dx",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 4.0
+   }
+  },
+  {
+   "id": "integral-041",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{nint}(x\\cos(x)+4, x, -0.5, 0.5)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath quad",
+   "check": {
+    "value": 4.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-042",
+   "area": "integral",
+   "how": "words",
+   "input": "integrate x*cos(x)+4 from -0.5 to 0.5",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath quad",
+   "check": {
+    "value": 4.0
+   }
+  },
+  {
+   "id": "integral-043",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{simpson}(x^3-1x, x, 0, 3, 4)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "composite Simpson rule, 4 strips (NumPy)",
+   "check": {
+    "value": 15.75
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-044",
+   "area": "integral",
+   "how": "words",
+   "input": "simpson's rule for x^3-1x from 0 to 3 with 4 intervals",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "composite Simpson rule, 4 strips (NumPy)",
+   "check": {
+    "value": 15.75
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-045",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{trapz}(x^3-1x, x, 0, 3, 4)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "trapezoidal rule, 4 strips (NumPy)",
+   "check": {
+    "value": 17.015625
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-046",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{simpson}(\\sin(2x), x, 0, 2, 8)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "composite Simpson rule, 8 strips (NumPy)",
+   "check": {
+    "value": 0.827117675880778
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-047",
+   "area": "integral",
+   "how": "words",
+   "input": "simpson's rule for sin(2x) from 0 to 2 with 8 intervals",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "composite Simpson rule, 8 strips (NumPy)",
+   "check": {
+    "value": 0.827117675880778
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-048",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{trapz}(\\sin(2x), x, 0, 2, 8)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "trapezoidal rule, 8 strips (NumPy)",
+   "check": {
+    "value": 0.809524153415519
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-049",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{simpson}(e^{3x}, x, 0, 2, 16)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "composite Simpson rule, 16 strips (NumPy)",
+   "check": {
+    "value": 134.157425418588
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-050",
+   "area": "integral",
+   "how": "words",
+   "input": "simpson's rule for e^(3x) from 0 to 2 with 16 intervals",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "composite Simpson rule, 16 strips (NumPy)",
+   "check": {
+    "value": 134.157425418588
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-051",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{trapz}(e^{3x}, x, 0, 2, 16)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "trapezoidal rule, 16 strips (NumPy)",
+   "check": {
+    "value": 135.711246585946
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-052",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{simpson}(\\ln(x^2+3), x, 0, 1, 10)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "composite Simpson rule, 10 strips (NumPy)",
+   "check": {
+    "value": 1.20009344708432
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-053",
+   "area": "integral",
+   "how": "words",
+   "input": "simpson's rule for ln(x^2+3) from 0 to 1 with 10 intervals",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "composite Simpson rule, 10 strips (NumPy)",
+   "check": {
+    "value": 1.20009344708432
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-054",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{trapz}(\\ln(x^2+3), x, 0, 1, 10)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "trapezoidal rule, 10 strips (NumPy)",
+   "check": {
+    "value": 1.20051046148997
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-055",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{simpson}(\\frac{x}{x^2+3}, x, 0, 1, 16)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "composite Simpson rule, 16 strips (NumPy)",
+   "check": {
+    "value": 0.143841108884789
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-056",
+   "area": "integral",
+   "how": "words",
+   "input": "simpson's rule for x/(x^2+3) from 0 to 1 with 16 intervals",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "composite Simpson rule, 16 strips (NumPy)",
+   "check": {
+    "value": 0.143841108884789
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-057",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{trapz}(\\frac{x}{x^2+3}, x, 0, 1, 16)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "trapezoidal rule, 16 strips (NumPy)",
+   "check": {
+    "value": 0.143773201270991
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-058",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{simpson}(x\\cos(x)+2, x, 0, 2, 4)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "composite Simpson rule, 4 strips (NumPy)",
+   "check": {
+    "value": 4.40464987873816
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-059",
+   "area": "integral",
+   "how": "words",
+   "input": "simpson's rule for x*cos(x)+2 from 0 to 2 with 4 intervals",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "composite Simpson rule, 4 strips (NumPy)",
+   "check": {
+    "value": 4.40464987873816
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "integral-060",
+   "area": "integral",
+   "how": "latex",
+   "input": "\\operatorname{trapz}(x\\cos(x)+2, x, 0, 2, 4)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "trapezoidal rule, 4 strips (NumPy)",
+   "check": {
+    "value": 4.33452627638387
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "limit-001",
+   "area": "limit",
+   "how": "latex",
+   "input": "\\lim_{x\\to 1}\\frac{x^2-1}{x-1}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy limit",
+   "check": {
+    "value": 2.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "limit-002",
+   "area": "limit",
+   "how": "words",
+   "input": "limit of sin(3x)/x as x approaches 0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy limit",
+   "check": {
+    "value": 3.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "limit-003",
+   "area": "limit",
+   "how": "latex",
+   "input": "\\lim_{x\\to\\infty}\\left(1+\\frac{3}{x}\\right)^{x}",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SymPy limit (e^k)",
+   "check": {
+    "value": 20.0855369231877
+   }
+  },
+  {
+   "id": "limit-004",
+   "area": "limit",
+   "how": "latex",
+   "input": "\\lim_{x\\to 2}\\frac{x^2-4}{x-2}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy limit",
+   "check": {
+    "value": 4.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "limit-005",
+   "area": "limit",
+   "how": "words",
+   "input": "limit of sin(7x)/x as x approaches 0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy limit",
+   "check": {
+    "value": 7.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "limit-006",
+   "area": "limit",
+   "how": "latex",
+   "input": "\\lim_{x\\to\\infty}\\left(1+\\frac{7}{x}\\right)^{x}",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SymPy limit (e^k)",
+   "check": {
+    "value": 1096.63315842846
+   }
+  },
+  {
+   "id": "limit-007",
+   "area": "limit",
+   "how": "latex",
+   "input": "\\lim_{x\\to 5}\\frac{x^2-25}{x-5}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy limit",
+   "check": {
+    "value": 10.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "limit-008",
+   "area": "limit",
+   "how": "words",
+   "input": "limit of sin(6x)/x as x approaches 0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy limit",
+   "check": {
+    "value": 6.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "limit-009",
+   "area": "limit",
+   "how": "latex",
+   "input": "\\lim_{x\\to\\infty}\\left(1+\\frac{6}{x}\\right)^{x}",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SymPy limit (e^k)",
+   "check": {
+    "value": 403.428793492735
+   }
+  },
+  {
+   "id": "limit-010",
+   "area": "limit",
+   "how": "latex",
+   "input": "\\lim_{x\\to 5}\\frac{x^2-25}{x-5}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy limit",
+   "check": {
+    "value": 10.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "limit-011",
+   "area": "limit",
+   "how": "words",
+   "input": "limit of sin(8x)/x as x approaches 0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy limit",
+   "check": {
+    "value": 8.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "limit-012",
+   "area": "limit",
+   "how": "latex",
+   "input": "\\lim_{x\\to\\infty}\\left(1+\\frac{8}{x}\\right)^{x}",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SymPy limit (e^k)",
+   "check": {
+    "value": 2980.95798704173
+   }
+  },
+  {
+   "id": "series-001",
+   "area": "series",
+   "how": "latex",
+   "input": "\\sum_{k=1}^{34}\\frac{1}{k^{2}}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath nsum",
+   "check": {
+    "value": 1.61595058837659
+   }
+  },
+  {
+   "id": "series-002",
+   "area": "series",
+   "how": "words",
+   "input": "sum of 1/k^2 for k from 1 to 34",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath nsum",
+   "check": {
+    "value": 1.61595058837659
+   }
+  },
+  {
+   "id": "series-003",
+   "area": "series",
+   "how": "latex",
+   "input": "\\operatorname{nsum}(\\frac{1}{k^{5}}, k, 1, \\infty)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath zeta",
+   "check": {
+    "value": 1.03692775514337
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "series-004",
+   "area": "series",
+   "how": "words",
+   "input": "sum of 1/n^5 from n = 1 to infinity",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath zeta",
+   "check": {
+    "value": 1.03692775514337
+   }
+  },
+  {
+   "id": "series-005",
+   "area": "series",
+   "how": "latex",
+   "input": "\\sum_{k=1}^{54}\\frac{1}{k^{2}}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath nsum",
+   "check": {
+    "value": 1.62658595772336
+   }
+  },
+  {
+   "id": "series-006",
+   "area": "series",
+   "how": "words",
+   "input": "sum of 1/k^2 for k from 1 to 54",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath nsum",
+   "check": {
+    "value": 1.62658595772336
+   }
+  },
+  {
+   "id": "series-007",
+   "area": "series",
+   "how": "latex",
+   "input": "\\operatorname{nsum}(\\frac{1}{k^{2}}, k, 1, \\infty)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath zeta",
+   "check": {
+    "value": 1.64493406684823
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "series-008",
+   "area": "series",
+   "how": "words",
+   "input": "sum of 1/n^2 from n = 1 to infinity",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath zeta",
+   "check": {
+    "value": 1.64493406684823
+   }
+  },
+  {
+   "id": "series-009",
+   "area": "series",
+   "how": "latex",
+   "input": "\\sum_{k=1}^{134}\\frac{1}{k^{3}}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath nsum",
+   "check": {
+    "value": 1.20202926434363
+   }
+  },
+  {
+   "id": "series-010",
+   "area": "series",
+   "how": "words",
+   "input": "sum of 1/k^3 for k from 1 to 134",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath nsum",
+   "check": {
+    "value": 1.20202926434363
+   }
+  },
+  {
+   "id": "series-011",
+   "area": "series",
+   "how": "latex",
+   "input": "\\operatorname{nsum}(\\frac{1}{k^{4}}, k, 1, \\infty)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath zeta",
+   "check": {
+    "value": 1.08232323371114
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "series-012",
+   "area": "series",
+   "how": "words",
+   "input": "sum of 1/n^4 from n = 1 to infinity",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath zeta",
+   "check": {
+    "value": 1.08232323371114
+   }
+  },
+  {
+   "id": "series-013",
+   "area": "series",
+   "how": "latex",
+   "input": "\\sum_{k=1}^{196}\\frac{1}{k^{2}}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath nsum",
+   "check": {
+    "value": 1.63984501930721
+   }
+  },
+  {
+   "id": "series-014",
+   "area": "series",
+   "how": "words",
+   "input": "sum of 1/k^2 for k from 1 to 196",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath nsum",
+   "check": {
+    "value": 1.63984501930721
+   }
+  },
+  {
+   "id": "series-015",
+   "area": "series",
+   "how": "latex",
+   "input": "\\operatorname{nsum}(\\frac{1}{k^{2}}, k, 1, \\infty)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath zeta",
+   "check": {
+    "value": 1.64493406684823
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "series-016",
+   "area": "series",
+   "how": "words",
+   "input": "sum of 1/n^2 from n = 1 to infinity",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath zeta",
+   "check": {
+    "value": 1.64493406684823
+   }
+  },
+  {
+   "id": "matrix-001",
+   "area": "matrix",
+   "how": "latex",
+   "input": "\\det\\begin{pmatrix}-3&-4&1\\\\5&5&5\\\\-2&3&6\\end{pmatrix}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy det (rounded integer)",
+   "check": {
+    "value": 140.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "matrix-002",
+   "area": "matrix",
+   "how": "words",
+   "input": "determinant of [[-3,-4,1],[5,5,5],[-2,3,6]]",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy det (rounded integer)",
+   "check": {
+    "value": 140.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "matrix-003",
+   "area": "matrix",
+   "how": "latex",
+   "input": "\\det\\begin{pmatrix}5&4&-6\\\\4&-4&5\\\\2&5&-3\\end{pmatrix}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy det (rounded integer)",
+   "check": {
+    "value": -145.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "matrix-004",
+   "area": "matrix",
+   "how": "words",
+   "input": "determinant of [[5,4,-6],[4,-4,5],[2,5,-3]]",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy det (rounded integer)",
+   "check": {
+    "value": -145.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "matrix-005",
+   "area": "matrix",
+   "how": "latex",
+   "input": "\\det\\begin{pmatrix}-1&-1&-3\\\\4&-5&-1\\\\-5&-6&0\\end{pmatrix}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy det (rounded integer)",
+   "check": {
+    "value": 148.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "matrix-006",
+   "area": "matrix",
+   "how": "words",
+   "input": "determinant of [[-1,-1,-3],[4,-5,-1],[-5,-6,0]]",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy det (rounded integer)",
+   "check": {
+    "value": 148.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "matrix-007",
+   "area": "matrix",
+   "how": "latex",
+   "input": "\\det\\begin{pmatrix}3&1&0\\\\-6&-3&6\\\\-6&4&-1\\end{pmatrix}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy det (rounded integer)",
+   "check": {
+    "value": -105.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "matrix-008",
+   "area": "matrix",
+   "how": "words",
+   "input": "determinant of [[3,1,0],[-6,-3,6],[-6,4,-1]]",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy det (rounded integer)",
+   "check": {
+    "value": -105.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "matrix-009",
+   "area": "matrix",
+   "how": "latex",
+   "input": "\\det\\begin{pmatrix}-3&-2&6\\\\-1&5&2\\\\6&-6&4\\end{pmatrix}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy det (rounded integer)",
+   "check": {
+    "value": -272.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "matrix-010",
+   "area": "matrix",
+   "how": "words",
+   "input": "determinant of [[-3,-2,6],[-1,5,2],[6,-6,4]]",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy det (rounded integer)",
+   "check": {
+    "value": -272.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "matrix-011",
+   "area": "matrix",
+   "how": "latex",
+   "input": "\\operatorname{eigenvalues}(\\begin{pmatrix}4&2\\\\2&0\\end{pmatrix})",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy eigvalsh",
+   "check": {
+    "list": [
+     -0.82842712474619,
+     4.82842712474619
+    ]
+   }
+  },
+  {
+   "id": "matrix-012",
+   "area": "matrix",
+   "how": "words",
+   "input": "eigenvalues of [[4,2],[2,0]]",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy eigvalsh",
+   "check": {
+    "list": [
+     -0.82842712474619,
+     4.82842712474619
+    ]
+   }
+  },
+  {
+   "id": "matrix-013",
+   "area": "matrix",
+   "how": "latex",
+   "input": "\\operatorname{eigenvalues}(\\begin{pmatrix}-2&1\\\\1&5\\end{pmatrix})",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy eigvalsh",
+   "check": {
+    "list": [
+     -2.14005494464026,
+     5.14005494464026
+    ]
+   }
+  },
+  {
+   "id": "matrix-014",
+   "area": "matrix",
+   "how": "words",
+   "input": "eigenvalues of [[-2,1],[1,5]]",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy eigvalsh",
+   "check": {
+    "list": [
+     -2.14005494464026,
+     5.14005494464026
+    ]
+   }
+  },
+  {
+   "id": "matrix-015",
+   "area": "matrix",
+   "how": "latex",
+   "input": "\\operatorname{eigenvalues}(\\begin{pmatrix}-4&2\\\\2&1\\end{pmatrix})",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy eigvalsh",
+   "check": {
+    "list": [
+     -4.70156211871642,
+     1.70156211871642
+    ]
+   }
+  },
+  {
+   "id": "matrix-016",
+   "area": "matrix",
+   "how": "words",
+   "input": "eigenvalues of [[-4,2],[2,1]]",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy eigvalsh",
+   "check": {
+    "list": [
+     -4.70156211871642,
+     1.70156211871642
+    ]
+   }
+  },
+  {
+   "id": "matrix-017",
+   "area": "matrix",
+   "how": "latex",
+   "input": "\\operatorname{eigenvalues}(\\begin{pmatrix}-5&1\\\\1&-1\\end{pmatrix})",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy eigvalsh",
+   "check": {
+    "list": [
+     -5.23606797749979,
+     -0.76393202250021
+    ]
+   }
+  },
+  {
+   "id": "matrix-018",
+   "area": "matrix",
+   "how": "words",
+   "input": "eigenvalues of [[-5,1],[1,-1]]",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy eigvalsh",
+   "check": {
+    "list": [
+     -5.23606797749979,
+     -0.76393202250021
+    ]
+   }
+  },
+  {
+   "id": "matrix-019",
+   "area": "matrix",
+   "how": "latex",
+   "input": "\\begin{pmatrix}-5&3\\\\1&2\\end{pmatrix}^{-1}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy inv",
+   "check": {
+    "matrix": [
+     -0.153846153846154,
+     0.230769230769231,
+     0.0769230769230769,
+     0.384615384615385
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "matrix-020",
+   "area": "matrix",
+   "how": "words",
+   "input": "inverse of [[-5,3],[1,2]]",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy inv",
+   "check": {
+    "matrix": [
+     -0.153846153846154,
+     0.230769230769231,
+     0.0769230769230769,
+     0.384615384615385
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "matrix-021",
+   "area": "matrix",
+   "how": "latex",
+   "input": "\\begin{pmatrix}-5&3\\\\5&-2\\end{pmatrix}^{-1}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy inv",
+   "check": {
+    "matrix": [
+     0.4,
+     0.6,
+     1.0,
+     1.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "matrix-022",
+   "area": "matrix",
+   "how": "words",
+   "input": "inverse of [[-5,3],[5,-2]]",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy inv",
+   "check": {
+    "matrix": [
+     0.4,
+     0.6,
+     1.0,
+     1.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "matrix-023",
+   "area": "matrix",
+   "how": "latex",
+   "input": "\\begin{pmatrix}0&-5\\\\3&-1\\end{pmatrix}^{-1}",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy inv",
+   "check": {
+    "matrix": [
+     -0.0666666666666667,
+     0.333333333333333,
+     -0.2,
+     -0.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "matrix-024",
+   "area": "matrix",
+   "how": "words",
+   "input": "inverse of [[0,-5],[3,-1]]",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy inv",
+   "check": {
+    "matrix": [
+     -0.0666666666666667,
+     0.333333333333333,
+     -0.2,
+     -0.0
+    ]
+   },
+   "status": "exact"
+  },
+  {
+   "id": "roots-001",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{newton}(x^3+x-12, x, 1)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 2.14404043252705
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-002",
+   "area": "roots",
+   "how": "latex",
+   "input": "newton(x^3+x-12, x, 1)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 2.14404043252705
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-003",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{bisection}(x^3+x-12, x, 2, 3)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 2.14404043252705
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-004",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{secant}(x^3+x-12, x, 2, 3)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 2.14404043252705
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-005",
+   "area": "roots",
+   "how": "box",
+   "input": "Find the root of x^3+x-12 near 1",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 2.14404043252705
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-006",
+   "area": "roots",
+   "how": "words",
+   "input": "use newton's method to find the root of x^3+x-12 with x0 = 1",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 2.14404043252705
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-007",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{newton}(2x^3+4x+18, x, 2)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": -1.76249637645536
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-008",
+   "area": "roots",
+   "how": "latex",
+   "input": "newton(2x^3+4x+18, x, 2)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": -1.76249637645536
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-009",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{bisection}(2x^3+4x+18, x, -4, -1)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": -1.76249637645536
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-010",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{secant}(2x^3+4x+18, x, -4, -1)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": -1.76249637645536
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-011",
+   "area": "roots",
+   "how": "box",
+   "input": "root of 2x^3+4x+18 near x = 2",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": -1.76249637645536
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-012",
+   "area": "roots",
+   "how": "words",
+   "input": "find a root of 2x^3+4x+18 between -4 and -1",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": -1.76249637645536
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-013",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{newton}(4x^3+x-19, x, 1)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.63142846946341
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-014",
+   "area": "roots",
+   "how": "latex",
+   "input": "newton(4x^3+x-19, x, 1)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.63142846946341
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-015",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{bisection}(4x^3+x-19, x, -1, 3)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.63142846946341
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-016",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{secant}(4x^3+x-19, x, -1, 3)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.63142846946341
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-017",
+   "area": "roots",
+   "how": "box",
+   "input": "solve 4x^3+x-19 = 0 starting at 1",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.63142846946341
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-018",
+   "area": "roots",
+   "how": "words",
+   "input": "root of 4x^3+x-19 in [-1, 3]",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.63142846946341
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-019",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{newton}(2x^3+3x-13, x, -3)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.60043563061024
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-020",
+   "area": "roots",
+   "how": "latex",
+   "input": "newton(2x^3+3x-13, x, -3)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.60043563061024
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-021",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{bisection}(2x^3+3x-13, x, -1, 4)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.60043563061024
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-022",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{secant}(2x^3+3x-13, x, -1, 4)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.60043563061024
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-023",
+   "area": "roots",
+   "how": "box",
+   "input": "use newton's method to find the root of 2x^3+3x-13 with x0 = -3",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.60043563061024
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-024",
+   "area": "roots",
+   "how": "words",
+   "input": "use bisection on 2x^3+3x-13 between -1 and 4",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.60043563061024
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-025",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{newton}(2x^3+7x-10, x, -2)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.07431125439768
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-026",
+   "area": "roots",
+   "how": "latex",
+   "input": "newton(2x^3+7x-10, x, -2)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.07431125439768
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-027",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{bisection}(2x^3+7x-10, x, 0, 3)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.07431125439768
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-028",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{secant}(2x^3+7x-10, x, 0, 3)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.07431125439768
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-029",
+   "area": "roots",
+   "how": "box",
+   "input": "find a root of 2x^3+7x-10 between 0 and 3",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.07431125439768
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-030",
+   "area": "roots",
+   "how": "words",
+   "input": "secant method for 2x^3+7x-10 starting at 0 and 3",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.07431125439768
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-031",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{newton}(2x^3+x, x, -3)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-032",
+   "area": "roots",
+   "how": "latex",
+   "input": "newton(2x^3+x, x, -3)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-033",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{bisection}(2x^3+x, x, 0, 1)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-034",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{secant}(2x^3+x, x, 0, 1)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-035",
+   "area": "roots",
+   "how": "box",
+   "input": "root of 2x^3+x in [0, 1]",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-036",
+   "area": "roots",
+   "how": "words",
+   "input": "Find the root of 2x^3+x near -3",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-037",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{newton}(4x^3+8x-12, x, -1)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-038",
+   "area": "roots",
+   "how": "latex",
+   "input": "newton(4x^3+8x-12, x, -1)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-039",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{bisection}(4x^3+8x-12, x, 1, 2)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-040",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{secant}(4x^3+8x-12, x, 1, 2)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-041",
+   "area": "roots",
+   "how": "box",
+   "input": "use bisection on 4x^3+8x-12 between 1 and 2",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-042",
+   "area": "roots",
+   "how": "words",
+   "input": "root of 4x^3+8x-12 near x = -1",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-043",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{newton}(x^3+5x-10, x, 0)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.42331834475307
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-044",
+   "area": "roots",
+   "how": "latex",
+   "input": "newton(x^3+5x-10, x, 0)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.42331834475307
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-045",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{bisection}(x^3+5x-10, x, 0, 2)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.42331834475307
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-046",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{secant}(x^3+5x-10, x, 0, 2)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.42331834475307
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-047",
+   "area": "roots",
+   "how": "box",
+   "input": "secant method for x^3+5x-10 starting at 0 and 2",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.42331834475307
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-048",
+   "area": "roots",
+   "how": "words",
+   "input": "solve x^3+5x-10 = 0 starting at 0",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.42331834475307
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-049",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{newton}(1.5\\cos(x)-x, x, 0.5)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.914856478447236
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-050",
+   "area": "roots",
+   "how": "words",
+   "input": "root of 1.5cos(x) - x between 0 and 2",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.914856478447236
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-051",
+   "area": "roots",
+   "how": "box",
+   "input": "solve 1.5cos(x) - x = 0 near 0.5",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.914856478447236
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-052",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{newton}(e^{x}+2.5x-5, x, 1)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.957710483521437
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-053",
+   "area": "roots",
+   "how": "words",
+   "input": "root of e^x + 2.5x - 5 between 0 and 2",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.957710483521437
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-054",
+   "area": "roots",
+   "how": "box",
+   "input": "solve e^x + 2.5x - 5 = 0 near 1",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.957710483521437
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-055",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{newton}(2.5\\cos(x)-x, x, 0.5)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.11051050358111
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-056",
+   "area": "roots",
+   "how": "words",
+   "input": "root of 2.5cos(x) - x between 0 and 2",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.11051050358111
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-057",
+   "area": "roots",
+   "how": "box",
+   "input": "solve 2.5cos(x) - x = 0 near 0.5",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.11051050358111
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-058",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{newton}(e^{x}+3x-5, x, 1)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.870573381315745
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-059",
+   "area": "roots",
+   "how": "words",
+   "input": "root of e^x + 3x - 5 between 0 and 2",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.870573381315745
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-060",
+   "area": "roots",
+   "how": "box",
+   "input": "solve e^x + 3x - 5 = 0 near 1",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.870573381315745
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-061",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{newton}(0.5\\cos(x)-x, x, 0.5)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.450183611294874
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-062",
+   "area": "roots",
+   "how": "words",
+   "input": "root of 0.5cos(x) - x between 0 and 2",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.450183611294874
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-063",
+   "area": "roots",
+   "how": "box",
+   "input": "solve 0.5cos(x) - x = 0 near 0.5",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 0.450183611294874
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-064",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{newton}(e^{x}+2x-5, x, 1)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.05869566934742
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-065",
+   "area": "roots",
+   "how": "words",
+   "input": "root of e^x + 2x - 5 between 0 and 2",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.05869566934742
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-066",
+   "area": "roots",
+   "how": "box",
+   "input": "solve e^x + 2x - 5 = 0 near 1",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.05869566934742
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-067",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{newton}(3\\cos(x)-x, x, 0.5)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.17012095000263
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-068",
+   "area": "roots",
+   "how": "words",
+   "input": "root of 3cos(x) - x between 0 and 2",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.17012095000263
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-069",
+   "area": "roots",
+   "how": "box",
+   "input": "solve 3cos(x) - x = 0 near 0.5",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.17012095000263
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-070",
+   "area": "roots",
+   "how": "latex",
+   "input": "\\operatorname{newton}(e^{x}+0.5x-5, x, 1)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.45249253529165
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-071",
+   "area": "roots",
+   "how": "words",
+   "input": "root of e^x + 0.5x - 5 between 0 and 2",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.45249253529165
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "roots-072",
+   "area": "roots",
+   "how": "box",
+   "input": "solve e^x + 0.5x - 5 = 0 near 1",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 1.45249253529165
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-001",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y'=-1.2y, y(0)=6, t, 1)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution y0·e^(−kt)",
+   "check": {
+    "value": 1.80716527147321
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-002",
+   "area": "ode",
+   "how": "words",
+   "input": "solve dy/dt = -1.2y, y(0) = 6 from t=0 to 1",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution y0·e^(−kt)",
+   "check": {
+    "value": 1.80716527147321
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-003",
+   "area": "ode",
+   "how": "words",
+   "input": "y' = -1.2y with y(0) = 6 up to t = 1",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution y0·e^(−kt)",
+   "check": {
+    "value": 1.80716527147321
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-004",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y'=-0.1y, y(0)=8, t, 4)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution y0·e^(−kt)",
+   "check": {
+    "value": 5.36256036828511
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-005",
+   "area": "ode",
+   "how": "box",
+   "input": "solve dy/dt = -0.1y, y(0) = 8 from t=0 to 4",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution y0·e^(−kt)",
+   "check": {
+    "value": 5.36256036828511
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-006",
+   "area": "ode",
+   "how": "words",
+   "input": "y' = -0.1y with y(0) = 8 up to t = 4",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution y0·e^(−kt)",
+   "check": {
+    "value": 5.36256036828511
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-007",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y'=-0.9y, y(0)=8, t, 4)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution y0·e^(−kt)",
+   "check": {
+    "value": 0.21858977957834
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-008",
+   "area": "ode",
+   "how": "words",
+   "input": "solve dy/dt = -0.9y, y(0) = 8 from t=0 to 4",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution y0·e^(−kt)",
+   "check": {
+    "value": 0.21858977957834
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-009",
+   "area": "ode",
+   "how": "words",
+   "input": "y' = -0.9y with y(0) = 8 up to t = 4",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution y0·e^(−kt)",
+   "check": {
+    "value": 0.21858977957834
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-010",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y'=-0.6y, y(0)=17, t, 3)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution y0·e^(−kt)",
+   "check": {
+    "value": 2.81008109976697
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-011",
+   "area": "ode",
+   "how": "box",
+   "input": "solve dy/dt = -0.6y, y(0) = 17 from t=0 to 3",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution y0·e^(−kt)",
+   "check": {
+    "value": 2.81008109976697
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-012",
+   "area": "ode",
+   "how": "words",
+   "input": "y' = -0.6y with y(0) = 17 up to t = 3",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution y0·e^(−kt)",
+   "check": {
+    "value": 2.81008109976697
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-013",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y'=-1y, y(0)=13, t, 6)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution y0·e^(−kt)",
+   "check": {
+    "value": 0.0322237782966627
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-014",
+   "area": "ode",
+   "how": "words",
+   "input": "solve dy/dt = -1y, y(0) = 13 from t=0 to 6",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution y0·e^(−kt)",
+   "check": {
+    "value": 0.0322237782966627
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-015",
+   "area": "ode",
+   "how": "words",
+   "input": "y' = -1y with y(0) = 13 up to t = 6",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution y0·e^(−kt)",
+   "check": {
+    "value": 0.0322237782966627
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-016",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(P'=1.3P(1-P/70), P(0)=5, t, 3)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact logistic solution",
+   "check": {
+    "value": 55.4172390179578
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-017",
+   "area": "ode",
+   "how": "words",
+   "input": "solve the differential equation P' = 1.3P(1 - P/70) with P(0) = 5 for 0 <= t <= 3",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact logistic solution",
+   "check": {
+    "value": 55.4172390179578
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-018",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(P'=1P(1-P/90), P(0)=8, t, 4)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact logistic solution",
+   "check": {
+    "value": 75.7744592632403
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-019",
+   "area": "ode",
+   "how": "words",
+   "input": "solve the differential equation P' = 1P(1 - P/90) with P(0) = 8 for 0 <= t <= 4",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact logistic solution",
+   "check": {
+    "value": 75.7744592632403
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-020",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(P'=0.9P(1-P/70), P(0)=9, t, 3)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact logistic solution",
+   "check": {
+    "value": 48.0933054935805
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-021",
+   "area": "ode",
+   "how": "words",
+   "input": "solve the differential equation P' = 0.9P(1 - P/70) with P(0) = 9 for 0 <= t <= 3",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact logistic solution",
+   "check": {
+    "value": 48.0933054935805
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-022",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(P'=1.3P(1-P/80), P(0)=7, t, 4)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact logistic solution",
+   "check": {
+    "value": 75.6479803089624
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-023",
+   "area": "ode",
+   "how": "words",
+   "input": "solve the differential equation P' = 1.3P(1 - P/80) with P(0) = 7 for 0 <= t <= 4",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact logistic solution",
+   "check": {
+    "value": 75.6479803089624
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-024",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y''=-4y, y(0)=2, y'(0)=-1, t, 6)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "exact solution a·cos(ωt)+(b/ω)·sin(ωt)",
+   "check": {
+    "values.y": 1.9559943764652,
+    "values.y'": 1.30243771326925
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-025",
+   "area": "ode",
+   "how": "words",
+   "input": "y'' + 4y = 0 with y(0) = 2, y'(0) = -1 up to t = 6",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "exact solution",
+   "check": {
+    "values.y": 1.9559943764652
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-026",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y''=-4y, y(0)=1, y'(0)=-2, t, 2)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "exact solution a·cos(ωt)+(b/ω)·sin(ωt)",
+   "check": {
+    "values.y": 0.103158874444316,
+    "values.y'": 2.82089223234308
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-027",
+   "area": "ode",
+   "how": "words",
+   "input": "y'' + 4y = 0 with y(0) = 1, y'(0) = -2 up to t = 2",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "exact solution",
+   "check": {
+    "values.y": 0.103158874444316
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-028",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y''=-1y, y(0)=0, y'(0)=0, t, 4)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "exact solution a·cos(ωt)+(b/ω)·sin(ωt)",
+   "check": {
+    "values.y": -0.0,
+    "values.y'": -0.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-029",
+   "area": "ode",
+   "how": "words",
+   "input": "y'' + 1y = 0 with y(0) = 0, y'(0) = 0 up to t = 4",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "exact solution",
+   "check": {
+    "values.y": -0.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-030",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y''=-1y, y(0)=1, y'(0)=-1, t, 9)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "exact solution a·cos(ωt)+(b/ω)·sin(ωt)",
+   "check": {
+    "values.y": -1.32324874712643,
+    "values.y'": 0.49901177664292
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-031",
+   "area": "ode",
+   "how": "words",
+   "input": "y'' + 1y = 0 with y(0) = 1, y'(0) = -1 up to t = 9",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "exact solution",
+   "check": {
+    "values.y": -1.32324874712643
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-032",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y''+1.2y'+3y=0, y(0)=1, y'(0)=0, t, 2)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SciPy solve_ivp (DOP853 rtol 1e-12)",
+   "check": {
+    "values.y": -0.311429909747097
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-033",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y''+1.5y'+5y=0, y(0)=1, y'(0)=0, t, 8)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SciPy solve_ivp (DOP853 rtol 1e-12)",
+   "check": {
+    "values.y": -0.00182881601515363
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-034",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y''+0.9y'+9y=0, y(0)=1, y'(0)=0, t, 5)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SciPy solve_ivp (DOP853 rtol 1e-12)",
+   "check": {
+    "values.y": -0.0550430680169503
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-035",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y''+0.7y'+7y=0, y(0)=1, y'(0)=0, t, 5)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SciPy solve_ivp (DOP853 rtol 1e-12)",
+   "check": {
+    "values.y": 0.160542943367037
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-036",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y'=\\sin(t)-y, y(0)=-2, t, 6)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SciPy solve_ivp (DOP853 rtol 1e-12)",
+   "check": {
+    "value": -0.623511020689623
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-037",
+   "area": "ode",
+   "how": "box",
+   "input": "solve y' = sin(t) - y, y(0) = -2 from t = 0 to 6",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SciPy solve_ivp (DOP853 rtol 1e-12)",
+   "check": {
+    "value": -0.623511020689623
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-038",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y'=\\sin(t)-y, y(0)=0, t, 4)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SciPy solve_ivp (DOP853 rtol 1e-12)",
+   "check": {
+    "value": -0.0424216177778069
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-039",
+   "area": "ode",
+   "how": "box",
+   "input": "solve y' = sin(t) - y, y(0) = 0 from t = 0 to 4",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SciPy solve_ivp (DOP853 rtol 1e-12)",
+   "check": {
+    "value": -0.0424216177778069
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-040",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y'=\\sin(t)-y, y(2)=1, t, 4)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SciPy solve_ivp (DOP853 rtol 1e-12)",
+   "check": {
+    "value": -0.00593384138451228
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-041",
+   "area": "ode",
+   "how": "box",
+   "input": "solve y' = sin(t) - y, y(2) = 1 from t = 2 to 4",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SciPy solve_ivp (DOP853 rtol 1e-12)",
+   "check": {
+    "value": -0.00593384138451228
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-042",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y'=\\sin(t)-y, y(0)=-2, t, 3)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SciPy solve_ivp (DOP853 rtol 1e-12)",
+   "check": {
+    "value": 0.490875649778333
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-043",
+   "area": "ode",
+   "how": "box",
+   "input": "solve y' = sin(t) - y, y(0) = -2 from t = 0 to 3",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SciPy solve_ivp (DOP853 rtol 1e-12)",
+   "check": {
+    "value": 0.490875649778333
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-044",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(\\begin{cases}x'=0.8x-0.6xy\\\\y'=-1.1y+0.5xy\\end{cases}, x(0)=2, y(0)=1, t, 7)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SciPy solve_ivp (DOP853 rtol 1e-12)",
+   "check": {
+    "values.x": 2.11018298301699,
+    "values.y": 0.981220580159612
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-045",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(\\begin{cases}x'=1.4x-0.4xy\\\\y'=-1.4y+0.3xy\\end{cases}, x(0)=2, y(0)=1, t, 7)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SciPy solve_ivp (DOP853 rtol 1e-12)",
+   "check": {
+    "values.x": 13.1212980461211,
+    "values.y": 2.63826469181969
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-046",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{ode}(\\begin{cases}x'=0.8x-0.5xy\\\\y'=-0.6y+0.2xy\\end{cases}, x(0)=2, y(0)=1, t, 5)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "SciPy solve_ivp (DOP853 rtol 1e-12)",
+   "check": {
+    "values.x": 3.39339046145695,
+    "values.y": 2.61521955279377
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-047",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{rk4}(y'=-0.5y, y(0)=1, t, 1, 0.01)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution (RK4, h = 0.01, error ~h^4)",
+   "check": {
+    "value": 0.606530659712633
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-048",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{rk4}(y'=-0.5y, y(0)=1, t, 3, 0.01)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution (RK4, h = 0.01, error ~h^4)",
+   "check": {
+    "value": 0.22313016014843
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "ode-049",
+   "area": "ode",
+   "how": "latex",
+   "input": "\\operatorname{rk4}(y'=-2y, y(0)=1, t, 2, 0.01)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution (RK4, h = 0.01, error ~h^4)",
+   "check": {
+    "value": 0.0183156388887342
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-001",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{minimize}((3-x)^2+115(y-x^2)^2, (x,y), (-0.5,2.5))",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²) of the Rosenbrock family",
+   "check": {
+    "values.x": 3.0,
+    "values.y": 9.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-002",
+   "area": "optimization",
+   "how": "latex",
+   "input": "minimize((3-x)^2+115(y-x^2)^2, (x,y), (-0.5,2.5), neldermead)",
+   "expect": "ok",
+   "tol": 0.0001,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": 3.0,
+    "values.y": 9.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-003",
+   "area": "optimization",
+   "how": "box",
+   "input": "minimize (3-x)^2+115(y-x^2)^2 starting at (-0.5, 2.5)",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": 3.0,
+    "values.y": 9.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-004",
+   "area": "optimization",
+   "how": "words",
+   "input": "find the minimum of (3-x)^2+115(y-x^2)^2 near (-0.5,2.5)",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": 3.0,
+    "values.y": 9.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-005",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{minimize}((x+2)^2+115(y-x^2)^2, (x,y), (2,2.5))",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²) of the Rosenbrock family",
+   "check": {
+    "values.x": -2.0,
+    "values.y": 4.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-006",
+   "area": "optimization",
+   "how": "latex",
+   "input": "minimize((x+2)^2+115(y-x^2)^2, (x,y), (2,2.5), neldermead)",
+   "expect": "ok",
+   "tol": 0.0001,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": -2.0,
+    "values.y": 4.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-007",
+   "area": "optimization",
+   "how": "box",
+   "input": "find the minimum of (x+2)^2+115(y-x^2)^2 near (2,2.5)",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": -2.0,
+    "values.y": 4.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-008",
+   "area": "optimization",
+   "how": "words",
+   "input": "minimise f(x,y) = (x+2)^2+115(y-x^2)^2 from (2, 2.5)",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": -2.0,
+    "values.y": 4.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-009",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{minimize}((2.5-x)^2+70(y-x^2)^2, (x,y), (2,2.5))",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²) of the Rosenbrock family",
+   "check": {
+    "values.x": 2.5,
+    "values.y": 6.25
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-010",
+   "area": "optimization",
+   "how": "latex",
+   "input": "minimize((2.5-x)^2+70(y-x^2)^2, (x,y), (2,2.5), neldermead)",
+   "expect": "ok",
+   "tol": 0.0001,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": 2.5,
+    "values.y": 6.25
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-011",
+   "area": "optimization",
+   "how": "box",
+   "input": "minimise f(x,y) = (2.5-x)^2+70(y-x^2)^2 from (2, 2.5)",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": 2.5,
+    "values.y": 6.25
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-012",
+   "area": "optimization",
+   "how": "words",
+   "input": "minimum of (2.5-x)^2+70(y-x^2)^2 with initial guess (2, 2.5)",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": 2.5,
+    "values.y": 6.25
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-013",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{minimize}((1-x)^2+45(y-x^2)^2, (x,y), (1.5,2))",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²) of the Rosenbrock family",
+   "check": {
+    "values.x": 1.0,
+    "values.y": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-014",
+   "area": "optimization",
+   "how": "latex",
+   "input": "minimize((1-x)^2+45(y-x^2)^2, (x,y), (1.5,2), neldermead)",
+   "expect": "ok",
+   "tol": 0.0001,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": 1.0,
+    "values.y": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-015",
+   "area": "optimization",
+   "how": "box",
+   "input": "minimum of (1-x)^2+45(y-x^2)^2 with initial guess (1.5, 2)",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": 1.0,
+    "values.y": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-016",
+   "area": "optimization",
+   "how": "words",
+   "input": "minimize (1-x)^2+45(y-x^2)^2 starting at (1.5, 2)",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": 1.0,
+    "values.y": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-017",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{minimize}((3-x)^2+135(y-x^2)^2, (x,y), (-2,-0.5))",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²) of the Rosenbrock family",
+   "check": {
+    "values.x": 3.0,
+    "values.y": 9.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-018",
+   "area": "optimization",
+   "how": "latex",
+   "input": "minimize((3-x)^2+135(y-x^2)^2, (x,y), (-2,-0.5), neldermead)",
+   "expect": "ok",
+   "tol": 0.0001,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": 3.0,
+    "values.y": 9.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-019",
+   "area": "optimization",
+   "how": "box",
+   "input": "minimize (3-x)^2+135(y-x^2)^2 starting at (-2, -0.5)",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": 3.0,
+    "values.y": 9.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-020",
+   "area": "optimization",
+   "how": "words",
+   "input": "find the minimum of (3-x)^2+135(y-x^2)^2 near (-2,-0.5)",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": 3.0,
+    "values.y": 9.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-021",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{minimize}((1.5-x)^2+110(y-x^2)^2, (x,y), (0,3))",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²) of the Rosenbrock family",
+   "check": {
+    "values.x": 1.5,
+    "values.y": 2.25
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-022",
+   "area": "optimization",
+   "how": "latex",
+   "input": "minimize((1.5-x)^2+110(y-x^2)^2, (x,y), (0,3), neldermead)",
+   "expect": "ok",
+   "tol": 0.0001,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": 1.5,
+    "values.y": 2.25
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-023",
+   "area": "optimization",
+   "how": "box",
+   "input": "find the minimum of (1.5-x)^2+110(y-x^2)^2 near (0,3)",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": 1.5,
+    "values.y": 2.25
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-024",
+   "area": "optimization",
+   "how": "words",
+   "input": "minimise f(x,y) = (1.5-x)^2+110(y-x^2)^2 from (0, 3)",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": 1.5,
+    "values.y": 2.25
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-025",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{minimize}((x+2)^2+75(y-x^2)^2, (x,y), (0,1))",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²) of the Rosenbrock family",
+   "check": {
+    "values.x": -2.0,
+    "values.y": 4.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-026",
+   "area": "optimization",
+   "how": "latex",
+   "input": "minimize((x+2)^2+75(y-x^2)^2, (x,y), (0,1), neldermead)",
+   "expect": "ok",
+   "tol": 0.0001,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": -2.0,
+    "values.y": 4.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-027",
+   "area": "optimization",
+   "how": "box",
+   "input": "minimise f(x,y) = (x+2)^2+75(y-x^2)^2 from (0, 1)",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": -2.0,
+    "values.y": 4.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-028",
+   "area": "optimization",
+   "how": "words",
+   "input": "minimum of (x+2)^2+75(y-x^2)^2 with initial guess (0, 1)",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": -2.0,
+    "values.y": 4.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-029",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{minimize}((x+1.5)^2+70(y-x^2)^2, (x,y), (-1,-1))",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²) of the Rosenbrock family",
+   "check": {
+    "values.x": -1.5,
+    "values.y": 2.25
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-030",
+   "area": "optimization",
+   "how": "latex",
+   "input": "minimize((x+1.5)^2+70(y-x^2)^2, (x,y), (-1,-1), neldermead)",
+   "expect": "ok",
+   "tol": 0.0001,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": -1.5,
+    "values.y": 2.25
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-031",
+   "area": "optimization",
+   "how": "box",
+   "input": "minimum of (x+1.5)^2+70(y-x^2)^2 with initial guess (-1, -1)",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": -1.5,
+    "values.y": 2.25
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-032",
+   "area": "optimization",
+   "how": "words",
+   "input": "minimize (x+1.5)^2+70(y-x^2)^2 starting at (-1, -1)",
+   "expect": "ok",
+   "tol": 1e-05,
+   "source": "analytic minimum (a, a²)",
+   "check": {
+    "values.x": -1.5,
+    "values.y": 2.25
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-033",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{minimize}(5(x+3)^2+1(y+1)^2+3, (x,y), (0,0))",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "analytic minimum",
+   "check": {
+    "values.x": -3.0,
+    "values.y": -1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-034",
+   "area": "optimization",
+   "how": "words",
+   "input": "maximize -5(x+3)^2-1(y+1)^2 starting at (1, 1)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "analytic maximum",
+   "check": {
+    "values.x": -3.0,
+    "values.y": -1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-035",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{minimize}(2(x-2)^2+2(y-0)^2+3, (x,y), (0,0))",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "analytic minimum",
+   "check": {
+    "values.x": 2.0,
+    "values.y": 0.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-036",
+   "area": "optimization",
+   "how": "words",
+   "input": "maximize -2(x-2)^2-2(y-0)^2 starting at (1, 1)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "analytic maximum",
+   "check": {
+    "values.x": 2.0,
+    "values.y": 0.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-037",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{minimize}(1(x-1)^2+1(y-1)^2+5, (x,y), (0,0))",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "analytic minimum",
+   "check": {
+    "values.x": 1.0,
+    "values.y": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-038",
+   "area": "optimization",
+   "how": "words",
+   "input": "maximize -1(x-1)^2-1(y-1)^2 starting at (1, 1)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "analytic maximum",
+   "check": {
+    "values.x": 1.0,
+    "values.y": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-039",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{minimize}(1(x-1)^2+3(y-3)^2+0, (x,y), (0,0))",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "analytic minimum",
+   "check": {
+    "values.x": 1.0,
+    "values.y": 3.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-040",
+   "area": "optimization",
+   "how": "words",
+   "input": "maximize -1(x-1)^2-3(y-3)^2 starting at (1, 1)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "analytic maximum",
+   "check": {
+    "values.x": 1.0,
+    "values.y": 3.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-041",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{minimize}(5(x-1)^2+2(y+2)^2+6, (x,y), (0,0))",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "analytic minimum",
+   "check": {
+    "values.x": 1.0,
+    "values.y": -2.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-042",
+   "area": "optimization",
+   "how": "words",
+   "input": "maximize -5(x-1)^2-2(y+2)^2 starting at (1, 1)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "analytic maximum",
+   "check": {
+    "values.x": 1.0,
+    "values.y": -2.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-043",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{minimize}((x-0)^2+2(y-0)^2+3(z+1)^2, (x,y,z), (0,0,0))",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "analytic minimum",
+   "check": {
+    "values.x": 0.0,
+    "values.y": 0.0,
+    "values.z": -1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-044",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{minimize}((x-2)^2+2(y+1)^2+3(z-0)^2, (x,y,z), (0,0,0))",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "analytic minimum",
+   "check": {
+    "values.x": 2.0,
+    "values.y": -1.0,
+    "values.z": 0.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-045",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{fmin}(x^4/4+2x^2/2-5x, x, -3, 3)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "SciPy brentq on f′ and minimize_scalar",
+   "check": {
+    "values.x": 1.32826885566861,
+    "values.f": -4.09885913228768
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-046",
+   "area": "optimization",
+   "how": "words",
+   "input": "minimum of x^4/4+2x^2/2-5x between -3 and 3",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "SciPy brentq on f′",
+   "check": {
+    "values.x": 1.32826885566861
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-047",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{fmin}(x^4/4+2x^2/2-2x, x, -1, 5)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "SciPy brentq on f′ and minimize_scalar",
+   "check": {
+    "values.x": 0.770916997059204,
+    "values.f": -0.859218987411448
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-048",
+   "area": "optimization",
+   "how": "box",
+   "input": "minimize x^4/4+2x^2/2-2x on [-1, 5]",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "SciPy brentq on f′",
+   "check": {
+    "values.x": 0.770916997059204
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-049",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{fmin}(x^4/4+3x^2/2-2x, x, -2, 4)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "SciPy brentq on f′ and minimize_scalar",
+   "check": {
+    "values.x": 0.596071637983322,
+    "values.f": -0.627631408768892
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-050",
+   "area": "optimization",
+   "how": "words",
+   "input": "minimum of x^4/4+3x^2/2-2x between -2 and 4",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "SciPy brentq on f′",
+   "check": {
+    "values.x": 0.596071637983322
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-051",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{fmin}(x^4/4+2x^2/2-6x, x, -2, 4)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "SciPy brentq on f′ and minimize_scalar",
+   "check": {
+    "values.x": 1.45616424613625,
+    "values.f": -5.49253195174931
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-052",
+   "area": "optimization",
+   "how": "box",
+   "input": "minimize x^4/4+2x^2/2-6x on [-2, 4]",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "SciPy brentq on f′",
+   "check": {
+    "values.x": 1.45616424613625
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-053",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{fmin}(x^4/4+4x^2/2-1x, x, -1, 5)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "SciPy brentq on f′ and minimize_scalar",
+   "check": {
+    "values.x": 0.246266172167707,
+    "values.f": -0.12405260157165
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-054",
+   "area": "optimization",
+   "how": "words",
+   "input": "minimum of x^4/4+4x^2/2-1x between -1 and 5",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "SciPy brentq on f′",
+   "check": {
+    "values.x": 0.246266172167707
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-055",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{fmin}(x^4/4+2x^2/2-5x, x, -1, 4)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "SciPy brentq on f′ and minimize_scalar",
+   "check": {
+    "values.x": 1.32826885566861,
+    "values.f": -4.09885913228768
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-056",
+   "area": "optimization",
+   "how": "box",
+   "input": "minimize x^4/4+2x^2/2-5x on [-1, 4]",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "SciPy brentq on f′",
+   "check": {
+    "values.x": 1.32826885566861
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "optimization-057",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{lpmax}(6x+5y, 4x+y\\le 7, 4x+4y\\le 12)",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "SciPy linprog (HiGHS)",
+   "check": {
+    "values.objective": 16.3333333333333
+   },
+   "status": "exact"
+  },
+  {
+   "id": "optimization-058",
+   "area": "optimization",
+   "how": "words",
+   "input": "maximize 6x + 5y subject to 4x+y <= 7, 4x+4y <= 12",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "SciPy linprog (HiGHS)",
+   "check": {
+    "values.objective": 16.3333333333333
+   },
+   "status": "exact"
+  },
+  {
+   "id": "optimization-059",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{lpmax}(6x+3y, 3x+3y\\le 10, 3x+4y\\le 12)",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "SciPy linprog (HiGHS)",
+   "check": {
+    "values.objective": 20.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "optimization-060",
+   "area": "optimization",
+   "how": "words",
+   "input": "maximize 6x + 3y subject to 3x+3y <= 10, 3x+4y <= 12",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "SciPy linprog (HiGHS)",
+   "check": {
+    "values.objective": 20.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "optimization-061",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{lpmax}(3x+3y, 2x+4y\\le 12, 3x+2y\\le 8)",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "SciPy linprog (HiGHS)",
+   "check": {
+    "values.objective": 10.5
+   },
+   "status": "exact"
+  },
+  {
+   "id": "optimization-062",
+   "area": "optimization",
+   "how": "words",
+   "input": "maximize 3x + 3y subject to 2x+4y <= 12, 3x+2y <= 8",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "SciPy linprog (HiGHS)",
+   "check": {
+    "values.objective": 10.5
+   },
+   "status": "exact"
+  },
+  {
+   "id": "optimization-063",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{lpmax}(6x+1y, x+4y\\le 4, 4x+4y\\le 12)",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "SciPy linprog (HiGHS)",
+   "check": {
+    "values.objective": 18.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "optimization-064",
+   "area": "optimization",
+   "how": "words",
+   "input": "maximize 6x + 1y subject to x+4y <= 4, 4x+4y <= 12",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "SciPy linprog (HiGHS)",
+   "check": {
+    "values.objective": 18.0
+   },
+   "status": "exact"
+  },
+  {
+   "id": "optimization-065",
+   "area": "optimization",
+   "how": "latex",
+   "input": "\\operatorname{lpmax}(2x+6y, 2x+3y\\le 12, x+4y\\le 9)",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "SciPy linprog (HiGHS)",
+   "check": {
+    "values.objective": 15.6
+   },
+   "status": "exact"
+  },
+  {
+   "id": "optimization-066",
+   "area": "optimization",
+   "how": "words",
+   "input": "maximize 2x + 6y subject to 2x+3y <= 12, x+4y <= 9",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "SciPy linprog (HiGHS)",
+   "check": {
+    "values.objective": 15.6
+   },
+   "status": "exact"
+  },
+  {
+   "id": "fit-001",
+   "area": "fit",
+   "how": "latex",
+   "input": "\\operatorname{linreg}(\\{(1,2.9),(2,3.6),(3,5.3),(4,7),(5,9.1),(6,9.8)\\})",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "NumPy polyfit, degree 1",
+   "check": {
+    "values.c0": 1.01333333333333,
+    "values.c1": 1.50571428571429
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "fit-002",
+   "area": "fit",
+   "how": "words",
+   "input": "linear regression of (1,2.9), (2,3.6), (3,5.3), (4,7), (5,9.1), (6,9.8)",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "NumPy polyfit, degree 1",
+   "check": {
+    "values.c0": 1.01333333333333,
+    "values.c1": 1.50571428571429
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "fit-003",
+   "area": "fit",
+   "how": "latex",
+   "input": "\\operatorname{polyreg}(\\{(1,2.9),(2,3.6),(3,5.3),(4,7),(5,9.1),(6,9.8)\\}, 2)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "NumPy polyfit, degree 2",
+   "check": {
+    "values.c0": 1.28,
+    "values.c1": 1.30571428571429,
+    "values.c2": 0.0285714285714283
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "fit-004",
+   "area": "fit",
+   "how": "latex",
+   "input": "\\operatorname{linreg}(\\{(1,0.8),(2,3),(3,5.9),(4,9.4),(5,12.3),(6,14.1)\\})",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "NumPy polyfit, degree 1",
+   "check": {
+    "values.c0": -2.20666666666666,
+    "values.c1": 2.79714285714286
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "fit-005",
+   "area": "fit",
+   "how": "words",
+   "input": "linear regression of (1,0.8), (2,3), (3,5.9), (4,9.4), (5,12.3), (6,14.1)",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "NumPy polyfit, degree 1",
+   "check": {
+    "values.c0": -2.20666666666666,
+    "values.c1": 2.79714285714286
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "fit-006",
+   "area": "fit",
+   "how": "latex",
+   "input": "\\operatorname{polyreg}(\\{(1,0.8),(2,3),(3,5.9),(4,9.4),(5,12.3),(6,14.1)\\}, 2)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "NumPy polyfit, degree 2",
+   "check": {
+    "values.c0": -2.54000000000001,
+    "values.c1": 3.04714285714286,
+    "values.c2": -0.0357142857142866
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "fit-007",
+   "area": "fit",
+   "how": "latex",
+   "input": "\\operatorname{linreg}(\\{(1,1.8),(2,1.4),(3,3.1),(4,5.2),(5,5.2),(6,6.5)\\})",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "NumPy polyfit, degree 1",
+   "check": {
+    "values.c0": 0.16666666666667,
+    "values.c1": 1.05714285714286
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "fit-008",
+   "area": "fit",
+   "how": "words",
+   "input": "linear regression of (1,1.8), (2,1.4), (3,3.1), (4,5.2), (5,5.2), (6,6.5)",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "NumPy polyfit, degree 1",
+   "check": {
+    "values.c0": 0.16666666666667,
+    "values.c1": 1.05714285714286
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "fit-009",
+   "area": "fit",
+   "how": "latex",
+   "input": "\\operatorname{polyreg}(\\{(1,1.8),(2,1.4),(3,3.1),(4,5.2),(5,5.2),(6,6.5)\\}, 2)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "NumPy polyfit, degree 2",
+   "check": {
+    "values.c0": 0.45,
+    "values.c1": 0.844642857142858,
+    "values.c2": 0.0303571428571426
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "fit-010",
+   "area": "fit",
+   "how": "latex",
+   "input": "\\operatorname{linreg}(\\{(1,3.9),(2,5.8),(3,9.6),(4,11),(5,13.6),(6,15.1)\\})",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "NumPy polyfit, degree 1",
+   "check": {
+    "values.c0": 1.75333333333334,
+    "values.c1": 2.30857142857143
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "fit-011",
+   "area": "fit",
+   "how": "words",
+   "input": "linear regression of (1,3.9), (2,5.8), (3,9.6), (4,11), (5,13.6), (6,15.1)",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "NumPy polyfit, degree 1",
+   "check": {
+    "values.c0": 1.75333333333334,
+    "values.c1": 2.30857142857143
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "fit-012",
+   "area": "fit",
+   "how": "latex",
+   "input": "\\operatorname{polyreg}(\\{(1,3.9),(2,5.8),(3,9.6),(4,11),(5,13.6),(6,15.1)\\}, 2)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "NumPy polyfit, degree 2",
+   "check": {
+    "values.c0": 0.619999999999992,
+    "values.c1": 3.15857142857143,
+    "values.c2": -0.121428571428572
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "fit-013",
+   "area": "fit",
+   "how": "latex",
+   "input": "\\operatorname{linreg}(\\{(1,2.3),(2,3.5),(3,6),(4,5.3),(5,4.8),(6,5.9)\\})",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "NumPy polyfit, degree 1",
+   "check": {
+    "values.c0": 2.51333333333333,
+    "values.c1": 0.605714285714286
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "fit-014",
+   "area": "fit",
+   "how": "words",
+   "input": "linear regression of (1,2.3), (2,3.5), (3,6), (4,5.3), (5,4.8), (6,5.9)",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "NumPy polyfit, degree 1",
+   "check": {
+    "values.c0": 2.51333333333333,
+    "values.c1": 0.605714285714286
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "fit-015",
+   "area": "fit",
+   "how": "latex",
+   "input": "\\operatorname{polyreg}(\\{(1,2.3),(2,3.5),(3,6),(4,5.3),(5,4.8),(6,5.9)\\}, 2)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "NumPy polyfit, degree 2",
+   "check": {
+    "values.c0": 0.429999999999996,
+    "values.c1": 2.16821428571429,
+    "values.c2": -0.223214285714286
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "interpolation-001",
+   "area": "interpolation",
+   "how": "latex",
+   "input": "\\operatorname{interp}(\\{(1,8),(3,-1),(4,6),(5,-5)\\}, -1.5)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy interpolate",
+   "check": {
+    "value": 260.890625
+   },
+   "status": "exact"
+  },
+  {
+   "id": "interpolation-002",
+   "area": "interpolation",
+   "how": "words",
+   "input": "interpolate (1,8), (3,-1), (4,6), (5,-5) at -1.5",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy interpolate",
+   "check": {
+    "value": 260.890625
+   },
+   "status": "exact"
+  },
+  {
+   "id": "interpolation-003",
+   "area": "interpolation",
+   "how": "latex",
+   "input": "\\operatorname{spline}(\\{(1,8),(3,-1),(4,6),(5,-5)\\}, 4.29)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy CubicSpline (natural)",
+   "check": {
+    "value": 4.63933197826087
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "interpolation-004",
+   "area": "interpolation",
+   "how": "words",
+   "input": "cubic spline through (1,8), (3,-1), (4,6), (5,-5) at x = 4.29",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy CubicSpline (natural)",
+   "check": {
+    "value": 4.63933197826087
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "refuse-001",
+   "area": "refuse",
+   "how": "latex",
+   "input": "\\operatorname{spline}(\\{(1,8),(3,-1),(4,6),(5,-5)\\}, 7)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "outside the data: a spline does not extrapolate"
+  },
+  {
+   "id": "interpolation-005",
+   "area": "interpolation",
+   "how": "latex",
+   "input": "\\operatorname{interp}(\\{(-2,7),(0,9),(2,2),(4,5)\\}, 0.5)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy interpolate",
+   "check": {
+    "value": 7.3515625
+   },
+   "status": "exact"
+  },
+  {
+   "id": "interpolation-006",
+   "area": "interpolation",
+   "how": "words",
+   "input": "interpolate (-2,7), (0,9), (2,2), (4,5) at 0.5",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy interpolate",
+   "check": {
+    "value": 7.3515625
+   },
+   "status": "exact"
+  },
+  {
+   "id": "interpolation-007",
+   "area": "interpolation",
+   "how": "latex",
+   "input": "\\operatorname{spline}(\\{(-2,7),(0,9),(2,2),(4,5)\\}, 1.66)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy CubicSpline (natural)",
+   "check": {
+    "value": 2.852771
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "interpolation-008",
+   "area": "interpolation",
+   "how": "words",
+   "input": "cubic spline through (-2,7), (0,9), (2,2), (4,5) at x = 1.66",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy CubicSpline (natural)",
+   "check": {
+    "value": 2.852771
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "refuse-002",
+   "area": "refuse",
+   "how": "latex",
+   "input": "\\operatorname{spline}(\\{(-2,7),(0,9),(2,2),(4,5)\\}, 6)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "outside the data: a spline does not extrapolate"
+  },
+  {
+   "id": "interpolation-009",
+   "area": "interpolation",
+   "how": "latex",
+   "input": "\\operatorname{interp}(\\{(-2,5),(-1,4),(1,-1),(4,6)\\}, 3.5)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy interpolate",
+   "check": {
+    "value": 2.25
+   },
+   "status": "exact"
+  },
+  {
+   "id": "interpolation-010",
+   "area": "interpolation",
+   "how": "words",
+   "input": "interpolate (-2,5), (-1,4), (1,-1), (4,6) at 3.5",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy interpolate",
+   "check": {
+    "value": 2.25
+   },
+   "status": "exact"
+  },
+  {
+   "id": "interpolation-011",
+   "area": "interpolation",
+   "how": "latex",
+   "input": "\\operatorname{spline}(\\{(-2,5),(-1,4),(1,-1),(4,6)\\}, 1.89)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy CubicSpline (natural)",
+   "check": {
+    "value": -0.751156
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "interpolation-012",
+   "area": "interpolation",
+   "how": "words",
+   "input": "cubic spline through (-2,5), (-1,4), (1,-1), (4,6) at x = 1.89",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy CubicSpline (natural)",
+   "check": {
+    "value": -0.751156
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "refuse-003",
+   "area": "refuse",
+   "how": "latex",
+   "input": "\\operatorname{spline}(\\{(-2,5),(-1,4),(1,-1),(4,6)\\}, 6)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "outside the data: a spline does not extrapolate"
+  },
+  {
+   "id": "interpolation-013",
+   "area": "interpolation",
+   "how": "latex",
+   "input": "\\operatorname{interp}(\\{(-3,-4),(2,9),(3,2),(5,-5)\\}, -1)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy interpolate",
+   "check": {
+    "value": 19.1
+   },
+   "status": "exact"
+  },
+  {
+   "id": "interpolation-014",
+   "area": "interpolation",
+   "how": "words",
+   "input": "interpolate (-3,-4), (2,9), (3,2), (5,-5) at -1",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy interpolate",
+   "check": {
+    "value": 19.1
+   },
+   "status": "exact"
+  },
+  {
+   "id": "interpolation-015",
+   "area": "interpolation",
+   "how": "latex",
+   "input": "\\operatorname{spline}(\\{(-3,-4),(2,9),(3,2),(5,-5)\\}, -2.17)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy CubicSpline (natural)",
+   "check": {
+    "value": 1.63092623746479
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "interpolation-016",
+   "area": "interpolation",
+   "how": "words",
+   "input": "cubic spline through (-3,-4), (2,9), (3,2), (5,-5) at x = -2.17",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy CubicSpline (natural)",
+   "check": {
+    "value": 1.63092623746479
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "refuse-004",
+   "area": "refuse",
+   "how": "latex",
+   "input": "\\operatorname{spline}(\\{(-3,-4),(2,9),(3,2),(5,-5)\\}, 7)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "outside the data: a spline does not extrapolate"
+  },
+  {
+   "id": "interpolation-017",
+   "area": "interpolation",
+   "how": "latex",
+   "input": "\\operatorname{interp}(\\{(-3,5),(-2,9),(1,-2),(2,5)\\}, 2.5)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy interpolate",
+   "check": {
+    "value": 13.59375
+   },
+   "status": "exact"
+  },
+  {
+   "id": "interpolation-018",
+   "area": "interpolation",
+   "how": "words",
+   "input": "interpolate (-3,5), (-2,9), (1,-2), (2,5) at 2.5",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy interpolate",
+   "check": {
+    "value": 13.59375
+   },
+   "status": "exact"
+  },
+  {
+   "id": "interpolation-019",
+   "area": "interpolation",
+   "how": "latex",
+   "input": "\\operatorname{spline}(\\{(-3,5),(-2,9),(1,-2),(2,5)\\}, -0.76)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy CubicSpline (natural)",
+   "check": {
+    "value": 4.25405155555555
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "interpolation-020",
+   "area": "interpolation",
+   "how": "words",
+   "input": "cubic spline through (-3,5), (-2,9), (1,-2), (2,5) at x = -0.76",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy CubicSpline (natural)",
+   "check": {
+    "value": 4.25405155555555
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "refuse-005",
+   "area": "refuse",
+   "how": "latex",
+   "input": "\\operatorname{spline}(\\{(-3,5),(-2,9),(1,-2),(2,5)\\}, 4)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "outside the data: a spline does not extrapolate"
+  },
+  {
+   "id": "statistics-001",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{mean}(\\{22.9,30,17.9,21.1,27.9,33.6\\})",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy mean",
+   "check": {
+    "value": 25.5666666666667
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-002",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{median}(\\{22.9,30,17.9,21.1,27.9,33.6\\})",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy median",
+   "check": {
+    "value": 25.4
+   }
+  },
+  {
+   "id": "statistics-003",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{sd}(\\{22.9,30,17.9,21.1,27.9,33.6\\})",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy std (ddof=1)",
+   "check": {
+    "value": 5.92407517395472
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-004",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{variance}(\\{22.9,30,17.9,21.1,27.9,33.6\\})",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy var (ddof=1)",
+   "check": {
+    "value": 35.0946666666667
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-005",
+   "area": "statistics",
+   "how": "words",
+   "input": "mean of 22.9, 30, 17.9, 21.1, 27.9, 33.6",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy",
+   "check": {
+    "value": 25.5666666666667
+   }
+  },
+  {
+   "id": "statistics-006",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{mean}(\\{22.2,18.2,31.9,34.7,34.1\\})",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy mean",
+   "check": {
+    "value": 28.22
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-007",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{median}(\\{22.2,18.2,31.9,34.7,34.1\\})",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy median",
+   "check": {
+    "value": 31.9
+   }
+  },
+  {
+   "id": "statistics-008",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{sd}(\\{22.2,18.2,31.9,34.7,34.1\\})",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy std (ddof=1)",
+   "check": {
+    "value": 7.52907696865957
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-009",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{variance}(\\{22.2,18.2,31.9,34.7,34.1\\})",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy var (ddof=1)",
+   "check": {
+    "value": 56.687
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-010",
+   "area": "statistics",
+   "how": "box",
+   "input": "standard deviation of 22.2, 18.2, 31.9, 34.7, 34.1",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy",
+   "check": {
+    "value": 7.52907696865957
+   }
+  },
+  {
+   "id": "statistics-011",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{mean}(\\{51.4,57.8,50.2,52.7,46.9\\})",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy mean",
+   "check": {
+    "value": 51.8
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-012",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{median}(\\{51.4,57.8,50.2,52.7,46.9\\})",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy median",
+   "check": {
+    "value": 51.4
+   }
+  },
+  {
+   "id": "statistics-013",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{sd}(\\{51.4,57.8,50.2,52.7,46.9\\})",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy std (ddof=1)",
+   "check": {
+    "value": 3.98559907667593
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-014",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{variance}(\\{51.4,57.8,50.2,52.7,46.9\\})",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy var (ddof=1)",
+   "check": {
+    "value": 15.885
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-015",
+   "area": "statistics",
+   "how": "words",
+   "input": "median of [51.4,57.8,50.2,52.7,46.9]",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy",
+   "check": {
+    "value": 51.4
+   }
+  },
+  {
+   "id": "statistics-016",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{mean}(\\{52.9,57.9,51.3,46.7,53.2,54.1,40.7,46.3,47.7\\})",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy mean",
+   "check": {
+    "value": 50.0888888888889
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-017",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{median}(\\{52.9,57.9,51.3,46.7,53.2,54.1,40.7,46.3,47.7\\})",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy median",
+   "check": {
+    "value": 51.3
+   }
+  },
+  {
+   "id": "statistics-018",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{sd}(\\{52.9,57.9,51.3,46.7,53.2,54.1,40.7,46.3,47.7\\})",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy std (ddof=1)",
+   "check": {
+    "value": 5.19433452052437
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-019",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{variance}(\\{52.9,57.9,51.3,46.7,53.2,54.1,40.7,46.3,47.7\\})",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy var (ddof=1)",
+   "check": {
+    "value": 26.9811111111111
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-020",
+   "area": "statistics",
+   "how": "box",
+   "input": "variance of the data 52.9 57.9 51.3 46.7 53.2 54.1 40.7 46.3 47.7",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy",
+   "check": {
+    "value": 26.9811111111111
+   }
+  },
+  {
+   "id": "statistics-021",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{mean}(\\{3,2.3,-7.5,-9.4,7.3\\})",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy mean",
+   "check": {
+    "value": -0.86
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-022",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{median}(\\{3,2.3,-7.5,-9.4,7.3\\})",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy median",
+   "check": {
+    "value": 2.3
+   }
+  },
+  {
+   "id": "statistics-023",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{sd}(\\{3,2.3,-7.5,-9.4,7.3\\})",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy std (ddof=1)",
+   "check": {
+    "value": 7.21962602909597
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-024",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{variance}(\\{3,2.3,-7.5,-9.4,7.3\\})",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy var (ddof=1)",
+   "check": {
+    "value": 52.123
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-025",
+   "area": "statistics",
+   "how": "words",
+   "input": "mean of 3, 2.3, -7.5, -9.4, 7.3",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy",
+   "check": {
+    "value": -0.86
+   }
+  },
+  {
+   "id": "statistics-026",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{mean}(\\{30.9,41.2,32,42.9,37.5,42,41.1,33.7\\})",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy mean",
+   "check": {
+    "value": 37.6625
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-027",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{median}(\\{30.9,41.2,32,42.9,37.5,42,41.1,33.7\\})",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy median",
+   "check": {
+    "value": 39.3
+   }
+  },
+  {
+   "id": "statistics-028",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{sd}(\\{30.9,41.2,32,42.9,37.5,42,41.1,33.7\\})",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy std (ddof=1)",
+   "check": {
+    "value": 4.84176399377629
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-029",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{variance}(\\{30.9,41.2,32,42.9,37.5,42,41.1,33.7\\})",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy var (ddof=1)",
+   "check": {
+    "value": 23.4426785714286
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-030",
+   "area": "statistics",
+   "how": "box",
+   "input": "standard deviation of 30.9, 41.2, 32, 42.9, 37.5, 42, 41.1, 33.7",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy",
+   "check": {
+    "value": 4.84176399377629
+   }
+  },
+  {
+   "id": "statistics-031",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{mean}(\\{19.8,20.2,1.5,5.2,18.8,5.6,7.4,22.5,15.5,29.3\\})",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy mean",
+   "check": {
+    "value": 14.58
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-032",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{median}(\\{19.8,20.2,1.5,5.2,18.8,5.6,7.4,22.5,15.5,29.3\\})",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy median",
+   "check": {
+    "value": 17.15
+   }
+  },
+  {
+   "id": "statistics-033",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{sd}(\\{19.8,20.2,1.5,5.2,18.8,5.6,7.4,22.5,15.5,29.3\\})",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy std (ddof=1)",
+   "check": {
+    "value": 9.11748015870857
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-034",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{variance}(\\{19.8,20.2,1.5,5.2,18.8,5.6,7.4,22.5,15.5,29.3\\})",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy var (ddof=1)",
+   "check": {
+    "value": 83.1284444444444
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-035",
+   "area": "statistics",
+   "how": "words",
+   "input": "median of [19.8,20.2,1.5,5.2,18.8,5.6,7.4,22.5,15.5,29.3]",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy",
+   "check": {
+    "value": 17.15
+   }
+  },
+  {
+   "id": "statistics-036",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{mean}(\\{2.3,0.4,15.1,0.8,-0.5,7.9,15.9,3.1,-2.7\\})",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy mean",
+   "check": {
+    "value": 4.7
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-037",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{median}(\\{2.3,0.4,15.1,0.8,-0.5,7.9,15.9,3.1,-2.7\\})",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy median",
+   "check": {
+    "value": 2.3
+   }
+  },
+  {
+   "id": "statistics-038",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{sd}(\\{2.3,0.4,15.1,0.8,-0.5,7.9,15.9,3.1,-2.7\\})",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy std (ddof=1)",
+   "check": {
+    "value": 6.77919611753488
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-039",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{variance}(\\{2.3,0.4,15.1,0.8,-0.5,7.9,15.9,3.1,-2.7\\})",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy var (ddof=1)",
+   "check": {
+    "value": 45.9575
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-040",
+   "area": "statistics",
+   "how": "box",
+   "input": "variance of the data 2.3 0.4 15.1 0.8 -0.5 7.9 15.9 3.1 -2.7",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "NumPy",
+   "check": {
+    "value": 45.9575
+   }
+  },
+  {
+   "id": "statistics-041",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{corr}(\\{7,13.6,9.1,17.6,5.6,11.7,15.9\\}, \\{-14,-19,-12.7,-19.8,10.8,-24.9,31\\})",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy corrcoef",
+   "check": {
+    "value": 0.000911334071921053
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-042",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{cov}(\\{7,13.6,9.1,17.6,5.6,11.7,15.9\\}, \\{-14,-19,-12.7,-19.8,10.8,-24.9,31\\})",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy cov (ddof=1)",
+   "check": {
+    "value": 0.0833333333333343
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-043",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{corr}(\\{8.5,11.2,12.8,14.9,11.2,6.8,12.4\\}, \\{-13.4,8.3,-21.1,-13.4,6.1,-14.2,-4.1\\})",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy corrcoef",
+   "check": {
+    "value": 0.0327988883120912
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-044",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{cov}(\\{8.5,11.2,12.8,14.9,11.2,6.8,12.4\\}, \\{-13.4,8.3,-21.1,-13.4,6.1,-14.2,-4.1\\})",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy cov (ddof=1)",
+   "check": {
+    "value": 0.993333333333327
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-045",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{corr}(\\{11.4,10.5,13.4,10.8,10.3,9.4,16.5\\}, \\{-0.8,-21.7,-14.8,2.1,-16,9.9,-15.9\\})",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy corrcoef",
+   "check": {
+    "value": -0.431093399913309
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-046",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{cov}(\\{11.4,10.5,13.4,10.8,10.3,9.4,16.5\\}, \\{-0.8,-21.7,-14.8,2.1,-16,9.9,-15.9\\})",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy cov (ddof=1)",
+   "check": {
+    "value": -12.3652380952381
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-047",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{corr}(\\{4.4,13.4,10.8,7.2,15.2,10.4,14.4\\}, \\{-6.3,-12.1,-19,3.8,28.5,10.2,24.1\\})",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy corrcoef",
+   "check": {
+    "value": 0.476560484017601
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-048",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{cov}(\\{4.4,13.4,10.8,7.2,15.2,10.4,14.4\\}, \\{-6.3,-12.1,-19,3.8,28.5,10.2,24.1\\})",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy cov (ddof=1)",
+   "check": {
+    "value": 33.737619047619
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-049",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{ttest}(\\{4.68,4.8,4.36,4.56,4.67,4.79,4.81,5.01,5.87,5.27\\}, 4.7)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SciPy ttest_1samp",
+   "check": {
+    "values.stat": 1.35430929422305,
+    "values.p": 0.208659766464737
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-050",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{ttest}(\\{6.03,4.53,4.92,4.29,4.88,5.51,5.26\\}, 4.5)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SciPy ttest_1samp",
+   "check": {
+    "values.stat": 2.49892827397875,
+    "values.p": 0.0465957464633571
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-051",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{ttest}(\\{5.29,4.96,5.7,5.21,4.76,4.78,5.02,4.82,4.91,5.05\\}, 4.9)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SciPy ttest_1samp",
+   "check": {
+    "values.stat": 1.64955834405722,
+    "values.p": 0.133432432512904
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "statistics-052",
+   "area": "statistics",
+   "how": "latex",
+   "input": "\\operatorname{ttest}(\\{4.93,4.99,4.98,4.59,4.97,4.83,5.05,4.55,5.41,4.88\\}, 5.1)",
+   "expect": "ok",
+   "tol": 1e-08,
+   "source": "SciPy ttest_1samp",
+   "check": {
+    "values.stat": -2.38621413071147,
+    "values.p": 0.0408098771658455
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-001",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{normalcdf}(2.8, 32.5, 10, 9)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.781934936090827
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-002",
+   "area": "distribution",
+   "how": "words",
+   "input": "normal probability between 2.8 and 32.5 with mean 10 and sd 9",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.781934936090827
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-003",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{invnorm}(0.69, 10, 9)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy norm.ppf",
+   "check": {
+    "value": 14.4626531261271
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-004",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{normalpdf}(2.5)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy norm.pdf",
+   "check": {
+    "value": 0.0175283004935685
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-005",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{normalcdf}(-9.8, 37.5, 10, 11)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.957860015561298
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-006",
+   "area": "distribution",
+   "how": "words",
+   "input": "normal probability between -9.8 and 37.5 with mean 10 and sd 11",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.957860015561298
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-007",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{invnorm}(0.65, 10, 11)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy norm.ppf",
+   "check": {
+    "value": 14.2385251304832
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-008",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{normalpdf}(1.25)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy norm.pdf",
+   "check": {
+    "value": 0.182649085389022
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-009",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{normalcdf}(85, 105, 100, 10)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.624655260005155
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-010",
+   "area": "distribution",
+   "how": "words",
+   "input": "normal probability between 85 and 105 with mean 100 and sd 10",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.624655260005155
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-011",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{invnorm}(0.77, 100, 10)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy norm.ppf",
+   "check": {
+    "value": 107.388468491852
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-012",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{normalpdf}(-0.5)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy norm.pdf",
+   "check": {
+    "value": 0.352065326764299
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-013",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{normalcdf}(-23.2, 18.8, -10, 12)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.856136403129021
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-014",
+   "area": "distribution",
+   "how": "words",
+   "input": "normal probability between -23.2 and 18.8 with mean -10 and sd 12",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.856136403129021
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-015",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{invnorm}(0.43, -10, 12)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy norm.ppf",
+   "check": {
+    "value": -12.1164899773703
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-016",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{normalpdf}(0)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy norm.pdf",
+   "check": {
+    "value": 0.398942280401433
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-017",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{normalcdf}(46.2, 53.8, 50, 19)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.158519418878206
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-018",
+   "area": "distribution",
+   "how": "words",
+   "input": "normal probability between 46.2 and 53.8 with mean 50 and sd 19",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.158519418878206
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-019",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{invnorm}(0.73, 50, 19)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy norm.ppf",
+   "check": {
+    "value": 61.6434468293159
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-020",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{normalpdf}(2.25)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy norm.pdf",
+   "check": {
+    "value": 0.0317396518356674
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-021",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{binompdf}(13, 0.8, 13)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.pmf",
+   "check": {
+    "value": 0.0549755813888
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-022",
+   "area": "distribution",
+   "how": "words",
+   "input": "binomial probability of 13 successes in 13 trials with p = 0.8",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.pmf",
+   "check": {
+    "value": 0.0549755813888
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-023",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{binomcdf}(13, 0.8, 13)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.cdf",
+   "check": {
+    "value": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-024",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{binompdf}(9, 0.25, 9)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.pmf",
+   "check": {
+    "value": 3.814697265625e-06
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-025",
+   "area": "distribution",
+   "how": "words",
+   "input": "binomial probability of 9 successes in 9 trials with p = 0.25",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.pmf",
+   "check": {
+    "value": 3.814697265625e-06
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-026",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{binomcdf}(9, 0.25, 9)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.cdf",
+   "check": {
+    "value": 1.0
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-027",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{binompdf}(26, 0.65, 22)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.pmf",
+   "check": {
+    "value": 0.01717936932031
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-028",
+   "area": "distribution",
+   "how": "words",
+   "input": "binomial probability of 22 successes in 26 trials with p = 0.65",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.pmf",
+   "check": {
+    "value": 0.01717936932031
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-029",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{binomcdf}(26, 0.65, 22)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.cdf",
+   "check": {
+    "value": 0.992958272238256
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-030",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{binompdf}(24, 0.05, 7)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.pmf",
+   "check": {
+    "value": 0.000113057125391171
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-031",
+   "area": "distribution",
+   "how": "words",
+   "input": "binomial probability of 7 successes in 24 trials with p = 0.05",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.pmf",
+   "check": {
+    "value": 0.000113057125391171
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-032",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{binomcdf}(24, 0.05, 7)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.cdf",
+   "check": {
+    "value": 0.99998607230219
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-033",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{binompdf}(11, 0.9, 4)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.pmf",
+   "check": {
+    "value": 2.16513e-05
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-034",
+   "area": "distribution",
+   "how": "words",
+   "input": "binomial probability of 4 successes in 11 trials with p = 0.9",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.pmf",
+   "check": {
+    "value": 2.16513e-05
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-035",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{binomcdf}(11, 0.9, 4)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.cdf",
+   "check": {
+    "value": 2.28997e-05
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-036",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{poissonpdf}(8.5, 6)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy poisson.pmf",
+   "check": {
+    "value": 0.106580551135241
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-037",
+   "area": "distribution",
+   "how": "words",
+   "input": "poisson probability of 6 events with mean 8.5",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy poisson.pmf",
+   "check": {
+    "value": 0.106580551135241
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-038",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{poissoncdf}(8.5, 6)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy poisson.cdf",
+   "check": {
+    "value": 0.256177861162932
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-039",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{poissonpdf}(4.5, 2)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy poisson.pmf",
+   "check": {
+    "value": 0.112478589949703
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-040",
+   "area": "distribution",
+   "how": "words",
+   "input": "poisson probability of 2 events with mean 4.5",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy poisson.pmf",
+   "check": {
+    "value": 0.112478589949703
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-041",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{poissoncdf}(4.5, 2)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy poisson.cdf",
+   "check": {
+    "value": 0.173578070910036
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-042",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{poissonpdf}(5, 14)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy poisson.pmf",
+   "check": {
+    "value": 0.000471736302963231
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-043",
+   "area": "distribution",
+   "how": "words",
+   "input": "poisson probability of 14 events with mean 5",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy poisson.pmf",
+   "check": {
+    "value": 0.000471736302963231
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-044",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{poissoncdf}(5, 14)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy poisson.cdf",
+   "check": {
+    "value": 0.999773746323823
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-045",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{poissonpdf}(3, 7)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy poisson.pmf",
+   "check": {
+    "value": 0.0216040314524838
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-046",
+   "area": "distribution",
+   "how": "words",
+   "input": "poisson probability of 7 events with mean 3",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy poisson.pmf",
+   "check": {
+    "value": 0.0216040314524838
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-047",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{poissoncdf}(3, 7)",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy poisson.cdf",
+   "check": {
+    "value": 0.988095496143643
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-048",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{tcdf}(-2.3, 2.3, 20)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy t.cdf",
+   "check": {
+    "value": 0.967652576067993
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-049",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{invt}(0.8, 20)",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "SciPy t.ppf",
+   "check": {
+    "value": 0.859964439732387
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-050",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{expcdf}(1.5, 1.5)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy expon.cdf",
+   "check": {
+    "value": 0.894600775438136
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-051",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{tcdf}(-2.2, 2.2, 12)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy t.cdf",
+   "check": {
+    "value": 0.951863186554978
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-052",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{invt}(0.61, 12)",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "SciPy t.ppf",
+   "check": {
+    "value": 0.285672828816418
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-053",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{expcdf}(3.3, 2)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy expon.cdf",
+   "check": {
+    "value": 0.998639631962452
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-054",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{tcdf}(-1.8, 1.8, 25)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy t.cdf",
+   "check": {
+    "value": 0.916059131884535
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-055",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{invt}(0.71, 25)",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "SciPy t.ppf",
+   "check": {
+    "value": 0.560689657884368
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-056",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{expcdf}(0.4, 1.2)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy expon.cdf",
+   "check": {
+    "value": 0.381216608193859
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-057",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{tcdf}(-2.9, 2.9, 26)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SciPy t.cdf",
+   "check": {
+    "value": 0.992507909778092
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-058",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{invt}(0.69, 26)",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "SciPy t.ppf",
+   "check": {
+    "value": 0.50184495285187
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "distribution-059",
+   "area": "distribution",
+   "how": "latex",
+   "input": "\\operatorname{expcdf}(2, 2.2)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy expon.cdf",
+   "check": {
+    "value": 0.987722660096932
+   },
+   "status": "numeric"
+  },
+  {
+   "id": "3d-001",
+   "area": "3d",
+   "how": "latex",
+   "input": "\\operatorname{plot3d}(\\sin(3x)\\cos(3y))",
+   "expect": "ok",
+   "tol": 0,
+   "source": "drawn (no number)",
+   "check": {
+    "kind": 1.0
+   }
+  },
+  {
+   "id": "3d-002",
+   "area": "3d",
+   "how": "words",
+   "input": "3d plot of 3x^2 - 3y^2",
+   "expect": "ok",
+   "tol": 0,
+   "source": "drawn (no number)",
+   "check": {
+    "kind": 1.0
+   }
+  },
+  {
+   "id": "3d-003",
+   "area": "3d",
+   "how": "latex",
+   "input": "\\operatorname{plot3d}(\\sin(2x)\\cos(1y))",
+   "expect": "ok",
+   "tol": 0,
+   "source": "drawn (no number)",
+   "check": {
+    "kind": 1.0
+   }
+  },
+  {
+   "id": "3d-004",
+   "area": "3d",
+   "how": "words",
+   "input": "3d plot of 2x^2 - 1y^2",
+   "expect": "ok",
+   "tol": 0,
+   "source": "drawn (no number)",
+   "check": {
+    "kind": 1.0
+   }
+  },
+  {
+   "id": "3d-005",
+   "area": "3d",
+   "how": "latex",
+   "input": "\\operatorname{plot3d}(\\sin(3x)\\cos(1y))",
+   "expect": "ok",
+   "tol": 0,
+   "source": "drawn (no number)",
+   "check": {
+    "kind": 1.0
+   }
+  },
+  {
+   "id": "3d-006",
+   "area": "3d",
+   "how": "words",
+   "input": "3d plot of 3x^2 - 1y^2",
+   "expect": "ok",
+   "tol": 0,
+   "source": "drawn (no number)",
+   "check": {
+    "kind": 1.0
+   }
+  },
+  {
+   "id": "3d-007",
+   "area": "3d",
+   "how": "latex",
+   "input": "\\operatorname{plot3d}(\\sin(1x)\\cos(2y))",
+   "expect": "ok",
+   "tol": 0,
+   "source": "drawn (no number)",
+   "check": {
+    "kind": 1.0
+   }
+  },
+  {
+   "id": "3d-008",
+   "area": "3d",
+   "how": "words",
+   "input": "3d plot of 1x^2 - 2y^2",
+   "expect": "ok",
+   "tol": 0,
+   "source": "drawn (no number)",
+   "check": {
+    "kind": 1.0
+   }
+  },
+  {
+   "id": "worded-001",
+   "area": "worded",
+   "how": "words",
+   "input": "Find the root of x^3 - 3x - 7 near 3",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 2.42598875736162
+   }
+  },
+  {
+   "id": "worded-002",
+   "area": "worded",
+   "how": "box",
+   "input": "Find the root of x^3 - 3x - 7 near 3",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 2.42598875736162
+   }
+  },
+  {
+   "id": "worded-003",
+   "area": "worded",
+   "how": "words",
+   "input": "Use Newton's method to solve x^3-2x-5=0 with initial guess 2",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 2.09455148154233
+   }
+  },
+  {
+   "id": "worded-004",
+   "area": "worded",
+   "how": "box",
+   "input": "Use Newton's method to solve x^3-2x-5=0 with initial guess 2",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 2.09455148154233
+   }
+  },
+  {
+   "id": "worded-005",
+   "area": "worded",
+   "how": "words",
+   "input": "Find the root of x^3 - 3x - 7 near x=3 using Newton's method",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 2.42598875736162
+   }
+  },
+  {
+   "id": "worded-006",
+   "area": "worded",
+   "how": "box",
+   "input": "Find the root of x^3 - 3x - 7 near x=3 using Newton's method",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 2.42598875736162
+   }
+  },
+  {
+   "id": "worded-007",
+   "area": "worded",
+   "how": "words",
+   "input": "Find the root of x^3 - 3x - 7 on the interval [2, 3]",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 2.42598875736162
+   }
+  },
+  {
+   "id": "worded-008",
+   "area": "worded",
+   "how": "box",
+   "input": "Find the root of x^3 - 3x - 7 on the interval [2, 3]",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "value": 2.42598875736162
+   }
+  },
+  {
+   "id": "worded-009",
+   "area": "worded",
+   "how": "words",
+   "input": "Find all roots of x^3-6x^2+11x-6",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy solve",
+   "check": {
+    "list": [
+     1.0,
+     2.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "id": "worded-010",
+   "area": "worded",
+   "how": "box",
+   "input": "Find all roots of x^3-6x^2+11x-6",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy solve",
+   "check": {
+    "list": [
+     1.0,
+     2.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "id": "worded-011",
+   "area": "worded",
+   "how": "words",
+   "input": "Find the roots of x^2 - 5x + 6 = 0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy solve",
+   "check": {
+    "list": [
+     2.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "id": "worded-012",
+   "area": "worded",
+   "how": "box",
+   "input": "Find the roots of x^2 - 5x + 6 = 0",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy solve",
+   "check": {
+    "list": [
+     2.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "id": "worded-013",
+   "area": "worded",
+   "how": "words",
+   "input": "Find the zero of cos(x) - x",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "list": [
+     0.739085133215161
+    ]
+   }
+  },
+  {
+   "id": "worded-014",
+   "area": "worded",
+   "how": "box",
+   "input": "Find the zero of cos(x) - x",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot",
+   "check": {
+    "list": [
+     0.739085133215161
+    ]
+   }
+  },
+  {
+   "id": "worded-015",
+   "area": "worded",
+   "how": "words",
+   "input": "Minimize f(x,y) = (1-x)^2 + 100(y-x^2)^2",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "analytic minimum (1, 1)",
+   "check": {
+    "values.x": 1.0,
+    "values.y": 1.0
+   }
+  },
+  {
+   "id": "worded-016",
+   "area": "worded",
+   "how": "box",
+   "input": "Minimize f(x,y) = (1-x)^2 + 100(y-x^2)^2",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "analytic minimum (1, 1)",
+   "check": {
+    "values.x": 1.0,
+    "values.y": 1.0
+   }
+  },
+  {
+   "id": "worded-017",
+   "area": "worded",
+   "how": "words",
+   "input": "Minimize (2-x)^2 + 50(y-x^2)^2 starting from (0, 0)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "analytic minimum (2, 4)",
+   "check": {
+    "values.x": 2.0,
+    "values.y": 4.0
+   }
+  },
+  {
+   "id": "worded-018",
+   "area": "worded",
+   "how": "box",
+   "input": "Minimize (2-x)^2 + 50(y-x^2)^2 starting from (0, 0)",
+   "expect": "ok",
+   "tol": 1e-06,
+   "source": "analytic minimum (2, 4)",
+   "check": {
+    "values.x": 2.0,
+    "values.y": 4.0
+   }
+  },
+  {
+   "id": "worded-019",
+   "area": "worded",
+   "how": "words",
+   "input": "Find the minimum of x^2 - 4x + 7",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "analytic minimum",
+   "check": {
+    "values.x": 2.0,
+    "values.f": 3.0
+   }
+  },
+  {
+   "id": "worded-020",
+   "area": "worded",
+   "how": "box",
+   "input": "Find the minimum of x^2 - 4x + 7",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "analytic minimum",
+   "check": {
+    "values.x": 2.0,
+    "values.f": 3.0
+   }
+  },
+  {
+   "id": "worded-021",
+   "area": "worded",
+   "how": "words",
+   "input": "Find the maximum of sin(x) on [0, 3]",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "analytic maximum π/2",
+   "check": {
+    "values.x": 1.5707963267949
+   }
+  },
+  {
+   "id": "worded-022",
+   "area": "worded",
+   "how": "box",
+   "input": "Find the maximum of sin(x) on [0, 3]",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "analytic maximum π/2",
+   "check": {
+    "values.x": 1.5707963267949
+   }
+  },
+  {
+   "id": "worded-023",
+   "area": "worded",
+   "how": "words",
+   "input": "maximum of 3 and 7",
+   "expect": "ok",
+   "tol": 0,
+   "source": "arithmetic",
+   "check": {
+    "value": 7.0
+   }
+  },
+  {
+   "id": "worded-024",
+   "area": "worded",
+   "how": "box",
+   "input": "maximum of 3 and 7",
+   "expect": "ok",
+   "tol": 0,
+   "source": "arithmetic",
+   "check": {
+    "value": 7.0
+   }
+  },
+  {
+   "id": "worded-025",
+   "area": "worded",
+   "how": "words",
+   "input": "min of 4, 9",
+   "expect": "ok",
+   "tol": 0,
+   "source": "arithmetic",
+   "check": {
+    "value": 4.0
+   }
+  },
+  {
+   "id": "worded-026",
+   "area": "worded",
+   "how": "box",
+   "input": "min of 4, 9",
+   "expect": "ok",
+   "tol": 0,
+   "source": "arithmetic",
+   "check": {
+    "value": 4.0
+   }
+  },
+  {
+   "id": "worded-027",
+   "area": "worded",
+   "how": "words",
+   "input": "Solve the ODE y' = y with y(0) = 1 and find y(1)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution e",
+   "check": {
+    "value": 2.71828182845905
+   }
+  },
+  {
+   "id": "worded-028",
+   "area": "worded",
+   "how": "box",
+   "input": "Solve the ODE y' = y with y(0) = 1 and find y(1)",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution e",
+   "check": {
+    "value": 2.71828182845905
+   }
+  },
+  {
+   "id": "worded-029",
+   "area": "worded",
+   "how": "words",
+   "input": "solve y'' + y = 0, y(0)=1, y'(0)=0 for t from 0 to pi",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution cos t",
+   "check": {
+    "values.y": -1.0
+   }
+  },
+  {
+   "id": "worded-030",
+   "area": "worded",
+   "how": "box",
+   "input": "solve y'' + y = 0, y(0)=1, y'(0)=0 for t from 0 to pi",
+   "expect": "ok",
+   "tol": 1e-07,
+   "source": "exact solution cos t",
+   "check": {
+    "values.y": -1.0
+   }
+  },
+  {
+   "id": "worded-031",
+   "area": "worded",
+   "how": "words",
+   "input": "Integrate x^2 sin x dx from 0 to pi",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SymPy integrate (π² − 4)",
+   "check": {
+    "value": 5.86960440108936
+   }
+  },
+  {
+   "id": "worded-032",
+   "area": "worded",
+   "how": "box",
+   "input": "Integrate x^2 sin x dx from 0 to pi",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "SymPy integrate (π² − 4)",
+   "check": {
+    "value": 5.86960440108936
+   }
+  },
+  {
+   "id": "worded-033",
+   "area": "worded",
+   "how": "words",
+   "input": "Evaluate the integral of e^(-x^2) from 0 to 1 using Simpson's rule with 10 subintervals",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "composite Simpson rule, 10 strips (NumPy)",
+   "check": {
+    "value": 0.746824948254443
+   }
+  },
+  {
+   "id": "worded-034",
+   "area": "worded",
+   "how": "box",
+   "input": "Evaluate the integral of e^(-x^2) from 0 to 1 using Simpson's rule with 10 subintervals",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "composite Simpson rule, 10 strips (NumPy)",
+   "check": {
+    "value": 0.746824948254443
+   }
+  },
+  {
+   "id": "worded-035",
+   "area": "worded",
+   "how": "words",
+   "input": "integral of 1/(1+x^2) from 0 to infinity",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath quad",
+   "check": {
+    "value": 1.5707963267949
+   }
+  },
+  {
+   "id": "worded-036",
+   "area": "worded",
+   "how": "box",
+   "input": "integral of 1/(1+x^2) from 0 to infinity",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath quad",
+   "check": {
+    "value": 1.5707963267949
+   }
+  },
+  {
+   "id": "worded-037",
+   "area": "worded",
+   "how": "words",
+   "input": "sum of 1/2^n from n=0 to infinity",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "geometric series",
+   "check": {
+    "value": 2.0
+   }
+  },
+  {
+   "id": "worded-038",
+   "area": "worded",
+   "how": "box",
+   "input": "sum of 1/2^n from n=0 to infinity",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "geometric series",
+   "check": {
+    "value": 2.0
+   }
+  },
+  {
+   "id": "worded-039",
+   "area": "worded",
+   "how": "words",
+   "input": "limit of (1+1/n)^n as n goes to infinity",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy limit",
+   "check": {
+    "value": 2.71828182845905
+   }
+  },
+  {
+   "id": "worded-040",
+   "area": "worded",
+   "how": "box",
+   "input": "limit of (1+1/n)^n as n goes to infinity",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy limit",
+   "check": {
+    "value": 2.71828182845905
+   }
+  },
+  {
+   "id": "worded-041",
+   "area": "worded",
+   "how": "words",
+   "input": "Compute the mean and standard deviation of 2, 4, 4, 4, 5, 5, 7, 9",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy mean, std",
+   "check": {
+    "values.mean": 5.0,
+    "values.sd": 2.1380899352994
+   }
+  },
+  {
+   "id": "worded-042",
+   "area": "worded",
+   "how": "box",
+   "input": "Compute the mean and standard deviation of 2, 4, 4, 4, 5, 5, 7, 9",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy mean, std",
+   "check": {
+    "values.mean": 5.0,
+    "values.sd": 2.1380899352994
+   }
+  },
+  {
+   "id": "worded-043",
+   "area": "worded",
+   "how": "words",
+   "input": "standard deviation of 10, 12, 23, 23, 16, 23, 21, 16",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy std (ddof=1)",
+   "check": {
+    "value": 5.23722936566382
+   }
+  },
+  {
+   "id": "worded-044",
+   "area": "worded",
+   "how": "box",
+   "input": "standard deviation of 10, 12, 23, 23, 16, 23, 21, 16",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy std (ddof=1)",
+   "check": {
+    "value": 5.23722936566382
+   }
+  },
+  {
+   "id": "worded-045",
+   "area": "worded",
+   "how": "words",
+   "input": "probability of at most 3 successes in 10 trials with p = 0.5",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.cdf",
+   "check": {
+    "value": 0.171875
+   }
+  },
+  {
+   "id": "worded-046",
+   "area": "worded",
+   "how": "box",
+   "input": "probability of at most 3 successes in 10 trials with p = 0.5",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.cdf",
+   "check": {
+    "value": 0.171875
+   }
+  },
+  {
+   "id": "worded-047",
+   "area": "worded",
+   "how": "words",
+   "input": "probability of at least 4 successes in 12 trials with p = 0.3",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.sf",
+   "check": {
+    "value": 0.507484226565
+   }
+  },
+  {
+   "id": "worded-048",
+   "area": "worded",
+   "how": "box",
+   "input": "probability of at least 4 successes in 12 trials with p = 0.3",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy binom.sf",
+   "check": {
+    "value": 0.507484226565
+   }
+  },
+  {
+   "id": "worded-049",
+   "area": "worded",
+   "how": "words",
+   "input": "probability of exactly 2 heads in 5 tosses with p = 0.5",
+   "expect": "ok",
+   "tol": 1e-14,
+   "source": "SciPy binom.pmf",
+   "check": {
+    "value": 0.3125
+   }
+  },
+  {
+   "id": "worded-050",
+   "area": "worded",
+   "how": "box",
+   "input": "probability of exactly 2 heads in 5 tosses with p = 0.5",
+   "expect": "ok",
+   "tol": 1e-14,
+   "source": "SciPy binom.pmf",
+   "check": {
+    "value": 0.3125
+   }
+  },
+  {
+   "id": "worded-051",
+   "area": "worded",
+   "how": "words",
+   "input": "probability of more than 2 events with mean 3",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy poisson.sf",
+   "check": {
+    "value": 0.576809918873157
+   }
+  },
+  {
+   "id": "worded-052",
+   "area": "worded",
+   "how": "box",
+   "input": "probability of more than 2 events with mean 3",
+   "expect": "ok",
+   "tol": 1e-11,
+   "source": "SciPy poisson.sf",
+   "check": {
+    "value": 0.576809918873157
+   }
+  },
+  {
+   "id": "worded-053",
+   "area": "worded",
+   "how": "words",
+   "input": "P(Z < 1.96)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.97500210485178
+   }
+  },
+  {
+   "id": "worded-054",
+   "area": "worded",
+   "how": "box",
+   "input": "P(Z < 1.96)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.97500210485178
+   }
+  },
+  {
+   "id": "worded-055",
+   "area": "worded",
+   "how": "words",
+   "input": "P(-1 < Z < 2)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.818594614120364
+   }
+  },
+  {
+   "id": "worded-056",
+   "area": "worded",
+   "how": "box",
+   "input": "P(-1 < Z < 2)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.818594614120364
+   }
+  },
+  {
+   "id": "worded-057",
+   "area": "worded",
+   "how": "words",
+   "input": "P(X < 110) where X is normal with mean 100 and sd 15",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.747507462453077
+   }
+  },
+  {
+   "id": "worded-058",
+   "area": "worded",
+   "how": "box",
+   "input": "P(X < 110) where X is normal with mean 100 and sd 15",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.747507462453077
+   }
+  },
+  {
+   "id": "worded-059",
+   "area": "worded",
+   "how": "words",
+   "input": "normal cdf from -1 to 1",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.682689492137086
+   }
+  },
+  {
+   "id": "worded-060",
+   "area": "worded",
+   "how": "box",
+   "input": "normal cdf from -1 to 1",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.682689492137086
+   }
+  },
+  {
+   "id": "worded-061",
+   "area": "worded",
+   "how": "words",
+   "input": "Find the eigenvalues of [[2,1],[1,2]]",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy eigvalsh",
+   "check": {
+    "list": [
+     1.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "id": "worded-062",
+   "area": "worded",
+   "how": "box",
+   "input": "Find the eigenvalues of [[2,1],[1,2]]",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy eigvalsh",
+   "check": {
+    "list": [
+     1.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "id": "worded-063",
+   "area": "worded",
+   "how": "words",
+   "input": "determinant of [[1,2],[3,4]]",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy det",
+   "check": {
+    "value": -2.0
+   }
+  },
+  {
+   "id": "worded-064",
+   "area": "worded",
+   "how": "box",
+   "input": "determinant of [[1,2],[3,4]]",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "NumPy det",
+   "check": {
+    "value": -2.0
+   }
+  },
+  {
+   "id": "worded-065",
+   "area": "worded",
+   "how": "words",
+   "input": "Fit a line to (1,2), (2,3), (3,5)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy polyfit",
+   "check": {
+    "values.c1": 1.5,
+    "values.c0": 0.333333333333333
+   }
+  },
+  {
+   "id": "worded-066",
+   "area": "worded",
+   "how": "box",
+   "input": "Fit a line to (1,2), (2,3), (3,5)",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "NumPy polyfit",
+   "check": {
+    "values.c1": 1.5,
+    "values.c0": 0.333333333333333
+   }
+  },
+  {
+   "id": "worded-067",
+   "area": "worded",
+   "how": "words",
+   "input": "What is 15% of 240",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "arithmetic",
+   "check": {
+    "value": 36.0
+   }
+  },
+  {
+   "id": "worded-068",
+   "area": "worded",
+   "how": "box",
+   "input": "What is 15% of 240",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "arithmetic",
+   "check": {
+    "value": 36.0
+   }
+  },
+  {
+   "id": "worded-069",
+   "area": "worded",
+   "how": "words",
+   "input": "Solve 2x + 3 = 11",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy solve",
+   "check": {
+    "list": [
+     4.0
+    ]
+   }
+  },
+  {
+   "id": "worded-070",
+   "area": "worded",
+   "how": "box",
+   "input": "Solve 2x + 3 = 11",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy solve",
+   "check": {
+    "list": [
+     4.0
+    ]
+   }
+  },
+  {
+   "id": "worded-071",
+   "area": "worded",
+   "how": "words",
+   "input": "evaluate sin(pi/6) + cos(pi/3)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 1.0
+   }
+  },
+  {
+   "id": "worded-072",
+   "area": "worded",
+   "how": "box",
+   "input": "evaluate sin(pi/6) + cos(pi/3)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "mpmath",
+   "check": {
+    "value": 1.0
+   }
+  },
+  {
+   "id": "worded-073",
+   "area": "worded",
+   "how": "words",
+   "input": "derivative of sin(x) at 1",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath",
+   "check": {
+    "value": 0.54030230586814
+   }
+  },
+  {
+   "id": "worded-074",
+   "area": "worded",
+   "how": "box",
+   "input": "derivative of sin(x) at 1",
+   "expect": "ok",
+   "tol": 1e-09,
+   "source": "mpmath",
+   "check": {
+    "value": 0.54030230586814
+   }
+  },
+  {
+   "id": "worded-075",
+   "area": "worded",
+   "how": "words",
+   "input": "area under x^2 from 0 to 3",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy integrate",
+   "check": {
+    "value": 9.0
+   }
+  },
+  {
+   "id": "worded-076",
+   "area": "worded",
+   "how": "box",
+   "input": "area under x^2 from 0 to 3",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SymPy integrate",
+   "check": {
+    "value": 9.0
+   }
+  },
+  {
+   "id": "worded-077",
+   "area": "worded",
+   "how": "latex",
+   "input": "P(Z<1.96)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.97500210485178
+   }
+  },
+  {
+   "id": "worded-078",
+   "area": "worded",
+   "how": "latex",
+   "input": "P\\left(-1\\le Z\\le 2\\right)",
+   "expect": "ok",
+   "tol": 1e-12,
+   "source": "SciPy norm.cdf",
+   "check": {
+    "value": 0.818594614120364
+   }
+  },
+  {
+   "id": "worded-079",
+   "area": "worded",
+   "how": "latex",
+   "input": "x^3-3x-7=0",
+   "expect": "ok",
+   "tol": 1e-10,
+   "source": "mpmath findroot (the one real root; complex roots are listed apart)",
+   "check": {
+    "reals": [
+     2.42598875736162
+    ]
+   }
+  },
+  {
+   "id": "refuse-006",
+   "area": "refuse",
+   "how": "latex",
+   "input": "abc",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "nothing to calculate: must be refused, not shown back as a result"
+  },
+  {
+   "id": "refuse-007",
+   "area": "refuse",
+   "how": "latex",
+   "input": "a+b",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "nothing to calculate: must be refused, not shown back as a result"
+  },
+  {
+   "id": "refuse-008",
+   "area": "refuse",
+   "how": "latex",
+   "input": "P(X=3)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "nothing to calculate: must be refused, not shown back as a result"
+  },
+  {
+   "id": "refuse-009",
+   "area": "refuse",
+   "how": "latex",
+   "input": "P(X<3)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "nothing to calculate: must be refused, not shown back as a result"
+  },
+  {
+   "id": "refuse-010",
+   "area": "refuse",
+   "how": "latex",
+   "input": "x+y",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "nothing to calculate: must be refused, not shown back as a result"
+  },
+  {
+   "id": "refuse-011",
+   "area": "refuse",
+   "how": "box",
+   "input": "hello world",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-012",
+   "area": "refuse",
+   "how": "box",
+   "input": "what is the meaning of life",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-013",
+   "area": "refuse",
+   "how": "box",
+   "input": "Find the root of",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-014",
+   "area": "refuse",
+   "how": "box",
+   "input": "root of near 3",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-015",
+   "area": "refuse",
+   "how": "box",
+   "input": "minimize starting at (1, 2)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-016",
+   "area": "refuse",
+   "how": "box",
+   "input": "please integrate",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-017",
+   "area": "refuse",
+   "how": "box",
+   "input": "derivative of",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-018",
+   "area": "refuse",
+   "how": "box",
+   "input": "compute the eigenvalues of the matrix",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-019",
+   "area": "refuse",
+   "how": "box",
+   "input": "plot the weather tomorrow",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-020",
+   "area": "refuse",
+   "how": "box",
+   "input": "abcd + efgh",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-021",
+   "area": "refuse",
+   "how": "box",
+   "input": "Find the root of x^3 - 3x - 7 somewhere",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-022",
+   "area": "refuse",
+   "how": "words",
+   "input": "hello world",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-023",
+   "area": "refuse",
+   "how": "words",
+   "input": "find the root of",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-024",
+   "area": "refuse",
+   "how": "words",
+   "input": "make me a sandwich",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-025",
+   "area": "refuse",
+   "how": "words",
+   "input": "minimize (1-x)^2 starting at (1, 2, 3)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-026",
+   "area": "refuse",
+   "how": "latex",
+   "input": "\\min((1-x)^2+100(y-x^2)^2)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-027",
+   "area": "refuse",
+   "how": "latex",
+   "input": "\\max(x^2-4x)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-028",
+   "area": "refuse",
+   "how": "latex",
+   "input": "\\operatorname{newton}(x^2-2)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-029",
+   "area": "refuse",
+   "how": "latex",
+   "input": "\\operatorname{ode}(y'=y)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-030",
+   "area": "refuse",
+   "how": "latex",
+   "input": "\\operatorname{bisection}(x^2+1, x, 0, 1)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-031",
+   "area": "refuse",
+   "how": "latex",
+   "input": "\\operatorname{lpmax}(x+y, x-y\\le 1)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-032",
+   "area": "refuse",
+   "how": "latex",
+   "input": "\\frac{1}{",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-033",
+   "area": "refuse",
+   "how": "latex",
+   "input": "\\operatorname{minimize}((x-1)^2+(y-2)^2, (x,y), (0,0,0))",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-034",
+   "area": "refuse",
+   "how": "latex",
+   "input": "\\operatorname{mean}(\\{\\})",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-035",
+   "area": "refuse",
+   "how": "latex",
+   "input": "\\operatorname{normalcdf}(1, 0, 0, -1)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-036",
+   "area": "refuse",
+   "how": "latex",
+   "input": "\\operatorname{interp}(\\{(1,2),(1,3)\\}, 2)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  },
+  {
+   "id": "refuse-037",
+   "area": "refuse",
+   "how": "latex",
+   "input": "newton(x^2+1, x, 1)",
+   "expect": "refuse",
+   "tol": 0,
+   "source": "must be refused or reported as failed, never shown as a result"
+  }
+ ]
+}

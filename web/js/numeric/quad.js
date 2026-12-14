@@ -35,7 +35,7 @@ function gk15(f, a, b) {
   let err = Math.abs((resk - resg) * h);
   if (resasc !== 0 && err !== 0) err = resasc * Math.min(1, (200 * err / resasc) ** 1.5);
   if (resabs > 2.2e-308 / (50 * 2.2e-16)) err = Math.max(50 * 2.2e-16 * resabs, err);
-  return { result, err, a, b };
+  return { result, err, a, b, floor: 50 * 2.2e-16 * resabs };
 }
 
 /**
@@ -62,7 +62,12 @@ export function integrate(f, a, b, { tol = 1e-10, absTol = 1e-14, limit = 2000 }
   const heap = [first];
   let total = first.result; let errSum = first.err;
   let bad = !Number.isFinite(total);
-  while (!bad && errSum > Math.max(absTol, tol * Math.abs(total)) && heap.length < limit) {
+  // The goal: the requested accuracy, or the rounding limit of double
+  // precision. Without the second, an integral whose true value is 0 (an odd
+  // function on a symmetric interval) can never meet a relative tolerance.
+  let floorSum = first.floor;
+  const goal = () => Math.max(absTol, tol * Math.abs(total), 2 * floorSum);
+  while (!bad && errSum > goal() && heap.length < limit) {
     // Split the interval with the largest error.
     let k = 0;
     for (let i = 1; i < heap.length; i++) if (heap[i].err > heap[k].err) k = i;
@@ -73,9 +78,10 @@ export function integrate(f, a, b, { tol = 1e-10, absTol = 1e-14, limit = 2000 }
     heap[k] = l; heap.push(r);
     total = fsum(heap.map((x) => x.result));
     errSum = fsum(heap.map((x) => x.err));
+    floorSum = fsum(heap.map((x) => x.floor));
     if (!Number.isFinite(total)) bad = true;
   }
-  const converged = !bad && errSum <= Math.max(absTol, tol * Math.abs(total)) * 1.0000001;
+  const converged = !bad && errSum <= goal() * 1.0000001;
   let reason = '';
   if (bad) reason = 'The integrand has no finite value somewhere in the interval, or the integral diverges.';
   else if (!converged) reason = `The error estimate did not reach the tolerance after ${heap.length} subintervals: the integral may diverge or have a strong singularity.`;

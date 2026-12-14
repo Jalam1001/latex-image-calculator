@@ -648,8 +648,13 @@ function odeCommand(name, args, R) {
     eqs.forEach((e, i) => { out[idx.get(`${e.unk[0]}${PRIMES(e.unk[1] - 1)}`)] = rhs[i](a); });
     return out;
   };
-  const opts = method === 'rk45' ? (rtol ? { method, rtol, atol: rtol * 1e-2 } : { method, rtol: 1e-8, atol: 1e-12 }) : { method, h };
+  const opts = method === 'rk45' ? (rtol ? { method, rtol, atol: rtol * 1e-2 } : { method, rtol: 1e-10, atol: 1e-12 }) : { method, h };
   const r = OD.solveIVP(F, t0, y0, t1, opts);
+  // Show only the digits the tolerance supports: the error is controlled
+  // step by step, so the end value is good to about 100 × the relative
+  // tolerance (0.5.0 showed 12 digits of a 1e-8 solution). Fixed-step
+  // methods show their own answer in full, since that answer is the point.
+  const odeDigits = method === 'rk45' ? Math.max(3, Math.min(R.sig, Math.floor(-Math.log10(opts.rtol)) - 2)) : Math.min(R.sig, 12);
   const methodName = { rk45: 'adaptive Runge–Kutta (Dormand–Prince 5(4))', rk4: 'classical Runge–Kutta (RK4)', euler: "Euler's method" }[method];
   const label = (s) => `${s}(${tvar})`;
   if (!r.ok && !(r.ts && r.ts.length > 1)) fail(r.reason);
@@ -660,7 +665,7 @@ function odeCommand(name, args, R) {
     title: `Differential equation: ${methodName}`,
     status: r.ok ? 'numeric' : 'failed',
     resultLatex: r.ok
-      ? shown.map((s) => `${latexName(s)}(${num(tEnd, 8)})\\approx ${num(yEnd[state.indexOf(s)], Math.min(R.sig, 12))}`).join(',\\quad ')
+      ? shown.map((s) => `${latexName(s)}(${num(tEnd, 8)})\\approx ${num(yEnd[state.indexOf(s)], odeDigits)}`).join(',\\quad ')
       : `\\text{stopped at } ${latexName(tvar)}\\approx ${num(tEnd, 6)}`,
     resultJson: shown.length === 1 && r.ok ? yEnd[0] : undefined,
     values: Object.fromEntries(state.map((st, i) => [st, yEnd[i]])),
@@ -709,7 +714,8 @@ function fminCommand(name, args, R) {
   const out = result({
     title: name === 'fmax' ? 'Maximum on an interval (Brent)' : 'Minimum on an interval (Brent)',
     status: r.converged && Number.isFinite(fx) ? 'numeric' : 'failed',
-    resultLatex: `${v}\\approx ${num(r.x, Math.min(R.sig, 10))},\\quad f(${v})\\approx ${num(fx, R.sig)}`,
+    // A minimum's position is only known to about √ε ≈ 1e-8 (f is flat there).
+    resultLatex: `${v}\\approx ${num(r.x, Math.min(R.sig, 8))},\\quad f(${v})\\approx ${num(fx, R.sig)}`,
     resultJson: fx,
     values: { [v]: r.x, f: fx },
     info: [['Converged', yes(r.converged)], ['Iterations', String(r.iterations)], ['Function evaluations', String(r.evaluations)], ['Bracket width', sci(r.bracket * 2)]],
@@ -745,7 +751,8 @@ function minimizeCommand(name, args, R) {
   if (!Number.isFinite(fv)) fail('f has no value at the starting point. Choose another one.');
   const r = how === 'bfgs' ? OP.bfgs(g, x0) : OP.nelderMead(g, x0);
   const fx = f(r.x);
-  const point = vars.map((v, k) => `${latexName(v)}\\approx ${num(r.x[k], Math.min(R.sig, 10))}`).join(',\\ ');
+  // Positions of a minimum are good to about √ε ≈ 1e-8: show 8 digits.
+  const point = vars.map((v, k) => `${latexName(v)}\\approx ${num(r.x[k], Math.min(R.sig, 8))}`).join(',\\ ');
   const out = result({
     title: `${name === 'maximize' ? 'Maximum' : 'Minimum'} of a function of ${vars.length} variable${vars.length > 1 ? 's' : ''} (${how === 'bfgs' ? 'BFGS, gradient based' : 'Nelder–Mead, derivative free'})`,
     status: r.converged && Number.isFinite(fx) ? 'numeric' : 'failed',

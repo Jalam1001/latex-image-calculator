@@ -232,6 +232,15 @@ export function binomPmf(n, p, k) {
   if (!Number.isInteger(k) || k < 0 || k > n) return 0;
   if (p === 0) return k === 0 ? 1 : 0;
   if (p === 1) return k === n ? 1 : 0;
+  // Direct product when it stays in range: exact for small cases such as
+  // C(5,2)·0.5^5 = 0.3125, where the logarithm form loses the last digits.
+  if (n <= 1000) {
+    const kk = Math.min(k, n - k);
+    let c = 1;
+    for (let j = 1; j <= kk; j++) c = (c * (n - kk + j)) / j;
+    const v = c * Math.pow(p, k) * Math.pow(1 - p, n - k);
+    if (Number.isFinite(c) && v > 1e-300) return v;
+  }
   return Math.exp(lchoose(n, k) + k * Math.log(p) + (n - k) * Math.log1p(-p));
 }
 /** P(X ≤ k). */

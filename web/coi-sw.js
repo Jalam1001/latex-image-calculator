@@ -22,7 +22,7 @@
 'use strict';
 
 // GENERATED-PRECACHE-START
-const VERSION = '0.5.0-37b2872369';
+const VERSION = '0.5.0-e1f5adbf2f';
 const PRECACHE = [
   './',
   'css/app.css',
@@ -45,6 +45,7 @@ const PRECACHE = [
   'js/compute/ce-util.js',
   'js/compute/client.js',
   'js/compute/format.js',
+  'js/compute/plain.js',
   'js/compute/worker.js',
   'js/crop/crop-math.js',
   'js/crop/cropper.js',

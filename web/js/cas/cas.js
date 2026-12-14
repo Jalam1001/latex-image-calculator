@@ -261,12 +261,26 @@ export class Cas {
     if (Array.isArray(rewritten) && rewritten[0] === 'List' && !isMatrixJson(rewritten) && rewritten.slice(1).every((e) => Array.isArray(e) && e[0] === 'Equal')) {
       return this.solve([rewritten]);
     }
-    if (hasMatrix || isMatrixJson(rewritten)) return this.matrixValue(rewritten);
+    if (hasMatrix || isMatrixJson(rewritten)) return this.matrixValue(rewritten, head);
     if (hrw.has('Limit')) return this.limitOf(rewritten);
     if (hrw.has('D') || hrw.has('Derivative')) return this.derivativeOf(rewritten);
     if (hrw.has('Integrate') && free.size) return this.integralOf(rewritten);
     if ((hrw.has('Sum') || hrw.has('Product')) && free.size) return this.sumOf(rewritten);
-    if (free.size) return this.simplified(rewritten, 'simplify');
+    if (free.size) {
+      // A comparison inside a product, as in P(Z<1.96), has no value (0.5.0
+      // showed it back as a "result").
+      if ([...hrw].some((h) => RELATIONS.has(h))) {
+        throw new CasError('A comparison such as < or = sits inside a longer expression here, which has no value. Write an equation or inequality on its own. For a probability of the standard normal, use \\operatorname{normalcdf}(-\\infty, 1.96), or write it in words, as in “P(Z < 1.96)” in the Words tab.', 'error');
+      }
+      const r = this.simplified(rewritten, 'simplify');
+      // Nothing changed: there is nothing to calculate, and the letters were
+      // only multiplied. Say so instead of showing the input as a result.
+      if (r.ok && JSON.stringify(r.resultJson) === JSON.stringify(rewritten)) {
+        const names = [...free].map((v) => String(v)).slice(0, 6);
+        throw new CasError(`There is nothing to calculate: the expression only has the unknown${names.length > 1 ? 's' : ''} ${names.join(', ')}${Array.isArray(rewritten) && rewritten[0] === 'Multiply' && names.length > 1 ? ', and letters side by side are multiplied' : ''}. Give ${names.length > 1 ? 'them values' : 'it a value'} first (for example ${names[0]}:=2), or ask for something to do with it, such as expand, factor, solve, diff or integrate.`, 'error');
+      }
+      return r;
+    }
     if (lower || rewritten !== json) return { rewritten }; // a number now: the calculator formats it
     return null;
   }
@@ -1018,7 +1032,7 @@ export class Cas {
 
   // ---------- matrices ----------
 
-  matrixValue(j) {
+  matrixValue(j, outerHead = null) {
     const e = this.box(j).evaluate();
     this.checkErrors(e.json);
     let v = e.json;
@@ -1027,6 +1041,9 @@ export class Cas {
     else if (Array.isArray(v) && v[0] === 'List') v = ['List', ...v.slice(1).map((x) => this.simplifyJson(x))];
     else v = this.simplifyJson(v);
     const res = this.out('matrix', v, { plot: false });
+    // det(A), trace(A), A·B for vectors: a number, not a matrix (0.5.1 title fix).
+    const head = outerHead ?? (Array.isArray(j) ? j[0] : null);
+    if (!isMatrixJson(v) && !(Array.isArray(v) && v[0] === 'List')) res.title = { Determinant: 'Determinant', Trace: 'Trace', Dot: 'Dot product', Norm: 'Length', Rank: 'Rank' }[head] ?? 'Value';
     if (isMatrixJson(v)) {
       const rows = matrixRows(v);
       res.detail = `A ${rows.length}×${rows[0].length} ${rows[0].length === 1 ? 'column vector' : 'matrix'}.`;
