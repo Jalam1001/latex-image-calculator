@@ -2,8 +2,9 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
-## [0.3.0] — unreleased (on main, waiting for the owner's tests)
+## [0.3.0] — 2026-12-14
 
+Released as 0.3.0 (tag `v0.3.0`) after the owner tried the live build.
 Graphing calculator, added to the same app as a Graph mode next to the
 camera, image, words and keys tabs.
 

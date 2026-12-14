@@ -6,7 +6,7 @@ owner's own practical tests of 0.2.1 on their devices (complex arithmetic,
 logarithms, factorials, cube roots, fourth roots) are reported by the owner, not
 measured here.
 
-# Version 0.3.0 — graphing (on main, not yet released)
+# Version 0.3.0 — graphing
 
 All of this ran in GitHub Actions on commit 65e8609 (2026-12-14). Nothing was
 run on a physical phone or tablet.

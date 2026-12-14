@@ -3,9 +3,10 @@
 Live site: https://jalam1001.github.io/latex-image-calculator/
 Android app: https://jalam1001.github.io/latex-image-calculator/latex-image-calculator.apk
 
-Version 0.2.1: a mobile-first scientific calculator that takes its input
-four ways (a camera photo, an uploaded image or screenshot, plain English, or
-LaTeX) and computes the result, entirely on the device. The recognition model
+Version 0.3.0: a mobile-first scientific and graphing calculator that takes
+its input four ways (a camera photo, an uploaded image or screenshot, plain
+English, or LaTeX) and computes the result, entirely on the device. A Graph
+mode draws functions of x like a standard graphing calculator. The recognition model
 and the math engine run in the browser; nothing is sent to a server and no
 API key is needed. The web app can be installed as an app (PWA) and works
 offline; the Android APK is the same app.
@@ -145,7 +146,7 @@ The APK is signed with a test key kept in the repository
 (`android/debug.keystore`), so Android asks you to allow installs from your
 browser or file manager. Every build since 0.2 uses this same key, so a
 new version installs over the previous one. Version 0.1.0 was signed with a
-different key: uninstall it once before installing 0.2.1.
+different key: uninstall it once before installing a later version.
 
 Android WebView does not give a page SharedArrayBuffer from COOP/COEP
 headers alone. On WebView versions that support androidx.webkit's
