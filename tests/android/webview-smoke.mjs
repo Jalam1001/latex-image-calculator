@@ -184,7 +184,8 @@ const cas = await evaluate(`(async () => {
     for (const latex of ['x^2-5x+6=0', '\\\\begin{pmatrix}1&2\\\\\\\\3&4\\\\end{pmatrix}^{-1}', '\\\\operatorname{factor}(x^2-1)']) {
       $('latex').value = latex;
       $('latex').dispatchEvent(new Event('input', { bubbles: true }));
-      await until(() => document.querySelector('#result .badge') && document.querySelector('#result .result-sym .katex'), 30000);
+      const prev = document.querySelector('#result .result-sym annotation')?.textContent;
+      await until(() => document.querySelector('#result .badge') && document.querySelector('#result .result-sym annotation') && document.querySelector('#result .result-sym annotation').textContent !== prev, 30000);
       out.push({ latex, badge: document.querySelector('#result .badge').textContent, tex: document.querySelector('#result .result-sym annotation')?.textContent });
     }
     return { out };
