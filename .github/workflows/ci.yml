@@ -92,6 +92,10 @@ jobs:
         run: |
           node eval/cas-export.mjs
           python eval/reference/cas_reference.py --report cas-reference-report.txt
+      - name: Check numerical methods, ODEs, optimization and statistics against SciPy, NumPy and mpmath
+        run: |
+          node eval/numeric-export.mjs
+          python eval/reference/numeric_reference.py --report numeric-reference-report.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -100,4 +104,5 @@ jobs:
             reference-report.txt
             graph-reference-report.txt
             cas-reference-report.txt
+            numeric-reference-report.txt
           if-no-files-found: ignore

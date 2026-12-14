@@ -143,6 +143,29 @@ for (const size of SIZES) {
   await page.click('#btn-examples');
   await shot('20-algebra-examples', '#examples-panel');
   await page.click('#btn-examples');
+
+  // Numerical methods, ODEs, optimization, statistics and 3D (0.5).
+  const numeric = async (latex, title, name, selector = '#result') => {
+    await page.fill('#latex', latex);
+    await page.waitForFunction((src) => new RegExp(src).test(document.querySelector('#result .result-title')?.textContent || ''), title, { timeout: 30000 });
+    await page.waitForTimeout(400); // charts draw on the next frame
+    await shot(name, selector);
+  };
+  await page.click('#kp-pages button[data-page="num"]');
+  await numeric("\\operatorname{ode}(y''=-0.4y'-9y, y(0)=1, y'(0)=0, t, 10)", 'Differential equation', '21-ode-damped');
+  await numeric('\\operatorname{newton}(x^3-2x-5, x, 2)', 'Newton', '22-newton');
+  await numeric('\\operatorname{minimize}((1-x)^2+100(y-x^2)^2, (x,y), (-1.2,1))', 'Minimum', '23-minimize');
+  await page.click('#kp-pages button[data-page="stat"]');
+  await numeric('\\operatorname{normalcdf}(-1.96, 1.96)', 'Normal', '24-normalcdf');
+  await numeric('\\operatorname{linreg}(\\{(1,2.1),(2,3.9),(3,6.2),(4,7.8),(5,10.1)\\})', 'regression', '25-linreg');
+  await page.click('#kp-pages button[data-page="p3d"]');
+  await numeric('\\operatorname{plot3d}(\\sin(\\sqrt{x^2+y^2}), x, -8, 8, y, -8, 8)', 'Surface', '26-3d-surface');
+  await numeric('\\operatorname{contour}(x^2+2y^2)', 'Contour', '27-contour');
+  await numeric('\\operatorname{paramsurf}(((2+\\cos v)\\cos u, (2+\\cos v)\\sin u, \\sin v), u, 0, 2\\pi, v, 0, 2\\pi)', 'Parametric surface', '28-torus');
+  await page.click('#btn-examples');
+  await page.click('#cas-examples .ex-area[data-area="ODEs"]');
+  await shot('29-ode-examples', '#examples-panel');
+  await page.click('#btn-examples');
   await context.close();
 }
 

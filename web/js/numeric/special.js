@@ -128,6 +128,8 @@ export function erf(x) {
 /** Complementary error function, accurate in the far tail. */
 export function erfc(x) {
   if (Number.isNaN(x)) return NaN;
+  if (x === Infinity) return 0;
+  if (x === -Infinity) return 2;
   if (x < 0.5) return 1 - erf(x);
   return gammaQ(0.5, x * x);
 }

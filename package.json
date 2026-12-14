@@ -8,7 +8,7 @@
   "scripts": {
     "vendor": "node scripts/vendor-katex.mjs",
     "serve": "node scripts/serve.mjs",
-    "test": "node --test \"tests/unit/*.test.mjs\" \"tests/engine/*.test.mjs\" \"tests/compute/*.test.mjs\" \"tests/graph/*.test.mjs\" \"tests/cas/*.test.mjs\"",
+    "test": "node --test \"tests/unit/*.test.mjs\" \"tests/engine/*.test.mjs\" \"tests/compute/*.test.mjs\" \"tests/graph/*.test.mjs\" \"tests/cas/*.test.mjs\" \"tests/numeric/*.test.mjs\"",
     "test:unit": "node --test \"tests/unit/*.test.mjs\"",
     "test:engine": "node --test \"tests/engine/*.test.mjs\"",
     "test:e2e": "node --test --test-concurrency=1 \"tests/e2e/*.test.mjs\"",
@@ -17,7 +17,7 @@
     "test:all": "npm test && npm run test:e2e",
     "eval:reference": "node eval/score-reference.mjs",
     "vendor:ce": "node scripts/vendor-compute-engine.mjs",
-    "reference": "node eval/compute-export.mjs && python3 eval/reference/compute_reference.py --check --ce eval/results/compute-ce.json && node eval/graph-export.mjs && python3 eval/reference/graph_reference.py && node eval/cas-export.mjs && python3 eval/reference/cas_reference.py"
+    "reference": "node eval/compute-export.mjs && python3 eval/reference/compute_reference.py --check --ce eval/results/compute-ce.json && node eval/graph-export.mjs && python3 eval/reference/graph_reference.py && node eval/cas-export.mjs && python3 eval/reference/cas_reference.py && node eval/numeric-export.mjs && python3 eval/reference/numeric_reference.py"
   },
   "devDependencies": {
     "@cortex-js/compute-engine": "0.173.0",

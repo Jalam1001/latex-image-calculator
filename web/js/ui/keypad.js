@@ -48,6 +48,34 @@ export const PAGES = Object.freeze({
       f('A', 'A'), f('B', 'B'), w(':=', ':=', 'define'), w('Ans', '\\operatorname{Ans}', 'previous answer'), f(',', ',', 'comma'),
     ],
   },
+  // 0.5: numerical methods, ODEs and optimization; statistics; 3D plots.
+  num: {
+    label: 'NUM', aria: 'Numerical methods, differential equations and optimization',
+    keys: [
+      w('newton', '\\operatorname{newton}(|,x,1)', 'Newton root'), w('bisect', '\\operatorname{bisection}(|,x,0,1)', 'bisection root'), w('∫ num', '\\operatorname{nint}(|,x,0,1)', 'numerical integral'), w('d/dx num', '\\operatorname{nderiv}(|,x,1)', 'numerical derivative'), w('Σ num', '\\operatorname{nsum}(|,k,1,\\infty)', 'numerical sum of a series'),
+      w('ode', "\\operatorname{ode}(y'=|,y(0)=1,t,10)", 'solve a differential equation'), w('rk4', "\\operatorname{rk4}(y'=|,y(0)=1,t,10,0.1)", 'Runge–Kutta 4 with a fixed step'), w("y′", "'", 'prime, derivative'), w("y''", "''", 'second derivative'), w('y(0)=', 'y(0)=', 'initial condition'),
+      w('fmin', '\\operatorname{fmin}(|,x,0,1)', 'minimum on an interval'), w('minimize', '\\operatorname{minimize}(|,(x,y),(0,0))', 'minimize a function of several variables'), w('fit', '\\operatorname{fit}(|,x,\\{(0,1),(1,2)\\},(a,b),(1,1))', 'curve fit'), w('lpmax', '\\operatorname{lpmax}(|,x+y\\le4)', 'linear programming'), w('interp', '\\operatorname{interp}(\\{|\\},x)', 'interpolating polynomial'),
+      f('x', 'x'), f('t', 't'), f('y', 'y'), w('{ list }', '\\{|\\}', 'list'), f(',', ',', 'comma'),
+    ],
+  },
+  stat: {
+    label: 'STAT', aria: 'Statistics and probability',
+    keys: [
+      w('stats', '\\operatorname{stats}(\\{|\\})', 'descriptive statistics'), w('mean', '\\operatorname{mean}(\\{|\\})', 'mean'), w('median', '\\operatorname{median}(\\{|\\})', 'median'), w('sd', '\\operatorname{sd}(\\{|\\})', 'sample standard deviation'), w('{ list }', '\\{|\\}', 'list'),
+      w('linreg', '\\operatorname{linreg}(\\{|\\})', 'linear regression'), w('polyreg', '\\operatorname{polyreg}(\\{|\\},2)', 'polynomial regression'), w('corr', '\\operatorname{corr}(\\{|\\},\\{\\})', 'correlation'), w('histogram', '\\operatorname{histogram}(\\{|\\})', 'histogram'), w('(x,y)', '(|,)', 'data point'),
+      w('normcdf', '\\operatorname{normalcdf}(|,,0,1)', 'normal probability between two values'), w('invnorm', '\\operatorname{invnorm}(|)', 'inverse normal'), w('binompdf', '\\operatorname{binompdf}(|,,)', 'binomial probability'), w('poisscdf', '\\operatorname{poissoncdf}(|,)', 'Poisson cumulative probability'), w('tcdf', '\\operatorname{tcdf}(|,,)', 't distribution probability'),
+      w('tinterval', '\\operatorname{tinterval}(\\{|\\},0.95)', 't confidence interval'), w('ttest', '\\operatorname{ttest}(\\{|\\},0)', 'one sample t test'), w('ttest2', '\\operatorname{ttest2}(\\{|\\},\\{\\})', 'two sample t test'), w('zinterval', '\\operatorname{zinterval}(|,,,0.95)', 'z confidence interval'), f(',', ',', 'comma'),
+    ],
+  },
+  p3d: {
+    label: '3D', aria: '3D plots',
+    keys: [
+      w('surface', '\\operatorname{plot3d}(|)', '3D surface z equals f of x and y'), w('contour', '\\operatorname{contour}(|)', 'contour plot'), w('curve3d', '\\operatorname{curve3d}((|,,),t,0,10)', 'parametric curve in space'), w('paramsurf', '\\operatorname{paramsurf}((|,,),u,0,1,v,0,1)', 'parametric surface'), w('scatter3d', '\\operatorname{scatter3d}(\\{|\\})', '3D scatter plot'),
+      f('x', 'x'), f('y', 'y'), f('t', 't'), f('u', 'u'), f('v', 'v'),
+      f('sin', '\\sin(|)'), f('cos', '\\cos(|)'), f('eˣ', 'e^{|}', 'e to the power'), f('√', '\\sqrt{|}', 'square root'), f('x²', '^{2}', 'squared'),
+      f('π', '\\pi ', 'pi'), w('(x,y,z)', '(|,,)', 'point or triple'), f(',', ',', 'comma'), f('xⁿ', '^{|}', 'power'), f('a/b', '\\frac{|}{}', 'fraction'),
+    ],
+  },
 });
 
 /** Insert `text` into a textarea at its selection; "|" marks the new cursor. */
@@ -116,7 +144,7 @@ export function buildKeypad(container, target, onChange) {
   container.dataset.page = 'main';
 }
 
-/** Show a page of function keys: 'main', 'alg', 'calc' or 'mat'. */
+/** Show a page of function keys: 'main', 'alg', 'calc', 'mat', 'num', 'stat' or 'p3d'. */
 export function setKeypadPage(container, page) {
   const p = PAGES[page] ? page : 'main';
   if (container.dataset.page === p) return p;

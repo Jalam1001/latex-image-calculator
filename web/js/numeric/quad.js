@@ -82,26 +82,27 @@ export function integrate(f, a, b, { tol = 1e-10, absTol = 1e-14, limit = 2000 }
   return { value: total, errorEstimate: errSum, evaluations: evals, intervals: heap.length, converged, reason, transform };
 }
 
-/** Composite trapezoidal rule with n subintervals; error estimated from n/2 (Richardson). */
+/** Composite trapezoidal rule with n subintervals; error estimated from 2n (Richardson). */
 export function trapezoid(f, a, b, n = 100) {
-  n = Math.max(2, Math.round(n));
-  if (n % 2) n++;
+  n = Math.max(1, Math.round(n));
   const T = (m) => { const hh = (b - a) / m; const ys = [0.5 * f(a), 0.5 * f(b)]; for (let i = 1; i < m; i++) ys.push(f(a + i * hh)); return hh * fsum(ys); };
-  const t1 = T(n); const t0 = T(n / 2);
-  return { value: t1, errorEstimate: Math.abs(t1 - t0) / 3, richardson: t1 + (t1 - t0) / 3, n, evaluations: n + 1 + n / 2 + 1 };
+  // Error of T(n) estimated from T(2n): T(n) − I ≈ (T(n) − T(2n))·4/3.
+  const t1 = T(n); const t2 = T(2 * n);
+  return { value: t1, errorEstimate: Math.abs(t1 - t2) * 4 / 3, richardson: t2 + (t2 - t1) / 3, n, evaluations: 3 * n + 2 };
 }
 
-/** Composite Simpson rule with n (even) subintervals; error estimated from n/2. */
+/** Composite Simpson rule with n (even) subintervals; error estimated from 2n. */
 export function simpson(f, a, b, n = 100) {
-  n = Math.max(4, Math.round(n));
-  if (n % 4) n += 4 - (n % 4); // n and n/2 both even
+  n = Math.max(2, Math.round(n));
+  if (n % 2) throw new RangeError('Simpson needs an even number of subintervals.');
   const S = (m) => {
     const hh = (b - a) / m; const ys = [f(a), f(b)];
     for (let i = 1; i < m; i++) ys.push((i % 2 ? 4 : 2) * f(a + i * hh));
     return hh / 3 * fsum(ys);
   };
-  const s1 = S(n); const s0 = S(n / 2);
-  return { value: s1, errorEstimate: Math.abs(s1 - s0) / 15, richardson: s1 + (s1 - s0) / 15, n, evaluations: n + 1 + n / 2 + 1 };
+  // Error of S(n) estimated from S(2n): S(n) − I ≈ (S(n) − S(2n))·16/15.
+  const s1 = S(n); const s2 = S(2 * n);
+  return { value: s1, errorEstimate: Math.abs(s1 - s2) * 16 / 15, richardson: s2 + (s2 - s1) / 15, n, evaluations: 3 * n + 2 };
 }
 
 /**

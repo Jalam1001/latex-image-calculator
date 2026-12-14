@@ -20,10 +20,12 @@ import { englishToLatex, ENGLISH_EXAMPLES } from './english/english.js';
 import { buildKeypad, deleteBack, setKeypadAlt, setKeypadPage, PAGES } from './ui/keypad.js';
 import { loadMemory, define, setAns, forget, clearMemory, listMemory, envOf } from './ui/memory.js';
 import { CAS_EXAMPLES } from './cas/examples.js';
+import { NUMERIC_EXAMPLES } from './numeric/examples.js';
 import { GraphUI } from './graph/graph-ui.js';
 import { GRAPH_EXAMPLES } from './graph/examples.js';
 import { loadHistory, addHistory, clearHistory } from './ui/history.js';
 import { Chart } from './ui/chart.js';
+import { Plot3D } from './ui/plot3d.js';
 
 export const APP_VERSION = '0.4.0';
 const BASE = new URL('../', import.meta.url).href; // web root
@@ -277,8 +279,29 @@ for (const ex of GRAPH_EXAMPLES) {
   ui.graphExamples.append(b);
 }
 const casExamples = $('cas-examples');
-for (const g of CAS_EXAMPLES) {
-  casExamples.append(el('p', 'chips-head', g.group));
+// 0.5: examples are grouped by area; one area is shown at a time.
+const EXAMPLE_GROUPS = [...CAS_EXAMPLES.map((g) => ({ area: 'Algebra', ...g })), ...NUMERIC_EXAMPLES];
+const AREAS = [...new Set(EXAMPLE_GROUPS.map((g) => g.area))];
+const areaRow = el('div', 'chips ex-areas');
+areaRow.setAttribute('role', 'tablist');
+areaRow.setAttribute('aria-label', 'Example areas');
+casExamples.append(areaRow);
+const areaBoxes = new Map();
+function showArea(area) {
+  for (const [a, box] of areaBoxes) box.hidden = a !== area;
+  for (const b of areaRow.children) { const on = b.dataset.area === area; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); }
+}
+for (const a of AREAS) {
+  const b = el('button', 'chip ex-area', a);
+  b.type = 'button'; b.dataset.area = a; b.setAttribute('role', 'tab');
+  b.addEventListener('click', () => showArea(a));
+  areaRow.append(b);
+  const box = el('div', 'ex-area-box'); box.dataset.area = a;
+  areaBoxes.set(a, box); casExamples.append(box);
+}
+for (const g of EXAMPLE_GROUPS) {
+  const box = areaBoxes.get(g.area);
+  box.append(el('p', 'chips-head', g.group));
   const row = el('div', 'chips');
   for (const ex of g.items) {
     const b = el('button', 'chip example', ex.label);
@@ -291,8 +314,9 @@ for (const g of CAS_EXAMPLES) {
     });
     row.append(b);
   }
-  casExamples.append(row);
+  box.append(row);
 }
+showArea(AREAS[0]);
 function showExamples(on) {
   ui.examplesPanel.hidden = !on;
   casExamples.hidden = mode === 'graph';
@@ -494,8 +518,10 @@ function katexInto(node, latex) {
   if (!r.ok) node.textContent = latex;
 }
 
+const livePlots = []; // 3D plots on screen, stopped when the result changes
 function showResult(r) {
   lastResult = r && r.ok && (r.approxText || r.resultLatex) ? r : null;
+  while (livePlots.length) livePlots.pop().destroy();
   ui.result.textContent = '';
   ui.result.className = 'result';
   if (!r) {
@@ -608,16 +634,27 @@ function showSymbolic(r) {
     ui.result.append(host);
     new Chart(host, spec);
   }
+  for (const spec of r.plots3d || []) {
+    const host = el('div', 'result-chart result-3d');
+    ui.result.append(host);
+    livePlots.push(new Plot3D(host, spec));
+  }
   if (r.table?.rows?.length) ui.result.append(tableOf(r.table));
   for (const n of r.notes || []) ui.result.append(el('p', 'result-note', n));
-  if (r.plotLatex) {
+  const actions = el('div', 'result-actions');
+  const action = (id, html, label, fn) => {
     const b = el('button', 'tool graph-it');
-    b.type = 'button';
-    b.id = 'btn-graph-it';
-    b.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-graph"/></svg><span>Graph</span>';
-    b.addEventListener('click', () => graphIt(r.plotLatex));
-    ui.result.append(b);
+    b.type = 'button'; b.id = id; b.innerHTML = html; b.setAttribute('aria-label', label);
+    b.addEventListener('click', fn);
+    actions.append(b);
+  };
+  if (r.plotLatex) action('btn-graph-it', '<svg class="ico" aria-hidden="true"><use href="#i-graph"/></svg><span>Graph</span>', 'Graph this function', () => graphIt(r.plotLatex));
+  if (r.plot3dLatex) {
+    action('btn-3d-it', '<span class="ico-text" aria-hidden="true">3D</span><span>Surface</span>', 'Draw this function of x and y as a 3D surface', () => setLatex(`\\operatorname{plot3d}(${r.plot3dLatex})`));
+    action('btn-contour-it', '<span class="ico-text" aria-hidden="true">≋</span><span>Contour</span>', 'Draw the contour lines of this function', () => setLatex(`\\operatorname{contour}(${r.plot3dLatex})`));
   }
+  if (r.contourLatex) action('btn-contour-it', '<span class="ico-text" aria-hidden="true">≋</span><span>Contour</span>', 'Draw the contour lines of this surface', () => setLatex(r.contourLatex));
+  if (actions.childElementCount) ui.result.append(actions);
   ui.result.append(el('p', 'result-meta', `${r.angle === 'deg' ? 'Deg' : 'Rad'} · ${fmtMs(r.ms)}`));
 }
 

@@ -224,6 +224,9 @@ export class Cas {
     if (plot && !isMatrixJson(json) && !(Array.isArray(json) && json[0] === 'List') && free.size === 1 && free.has('x') && !headsIn(json).has('Order')) {
       res.plotLatex = plainDigits(this.latexOf(json));
     }
+    if (plot && !isMatrixJson(json) && !(Array.isArray(json) && json[0] === 'List') && free.size === 2 && free.has('x') && free.has('y') && !headsIn(json).has('Order')) {
+      res.plot3dLatex = plainDigits(this.latexOf(json));
+    }
     return res;
   }
 

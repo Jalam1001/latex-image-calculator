@@ -889,8 +889,8 @@ table.bench code { word-break: break-all; }
 /* ---------- 0.4: key pages, algebra results, variables ---------- */
 .kp-pages {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.3rem;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.2rem;
   margin-bottom: 0.35rem;
 }
 .kp-pages[hidden] { display: none; }
@@ -899,9 +899,11 @@ table.bench code { word-break: break-all; }
   padding: 0.1rem;
   font-size: var(--fs-xs);
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
   color: var(--muted);
   background: transparent;
+  overflow: hidden;
+  white-space: nowrap;
 }
 .kp-page.active { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
 .key.word { font-size: 0.74rem; letter-spacing: 0.01em; }
@@ -1000,3 +1002,17 @@ table.bench code { word-break: break-all; }
 .chart-key::before { content: ""; display: inline-block; width: 0.8em; height: 0.25em; margin-right: 0.3em; vertical-align: middle; background: var(--c); border-radius: 2px; }
 .chart-readout { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 @media (min-width: 700px) { .chart-canvas { height: 15rem; } }
+
+/* 0.5: 3D plots and the result action row. */
+.result-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.3rem; }
+.result-actions .graph-it { margin-top: 0; }
+.ico-text { font-weight: 700; font-size: 0.85em; letter-spacing: 0.02em; }
+.plot3d-canvas { height: 17rem; touch-action: none; cursor: grab; }
+.plot3d-canvas:active { cursor: grabbing; }
+@media (min-width: 700px) { .plot3d-canvas { height: 21rem; } }
+.plot3d-tools { display: flex; gap: 0.3rem; flex: none; }
+.plot3d-btn { min-height: 28px; padding: 0.05rem 0.55rem; font-size: var(--fs-xs, 0.75rem); }
+.ex-areas { margin-bottom: 0.2rem; }
+.chip.ex-area { font-weight: 600; }
+.chip.ex-area.active { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
+.ex-area-box[hidden] { display: none; }

@@ -38,6 +38,7 @@ import * as OD from './ode.js';
 import * as OP from './optimize.js';
 import * as LA from './la.js';
 import { simplex } from './lp.js';
+import { grid, robustRange, levels, contourLines } from './contour.js';
 
 export class NumericInputError extends Error {}
 const fail = (msg) => { throw new NumericInputError(msg); };
@@ -61,7 +62,7 @@ export function txt(x, sig = 10) {
   if (x === -Infinity) return '−∞';
   if (!Number.isFinite(x)) return '—';
   if (x === 0) return '0';
-  if (Number.isInteger(x) && Math.abs(x) < 1e15) return String(x);
+  if (Number.isInteger(x) && Math.abs(x) < 1e15) return String(x).replace('-', '−');
   return formatDecimal(String(x), sig).text.replace('-', '−');
 }
 const sci = (x) => (Number.isFinite(x) ? (x === 0 ? '0' : x.toExponential(2).replace('e', '×10^').replace(/\^\+?(-?)(\d+)$/, (m, s, d) => `^${s}${d}`).replace('-', '−')) : '—');
@@ -266,9 +267,21 @@ function rootCommand(name, args, R) {
   const v = R.name(args[1]);
   const f = R.fn(args[0], [v]);
   const tol = args[n] !== undefined ? R.number(args[n], 'a tolerance such as 10^{-12}') : undefined;
-  let r;
-  if (name === 'bisection') r = RT.bisection(f, R.number(args[2]), R.number(args[3]), tol);
-  else if (name === 'newton') r = RT.newton(f, R.number(args[2]), undefined, tol);
+  let r; let exactDerivative = false;
+  if (name === 'bisection') {
+    const a = R.number(args[2]); const b = R.number(args[3]);
+    const fa = f(a); const fb = f(b);
+    if (Number.isFinite(fa) && Number.isFinite(fb) && fa * fb > 0) fail(`f(${txt(a, 8)}) and f(${txt(b, 8)}) have the same sign, so bisection cannot start. Choose an interval where f changes sign.`);
+    r = RT.bisection(f, a, b, tol);
+  } else if (name === 'newton') {
+    // The derivative from the Compute Engine when it can find one; otherwise a difference quotient.
+    let df;
+    try {
+      const j = R.ce.box(['D', R.json(args[0], { keep: [v] }), v]).evaluate().json;
+      if (!JSON.stringify(j).includes('"D"') && !JSON.stringify(j).includes('Derivative')) { df = R.fn(j, [v]); exactDerivative = true; }
+    } catch (_) { df = undefined; }
+    r = RT.newton(f, R.number(args[2]), df, tol);
+  }
   else r = RT.secant(f, R.number(args[2]), R.number(args[3]), tol);
   const title = { bisection: 'Root by bisection', newton: "Root by Newton's method", secant: 'Root by the secant method' }[name];
   const headers = name === 'bisection' ? ['k', 'a', 'b', 'midpoint', 'f(mid)'] : name === 'newton' ? ['k', v, `f(${v})`, `f′(${v})`] : ['k', v, `f(${v})`];
@@ -278,7 +291,7 @@ function rootCommand(name, args, R) {
     status: r.converged ? 'numeric' : 'failed',
     resultLatex: r.root !== undefined && Number.isFinite(r.root) ? `${v}\\approx ${num(r.root, R.sig)}` : '\\text{no root found}',
     resultJson: r.converged ? r.root : undefined,
-    info: convergenceInfo(r),
+    info: convergenceInfo(r, name === 'newton' ? [['Derivative', exactDerivative ? 'exact (symbolic)' : 'central difference']] : []),
     detail: r.converged ? `f(${v}) = 0 at this ${v}, to the tolerance shown.` : r.reason,
     table: rows.length ? { title: 'Iterations', headers, rows } : undefined,
   });
@@ -312,7 +325,7 @@ function nintCommand(args, R) {
   const out = result({
     title: 'Numerical integral (adaptive Gauss–Kronrod)',
     status: r.converged ? 'numeric' : 'failed',
-    resultLatex: Number.isFinite(r.value) ? `\\int_{${num(a, 6)}}^{${num(b, 6)}}${R.latex(args[0])}\\,d${v}\\approx ${num(r.value, R.sig)}` : '\\text{no finite value}',
+    resultLatex: Number.isFinite(r.value) ? `\\int_{${R.latex(args[2])}}^{${R.latex(args[3])}}${R.latex(args[0])}\\,d${v}\\approx ${num(r.value, R.sig)}` : '\\text{no finite value}',
     resultJson: r.converged ? r.value : undefined,
     info: [
       ['Converged', yes(r.converged)],
@@ -344,7 +357,7 @@ function ruleCommand(name, args, R) {
   const out = result({
     title: name === 'simpson' ? "Simpson's rule" : 'Trapezoidal rule',
     status: Number.isFinite(r.value) ? 'numeric' : 'failed',
-    resultLatex: `\\int_{${num(a, 6)}}^{${num(b, 6)}}${R.latex(args[0])}\\,d${v}\\approx ${num(r.value, R.sig)}`,
+    resultLatex: `\\int_{${R.latex(args[2])}}^{${R.latex(args[3])}}${R.latex(args[0])}\\,d${v}\\approx ${num(r.value, R.sig)}`,
     resultJson: r.value,
     info: [
       ['Subintervals', String(n)],
@@ -352,7 +365,7 @@ function ruleCommand(name, args, R) {
       ['Richardson value', txt(r.richardson, 14)],
       ['Function evaluations', String(r.evaluations)],
     ],
-    detail: `The error is estimated by comparing with ${n / 2 >= 1 ? n / 2 : 1} subintervals.`,
+    detail: `The error is estimated by comparing with ${2 * n} subintervals.`,
   });
   const panels = Math.min(n, 40);
   const xs = Array.from({ length: panels + 1 }, (_, k) => a + (b - a) * k / panels);
@@ -456,7 +469,7 @@ function interpCommand(args, R) {
   const poly = terms.length ? terms.map((t, i) => (i === 0 ? (t.neg ? '-' : '') + t.body : (t.neg ? '-' : '+') + t.body)).join('') : '0';
   const P = (t) => ST.horner(coefNum, t);
   let value;
-  if (args[1] !== undefined) value = R.number(args[1]);
+  if (args[1] !== undefined && !(variableName(tidy(args[1])) && !Object.hasOwn(R.env.vars, variableName(tidy(args[1]))))) value = R.number(args[1]);
   const out = result({
     title: `Interpolating polynomial (degree ${p.coef.length - 1})`,
     status: exact ? 'exact' : 'numeric',
@@ -485,7 +498,7 @@ function splineCommand(args, R) {
   for (let k = 1; k < xs.length; k++) if (xs[k] === xs[k - 1]) fail('Two points have the same x value.');
   const s = IP.naturalSpline(xs, ys);
   let value;
-  if (args[1] !== undefined) value = R.number(args[1]);
+  if (args[1] !== undefined && !(variableName(tidy(args[1])) && !Object.hasOwn(R.env.vars, variableName(tidy(args[1]))))) value = R.number(args[1]);
   if (value !== undefined && (value < xs[0] || value > xs[xs.length - 1])) fail(`${num(value, 8)} is outside the data (from ${num(xs[0], 8)} to ${num(xs[xs.length - 1], 8)}); a spline does not extrapolate.`);
   const out = result({
     title: 'Natural cubic spline',
@@ -519,6 +532,8 @@ function normalizeOde(j, deps, tvar, found) {
   const d = derivOf(j);
   if (d) { found.push(d); return `${d[0]}${PRIMES(d[1])}`; }
   if (typeof h === 'string' && j.length === 2 && j[1] === tvar && (deps.has(h) || /^[A-Za-z]$/.test(h))) { if (h !== tvar) return h; }
+  // P(1-P/100) with P an unknown is a product, not a function call.
+  if (typeof h === 'string' && j.length === 2 && deps.has(h) && j[1] !== tvar) return ['Multiply', h, normalizeOde(j[1], deps, tvar, found)];
   if (h === 'Apply' && typeof j[1] === 'string' && j[2] === tvar) return j[1];
   return [h, ...j.slice(1).map((a) => normalizeOde(a, deps, tvar, found))];
 }
@@ -635,8 +650,11 @@ function odeCommand(name, args, R) {
   const out = result({
     title: `Differential equation: ${methodName}`,
     status: r.ok ? 'numeric' : 'failed',
-    resultLatex: shown.map((s) => `${latexName(s)}(${num(tEnd, 8)})\\approx ${num(yEnd[state.indexOf(s)], Math.min(R.sig, 12))}`).join(',\\quad '),
-    resultJson: shown.length === 1 ? yEnd[0] : undefined,
+    resultLatex: r.ok
+      ? shown.map((s) => `${latexName(s)}(${num(tEnd, 8)})\\approx ${num(yEnd[state.indexOf(s)], Math.min(R.sig, 12))}`).join(',\\quad ')
+      : `\\text{stopped at } ${latexName(tvar)}\\approx ${num(tEnd, 6)}`,
+    resultJson: shown.length === 1 && r.ok ? yEnd[0] : undefined,
+    values: Object.fromEntries(state.map((st, i) => [st, yEnd[i]])),
     info: [
       ['Method', methodName],
       ['Interval', `${tvar} from ${txt(t0)} to ${txt(tEnd)}`],
@@ -684,6 +702,7 @@ function fminCommand(name, args, R) {
     status: r.converged && Number.isFinite(fx) ? 'numeric' : 'failed',
     resultLatex: `${v}\\approx ${num(r.x, Math.min(R.sig, 10))},\\quad f(${v})\\approx ${num(fx, R.sig)}`,
     resultJson: fx,
+    values: { [v]: r.x, f: fx },
     info: [['Converged', yes(r.converged)], ['Iterations', String(r.iterations)], ['Function evaluations', String(r.evaluations)], ['Bracket width', sci(r.bracket * 2)]],
     detail: r.atEnd ? `The ${name === 'fmax' ? 'maximum' : 'minimum'} is at the ${r.atEnd} end of the interval.` : 'Brent’s method finds a local extremum; if f has several, narrow the interval.',
   });
@@ -723,6 +742,7 @@ function minimizeCommand(name, args, R) {
     status: r.converged && Number.isFinite(fx) ? 'numeric' : 'failed',
     resultLatex: `${point},\\quad f\\approx ${num(fx, R.sig)}`,
     resultJson: fx,
+    values: { ...Object.fromEntries(vars.map((v, k) => [v, r.x[k]])), f: fx },
     info: [
       ['Converged', yes(r.converged)],
       ['Iterations', String(r.iterations)],
@@ -758,6 +778,7 @@ function fitCommand(args, R) {
     title: 'Nonlinear curve fit (Levenberg–Marquardt)',
     status: r.converged ? 'numeric' : 'failed',
     resultLatex: params.map((p, k) => `${latexName(p)}\\approx ${num(r.p[k], 10)}`).join(',\\quad '),
+    values: { ...Object.fromEntries(params.map((p, k) => [p, r.p[k]])), ssr: r.ssr },
     info: [['Converged', yes(r.converged)], ['Iterations', String(r.iterations)], ['Sum of squared residuals', txt(r.ssr, 8)], ['R²', txt(r2, 8)], ['Degrees of freedom', String(dof)]],
     table: { title: 'Parameters', headers: ['parameter', 'value', 'standard error'], rows: params.map((p, k) => [p, txt(r.p[k], 10), dof > 0 ? txt(se[k], 4) : '—']) },
     detail: r.converged ? undefined : 'The fit did not converge. Try a starting guess closer to the data.',
@@ -793,6 +814,7 @@ function lsqCommand(args, R) {
     status: r.rank < A[0].length ? 'failed' : 'numeric',
     resultLatex: `x\\approx\\begin{pmatrix}${xs.map((v) => num(v, 12)).join('\\\\')}\\end{pmatrix}`,
     resultJson: ['Matrix', ['List', ...xs.map((v) => ['List', v])]],
+    values: Object.fromEntries(xs.map((v, k) => [`x${k + 1}`, v])),
     info: [['Residual ‖Ax − b‖', txt(r.residual, 8)], ['Rank of A', String(r.rank)], ['Condition number', txt(r.cond, 4)]],
     detail: r.rank < A[0].length ? 'The columns of A are dependent, so the least-squares solution is not unique.' : (r.cond > 1e10 ? 'A is ill-conditioned: small changes in b change x a lot.' : undefined),
   });
@@ -855,6 +877,7 @@ function lpCommand(name, args, R) {
     status: 'exact',
     resultLatex: `${point},\\quad ${word === 'Maximum' ? '\\max' : '\\min'}=${Q.toLatex(value)}`,
     resultJson: Q.toJson(value),
+    values: { ...Object.fromEntries(vars.map((v, k) => [v, Q.toNumber(xs[k])])), objective: Q.toNumber(value) },
     info: [['Variables', `${vars.join(', ')} (all at least 0)`], ['Constraints', String(rows.length)], ['Pivots', String(r.pivots)]],
     table: {
       title: 'Constraints at the optimum',
@@ -892,6 +915,7 @@ function statsResult(xsIn, R, title = 'Descriptive statistics') {
     title: `${title} (n = ${d.n})`,
     resultLatex: `\\bar{x}=${num(d.mean, 10)},\\quad s=${num(d.sd, 10)},\\quad \\text{median}=${num(d.median, 10)}`,
     resultJson: d.mean,
+    values: { mean: d.mean, sd: d.sd, variance: d.variance, median: d.median, q1: d.q1, q3: d.q3, sdPop: d.sdPop },
     info: [
       ['n', String(d.n)], ['Sum', txt(d.sum, 12)], ['Mean', txt(d.mean, 12)], ['Median', txt(d.median, 12)],
       ['Mode', d.modes.length ? d.modes.map((m) => txt(m)).join(', ') : 'none (all values differ)'],
@@ -987,6 +1011,7 @@ function regressionCommand(name, args, R) {
     title: deg === 1 ? 'Linear regression (least squares)' : `Polynomial regression, degree ${deg}`,
     resultLatex: `y=${poly}`,
     plotLatex: poly,
+    values: { ...Object.fromEntries(r.coef.map((c, k) => [`c${k}`, c])), r2: r.r2 },
     info: [['n', String(p.x.length)], ['R²', txt(r.r2, 10)], ['Adjusted R²', txt(r.adjR2, 10)], ['Residual standard error', txt(r.residualSd, 8)], ...(deg === 1 ? [['Correlation r', txt(ST.correlation(p.x, p.y), 10)]] : [])],
     table: { title: 'Coefficients', headers: ['term', 'coefficient', 'standard error'], rows: r.coef.map((c, k) => [k === 0 ? '1' : k === 1 ? 'x' : `x^${k}`, txt(c, 12), txt(r.se[k], 4)]) },
   });
@@ -1154,6 +1179,7 @@ function intervalCommand(name, args, R) {
   return result({
     title: `${Math.round(level * 1000) / 10}% confidence interval for the mean (${r.method === 'z' ? 'z, σ known' : 't'})`,
     resultLatex: `(${num(r.lower, 10)},\\ ${num(r.upper, 10)})`,
+    values: { lower: r.lower, upper: r.upper },
     info: [['Mean', txt(s.mean, 12)], ['n', String(s.n)], [r.method === 'z' ? 'σ' : 's', txt(r.method === 'z' ? sigma : s.sd, 10)], ['Margin of error', txt(r.margin, 10)], [r.method === 'z' ? 'z*' : 't*', txt(r.critical, 10)], ...(r.df ? [['Degrees of freedom', String(r.df)]] : [])],
   });
 }
@@ -1206,6 +1232,7 @@ function testCommand(name, args, R) {
     title,
     resultLatex: `${stat}=${num(r.stat, 8)},\\quad p=${num(r.p, 6)}`,
     resultJson: r.p,
+    values: { stat: r.stat, p: r.p, ...(r.df !== undefined ? { df: r.df } : {}) },
     info: [...info, ['Alternative', altText], ['Reject H₀ at 5%?', r.p < 0.05 ? 'Yes (p < 0.05)' : 'No (p ≥ 0.05)']],
     detail: 'A small p-value means the data would be unusual if the null hypothesis were true.',
   });
@@ -1213,6 +1240,195 @@ function testCommand(name, args, R) {
 
 // ---------------------------------------------------------------------------
 // The command table
+
+// ---------------------------------------------------------------------------
+// 3D plots and contour plots
+
+/** f and its two variables, with an optional domain: (f), or (f, x, a, b, y, c, d). */
+function surfaceArgs(name, args, R) {
+  const usage = `\\operatorname{${name}}(f, x, a, b, y, c, d), or just \\operatorname{${name}}(f) for x and y from −3 to 3`;
+  if (args.length !== 1 && args.length !== 7) fail(`Write it as ${usage}.`);
+  let vars; let a = -3; let b = 3; let c = -3; let d = 3;
+  if (args.length === 7) {
+    vars = [R.name(args[1]), R.name(args[4])];
+    a = R.number(args[2]); b = R.number(args[3]); c = R.number(args[5]); d = R.number(args[6]);
+  } else {
+    const syms = [...symbolsOf(R.json(args[0], { keep: ['x', 'y'] }))].filter((v) => !Object.hasOwn(R.env.vars, v));
+    if (syms.length === 2 && syms.includes('x') && syms.includes('y')) vars = ['x', 'y'];
+    else if (syms.length <= 2 && syms.every((v) => v === 'x' || v === 'y')) vars = ['x', 'y'];
+    else if (syms.length === 2) vars = syms.sort();
+    else fail(`f should use two variables, such as x and y. Write it as ${usage}.`);
+  }
+  if (vars[0] === vars[1]) fail('The two variables need different names.');
+  if (![a, b, c, d].every(Number.isFinite) || !(a < b) || !(c < d)) fail('Each domain needs finite ends with the smaller one first.');
+  const f = R.fn(args[0], vars);
+  const lt = args.length === 7 ? [2, 3, 5, 6].map((k) => R.latex(args[k])) : [a, b, c, d];
+  return { f, vars, a, b, c, d, lt, fLatex: R.latex(args[0]) };
+}
+
+function domainLatex(v, a, b) {
+  const l = (x) => (typeof x === 'string' ? x : num(x, 6));
+  return `${l(a)}\\le ${latexName(v)}\\le ${l(b)}`;
+}
+
+function plot3dCommand(args, R) {
+  const { f, vars, a, b, c, d, lt, fLatex } = surfaceArgs('plot3d', args, R);
+  const lhs = vars[0] === 'x' && vars[1] === 'y' ? 'z' : `f(${vars.map(latexName).join(',')})`;
+  const n = 49;
+  const g = grid(f, a, b, c, d, n, n);
+  const all = g.Z.flat();
+  const ok = all.filter(Number.isFinite);
+  if (!ok.length) fail('f has no real value anywhere in this domain.');
+  const rr = robustRange(all);
+  const X = []; const Y = []; const Z = [];
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    X.push(g.xs[i]); Y.push(g.ys[j]);
+    const z = g.Z[i][j];
+    Z.push(Number.isFinite(z) && z >= rr.lo && z <= rr.hi ? z : NaN);
+  }
+  const zmin = Math.min(...ok); const zmax = Math.max(...ok);
+  const out = result({
+    title: lhs === 'z' ? 'Surface z = f(x, y)' : `Surface of f(${vars.join(', ')})`,
+    resultLatex: `${lhs}=${fLatex},\\quad ${domainLatex(vars[0], lt[0], lt[1])},\\ ${domainLatex(vars[1], lt[2], lt[3])}`,
+    info: [
+      ['Smallest value on the grid', txt(zmin, 8)],
+      ['Largest value on the grid', txt(zmax, 8)],
+      ['Grid', `${n} × ${n} points`],
+      ['Points with no real value', String(all.length - ok.length)],
+    ],
+    detail: rr.clipped ? `z grows very large in places, so the plot shows z from ${txt(rr.lo, 4)} to ${txt(rr.hi, 4)}.` : 'Drag to turn the surface, pinch to zoom. Change the numbers in the input to change the domain.',
+  });
+  out.plots3d = [{ title: `z = f(${vars.join(', ')})`, labels: [vars[0], vars[1], lhs === 'z' ? 'z' : 'f'], surface: { nu: n, nv: n, X, Y, Z }, zRange: rr.clipped ? [rr.lo, rr.hi] : undefined }];
+  out.contourLatex = `\\operatorname{contour}(${fLatex}, ${latexName(vars[0])}, ${num(a, 6)}, ${num(b, 6)}, ${latexName(vars[1])}, ${num(c, 6)}, ${num(d, 6)})`;
+  return out;
+}
+
+function contourCommand(args, R) {
+  const { f, vars, a, b, c, d, lt, fLatex } = surfaceArgs('contour', args, R);
+  const n = 81;
+  const g = grid(f, a, b, c, d, n, n);
+  const all = g.Z.flat();
+  if (!all.some(Number.isFinite)) fail('f has no real value anywhere in this domain.');
+  const rr = robustRange(all);
+  const lv = levels(rr.lo, rr.hi, 10);
+  const series = lv.map((L) => ({ name: '', kind: 'line', level: L, ...contourLines(g, L) })).filter((s) => s.x.length);
+  // Mark one label point per level for the readout.
+  const out = result({
+    title: 'Contour plot: curves where f(x, y) is constant',
+    resultLatex: `${fLatex}=c,\\quad ${domainLatex(vars[0], lt[0], lt[1])},\\ ${domainLatex(vars[1], lt[2], lt[3])}`,
+    info: [
+      ['Levels drawn', String(series.length)],
+      ['Level spacing', series.length > 1 ? txt(lv[1] - lv[0], 6) : '—'],
+      ['Lowest and highest level', lv.length ? `${txt(lv[0], 6)} to ${txt(lv[lv.length - 1], 6)}` : '—'],
+      ['Grid', `${n} × ${n} points`],
+    ],
+    detail: 'Each curve joins the points where f has the same value. Tap a curve to read a point.',
+  });
+  out.charts = [{
+    title: `Contours of f(${vars.join(', ')})`, xLabel: vars[0], yLabel: vars[1], xRange: [a, b], yRange: [c, d],
+    series: series.map((s, k) => ({ name: k === 0 || k === series.length - 1 ? `c = ${txt(s.level, 4)}` : '', kind: 'line', x: s.x, y: s.y, colorRamp: series.length > 1 ? k / (series.length - 1) : 0.5 })),
+  }];
+  out.table = { title: 'Levels', headers: ['c', 'segments'], rows: series.map((s) => [txt(s.level, 6), String(s.x.length / 3)]) };
+  return out;
+}
+
+/** (X, Y, Z) as one tuple argument or three arguments; returns [texts, rest]. */
+function tripleArgs(args, nRest) {
+  if (args.length === nRest + 1) {
+    const u = unwrap(args[0]);
+    const items = u ? splitTop(u.inner) : [];
+    if (items.length !== 3) return null;
+    return [items, args.slice(1)];
+  }
+  if (args.length === nRest + 3) return [args.slice(0, 3), args.slice(3)];
+  return null;
+}
+
+function curve3dCommand(args, R) {
+  const usage = '\\operatorname{curve3d}((x(t), y(t), z(t)), t, a, b)';
+  const p = tripleArgs(args, 3);
+  if (!p) fail(`Write it as ${usage}.`);
+  const [xyz, rest] = p;
+  const t = R.name(rest[0]); const a = R.number(rest[1]); const b = R.number(rest[2]);
+  if (!(Number.isFinite(a) && Number.isFinite(b) && a < b)) fail('Give a finite interval with a < b.');
+  const fs = xyz.map((e) => R.fn(e, [t]));
+  const n = 600;
+  const X = []; const Y = []; const Z = [];
+  for (let k = 0; k <= n; k++) {
+    const tv = a + ((b - a) * k) / n;
+    const v = fs.map((f) => { try { const r = f(tv); return Number.isFinite(r) ? r : NaN; } catch (_) { return NaN; } });
+    X.push(v[0]); Y.push(v[1]); Z.push(v[2]);
+  }
+  if (!X.some((v, k) => Number.isFinite(v + Y[k] + Z[k]))) fail('The curve has no real points on this interval.');
+  // Arc length by the trapezoid rule on the samples.
+  let len = 0;
+  for (let k = 1; k <= n; k++) { const dl = Math.hypot(X[k] - X[k - 1], Y[k] - Y[k - 1], Z[k] - Z[k - 1]); if (Number.isFinite(dl)) len += dl; }
+  const out = result({
+    title: 'Parametric curve in space',
+    resultLatex: `\\left(${xyz.map((e) => R.latex(e)).join(',\\ ')}\\right),\\quad ${domainLatex(t, R.latex(rest[1]), R.latex(rest[2]))}`,
+    resultJson: len,
+    info: [['Approximate length', txt(len, 8)], ['Samples', String(n + 1)], ['Start', `(${[X[0], Y[0], Z[0]].map((v) => txt(v, 5)).join(', ')})`], ['End', `(${[X[n], Y[n], Z[n]].map((v) => txt(v, 5)).join(', ')})`]],
+    detail: 'Drag to turn the curve, pinch to zoom.',
+  });
+  out.plots3d = [{ title: `Curve for ${t} from ${txt(a, 4)} to ${txt(b, 4)}`, labels: ['x', 'y', 'z'], curve: { X, Y, Z } }];
+  return out;
+}
+
+function paramsurfCommand(args, R) {
+  const usage = '\\operatorname{paramsurf}((x(u,v), y(u,v), z(u,v)), u, a, b, v, c, d)';
+  const p = tripleArgs(args, 6);
+  if (!p) fail(`Write it as ${usage}.`);
+  const [xyz, rest] = p;
+  const u = R.name(rest[0]); const v = R.name(rest[3]);
+  if (u === v) fail('The two parameters need different names.');
+  const a = R.number(rest[1]); const b = R.number(rest[2]); const c = R.number(rest[4]); const d = R.number(rest[5]);
+  if (![a, b, c, d].every(Number.isFinite) || !(a < b) || !(c < d)) fail('Each parameter range needs finite ends with the smaller one first.');
+  const fs = xyz.map((e) => R.fn(e, [u, v]));
+  const nu = 41; const nv = 41;
+  const X = []; const Y = []; const Z = [];
+  for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
+    const pu = a + ((b - a) * i) / (nu - 1); const pv = c + ((d - c) * j) / (nv - 1);
+    const val = fs.map((f) => { try { const r = f([pu, pv]); return Number.isFinite(r) ? r : NaN; } catch (_) { return NaN; } });
+    X.push(val[0]); Y.push(val[1]); Z.push(val[2]);
+  }
+  const good = X.filter((x, k) => Number.isFinite(x + Y[k] + Z[k])).length;
+  if (!good) fail('The surface has no real points for these parameter ranges.');
+  const out = result({
+    title: 'Parametric surface',
+    resultLatex: `\\left(${xyz.map((e) => R.latex(e)).join(',\\ ')}\\right),\\quad ${domainLatex(u, R.latex(rest[1]), R.latex(rest[2]))},\\ ${domainLatex(v, R.latex(rest[4]), R.latex(rest[5]))}`,
+    info: [['Grid', `${nu} × ${nv} points`], ['Points with no real value', String(nu * nv - good)]],
+    detail: 'Drag to turn the surface, pinch to zoom.',
+  });
+  out.plots3d = [{ title: 'Parametric surface', labels: ['x', 'y', 'z'], surface: { nu, nv, X, Y, Z } }];
+  return out;
+}
+
+function scatter3dCommand(args, R) {
+  const usage = '\\operatorname{scatter3d}(\\{(x_1,y_1,z_1), (x_2,y_2,z_2), …\\}) or three lists';
+  let rows;
+  if (args.length === 3) {
+    const cols = args.map((t, k) => R.list(t, ['x', 'y', 'z'][k] + ' list'));
+    if (!(cols[0].length === cols[1].length && cols[1].length === cols[2].length)) fail('The three lists need the same length.');
+    rows = cols[0].map((x, k) => [x, cols[1][k], cols[2][k]]);
+  } else if (args.length === 1) {
+    rows = R.data(args[0]);
+    if (rows.length === 3 && rows.every((r) => Array.isArray(r) && r.length > 3) && rows[0].length === rows[1].length) rows = rows[0].map((x, k) => [x, rows[1][k], rows[2][k]]);
+    if (!rows.every((r) => Array.isArray(r) && r.length === 3)) fail('Each point needs three numbers: x, y and z.');
+  } else fail(`Write it as ${usage}.`);
+  if (rows.length < 1) fail('There are no points.');
+  const X = rows.map((r) => r[0]); const Y = rows.map((r) => r[1]); const Z = rows.map((r) => r[2]);
+  const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+  const out = result({
+    title: '3D scatter plot',
+    resultLatex: `${rows.length}\\ \\text{point${rows.length > 1 ? 's' : ''}}`,
+    info: [['Points', String(rows.length)], ['Centre (mean)', `(${[X, Y, Z].map((a) => txt(mean(a), 5)).join(', ')})`],
+      ['x range', `${txt(Math.min(...X), 5)} to ${txt(Math.max(...X), 5)}`], ['y range', `${txt(Math.min(...Y), 5)} to ${txt(Math.max(...Y), 5)}`], ['z range', `${txt(Math.min(...Z), 5)} to ${txt(Math.max(...Z), 5)}`]],
+    detail: 'Drag to turn the points, pinch to zoom. Colour shows the height z.',
+  });
+  out.plots3d = [{ title: '3D scatter', labels: ['x', 'y', 'z'], points: { X, Y, Z } }];
+  out.table = { title: 'Points', headers: ['x', 'y', 'z'], rows: rows.slice(0, 200).map((r) => r.map((v) => txt(v, 8))) };
+  return out;
+}
 
 const TABLE = {
   bisection: (a, R) => rootCommand('bisection', a, R),
@@ -1269,6 +1485,12 @@ const TABLE = {
   ztest: (a, R) => testCommand('ztest', a, R),
   ttest: (a, R) => testCommand('ttest', a, R),
   ttest2: (a, R) => testCommand('ttest2', a, R),
+  plot3d: plot3dCommand,
+  surface: plot3dCommand,
+  contour: contourCommand,
+  curve3d: curve3dCommand,
+  paramsurf: paramsurfCommand,
+  scatter3d: scatter3dCommand,
 };
 export const NUMERIC_COMMANDS = Object.freeze(Object.keys(TABLE));
 const NAMES = new Set(NUMERIC_COMMANDS);

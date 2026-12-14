@@ -99,7 +99,7 @@ test('variables and functions are kept, listed and used', async () => {
 test('key pages switch and type commands', async () => {
   const { page, context, errors } = await openApp();
   await page.fill('#latex', '');
-  for (const p of ['MAIN', 'ALG', 'CALC', 'MATRIX']) {
+  for (const p of ['MAIN', 'ALG', 'CALC', 'MATRIX', 'NUM', 'STAT', '3D']) {
     assert.equal(await page.locator('#kp-pages button', { hasText: p }).count(), 1);
   }
   await page.click('#kp-pages button:has-text("ALG")');
@@ -115,25 +115,34 @@ test('key pages switch and type commands', async () => {
   await context.close();
 });
 
-test('every algebra example gives a result', async () => {
+test('every example in every area gives a result', async () => {
   const { page, context, errors } = await openApp();
   await page.click('#btn-examples');
-  const n = await page.locator('#cas-examples .chip').count();
-  assert.ok(n >= 30, `only ${n} examples`);
-  const bad = [];
-  for (let i = 0; i < n; i++) {
+  const areas = await page.locator('#cas-examples .ex-area').allTextContents();
+  assert.deepEqual(areas, ['Algebra', 'Numerical', 'ODEs', 'Optimization', 'Statistics', '3D']);
+  const bad = []; let total = 0;
+  for (const area of areas) {
     if (await page.isHidden('#examples-panel')) await page.click('#btn-examples');
-    const chip = page.locator('#cas-examples .chip').nth(i);
-    const label = await chip.textContent();
-    await chip.click();
-    await page.waitForFunction(() => {
-      const r = document.querySelector('#result');
-      return r && !r.classList.contains('is-empty') && !document.querySelector('#btn-calc')?.classList.contains('busy') && r.textContent.trim().length > 0;
-    }, null, { timeout: 30000 }).catch(() => {});
-    await page.waitForTimeout(150);
-    const bad1 = await page.evaluate(() => document.querySelector('#result')?.classList.contains('is-error'));
-    if (bad1) bad.push(label);
+    await page.click(`#cas-examples .ex-area[data-area="${area}"]`);
+    const sel = `#cas-examples .ex-area-box[data-area="${area}"] .chip.example`;
+    const n = await page.locator(sel).count();
+    assert.ok(n >= 4, `only ${n} examples in ${area}`);
+    total += n;
+    for (let i = 0; i < n; i++) {
+      if (await page.isHidden('#examples-panel')) await page.click('#btn-examples');
+      const chip = page.locator(sel).nth(i);
+      const label = await chip.textContent();
+      await chip.click();
+      await page.waitForFunction(() => {
+        const r = document.querySelector('#result');
+        return r && !r.classList.contains('is-empty') && !document.querySelector('#btn-calc')?.classList.contains('busy') && r.textContent.trim().length > 0;
+      }, null, { timeout: 30000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      const bad1 = await page.evaluate(() => document.querySelector('#result')?.classList.contains('is-error'));
+      if (bad1) bad.push(`${area}: ${label}`);
+    }
   }
+  assert.ok(total >= 90, `only ${total} examples`);
   assert.deepEqual(bad, []);
   assert.deepEqual(errors, []);
   await context.close();

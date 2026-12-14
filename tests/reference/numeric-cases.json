@@ -1,0 +1,1012 @@
+{
+ "cases": [
+  {
+   "id": "newton-cubic",
+   "cat": "roots",
+   "latex": "\\operatorname{newton}(x^3-2x-5, x, 2)",
+   "check": {
+    "value": "float(mp.findroot(lambda x: x**3-2*x-5, 2))"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "bisection-cubic",
+   "cat": "roots",
+   "latex": "\\operatorname{bisection}(x^3-2x-5, x, 2, 3)",
+   "check": {
+    "value": "sp.optimize.brentq(lambda x: x**3-2*x-5, 2, 3, xtol=1e-15)"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "secant-dottie",
+   "cat": "roots",
+   "latex": "\\operatorname{secant}(\\cos x=x, x, 0, 1)",
+   "check": {
+    "value": "float(mp.findroot(lambda x: mp.cos(x)-x, 0.7))"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "newton-multiple-root",
+   "cat": "roots-boundary",
+   "latex": "\\operatorname{newton}((x-1)^3, x, 2)",
+   "check": {
+    "value": "1.0"
+   },
+   "tol": 1e-06,
+   "expect": "ok",
+   "note": "triple root: slow linear convergence, tolerance loose"
+  },
+  {
+   "id": "newton-lambert",
+   "cat": "roots",
+   "latex": "\\operatorname{newton}(xe^{x}-1, x, 0.5)",
+   "check": {
+    "value": "float(mp.lambertw(1))"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "bisection-sin",
+   "cat": "roots",
+   "latex": "\\operatorname{bisection}(\\sin x, x, 3, 4)",
+   "check": {
+    "value": "float(mp.pi)"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "newton-no-root",
+   "cat": "roots-nonconvergent",
+   "latex": "\\operatorname{newton}(x^2+1, x, 1)",
+   "check": {},
+   "tol": 1e-09,
+   "expect": "failed",
+   "note": ""
+  },
+  {
+   "id": "bisection-same-sign",
+   "cat": "roots-invalid",
+   "latex": "\\operatorname{bisection}(x^2+1, x, -1, 1)",
+   "check": {},
+   "tol": 1e-09,
+   "expect": "error",
+   "note": ""
+  },
+  {
+   "id": "nint-gauss",
+   "cat": "integral",
+   "latex": "\\operatorname{nint}(e^{-x^2}, x, -\\infty, \\infty)",
+   "check": {
+    "value": "float(mp.sqrt(mp.pi))"
+   },
+   "tol": 1e-10,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "nint-singular",
+   "cat": "integral-singular",
+   "latex": "\\operatorname{nint}(\\frac{1}{\\sqrt{x}}, x, 0, 1)",
+   "check": {
+    "value": "2.0"
+   },
+   "tol": 1e-08,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "nint-log",
+   "cat": "integral-singular",
+   "latex": "\\operatorname{nint}(\\ln x, x, 0, 1)",
+   "check": {
+    "value": "-1.0"
+   },
+   "tol": 1e-08,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "nint-oscill",
+   "cat": "integral",
+   "latex": "\\operatorname{nint}(\\sin(10x)^2, x, 0, \\pi)",
+   "check": {
+    "value": "float(mp.quad(lambda x: mp.sin(10*x)**2, [0, mp.pi]))"
+   },
+   "tol": 1e-10,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "nint-improper",
+   "cat": "integral",
+   "latex": "\\operatorname{nint}(\\frac{1}{1+x^2}, x, 0, \\infty)",
+   "check": {
+    "value": "float(mp.pi/2)"
+   },
+   "tol": 1e-10,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "nint-bessel-like",
+   "cat": "integral",
+   "latex": "\\operatorname{nint}(\\cos(x\\sin t), t, 0, \\pi)",
+   "check": {},
+   "tol": 1e-09,
+   "expect": "error",
+   "note": "x has no value: refused, not guessed"
+  },
+  {
+   "id": "nint-sinc",
+   "cat": "integral",
+   "latex": "\\operatorname{nint}(\\frac{\\sin x}{x}, x, 0.000001, 50)",
+   "check": {
+    "value": "float(mp.quad(lambda x: mp.sin(x)/x, [1e-6, 50]))"
+   },
+   "tol": 1e-08,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "simpson-sin",
+   "cat": "integral",
+   "latex": "\\operatorname{simpson}(\\sin x, x, 0, \\pi, 10)",
+   "check": {
+    "value": "float(sp.integrate.simpson(np.sin(np.linspace(0, np.pi, 11)), x=np.linspace(0, np.pi, 11)))"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "trapz-sin",
+   "cat": "integral",
+   "latex": "\\operatorname{trapz}(\\sin x, x, 0, \\pi, 10)",
+   "check": {
+    "value": "float(sp.integrate.trapezoid(np.sin(np.linspace(0, np.pi, 11)), x=np.linspace(0, np.pi, 11)))"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "simpson-odd-n",
+   "cat": "integral-invalid",
+   "latex": "\\operatorname{simpson}(\\sin x, x, 0, \\pi, 7)",
+   "check": {},
+   "tol": 1e-09,
+   "expect": "error",
+   "note": ""
+  },
+  {
+   "id": "nderiv-sin",
+   "cat": "derivative",
+   "latex": "\\operatorname{nderiv}(\\sin x, x, 1)",
+   "check": {
+    "value": "float(mp.cos(1))"
+   },
+   "tol": 1e-10,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "nderiv-exp2",
+   "cat": "derivative",
+   "latex": "\\operatorname{nderiv}(e^{x}, x, 2, 2)",
+   "check": {
+    "value": "float(mp.e**2)"
+   },
+   "tol": 1e-07,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "nsum-basel",
+   "cat": "series",
+   "latex": "\\operatorname{nsum}(\\frac{1}{k^2}, k, 1, \\infty)",
+   "check": {
+    "value": "float(mp.pi**2/6)"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "nsum-alt-harmonic",
+   "cat": "series",
+   "latex": "\\operatorname{nsum}(\\frac{(-1)^{k+1}}{k}, k, 1, \\infty)",
+   "check": {
+    "value": "float(mp.log(2))"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "nsum-geometric",
+   "cat": "series",
+   "latex": "\\operatorname{nsum}(0.5^k, k, 0, \\infty)",
+   "check": {
+    "value": "2.0"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "nsum-zeta3",
+   "cat": "series",
+   "latex": "\\operatorname{nsum}(\\frac{1}{k^3}, k, 1, \\infty)",
+   "check": {
+    "value": "float(mp.zeta(3))"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "nsum-finite",
+   "cat": "series",
+   "latex": "\\operatorname{nsum}(k^2, k, 1, 100)",
+   "check": {
+    "value": "338350.0"
+   },
+   "tol": 1e-15,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "nsum-harmonic-diverges",
+   "cat": "series-nonconvergent",
+   "latex": "\\operatorname{nsum}(\\frac{1}{k}, k, 1, \\infty)",
+   "check": {},
+   "tol": 1e-09,
+   "expect": "failed",
+   "note": ""
+  },
+  {
+   "id": "interp-quad",
+   "cat": "interpolation",
+   "latex": "\\operatorname{interp}(\\{(0,1),(1,3),(2,7)\\}, 3)",
+   "check": {
+    "value": "13.0"
+   },
+   "tol": 1e-15,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "interp-lagrange",
+   "cat": "interpolation",
+   "latex": "\\operatorname{interp}(\\{(1,2),(2,-1),(4,5),(5,0)\\}, 3)",
+   "check": {
+    "value": "float(sp.interpolate.lagrange([1,2,4,5],[2,-1,5,0])(3))"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "spline-natural",
+   "cat": "interpolation",
+   "latex": "\\operatorname{spline}(\\{(0,0),(1,1),(2,0),(3,1)\\}, 1.5)",
+   "check": {
+    "value": "float(sp.interpolate.CubicSpline([0,1,2,3],[0,1,0,1], bc_type='natural')(1.5))"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "spline-sin",
+   "cat": "interpolation",
+   "latex": "\\operatorname{spline}(\\{(0,0),(1,0.841470984807897),(2,0.909297426825682),(3,0.141120008059867),(4,-0.756802495307928)\\}, 2.5)",
+   "check": {
+    "value": "float(sp.interpolate.CubicSpline([0,1,2,3,4],np.sin([0,1,2,3,4]), bc_type='natural')(2.5))"
+   },
+   "tol": 1e-09,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "interp-duplicate-x",
+   "cat": "interpolation-invalid",
+   "latex": "\\operatorname{interp}(\\{(1,2),(1,3)\\}, 2)",
+   "check": {},
+   "tol": 1e-09,
+   "expect": "error",
+   "note": ""
+  },
+  {
+   "id": "ode-decay",
+   "cat": "ode",
+   "latex": "\\operatorname{ode}(y'=-0.5y, y(0)=10, t, 10)",
+   "check": {
+    "value": "10*np.exp(-5)"
+   },
+   "tol": 1e-07,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "ode-damped",
+   "cat": "ode-engineering",
+   "latex": "\\operatorname{ode}(y''=-0.4y'-9y, y(0)=1, y'(0)=0, t, 10)",
+   "check": {
+    "values.y": "sp.integrate.solve_ivp(lambda t,u:[u[1],-0.4*u[1]-9*u[0]], [0, 10], [1, 0], method='DOP853', rtol=1e-12, atol=1e-14).y[0][-1]",
+    "values.y'": "sp.integrate.solve_ivp(lambda t,u:[u[1],-0.4*u[1]-9*u[0]], [0, 10], [1, 0], method='DOP853', rtol=1e-12, atol=1e-14).y[1][-1]"
+   },
+   "tol": 1e-06,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "ode-pendulum",
+   "cat": "ode-engineering",
+   "latex": "\\operatorname{ode}(\\theta''=-9.81\\sin\\theta, \\theta(0)=2, \\theta'(0)=0, t, 10)",
+   "check": {
+    "values.theta": "sp.integrate.solve_ivp(lambda t,u:[u[1],-9.81*np.sin(u[0])], [0, 10], [2, 0], method='DOP853', rtol=1e-12, atol=1e-14).y[0][-1]"
+   },
+   "tol": 1e-05,
+   "expect": "ok",
+   "note": "compared relative to the amplitude 2 (the end value is near a zero crossing)",
+   "scale": 2.0
+  },
+  {
+   "id": "ode-coupled",
+   "cat": "ode-engineering",
+   "latex": "\\operatorname{ode}(\\begin{cases}x''=-2x+y\\\\y''=x-2y\\end{cases}, x(0)=1, x'(0)=0, y(0)=0, y'(0)=0, t, 20)",
+   "check": {
+    "values.x": "0.5*(np.cos(20)+np.cos(np.sqrt(3)*20))",
+    "values.y": "0.5*(np.cos(20)-np.cos(np.sqrt(3)*20))"
+   },
+   "tol": 1e-06,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "ode-lotka",
+   "cat": "ode",
+   "latex": "\\operatorname{ode}(\\begin{cases}x'=x-0.5xy\\\\y'=-0.75y+0.25xy\\end{cases}, x(0)=4, y(0)=2, t, 20)",
+   "check": {
+    "values.x": "sp.integrate.solve_ivp(lambda t,u:[u[0]-0.5*u[0]*u[1],-0.75*u[1]+0.25*u[0]*u[1]], [0, 20], [4, 2], method='DOP853', rtol=1e-12, atol=1e-14).y[0][-1]"
+   },
+   "tol": 1e-06,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "ode-logistic",
+   "cat": "ode",
+   "latex": "\\operatorname{ode}(P'=0.8P(1-P/100), P(0)=5, t, 15)",
+   "check": {
+    "value": "100/(1+19*np.exp(-0.8*15))"
+   },
+   "tol": 1e-08,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "ode-nonautonomous",
+   "cat": "ode",
+   "latex": "\\operatorname{ode}(y'=t-y, y(0)=1, t, 2)",
+   "check": {
+    "value": "2-1+2*np.exp(-2)"
+   },
+   "tol": 1e-08,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "rk4-step",
+   "cat": "ode",
+   "latex": "\\operatorname{rk4}(y'=t-y, y(0)=1, t, 2, 0.1)",
+   "check": {
+    "value": "2-1+2*np.exp(-2)"
+   },
+   "tol": 1e-06,
+   "expect": "ok",
+   "note": "RK4 with h=0.1: global error about 1e-7"
+  },
+  {
+   "id": "euler-step",
+   "cat": "ode",
+   "latex": "\\operatorname{euler}(y'=-y, y(0)=1, t, 2, 0.1)",
+   "check": {
+    "value": "0.9**20"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": "Euler gives exactly (1-h)^n"
+  },
+  {
+   "id": "ode-stiffish",
+   "cat": "ode-boundary",
+   "latex": "\\operatorname{ode}(y'=-50(y-\\cos t), y(0)=0, t, 2)",
+   "check": {
+    "value": "sp.integrate.solve_ivp(lambda t,u:[-50*(u[0]-np.cos(t))], [0, 2], [0], method='DOP853', rtol=1e-12, atol=1e-14).y[0][-1]"
+   },
+   "tol": 1e-06,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "ode-backward",
+   "cat": "ode-boundary",
+   "latex": "\\operatorname{ode}(y'=y, y(1)=e, t, 0)",
+   "check": {
+    "value": "1.0"
+   },
+   "tol": 1e-08,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "ode-blowup",
+   "cat": "ode-nonconvergent",
+   "latex": "\\operatorname{ode}(y'=y^2, y(0)=1, t, 2)",
+   "check": {},
+   "tol": 1e-09,
+   "expect": "failed",
+   "note": ""
+  },
+  {
+   "id": "ode-missing-ic",
+   "cat": "ode-invalid",
+   "latex": "\\operatorname{ode}(y''=-y, y(0)=1, t, 5)",
+   "check": {},
+   "tol": 1e-09,
+   "expect": "error",
+   "note": ""
+  },
+  {
+   "id": "fmin-parabola",
+   "cat": "optimization",
+   "latex": "\\operatorname{fmin}((x-2)^2+1, x, 0, 5)",
+   "check": {
+    "values.x": "2.0",
+    "values.f": "1.0"
+   },
+   "tol": 1e-07,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "fmax-xexp",
+   "cat": "optimization",
+   "latex": "\\operatorname{fmax}(xe^{-x}, x, 0, 5)",
+   "check": {
+    "values.x": "1.0",
+    "values.f": "float(1/mp.e)"
+   },
+   "tol": 1e-07,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "fmin-scipy",
+   "cat": "optimization",
+   "latex": "\\operatorname{fmin}(\\cos x+x/4, x, 0, 6)",
+   "check": {
+    "values.x": "sp.optimize.minimize_scalar(lambda x: np.cos(x)+x/4, bounds=(0,6), method='bounded', options={'xatol':1e-12}).x"
+   },
+   "tol": 1e-06,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "rosen-bfgs",
+   "cat": "optimization",
+   "latex": "\\operatorname{minimize}((1-x)^2+100(y-x^2)^2, (x,y), (-1.2,1))",
+   "check": {
+    "values.x": "1.0",
+    "values.y": "1.0"
+   },
+   "tol": 1e-06,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "rosen-nm",
+   "cat": "optimization",
+   "latex": "\\operatorname{minimize}((1-x)^2+100(y-x^2)^2, (x,y), (-1.2,1), neldermead)",
+   "check": {
+    "values.x": "1.0",
+    "values.y": "1.0"
+   },
+   "tol": 1e-06,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "booth",
+   "cat": "optimization",
+   "latex": "\\operatorname{minimize}((x+2y-7)^2+(2x+y-5)^2, (x,y), (0,0))",
+   "check": {
+    "values.x": "1.0",
+    "values.y": "3.0"
+   },
+   "tol": 1e-07,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "maximize-3d",
+   "cat": "optimization",
+   "latex": "\\operatorname{maximize}(-(x-1)^2-(y+2)^2-(z-3)^2+4, (x,y,z), (0,0,0))",
+   "check": {
+    "values.x": "1.0",
+    "values.y": "-2.0",
+    "values.z": "3.0",
+    "values.f": "4.0"
+   },
+   "tol": 1e-07,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "fit-exp",
+   "cat": "fitting",
+   "latex": "\\operatorname{fit}(ae^{bx}, x, \\{(0,2.51),(1,3.35),(2,4.59),(3,6.15),(4,8.29),(5,11.22)\\}, (a,b), (1,0.1))",
+   "check": {
+    "values.a": "sp.optimize.curve_fit(lambda x,a,b: a*np.exp(b*x), [0,1,2,3,4,5], [2.51,3.35,4.59,6.15,8.29,11.22], p0=[1,0.1], xtol=1e-14, ftol=1e-14)[0][0]",
+    "values.b": "sp.optimize.curve_fit(lambda x,a,b: a*np.exp(b*x), [0,1,2,3,4,5], [2.51,3.35,4.59,6.15,8.29,11.22], p0=[1,0.1], xtol=1e-14, ftol=1e-14)[0][1]"
+   },
+   "tol": 1e-06,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "fit-sine",
+   "cat": "fitting",
+   "latex": "\\operatorname{fit}(A\\sin(wx), x, \\{(0,0),(0.5,0.96),(1,1.68),(1.5,1.99),(2,1.82),(2.5,1.2),(3,0.28)\\}, (A,w), (1,1))",
+   "check": {
+    "values.A": "sp.optimize.curve_fit(lambda x,A,w: A*np.sin(w*x), [0,0.5,1,1.5,2,2.5,3], [0,0.96,1.68,1.99,1.82,1.2,0.28], p0=[1,1], xtol=1e-14, ftol=1e-14)[0][0]"
+   },
+   "tol": 1e-06,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "lsq-line",
+   "cat": "least-squares",
+   "latex": "\\operatorname{lsq}(\\begin{pmatrix}1&1\\\\1&2\\\\1&3\\\\1&4\\end{pmatrix}, \\begin{pmatrix}6\\\\5\\\\7\\\\10\\end{pmatrix})",
+   "check": {
+    "values.x1": "np.linalg.lstsq(np.array([[1,1],[1,2],[1,3],[1,4]],float), np.array([6,5,7,10],float), rcond=None)[0][0]",
+    "values.x2": "np.linalg.lstsq(np.array([[1,1],[1,2],[1,3],[1,4]],float), np.array([6,5,7,10],float), rcond=None)[0][1]"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "lsq-illcond",
+   "cat": "least-squares-illconditioned",
+   "latex": "\\operatorname{lsq}(\\begin{pmatrix}1&1\\\\1&1.0001\\\\1&0.9999\\end{pmatrix}, \\begin{pmatrix}2\\\\2.0001\\\\1.9999\\end{pmatrix})",
+   "check": {
+    "values.x1": "1.0",
+    "values.x2": "1.0"
+   },
+   "tol": 1e-08,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "lp-max",
+   "cat": "linear-programming",
+   "latex": "\\operatorname{lpmax}(3x+2y, x+y\\le4, x+3y\\le6)",
+   "check": {
+    "values.objective": "-sp.optimize.linprog([-3, -2], A_ub=[[1, 1], [1, 3]], b_ub=[4, 6], bounds=[(0,None)]*2, method='highs').fun"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "lp-min",
+   "cat": "linear-programming",
+   "latex": "\\operatorname{lpmin}(x+y, x+2y\\ge4, 3x+y\\ge6)",
+   "check": {
+    "values.objective": "sp.optimize.linprog([1, 1], A_ub=[[-1, -2], [-3, -1]], b_ub=[-4, -6], bounds=[(0,None)]*2, method='highs').fun",
+    "values.x": "8/5",
+    "values.y": "6/5"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "lp-3var",
+   "cat": "linear-programming",
+   "latex": "\\operatorname{lpmax}(2x+3y+z, x+y+z\\le10, 2x+y\\le14, y+3z\\le12)",
+   "check": {
+    "values.objective": "-sp.optimize.linprog([-2, -3, -1], A_ub=[[1, 1, 1], [2, 1, 0], [0, 1, 3]], b_ub=[10, 14, 12], bounds=[(0,None)]*3, method='highs').fun"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "lp-unbounded",
+   "cat": "linear-programming-boundary",
+   "latex": "\\operatorname{lpmax}(x+y, x-y\\le1)",
+   "check": {},
+   "tol": 1e-09,
+   "expect": "failed",
+   "note": ""
+  },
+  {
+   "id": "lp-infeasible",
+   "cat": "linear-programming-boundary",
+   "latex": "\\operatorname{lpmax}(x+y, x+y\\le1, x+y\\ge3)",
+   "check": {},
+   "tol": 1e-09,
+   "expect": "failed",
+   "note": ""
+  },
+  {
+   "id": "stats-desc",
+   "cat": "statistics",
+   "latex": "\\operatorname{stats}(\\{2,4,4,4,5,5,7,9\\})",
+   "check": {
+    "values.mean": "np.mean([2,4,4,4,5,5,7,9])",
+    "values.sd": "np.std([2,4,4,4,5,5,7,9], ddof=1)",
+    "values.sdPop": "np.std([2,4,4,4,5,5,7,9])",
+    "values.median": "np.median([2,4,4,4,5,5,7,9])",
+    "values.variance": "np.var([2,4,4,4,5,5,7,9], ddof=1)"
+   },
+   "tol": 1e-14,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "stats-large-offset",
+   "cat": "statistics-precision",
+   "latex": "\\operatorname{stats}(\\{1000000001,1000000002,1000000003\\})",
+   "check": {
+    "values.sd": "1.0",
+    "values.mean": "1000000002.0"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": "catastrophic cancellation check"
+  },
+  {
+   "id": "mean-scalar",
+   "cat": "statistics",
+   "latex": "\\operatorname{mean}(\\{3,7,8,10\\})",
+   "check": {
+    "value": "7.0"
+   },
+   "tol": 1e-15,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "corr",
+   "cat": "statistics",
+   "latex": "\\operatorname{corr}(\\{1,2,3,4,5\\},\\{2,4,5,4,5\\})",
+   "check": {
+    "value": "np.corrcoef([1,2,3,4,5],[2,4,5,4,5])[0,1]"
+   },
+   "tol": 1e-13,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "cov",
+   "cat": "statistics",
+   "latex": "\\operatorname{cov}(\\{1,2,3\\},\\{2,4,7\\})",
+   "check": {
+    "value": "np.cov([1,2,3],[2,4,7])[0,1]"
+   },
+   "tol": 1e-14,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "linreg",
+   "cat": "regression",
+   "latex": "\\operatorname{linreg}(\\{(1,2.1),(2,3.9),(3,6.2),(4,7.8),(5,10.1)\\})",
+   "check": {
+    "values.c1": "sp.stats.linregress([1,2,3,4,5],[2.1,3.9,6.2,7.8,10.1]).slope",
+    "values.c0": "sp.stats.linregress([1,2,3,4,5],[2.1,3.9,6.2,7.8,10.1]).intercept",
+    "values.r2": "sp.stats.linregress([1,2,3,4,5],[2.1,3.9,6.2,7.8,10.1]).rvalue**2"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "polyreg3",
+   "cat": "regression",
+   "latex": "\\operatorname{polyreg}(\\{(0,1.1),(1,1.9),(2,5.2),(3,9.8),(4,17.1),(5,26.2)\\}, 3)",
+   "check": {
+    "values.c3": "np.polyfit([0,1,2,3,4,5],[1.1,1.9,5.2,9.8,17.1,26.2],3)[0]",
+    "values.c0": "np.polyfit([0,1,2,3,4,5],[1.1,1.9,5.2,9.8,17.1,26.2],3)[3]"
+   },
+   "tol": 1e-09,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "normalcdf",
+   "cat": "distribution",
+   "latex": "\\operatorname{normalcdf}(-1.96, 1.96)",
+   "check": {
+    "value": "sp.stats.norm.cdf(1.96)-sp.stats.norm.cdf(-1.96)"
+   },
+   "tol": 1e-14,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "normalcdf-tail",
+   "cat": "distribution-boundary",
+   "latex": "\\operatorname{normalcdf}(8, \\infty)",
+   "check": {
+    "value": "sp.stats.norm.sf(8)"
+   },
+   "tol": 1e-10,
+   "expect": "ok",
+   "note": "far tail, relative accuracy"
+  },
+  {
+   "id": "normalcdf-musigma",
+   "cat": "distribution",
+   "latex": "\\operatorname{normalcdf}(-\\infty, 110, 100, 15)",
+   "check": {
+    "value": "sp.stats.norm.cdf(110, 100, 15)"
+   },
+   "tol": 1e-14,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "normalpdf",
+   "cat": "distribution",
+   "latex": "\\operatorname{normalpdf}(1.5, 1, 2)",
+   "check": {
+    "value": "sp.stats.norm.pdf(1.5, 1, 2)"
+   },
+   "tol": 1e-14,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "invnorm",
+   "cat": "distribution",
+   "latex": "\\operatorname{invnorm}(0.975)",
+   "check": {
+    "value": "sp.stats.norm.ppf(0.975)"
+   },
+   "tol": 1e-13,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "invnorm-tail",
+   "cat": "distribution-boundary",
+   "latex": "\\operatorname{invnorm}(0.0000000001)",
+   "check": {
+    "value": "sp.stats.norm.ppf(1e-10)"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "tcdf",
+   "cat": "distribution",
+   "latex": "\\operatorname{tcdf}(-\\infty, 2, 5)",
+   "check": {
+    "value": "sp.stats.t.cdf(2, 5)"
+   },
+   "tol": 1e-13,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "tpdf",
+   "cat": "distribution",
+   "latex": "\\operatorname{tpdf}(0.7, 3)",
+   "check": {
+    "value": "sp.stats.t.pdf(0.7, 3)"
+   },
+   "tol": 1e-13,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "invt",
+   "cat": "distribution",
+   "latex": "\\operatorname{invt}(0.975, 10)",
+   "check": {
+    "value": "sp.stats.t.ppf(0.975, 10)"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "binompdf",
+   "cat": "distribution",
+   "latex": "\\operatorname{binompdf}(10, 0.3, 4)",
+   "check": {
+    "value": "sp.stats.binom.pmf(4, 10, 0.3)"
+   },
+   "tol": 1e-13,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "binomcdf",
+   "cat": "distribution",
+   "latex": "\\operatorname{binomcdf}(20, 0.4, 7)",
+   "check": {
+    "value": "sp.stats.binom.cdf(7, 20, 0.4)"
+   },
+   "tol": 1e-13,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "binompdf-large",
+   "cat": "distribution-boundary",
+   "latex": "\\operatorname{binompdf}(1000, 0.5, 500)",
+   "check": {
+    "value": "sp.stats.binom.pmf(500, 1000, 0.5)"
+   },
+   "tol": 1e-11,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "poissonpdf",
+   "cat": "distribution",
+   "latex": "\\operatorname{poissonpdf}(3.5, 2)",
+   "check": {
+    "value": "sp.stats.poisson.pmf(2, 3.5)"
+   },
+   "tol": 1e-13,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "poissoncdf",
+   "cat": "distribution",
+   "latex": "\\operatorname{poissoncdf}(2, 3)",
+   "check": {
+    "value": "sp.stats.poisson.cdf(3, 2)"
+   },
+   "tol": 1e-13,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "expcdf",
+   "cat": "distribution",
+   "latex": "\\operatorname{expcdf}(1.5, 0.8)",
+   "check": {
+    "value": "sp.stats.expon.cdf(1.5, scale=1/0.8)"
+   },
+   "tol": 1e-14,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "exppdf",
+   "cat": "distribution",
+   "latex": "\\operatorname{exppdf}(1.5, 0.8)",
+   "check": {
+    "value": "sp.stats.expon.pdf(1.5, scale=1/0.8)"
+   },
+   "tol": 1e-14,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "binom-bad-p",
+   "cat": "distribution-invalid",
+   "latex": "\\operatorname{binompdf}(10, 1.5, 4)",
+   "check": {},
+   "tol": 1e-09,
+   "expect": "error",
+   "note": ""
+  },
+  {
+   "id": "tinterval",
+   "cat": "inference",
+   "latex": "\\operatorname{tinterval}(\\{5.1,4.9,5.3,5.0,4.8\\}, 0.95)",
+   "check": {
+    "values.lower": "sp.stats.t.interval(0.95, 4, loc=np.mean([5.1,4.9,5.3,5.0,4.8]), scale=sp.stats.sem([5.1,4.9,5.3,5.0,4.8]))[0]",
+    "values.upper": "sp.stats.t.interval(0.95, 4, loc=np.mean([5.1,4.9,5.3,5.0,4.8]), scale=sp.stats.sem([5.1,4.9,5.3,5.0,4.8]))[1]"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "zinterval",
+   "cat": "inference",
+   "latex": "\\operatorname{zinterval}(5, 0.2, 25, 0.95)",
+   "check": {
+    "values.lower": "sp.stats.norm.interval(0.95, loc=5, scale=0.2/5)[0]",
+    "values.upper": "sp.stats.norm.interval(0.95, loc=5, scale=0.2/5)[1]"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "ttest",
+   "cat": "inference",
+   "latex": "\\operatorname{ttest}(\\{5.1,4.9,5.3,5.0,4.8\\}, 5)",
+   "check": {
+    "values.stat": "sp.stats.ttest_1samp([5.1,4.9,5.3,5.0,4.8], 5).statistic",
+    "values.p": "sp.stats.ttest_1samp([5.1,4.9,5.3,5.0,4.8], 5).pvalue"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "ttest-less",
+   "cat": "inference",
+   "latex": "\\operatorname{ttest}(\\{5.1,4.9,5.3,5.0,4.8\\}, 5.3, less)",
+   "check": {
+    "values.p": "sp.stats.ttest_1samp([5.1,4.9,5.3,5.0,4.8], 5.3, alternative='less').pvalue"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "ttest2",
+   "cat": "inference",
+   "latex": "\\operatorname{ttest2}(\\{1,2,3,4\\},\\{2,3,4,5,6\\})",
+   "check": {
+    "values.stat": "sp.stats.ttest_ind([1,2,3,4],[2,3,4,5,6], equal_var=False).statistic",
+    "values.p": "sp.stats.ttest_ind([1,2,3,4],[2,3,4,5,6], equal_var=False).pvalue"
+   },
+   "tol": 1e-10,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "ztest",
+   "cat": "inference",
+   "latex": "\\operatorname{ztest}(5.2, 36, 5, 0.6)",
+   "check": {
+    "values.stat": "(5.2-5)/(0.6/6)",
+    "values.p": "2*sp.stats.norm.sf(abs((5.2-5)/(0.6/6)))"
+   },
+   "tol": 1e-12,
+   "expect": "ok",
+   "note": ""
+  },
+  {
+   "id": "curve3d-helix-length",
+   "cat": "3d",
+   "latex": "\\operatorname{curve3d}((\\cos t, \\sin t, t/5), t, 0, 20)",
+   "check": {
+    "value": "20*np.sqrt(1+0.04)"
+   },
+   "tol": 0.0001,
+   "expect": "ok",
+   "note": "arc length from 600 chords"
+  }
+ ]
+}

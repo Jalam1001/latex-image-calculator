@@ -89,7 +89,18 @@ export class Chart {
     this.draw();
   }
 
-  color(s, i) { return s.highlight ? '#b3261e' : CURVE_COLORS[i % (CURVE_COLORS.length - 1)]; }
+  color(s, i) {
+    if (s.highlight) return '#b3261e';
+    if (typeof s.colorRamp === 'number') {
+      // Low levels blue, high levels red (contour plots).
+      const stops = [[38, 70, 160], [30, 130, 150], [60, 150, 70], [220, 160, 40], [190, 50, 40]];
+      const x = Math.max(0, Math.min(1, s.colorRamp)) * (stops.length - 1);
+      const k = Math.min(stops.length - 2, Math.floor(x)); const f = x - k;
+      const c = stops[k].map((v, n) => Math.round(v + (stops[k + 1][n] - v) * f));
+      return `rgb(${c.join(',')})`;
+    }
+    return CURVE_COLORS[i % (CURVE_COLORS.length - 1)];
+  }
 
   #colors() {
     const cs = getComputedStyle(document.documentElement);
