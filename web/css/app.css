@@ -566,13 +566,18 @@ video { max-height: 55vh; object-fit: contain; }
 .tool.graph-it { min-height: 34px; padding: 0.1rem 0.7rem; font-size: var(--fs-s); }
 .tool.graph-it .ico { width: 18px; height: 18px; }
 
-.graph-panel { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.graph-panel { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; container-type: inline-size; }
 
 /* The row of keys under the screen of a graphing calculator. */
 .g-keys {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(3.7em, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 0.25rem;
+}
+/* Too narrow for seven keys in a row (a small phone, or large text): two rows. */
+@container (max-width: 22.5rem) {
+  .g-keys { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .g-keys .gk:last-child { grid-column: span 2; }
 }
 .gk {
   min-height: 34px;
@@ -582,9 +587,9 @@ video { max-height: 55vh; object-fit: contain; }
   border-bottom-width: 2px;
   background: var(--key-fn);
   color: #c9ced6;
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
   white-space: nowrap;
   min-width: 0;
   overflow: hidden;
@@ -758,7 +763,10 @@ details select { margin: 0.25rem 0 0; display: flex; width: 100%; color: var(--t
 }
 .history-q { min-width: 0; overflow-x: auto; overflow-y: hidden; font-size: 0.92rem; }
 .history-q .katex-display { margin: 0; text-align: left; }
-.history-a { font-family: var(--mono); color: var(--amber-hi); white-space: nowrap; font-size: 0.82rem; }
+.history > li { min-width: 0; }
+.history-item { min-width: 0; }
+.history-a { font-family: var(--mono); color: var(--amber-hi); white-space: nowrap; font-size: 0.82rem; min-width: 0; flex-shrink: 1; overflow-x: auto; scrollbar-width: none; }
+.history-a::-webkit-scrollbar { display: none; }
 .history-empty { color: var(--muted); font-size: 0.82rem; }
 .sheet-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .sheet-foot .hint { margin: 0; }
