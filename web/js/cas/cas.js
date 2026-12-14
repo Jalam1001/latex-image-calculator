@@ -400,7 +400,7 @@ export class Cas {
     const free = freeSymbols(j);
     if (free.size === 0) {
       const r = Q.fromJson(this.evaluateJson(j));
-      if (r && r.d === 1n) return this.out('factor', null, { latex: factorInteger(r.n), approx: false, plot: false, status: 'exact' });
+      if (r && r.d === 1n) return this.out('factor', Q.toJson(r), { latex: factorInteger(r.n), approx: false, plot: false, status: 'exact' });
     }
     const e = this.box(['Factor', j]).evaluate();
     this.checkErrors(e.json);
@@ -539,7 +539,7 @@ export class Cas {
 
   linearResult(lin, vars, notes, neqs) {
     if (lin.type === 'none') {
-      return this.out('solve', ['EmptySet'], { latex: '\\text{no solution}', status: 'exact', approx: false, plot: false, detail: neqs > 1 ? 'The equations contradict each other, so no values satisfy all of them.' : 'No value satisfies this equation.', notes });
+      return this.out('solve', ['EmptySet'], { latex: '\\text{no solution}', status: 'exact', approx: false, plot: false, extra: { solutions: [], vars }, detail: neqs > 1 ? 'The equations contradict each other, so no values satisfy all of them.' : 'No value satisfies this equation.', notes });
     }
     if (lin.type === 'unique') {
       const latex = vars.map((v, i) => `${v}=${Q.toLatex(lin.x[i])}`).join(',\\ ');
@@ -601,7 +601,7 @@ export class Cas {
       return { ok: true, kind: 'symbolic', op: 'solve', title: OP_TITLE.solve, status: 'numeric', resultLatex: latex, resultJson: shown.length === 1 ? shown[0] : ['List', ...shown], approxText: shown.map((r) => formatComplex(String(r), '0', 15).text).join(', '), notes, solutions: shown.map((r) => ({ [v]: r })), vars: [v] };
     }
     if (Array.isArray(sols) && sols.length === 0) {
-      return this.out('solve', ['EmptySet'], { latex: '\\text{no solution}', status: 'exact', approx: false, plot: false, notes, detail: 'The engine found no solution, and a numerical search found no real solution between −1000 and 1000.' });
+      return this.out('solve', ['EmptySet'], { latex: '\\text{no real solution found}', status: 'numeric', approx: false, plot: false, extra: { solutions: [], vars: [v] }, notes, detail: 'The engine found no solution, and a numerical search found no real solution between −1000 and 1000.' });
     }
     throw new CasError('No solution was found: the equation could not be solved exactly, and a numerical search found no real solution between −1000 and 1000.');
   }
@@ -1169,6 +1169,7 @@ export class Cas {
         res.approxLatex = values.map((v, i) => `\\lambda_{${i + 1}}\\approx ${formatComplex(String(v.re), String(v.im), 10).latex}`).join(',\\quad ');
       }
       res.workLatex = workLatex;
+      res.multiplicities = values.map((v) => v.mult);
       return res;
     }
     // Eigenvectors: exact null spaces for rational eigenvalues, numerical for real irrational ones.

@@ -1,0 +1,3772 @@
+{
+ "results": [
+  {
+   "id": "alg-01",
+   "latex": "\\operatorname{factor}(x^2-5x+6)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "factor",
+   "status": "exact",
+   "decimals": false,
+   "head": "Multiply",
+   "order": false,
+   "resultLatex": "(x-3)(x-2)",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     2.99,
+     0
+    ],
+    [
+     0.56,
+     0
+    ],
+    [
+     -0.2275,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "alg-02",
+   "latex": "\\operatorname{expand}((x+1)^3)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "expand",
+   "status": "exact",
+   "decimals": false,
+   "head": "Add",
+   "order": false,
+   "resultLatex": "x^3+3x^2+3x+1",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     4.913,
+     0
+    ],
+    [
+     17.576,
+     0
+    ],
+    [
+     37.595375,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "alg-03",
+   "latex": "\\operatorname{simplify}(\\frac{x^2-1}{x-1})",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "simplify",
+   "status": "exact",
+   "decimals": false,
+   "head": "Add",
+   "order": false,
+   "resultLatex": "x+1",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     1.7,
+     0
+    ],
+    [
+     2.6,
+     0
+    ],
+    [
+     3.35,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "alg-04",
+   "latex": "\\operatorname{factor}(x^3-8)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "factor",
+   "status": "exact",
+   "decimals": false,
+   "head": "Multiply",
+   "order": false,
+   "resultLatex": "(x^2+2x+4)(x-2)",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     -7.657,
+     0
+    ],
+    [
+     -3.904,
+     0
+    ],
+    [
+     4.977875,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "alg-05",
+   "latex": "\\operatorname{factor}(2x^2+7x+3)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "factor",
+   "status": "exact",
+   "decimals": false,
+   "head": "Multiply",
+   "order": false,
+   "resultLatex": "(x+3)(2x+1)",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     8.88,
+     0
+    ],
+    [
+     19.32,
+     0
+    ],
+    [
+     30.495,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "alg-06",
+   "latex": "\\operatorname{expand}((x-y)(x+y)^2)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "expand",
+   "status": "exact",
+   "decimals": false,
+   "head": "Add",
+   "order": false,
+   "resultLatex": "x^3-y^3+yx^2-xy^2",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     0.72,
+     0
+    ],
+    [
+     4.608,
+     0
+    ],
+    [
+     8.128125,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "alg-07",
+   "latex": "\\operatorname{factor}(x^4-1)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "factor",
+   "status": "exact",
+   "decimals": false,
+   "head": "Multiply",
+   "order": false,
+   "resultLatex": "(x-1)(x+1)(x^2+1)",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     -0.7599,
+     0
+    ],
+    [
+     5.5536,
+     0
+    ],
+    [
+     29.49800625,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "alg-08",
+   "latex": "\\operatorname{simplify}(\\sin^2x+\\cos^2x)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "simplify",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "1",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "alg-09",
+   "latex": "\\operatorname{apart}(\\frac{1}{x^2-1})",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "apart",
+   "status": "exact",
+   "decimals": false,
+   "head": "Add",
+   "order": false,
+   "resultLatex": "\\frac{1}{2(x-1)}-\\frac{1}{2(x+1)}",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     -1.9607843137254901,
+     0
+    ],
+    [
+     0.6410256410256411,
+     0
+    ],
+    [
+     0.22111663902708678,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "alg-10",
+   "latex": "\\operatorname{expand}((2x-3)^4)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "expand",
+   "status": "exact",
+   "decimals": false,
+   "head": "Add",
+   "order": false,
+   "resultLatex": "16x^4-96x^3+216x^2-216x+81",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     6.5536,
+     0
+    ],
+    [
+     0.0016,
+     0
+    ],
+    [
+     8.3521,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "alg-11",
+   "latex": "\\operatorname{factor}(360)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "factor",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "2^{3}\\cdot 3^{2}\\cdot 5",
+   "message": null,
+   "value": [
+    360,
+    0
+   ]
+  },
+  {
+   "id": "alg-12",
+   "latex": "\\frac{1}{3}+\\frac{1}{x}",
+   "ok": true,
+   "kind": "function",
+   "op": null,
+   "status": "exact",
+   "decimals": false,
+   "head": "Add",
+   "order": false,
+   "resultLatex": null,
+   "message": "This is a function of x. Tap Graph to draw it, or put a number in place of x.",
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     1.7619047619047619,
+     0
+    ],
+    [
+     0.9583333333333334,
+     0
+    ],
+    [
+     0.7588652482269503,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sol-01",
+   "latex": "x^2-5x+6=0",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "x=2,\\quad x=3",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      2,
+      0
+     ]
+    },
+    {
+     "x": [
+      3,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol-02",
+   "latex": "2x+3=7",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "x=2",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol-03",
+   "latex": "x^2+1=0",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "x=-i,\\quad x=i",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      0,
+      -1
+     ]
+    },
+    {
+     "x": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol-04",
+   "latex": "x^2-2=0",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "x=-\\sqrt{2},\\quad x=\\sqrt{2}",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      -1.4142135623730951,
+      0
+     ]
+    },
+    {
+     "x": [
+      1.4142135623730951,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol-05",
+   "latex": "x^3-6x^2+11x-6=0",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "x=1,\\quad x=2,\\quad x=3",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      1,
+      0
+     ]
+    },
+    {
+     "x": [
+      2,
+      0
+     ]
+    },
+    {
+     "x": [
+      3,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol-06",
+   "latex": "\\sqrt{x+3}=x-3",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "x=6",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      6,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol-07",
+   "latex": "\\frac{x}{2}+\\frac{x}{3}=5",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "x=6",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      6,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol-08",
+   "latex": "x^5+x+1=3",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "numeric",
+   "decimals": true,
+   "head": "List",
+   "order": false,
+   "resultLatex": "x\\approx -0.973\\,430\\,108\\,464\\,818-0.787\\,315\\,815\\,718\\,887i,\\quad x\\approx -0.973\\,430\\,108\\,464\\,818+0.787\\,315\\,815\\,718\\,887i,\\quad x\\approx 0.473\\,430\\,108\\,464\\,818-1.025\\,590\\,585\\,948\\,28i,\\quad x\\approx 0.473\\,430\\,108\\,464\\,818+1.025\\,590\\,585\\,948\\,28i,\\quad x=1",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      -0.9734301084648181,
+      -0.7873158157188872
+     ]
+    },
+    {
+     "x": [
+      -0.9734301084648181,
+      0.7873158157188872
+     ]
+    },
+    {
+     "x": [
+      0.4734301084648181,
+      -1.025590585948282
+     ]
+    },
+    {
+     "x": [
+      0.4734301084648181,
+      1.025590585948282
+     ]
+    },
+    {
+     "x": [
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol-09",
+   "latex": "\\cos x=x",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "numeric",
+   "decimals": true,
+   "head": null,
+   "order": false,
+   "resultLatex": "x\\approx 0.739\\,085\\,133\\,215\\,161",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      0.7390851332151607,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol-10",
+   "latex": "2^x=8",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "x=3",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      3,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol-11",
+   "latex": "\\begin{cases}x+y=3\\\\x-y=1\\end{cases}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "x=2,\\ y=1",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      2,
+      0
+     ],
+     "y": [
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol-12",
+   "latex": "\\begin{cases}2x+3y-z=1\\\\x-y+2z=3\\\\3x+y+z=4\\end{cases}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "x=1,\\ y=0,\\ z=1",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      1,
+      0
+     ],
+     "y": [
+      0,
+      0
+     ],
+     "z": [
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol-13",
+   "latex": "\\begin{cases}0.5x+1.2y=3.4\\\\2.1x-0.7y=1.1\\end{cases}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "x=\\frac{370}{287},\\ y=\\frac{659}{287}",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      1.289198606271777,
+      0
+     ],
+     "y": [
+      2.2961672473867596,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol-14",
+   "latex": "\\begin{cases}x^2+y^2=25\\\\x+y=7\\end{cases}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "system",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "x=3,\\ y=4\\quad\\text{or}\\quad x=4,\\ y=3",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      3,
+      0
+     ],
+     "y": [
+      4,
+      0
+     ]
+    },
+    {
+     "x": [
+      4,
+      0
+     ],
+     "y": [
+      3,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol-15",
+   "latex": "\\begin{cases}x+y=1\\\\2x+2y=5\\end{cases}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": "EmptySet",
+   "order": false,
+   "resultLatex": "\\text{no solution}",
+   "message": null,
+   "solutions": []
+  },
+  {
+   "id": "sol-16",
+   "latex": "x^2+bx+c=0",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "x=\\frac{1}{2}(\\sqrt{b^2-4c}-b),\\quad x=\\frac{1}{2}(-b-\\sqrt{b^2-4c})",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     [
+      0.3,
+      0.5099019513592785
+     ],
+     [
+      0.3,
+      -0.5099019513592785
+     ]
+    ],
+    [
+     [
+      0.588533865071371,
+      0
+     ],
+     [
+      -2.8885338650713708,
+      0
+     ]
+    ],
+    [
+     [
+      2.271779788708135,
+      0
+     ],
+     [
+      0.5282202112918652,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "sol-17",
+   "latex": "\\operatorname{nsolve}(e^{-x}=x,x,0.5)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "nsolve",
+   "status": "numeric",
+   "decimals": true,
+   "head": null,
+   "order": false,
+   "resultLatex": "x\\approx 0.567\\,143\\,290\\,409\\,784",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      0.5671432904097838,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol-18",
+   "latex": "|x-2|=5",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "x=-3,\\quad x=7",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      -3,
+      0
+     ]
+    },
+    {
+     "x": [
+      7,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol-19",
+   "latex": "x^4-10x^2+9=0",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "x=-3,\\quad x=-1,\\quad x=1,\\quad x=3",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      -3,
+      0
+     ]
+    },
+    {
+     "x": [
+      -1,
+      0
+     ]
+    },
+    {
+     "x": [
+      1,
+      0
+     ]
+    },
+    {
+     "x": [
+      3,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dif-01",
+   "latex": "\\frac{d}{dx}\\sin(x^2)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "diff",
+   "status": "exact",
+   "decimals": false,
+   "head": "Multiply",
+   "order": false,
+   "resultLatex": "2x\\cos(x^2)",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     1.2352660020541701,
+     0
+    ],
+    [
+     -2.6738840868205043,
+     0
+    ],
+    [
+     3.404509473458935,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "dif-02",
+   "latex": "\\frac{d}{dx}x^3e^x",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "diff",
+   "status": "exact",
+   "decimals": false,
+   "head": "Add",
+   "order": false,
+   "resultLatex": "x^3e^{x}+3x^2e^{x}",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     3.650933658643974,
+     0
+    ],
+    [
+     58.32690982967687,
+     0
+    ],
+    [
+     309.800089605723,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "dif-03",
+   "latex": "\\frac{d^2}{dx^2}\\ln(x)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "diff",
+   "status": "exact",
+   "decimals": false,
+   "head": "Divide",
+   "order": false,
+   "resultLatex": "\\frac{-1}{x^2}",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     -2.0408163265306123,
+     0
+    ],
+    [
+     -0.390625,
+     0
+    ],
+    [
+     -0.1810774105930285,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "dif-04",
+   "latex": "\\frac{\\partial}{\\partial y}(x^2y^3+\\sin(xy))",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "diff",
+   "status": "exact",
+   "decimals": false,
+   "head": "Add",
+   "order": false,
+   "resultLatex": "3x^2y^2+x\\cos(xy)",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     2.913922024642168,
+     0
+    ],
+    [
+     5.373944335411129,
+     0
+    ],
+    [
+     59.23322281676399,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "dif-05",
+   "latex": "\\frac{d}{dx}\\frac{x}{x^2+1}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "diff",
+   "status": "exact",
+   "decimals": false,
+   "head": "Divide",
+   "order": false,
+   "resultLatex": "\\frac{1-x^2}{(x^2+1)^2}",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     0.22971938200981937,
+     0
+    ],
+    [
+     -0.12309051887387956,
+     0
+    ],
+    [
+     -0.1063041942410922,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "dif-06",
+   "latex": "\\frac{d}{dx}\\arctan(x)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "diff",
+   "status": "exact",
+   "decimals": false,
+   "head": "Divide",
+   "order": false,
+   "resultLatex": "\\frac{1}{x^2+1}",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     0.6711409395973155,
+     0
+    ],
+    [
+     0.2808988764044944,
+     0
+    ],
+    [
+     0.15331544653123802,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "dif-07",
+   "latex": "\\frac{d}{dt}e^{-0.5t}\\cos(3t)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "diff",
+   "status": "numeric",
+   "decimals": true,
+   "head": "Add",
+   "order": false,
+   "resultLatex": "-3\\sin(3t)\\exp(-0.5t)-0.5\\cos(3t)\\exp(-0.5t)",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     -2.424832974571116,
+     0
+    ],
+    [
+     1.3610142926553443,
+     0
+    ],
+    [
+     -0.469261810193662,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "dif-08",
+   "latex": "\\frac{d}{dx}\\sqrt{x^2+1}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "diff",
+   "status": "exact",
+   "decimals": false,
+   "head": "Divide",
+   "order": false,
+   "resultLatex": "\\frac{x}{\\sqrt{x^2+1}}",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     0.5734623443633283,
+     0
+    ],
+    [
+     0.847998304005088,
+     0
+    ],
+    [
+     0.9201546356285785,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "int-01",
+   "latex": "\\int x^2\\,dx",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "integrate",
+   "status": "exact",
+   "decimals": false,
+   "head": "Multiply",
+   "order": false,
+   "resultLatex": "\\frac{x^3}{3}",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     0.11433333333333333,
+     0
+    ],
+    [
+     1.3653333333333333,
+     0
+    ],
+    [
+     4.325958333333333,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "int-02",
+   "latex": "\\int x\\cos(x)\\,dx",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "integrate",
+   "status": "exact",
+   "decimals": false,
+   "head": "Add",
+   "order": false,
+   "resultLatex": "x\\sin(x)+\\cos(x)",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     1.2157945683508722,
+     0
+    ],
+    [
+     1.5701182425651194,
+     0
+    ],
+    [
+     0.9692493022849306,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "int-03",
+   "latex": "\\int\\frac{1}{x}\\,dx",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "integrate",
+   "status": "exact",
+   "decimals": false,
+   "head": "Ln",
+   "order": false,
+   "resultLatex": "\\ln(\\vert x\\vert)",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     -0.3566749439387324,
+     0
+    ],
+    [
+     0.4700036292457356,
+     0
+    ],
+    [
+     0.8544153281560676,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "int-04",
+   "latex": "\\int e^{2x}\\,dx",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "integrate",
+   "status": "exact",
+   "decimals": false,
+   "head": "Multiply",
+   "order": false,
+   "resultLatex": "\\frac{\\exp(2x)}{2}",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     2.0275999834223373,
+     0
+    ],
+    [
+     12.266265098554674,
+     0
+    ],
+    [
+     54.97358622606175,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "int-05",
+   "latex": "\\int\\frac{1}{1+x^2}\\,dx",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "integrate",
+   "status": "exact",
+   "decimals": false,
+   "head": "Arctan",
+   "order": false,
+   "resultLatex": "\\arctan(x)",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     0.6107259643892086,
+     0
+    ],
+    [
+     1.0121970114513341,
+     0
+    ],
+    [
+     1.168475228934456,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "int-06",
+   "latex": "\\int_0^1 x^2\\,dx",
+   "ok": true,
+   "kind": "number",
+   "op": null,
+   "status": "exact",
+   "decimals": false,
+   "head": "Rational",
+   "order": false,
+   "resultLatex": "\\frac{1}{3}",
+   "message": null,
+   "value": [
+    0.3333333333333333,
+    0
+   ]
+  },
+  {
+   "id": "int-07",
+   "latex": "\\int_0^{\\pi}\\sin(x)\\,dx",
+   "ok": true,
+   "kind": "number",
+   "op": null,
+   "status": "numeric",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "2",
+   "message": null,
+   "value": [
+    2,
+    0
+   ]
+  },
+  {
+   "id": "int-08",
+   "latex": "\\int_0^1 e^{-x^2}\\,dx",
+   "ok": true,
+   "kind": "number",
+   "op": null,
+   "status": "numeric",
+   "decimals": false,
+   "head": "Multiply",
+   "order": false,
+   "resultLatex": "0.746824132812427",
+   "message": null,
+   "value": [
+    0.746824132812427,
+    0
+   ]
+  },
+  {
+   "id": "int-09",
+   "latex": "\\int_0^2\\sin(\\sin(x))\\,dx",
+   "ok": true,
+   "kind": "number",
+   "op": null,
+   "status": "numeric",
+   "decimals": null,
+   "head": null,
+   "order": false,
+   "resultLatex": "1.247056058244",
+   "message": null,
+   "value": [
+    1.2470560582440031,
+    0
+   ]
+  },
+  {
+   "id": "int-10",
+   "latex": "\\int_0^1\\frac{1}{1+x^2}\\,dx",
+   "ok": true,
+   "kind": "number",
+   "op": null,
+   "status": "exact",
+   "decimals": false,
+   "head": "Multiply",
+   "order": false,
+   "resultLatex": "\\frac{\\pi}{4}",
+   "message": null,
+   "value": [
+    0.7853981633974483,
+    0
+   ]
+  },
+  {
+   "id": "int-11",
+   "latex": "\\int\\sin^2(x)\\,dx",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "integrate",
+   "status": "exact",
+   "decimals": false,
+   "head": "Add",
+   "order": false,
+   "resultLatex": "\\frac{x}{2}-\\frac{\\sin(2x)}{4}",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     0.10363756750288496,
+     0
+    ],
+    [
+     0.814593535856895,
+     0
+    ],
+    [
+     1.4249808143910252,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "lim-01",
+   "latex": "\\lim_{x\\to0}\\frac{\\sin x}{x}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "limit",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "1",
+   "message": null,
+   "value": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "lim-02",
+   "latex": "\\lim_{x\\to\\infty}(1+\\frac{1}{x})^x",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "limit",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "e",
+   "message": null,
+   "value": [
+    2.718281828459045,
+    0
+   ]
+  },
+  {
+   "id": "lim-03",
+   "latex": "\\lim_{x\\to2}\\frac{x^2-4}{x-2}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "limit",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "4",
+   "message": null,
+   "value": [
+    4,
+    0
+   ]
+  },
+  {
+   "id": "lim-04",
+   "latex": "\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "limit",
+   "status": "exact",
+   "decimals": false,
+   "head": "Rational",
+   "order": false,
+   "resultLatex": "\\frac{1}{2}",
+   "message": null,
+   "value": [
+    0.5,
+    0
+   ]
+  },
+  {
+   "id": "lim-05",
+   "latex": "\\lim_{x\\to0}\\frac{|x|}{x}",
+   "ok": false,
+   "kind": "unsupported",
+   "op": null,
+   "status": "unsupported",
+   "decimals": null,
+   "head": null,
+   "order": false,
+   "resultLatex": null,
+   "message": "The limit does not exist: the function approaches -1 from the left and 1 from the right."
+  },
+  {
+   "id": "lim-06",
+   "latex": "\\lim_{x\\to\\infty}\\frac{3x^2+1}{x^2-5}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "limit",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "3",
+   "message": null,
+   "value": [
+    3,
+    0
+   ]
+  },
+  {
+   "id": "ser-01",
+   "latex": "\\operatorname{taylor}(e^x,x,0,4)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "taylor",
+   "status": "exact",
+   "decimals": false,
+   "head": "Add",
+   "order": false,
+   "resultLatex": "1+x+\\frac{x^{2}}{2}+\\frac{x^{3}}{6}+\\frac{x^{4}}{24}+O\\left(x^{5}\\right)",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     2.0121708333333332,
+     0
+    ],
+    [
+     4.835733333333334,
+     0
+    ],
+    [
+     9.544979427083334,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ser-02",
+   "latex": "\\operatorname{taylor}(\\sin(x),x,0,7)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "taylor",
+   "status": "exact",
+   "decimals": false,
+   "head": "Add",
+   "order": false,
+   "resultLatex": "x-\\frac{x^{3}}{6}+\\frac{x^{5}}{120}-\\frac{x^{7}}{5040}+O\\left(x^{8}\\right)",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     0.6442175765277778,
+     0
+    ],
+    [
+     0.9993885663492064,
+     0
+    ],
+    [
+     0.7057418460343812,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ser-03",
+   "latex": "\\operatorname{taylor}(\\ln(x),x,1,4)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "taylor",
+   "status": "exact",
+   "decimals": false,
+   "head": "Add",
+   "order": false,
+   "resultLatex": "(x-1)-\\frac{(x-1)^{2}}{2}+\\frac{(x-1)^{3}}{3}-\\frac{(x-1)^{4}}{4}+O\\left((x-1)^{5}\\right)",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     -0.356025,
+     0
+    ],
+    [
+     0.4596,
+     0
+    ],
+    [
+     0.4284984375,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ser-04",
+   "latex": "\\operatorname{maclaurin}(\\frac{1}{1-x},x,5)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "maclaurin",
+   "status": "exact",
+   "decimals": false,
+   "head": "Add",
+   "order": false,
+   "resultLatex": "1+x+x^{2}+x^{3}+x^{4}+x^{5}+O\\left(x^{6}\\right)",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     2.94117,
+     0
+    ],
+    [
+     26.29536,
+     0
+    ],
+    [
+     124.0186959375,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sum-01",
+   "latex": "\\sum_{k=1}^{n}k",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "sum",
+   "status": "exact",
+   "decimals": false,
+   "head": "Divide",
+   "order": false,
+   "resultLatex": "\\frac{n(n+1)}{2}",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 7,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 7,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 7,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     28,
+     0
+    ],
+    [
+     28,
+     0
+    ],
+    [
+     28,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sum-02",
+   "latex": "\\sum_{k=1}^{n}k^2",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "sum",
+   "status": "exact",
+   "decimals": false,
+   "head": "Divide",
+   "order": false,
+   "resultLatex": "\\frac{1}{6}n(n+1)(2n+1)",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 9,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 9,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 9,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     285,
+     0
+    ],
+    [
+     285,
+     0
+    ],
+    [
+     285,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sum-03",
+   "latex": "\\sum_{k=0}^{n}2^k",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "sum",
+   "status": "exact",
+   "decimals": false,
+   "head": "Add",
+   "order": false,
+   "resultLatex": "2^{n+1}-1",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 6,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 6,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 6,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     127,
+     0
+    ],
+    [
+     127,
+     0
+    ],
+    [
+     127,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sum-04",
+   "latex": "\\sum_{k=1}^{100}k",
+   "ok": true,
+   "kind": "number",
+   "op": null,
+   "status": "numeric",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "5050",
+   "message": null,
+   "value": [
+    5050,
+    0
+   ]
+  },
+  {
+   "id": "sum-05",
+   "latex": "\\sum_{k=1}^{\\infty}\\frac{1}{k^2}",
+   "ok": true,
+   "kind": "number",
+   "op": null,
+   "status": "exact",
+   "decimals": false,
+   "head": "Divide",
+   "order": false,
+   "resultLatex": "\\frac{\\pi^2}{6}",
+   "message": null,
+   "value": [
+    1.6449340668482264,
+    0
+   ]
+  },
+  {
+   "id": "sum-06",
+   "latex": "\\prod_{k=1}^{6}k",
+   "ok": true,
+   "kind": "number",
+   "op": null,
+   "status": "numeric",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "720",
+   "message": null,
+   "value": [
+    720,
+    0
+   ]
+  },
+  {
+   "id": "mat-01",
+   "latex": "\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}\\begin{pmatrix}5&6\\\\7&8\\end{pmatrix}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "matrix",
+   "status": "exact",
+   "decimals": false,
+   "head": "Matrix",
+   "order": false,
+   "resultLatex": "\\begin{pmatrix}19&22\\\\43&50\\end{pmatrix}",
+   "message": null,
+   "matrix": [
+    [
+     [
+      19,
+      0
+     ],
+     [
+      22,
+      0
+     ]
+    ],
+    [
+     [
+      43,
+      0
+     ],
+     [
+      50,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mat-02",
+   "latex": "\\det\\begin{pmatrix}2&1&3\\\\0&-1&4\\\\5&2&1\\end{pmatrix}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "matrix",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "17",
+   "message": null,
+   "value": [
+    17,
+    0
+   ]
+  },
+  {
+   "id": "mat-03",
+   "latex": "\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}^{-1}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "matrix",
+   "status": "exact",
+   "decimals": false,
+   "head": "Matrix",
+   "order": false,
+   "resultLatex": "\\begin{pmatrix}-2&1\\\\\\frac{3}{2}&-\\frac{1}{2}\\end{pmatrix}",
+   "message": null,
+   "matrix": [
+    [
+     [
+      -2,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      1.5,
+      0
+     ],
+     [
+      -0.5,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mat-04",
+   "latex": "\\begin{pmatrix}1&2&3\\\\4&5&6\\end{pmatrix}^{T}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "matrix",
+   "status": "exact",
+   "decimals": false,
+   "head": "Matrix",
+   "order": false,
+   "resultLatex": "\\begin{pmatrix}1&4\\\\2&5\\\\3&6\\end{pmatrix}",
+   "message": null,
+   "matrix": [
+    [
+     [
+      1,
+      0
+     ],
+     [
+      4,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     [
+      3,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mat-05",
+   "latex": "\\operatorname{rank}\\begin{pmatrix}1&2&3\\\\2&4&6\\\\1&0&1\\end{pmatrix}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "matrix",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "2",
+   "message": null,
+   "value": [
+    2,
+    0
+   ]
+  },
+  {
+   "id": "mat-06",
+   "latex": "\\operatorname{rref}\\begin{pmatrix}1&2&3\\\\4&5&6\\\\7&8&10\\end{pmatrix}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "rref",
+   "status": "exact",
+   "decimals": false,
+   "head": "Matrix",
+   "order": false,
+   "resultLatex": "\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}",
+   "message": null,
+   "matrix": [
+    [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mat-07",
+   "latex": "\\operatorname{trace}\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "trace",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "5",
+   "message": null,
+   "value": [
+    5,
+    0
+   ]
+  },
+  {
+   "id": "mat-08",
+   "latex": "\\det\\begin{pmatrix}0.5&1.2&-0.3\\\\2.1&-0.7&1.4\\\\0.9&0.4&2.2\\end{pmatrix}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "matrix",
+   "status": "exact",
+   "decimals": false,
+   "head": "Rational",
+   "order": false,
+   "resultLatex": "-\\frac{5523}{1000}",
+   "message": null,
+   "value": [
+    -5.523,
+    0
+   ]
+  },
+  {
+   "id": "mat-09",
+   "latex": "\\begin{pmatrix}4&-2&1\\\\3&6&-4\\\\2&1&8\\end{pmatrix}^{-1}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "matrix",
+   "status": "exact",
+   "decimals": false,
+   "head": "Matrix",
+   "order": false,
+   "resultLatex": "\\begin{pmatrix}\\frac{52}{263}&\\frac{17}{263}&\\frac{2}{263}\\\\-\\frac{32}{263}&\\frac{30}{263}&\\frac{19}{263}\\\\-\\frac{9}{263}&-\\frac{8}{263}&\\frac{30}{263}\\end{pmatrix}",
+   "message": null,
+   "matrix": [
+    [
+     [
+      0.19771863117870722,
+      0
+     ],
+     [
+      0.06463878326996197,
+      0
+     ],
+     [
+      0.0076045627376425855,
+      0
+     ]
+    ],
+    [
+     [
+      -0.12167300380228137,
+      0
+     ],
+     [
+      0.11406844106463879,
+      0
+     ],
+     [
+      0.07224334600760456,
+      0
+     ]
+    ],
+    [
+     [
+      -0.034220532319391636,
+      0
+     ],
+     [
+      -0.030418250950570342,
+      0
+     ],
+     [
+      0.11406844106463879,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mat-10",
+   "latex": "\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "matrix",
+   "status": "exact",
+   "decimals": false,
+   "head": "Add",
+   "order": false,
+   "resultLatex": "ad-bc",
+   "message": null,
+   "points": [
+    {
+     "x": 0.7,
+     "y": -1.3,
+     "z": 2.1,
+     "t": 0.45,
+     "a": 1.9,
+     "b": -0.6,
+     "c": 0.35,
+     "d": 2.6,
+     "n": 5,
+     "k": 3
+    },
+    {
+     "x": 1.6,
+     "y": 0.8,
+     "z": -0.9,
+     "t": 1.35,
+     "a": -1.1,
+     "b": 2.3,
+     "c": -1.7,
+     "d": 0.4,
+     "n": 8,
+     "k": 2
+    },
+    {
+     "x": 2.35,
+     "y": 1.9,
+     "z": 0.55,
+     "t": 2.2,
+     "a": 0.6,
+     "b": -2.8,
+     "c": 1.2,
+     "d": -1.5,
+     "n": 11,
+     "k": 4
+    }
+   ],
+   "values": [
+    [
+     5.15,
+     0
+    ],
+    [
+     3.47,
+     0
+    ],
+    [
+     2.46,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mat-11",
+   "latex": "\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}^{5}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "matrix",
+   "status": "exact",
+   "decimals": false,
+   "head": "Matrix",
+   "order": false,
+   "resultLatex": "\\begin{pmatrix}1&5\\\\0&1\\end{pmatrix}",
+   "message": null,
+   "matrix": [
+    [
+     [
+      1,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mat-12",
+   "latex": "3\\begin{pmatrix}1&-2\\\\0&4\\end{pmatrix}-\\begin{pmatrix}2&2\\\\2&2\\end{pmatrix}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "matrix",
+   "status": "exact",
+   "decimals": false,
+   "head": "Matrix",
+   "order": false,
+   "resultLatex": "\\begin{pmatrix}1&-8\\\\-2&10\\end{pmatrix}",
+   "message": null,
+   "matrix": [
+    [
+     [
+      1,
+      0
+     ],
+     [
+      -8,
+      0
+     ]
+    ],
+    [
+     [
+      -2,
+      0
+     ],
+     [
+      10,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "eig-01",
+   "latex": "\\operatorname{eigenvalues}\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "eigenvalues",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "\\lambda_{1}=3,\\quad \\lambda_{2}=1",
+   "message": null,
+   "multiset": [
+    [
+     3,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "eig-02",
+   "latex": "\\operatorname{eigenvalues}\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "eigenvalues",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "\\lambda_{1}=i,\\quad \\lambda_{2}=-i",
+   "message": null,
+   "multiset": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "eig-03",
+   "latex": "\\operatorname{eigenvalues}\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "eigenvalues",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "\\lambda_{1}=\\frac{5}{2}+\\frac{\\sqrt{33}}{2},\\quad \\lambda_{2}=\\frac{5}{2}-\\frac{\\sqrt{33}}{2}",
+   "message": null,
+   "multiset": [
+    [
+     5.372281323269014,
+     0
+    ],
+    [
+     -0.3722813232690143,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "eig-04",
+   "latex": "\\operatorname{eigenvalues}\\begin{pmatrix}2&0&0\\\\0&3&4\\\\0&4&9\\end{pmatrix}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "eigenvalues",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "\\lambda_{1}=11,\\quad \\lambda_{2}=2,\\quad \\lambda_{3}=1",
+   "message": null,
+   "multiset": [
+    [
+     11,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "eig-05",
+   "latex": "\\operatorname{eigenvalues}\\begin{pmatrix}4&1&2\\\\1&3&0\\\\2&0&5\\end{pmatrix}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "eigenvalues",
+   "status": "numeric",
+   "decimals": true,
+   "head": "List",
+   "order": false,
+   "resultLatex": "\\lambda_{1}=6.669\\,079\\,088,\\quad \\lambda_{2}=3.476\\,023\\,603,\\quad \\lambda_{3}=1.854\\,897\\,309",
+   "message": null,
+   "multiset": [
+    [
+     6.669079088282287,
+     0
+    ],
+    [
+     3.476023602918131,
+     0
+    ],
+    [
+     1.8548973087995777,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "eig-06",
+   "latex": "\\operatorname{eigenvalues}\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "eigenvalues",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "\\lambda_{1}=1\\ (\\times2)",
+   "message": null,
+   "multiset": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "vec-01",
+   "latex": "\\operatorname{dot}((1,2,3),(4,5,6))",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "dot",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "32",
+   "message": null,
+   "value": [
+    32,
+    0
+   ]
+  },
+  {
+   "id": "vec-02",
+   "latex": "\\operatorname{cross}((1,2,3),(4,5,6))",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "cross",
+   "status": "exact",
+   "decimals": false,
+   "head": "Matrix",
+   "order": false,
+   "resultLatex": "\\begin{pmatrix}-3\\\\6\\\\-3\\end{pmatrix}",
+   "message": null,
+   "matrix": [
+    [
+     [
+      -3,
+      0
+     ]
+    ],
+    [
+     [
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      -3,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "vec-03",
+   "latex": "\\operatorname{norm}((3,4))",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "norm",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "5",
+   "message": null,
+   "value": [
+    5,
+    0
+   ]
+  },
+  {
+   "id": "bnd-01",
+   "latex": "\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}^{-1}",
+   "ok": false,
+   "kind": "unsupported",
+   "op": null,
+   "status": "unsupported",
+   "decimals": null,
+   "head": null,
+   "order": false,
+   "resultLatex": null,
+   "message": "This matrix has no inverse: its determinant is 0."
+  },
+  {
+   "id": "bnd-02",
+   "latex": "\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}\\begin{pmatrix}1&2&3\\end{pmatrix}",
+   "ok": false,
+   "kind": "error",
+   "op": null,
+   "status": "unsupported",
+   "decimals": null,
+   "head": null,
+   "order": false,
+   "resultLatex": null,
+   "message": "The sizes do not fit together (2 vs 1). For A·B the columns of A must match the rows of B; for A+B both must be the same size."
+  },
+  {
+   "id": "bnd-03",
+   "latex": "\\det\\begin{pmatrix}1&2&3\\end{pmatrix}",
+   "ok": false,
+   "kind": "error",
+   "op": null,
+   "status": "unsupported",
+   "decimals": null,
+   "head": null,
+   "order": false,
+   "resultLatex": null,
+   "message": "The determinant needs a square matrix; this one is 1×3."
+  },
+  {
+   "id": "bnd-04",
+   "latex": "\\det\\begin{pmatrix}5\\end{pmatrix}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "matrix",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "5",
+   "message": null,
+   "value": [
+    5,
+    0
+   ]
+  },
+  {
+   "id": "bnd-05",
+   "latex": "x^2+1=x^2",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": "EmptySet",
+   "order": false,
+   "resultLatex": "\\text{no solution}",
+   "message": null,
+   "solutions": []
+  },
+  {
+   "id": "bnd-06",
+   "latex": "\\frac{d}{dx}7",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "diff",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "0",
+   "message": null,
+   "value": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "inv-01",
+   "latex": "\\int\\sin(\\sin(x))\\,dx",
+   "ok": false,
+   "kind": "unsupported",
+   "op": null,
+   "status": "unsupported",
+   "decimals": null,
+   "head": null,
+   "order": false,
+   "resultLatex": null,
+   "message": "No antiderivative in closed form was found for this function. A definite integral (with limits) can be computed numerically."
+  },
+  {
+   "id": "inv-02",
+   "latex": "\\sin",
+   "ok": false,
+   "kind": "unsupported",
+   "op": null,
+   "status": null,
+   "decimals": null,
+   "head": null,
+   "order": false,
+   "resultLatex": null,
+   "message": "A function is missing its argument. Write it with the argument, for example \\sin(30) rather than \\sin."
+  },
+  {
+   "id": "inv-03",
+   "latex": "\\operatorname{factor}()",
+   "ok": false,
+   "kind": "error",
+   "op": null,
+   "status": "unsupported",
+   "decimals": null,
+   "head": null,
+   "order": false,
+   "resultLatex": null,
+   "message": "factor needs an expression."
+  },
+  {
+   "id": "inv-04",
+   "latex": "\\frac{1}{",
+   "ok": false,
+   "kind": "error",
+   "op": null,
+   "status": null,
+   "decimals": null,
+   "head": null,
+   "order": false,
+   "resultLatex": null,
+   "message": "This LaTeX cannot be calculated: a closing bracket is missing after {. Correct it in the LaTeX box."
+  },
+  {
+   "id": "inv-05",
+   "latex": "x>3",
+   "ok": false,
+   "kind": "unsupported",
+   "op": null,
+   "status": "unsupported",
+   "decimals": null,
+   "head": null,
+   "order": false,
+   "resultLatex": null,
+   "message": "Solving inequalities is not supported yet. Equations with = can be solved."
+  },
+  {
+   "id": "var-01",
+   "latex": "f(a)+1",
+   "ok": true,
+   "kind": "number",
+   "op": null,
+   "status": "numeric",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "27",
+   "message": null,
+   "value": [
+    27,
+    0
+   ]
+  },
+  {
+   "id": "var-02",
+   "latex": "(2+3i)(1-i)",
+   "ok": true,
+   "kind": "complex",
+   "op": null,
+   "status": null,
+   "decimals": false,
+   "head": "Complex",
+   "order": false,
+   "resultLatex": "5+i",
+   "message": null,
+   "value": [
+    5,
+    1
+   ]
+  },
+  {
+   "id": "var-03",
+   "latex": "\\frac{1+i}{1-i}",
+   "ok": true,
+   "kind": "complex",
+   "op": null,
+   "status": null,
+   "decimals": false,
+   "head": "Complex",
+   "order": false,
+   "resultLatex": "i",
+   "message": null,
+   "value": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "var-04",
+   "latex": "x^2+1=0",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "solve",
+   "status": "exact",
+   "decimals": false,
+   "head": "List",
+   "order": false,
+   "resultLatex": "x=-i,\\quad x=i",
+   "message": null,
+   "solutions": [
+    {
+     "x": [
+      0,
+      -1
+     ]
+    },
+    {
+     "x": [
+      0,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

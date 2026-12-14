@@ -15,6 +15,41 @@ export const KEYS = Object.freeze([
   { label: '0', ins: '0' }, { label: '.', ins: '.' }, { label: 'EE', ins: '\\times10^{|}', aria: 'times ten to the power' }, { label: '+', ins: '+', op: true }, { label: '|x|', ins: '\\left|{|}\\right|', aria: 'absolute value', op: true },
 ]);
 
+// 0.4: the twenty function keys have pages, as on a graphing calculator's
+// MATH and MATRIX menus. The number block below them never changes.
+const w = (label, ins, aria) => ({ label, ins, aria, fn: true, word: true });
+const f = (label, ins, aria) => ({ label, ins, aria, fn: true });
+export const PAGES = Object.freeze({
+  main: { label: 'MAIN', aria: 'Main functions', keys: KEYS.slice(0, 20) },
+  alg: {
+    label: 'ALG', aria: 'Algebra',
+    keys: [
+      f('x', 'x'), f('y', 'y'), f('z', 'z'), f('=', '='), f(',', ',', 'comma'),
+      w('solve', '\\operatorname{solve}(|)', 'solve an equation'), w('factor', '\\operatorname{factor}(|)', 'factor'), w('expand', '\\operatorname{expand}(|)', 'expand'), w('simplify', '\\operatorname{simplify}(|)', 'simplify'), w('nsolve', '\\operatorname{nsolve}(|,x,1)', 'solve numerically'),
+      w('{ system', '\\begin{cases}|\\\\\\end{cases}', 'system of equations'), w('next eq', '\\\\', 'next equation'), w(':=', ':=', 'define'), w('f(x):=', 'f(x):=|', 'define a function'), w('Ans', '\\operatorname{Ans}', 'previous answer'),
+      f('a', 'a'), f('b', 'b'), f('c', 'c'), f('x²', '^{2}', 'squared'), f('a/b', '\\frac{|}{}', 'fraction'),
+    ],
+  },
+  calc: {
+    label: 'CALC', aria: 'Calculus',
+    keys: [
+      w('d/dx', '\\frac{d}{dx}\\left(|\\right)', 'derivative'), w('d²/dx²', '\\frac{d^2}{dx^2}\\left(|\\right)', 'second derivative'), w('∂/∂y', '\\frac{\\partial}{\\partial y}\\left(|\\right)', 'partial derivative'), w('∫ dx', '\\int |\\,dx', 'integral'), w('∫ₐᵇ', '\\int_{0}^{1}|\\,dx', 'definite integral'),
+      w('lim', '\\lim_{x\\to 0}|', 'limit'), w('lim ∞', '\\lim_{x\\to\\infty}|', 'limit at infinity'), w('Σ', '\\sum_{k=1}^{n}|', 'sum'), w('Π', '\\prod_{k=1}^{n}|', 'product'), w('taylor', '\\operatorname{taylor}(|,x,0,5)', 'Taylor series'),
+      f('x', 'x'), f('y', 'y'), f('k', 'k'), f('n', 'n'), f('∞', '\\infty', 'infinity'),
+      f('xⁿ', '^{|}', 'power'), f('eˣ', 'e^{|}', 'e to the power'), f('sin', '\\sin(|)'), f('ln', '\\ln(|)'), f(',', ',', 'comma'),
+    ],
+  },
+  mat: {
+    label: 'MATRIX', aria: 'Matrices and vectors',
+    keys: [
+      w('[2×2]', '\\begin{pmatrix}|&\\\\&\\end{pmatrix}', '2 by 2 matrix'), w('[3×3]', '\\begin{pmatrix}|&&\\\\&&\\\\&&\\end{pmatrix}', '3 by 3 matrix'), w('vector', '\\begin{pmatrix}|\\\\\\\\\\end{pmatrix}', 'column vector with 3 entries'), w('next →', '&', 'next entry'), w('row ↵', '\\\\', 'next row'),
+      w('det', '\\operatorname{det}(|)', 'determinant'), w('A⁻¹', '^{-1}', 'inverse'), w('Aᵀ', '^{T}', 'transpose'), w('rank', '\\operatorname{rank}(|)', 'rank'), w('rref', '\\operatorname{rref}(|)', 'row reduce'),
+      w('eigval', '\\operatorname{eigenvalues}(|)', 'eigenvalues'), w('eigvec', '\\operatorname{eigenvectors}(|)', 'eigenvectors'), w('dot', '\\operatorname{dot}(|,)', 'dot product'), w('cross', '\\operatorname{cross}(|,)', 'cross product'), w('trace', '\\operatorname{trace}(|)', 'trace'),
+      f('A', 'A'), f('B', 'B'), w(':=', ':=', 'define'), w('Ans', '\\operatorname{Ans}', 'previous answer'), f(',', ',', 'comma'),
+    ],
+  },
+});
+
 /** Insert `text` into a textarea at its selection; "|" marks the new cursor. */
 export function insertAtCursor(textarea, text) {
   const start = textarea.selectionStart ?? textarea.value.length;
@@ -51,10 +86,10 @@ export function deleteBack(textarea) {
  * onChange(field) is called after each key.
  */
 export function buildKeypad(container, target, onChange) {
-  for (const k of KEYS) {
+  const make = (k) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'key' + (k.fn ? ' fn' : k.op ? ' op' : ' num');
+    b.className = 'key' + (k.fn ? ' fn' : k.op ? ' op' : ' num') + (k.word ? ' word' : '');
     b.textContent = k.label;
     if (k.aria) b.setAttribute('aria-label', k.aria);
     if (k.alt) b.dataset.alt = '1';
@@ -70,8 +105,31 @@ export function buildKeypad(container, target, onChange) {
       onChange(field);
     });
     b._key = k;
+    return b;
+  };
+  container._make = make;
+  for (const k of KEYS) {
+    const b = make(k);
+    if (k.fn) b.dataset.page = 'fn';
     container.append(b);
   }
+  container.dataset.page = 'main';
+}
+
+/** Show a page of function keys: 'main', 'alg', 'calc' or 'mat'. */
+export function setKeypadPage(container, page) {
+  const p = PAGES[page] ? page : 'main';
+  if (container.dataset.page === p) return p;
+  const old = [...container.querySelectorAll('[data-page="fn"]')];
+  const first = old[0];
+  for (const k of PAGES[p].keys) {
+    const b = container._make(k);
+    b.dataset.page = 'fn';
+    container.insertBefore(b, first);
+  }
+  old.forEach((b) => b.remove());
+  container.dataset.page = p;
+  return p;
 }
 
 /** Graph mode swaps a few keys (i becomes x). */

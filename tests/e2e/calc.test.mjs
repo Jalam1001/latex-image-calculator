@@ -89,8 +89,11 @@ test('math keys insert LaTeX at the cursor', async () => {
 
 test('errors are explained, and history keeps finished calculations', async () => {
   const { page, context } = await openApp();
+  // Since 0.4 letters are algebra: a^2+1 is kept as an exact expression.
   await page.fill('#latex', 'a^2+1');
-  await page.waitForFunction(() => /numbers only/.test(document.querySelector('#result').textContent));
+  await page.waitForFunction(() => document.querySelector('#result .badge')?.textContent === 'Exact');
+  await page.fill('#latex', '\\sin');
+  await page.waitForFunction(() => /missing its argument/.test(document.querySelector('#result').textContent));
   await page.fill('#latex', '2^{10}');
   await page.click('#btn-calc');
   assert.equal(await resultText(page), '1024');

@@ -114,6 +114,17 @@
         </div>
       </section>
 
+      <section id="memory-card" class="sheet" aria-labelledby="memory-h">
+        <details id="memory-details">
+          <summary id="memory-h">Variables</summary>
+          <ol id="memory-list" class="history memory"></ol>
+          <div class="sheet-foot">
+            <span class="hint">Tap a name to use it. Define with :=. Kept on this device only.</span>
+            <button id="btn-memory-clear" class="chip danger" type="button">Clear</button>
+          </div>
+        </details>
+      </section>
+
       <section id="history-card" class="sheet" aria-labelledby="history-h">
         <details id="history-details">
           <summary id="history-h">History</summary>
@@ -139,11 +150,14 @@
       </nav>
 
       <section id="examples-panel" class="examples-panel" aria-label="Examples to try" hidden>
+        <div id="cas-examples" class="cas-examples"></div>
+        <p class="chips-head" id="word-head">In words</p>
         <div class="chips" id="word-examples"></div>
         <div class="chips" id="graph-examples" hidden></div>
       </section>
 
       <section id="keys-panel" class="panel" role="tabpanel" aria-label="Math keys">
+        <div class="kp-pages" id="kp-pages" role="tablist" aria-label="Key pages"></div>
         <div class="keypad" id="keypad" role="group" aria-label="Math keys that insert LaTeX"></div>
       </section>
 

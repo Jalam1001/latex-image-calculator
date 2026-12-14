@@ -22,7 +22,7 @@
 'use strict';
 
 // GENERATED-PRECACHE-START
-const VERSION = '0.3.0-aa9f6ba306';
+const VERSION = '0.3.0-6c9b309612';
 const PRECACHE = [
   './',
   'css/app.css',
@@ -38,6 +38,7 @@ const PRECACHE = [
   'index.html',
   'js/app.js',
   'js/cas/cas.js',
+  'js/cas/examples.js',
   'js/cas/linalg.js',
   'js/cas/rational.js',
   'js/compute/calculator.js',
@@ -68,6 +69,7 @@ const PRECACHE = [
   'js/recognition/worker.js',
   'js/ui/history.js',
   'js/ui/keypad.js',
+  'js/ui/memory.js',
   'manifest.webmanifest',
   'vendor/compute-engine/chunks/chunk-2MRNAVLY.js',
   'vendor/compute-engine/chunks/chunk-3JGZX6MW.js',

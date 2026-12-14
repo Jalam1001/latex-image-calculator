@@ -1,0 +1,132 @@
+// End-to-end tests of the version 0.4 algebra, calculus and matrix features
+// in headless Chromium: key pages, result badges, variables and Ans, examples.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { startServer } from '../../scripts/serve.mjs';
+import { launchBrowser } from '../../eval/browser.mjs';
+import { WEB } from '../helpers/load.mjs';
+
+let browser, srv;
+test.before(async () => {
+  srv = await startServer({ port: 0, root: WEB, coi: true });
+  browser = await launchBrowser();
+});
+test.after(async () => { await browser?.close(); srv?.close(); });
+
+async function openApp(viewport = { width: 412, height: 915 }) {
+  const context = await browser.newContext({ viewport });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(`http://127.0.0.1:${srv.address().port}/`);
+  return { page, context, errors };
+}
+
+// What the result shows: badge, title and the KaTeX annotation of the main line.
+async function symbolic(page, latex, wantBadge) {
+  await page.fill('#latex', latex);
+  await page.waitForFunction((b) => {
+    const badge = document.querySelector('#result .badge');
+    return badge && (!b || badge.textContent === b);
+  }, wantBadge, { timeout: 30000 }).catch(() => {});
+  return page.evaluate(() => ({
+    badge: document.querySelector('#result .badge')?.textContent ?? null,
+    title: document.querySelector('#result .result-title')?.textContent ?? null,
+    tex: document.querySelector('#result .result-sym annotation')?.textContent ?? null,
+    text: document.querySelector('#result')?.textContent ?? '',
+  }));
+}
+
+test('algebra, calculus and matrices show exact results with a badge', async () => {
+  const { page, context, errors } = await openApp();
+  let r = await symbolic(page, '\\operatorname{factor}(x^2-5x+6)', 'Exact');
+  assert.equal(r.badge, 'Exact');
+  assert.match(r.tex, /\(x-3\)\(x-2\)|\(x-2\)\(x-3\)/);
+  r = await symbolic(page, 'x^2-5x+6=0', 'Exact');
+  assert.match(r.tex, /x=2/);
+  assert.match(r.tex, /x=3/);
+  r = await symbolic(page, '\\frac{d}{dx}\\sin(x^2)', 'Exact');
+  assert.match(r.tex, /\\cos/);
+  r = await symbolic(page, '\\det\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}', 'Exact');
+  assert.match(r.tex, /-2/);
+  r = await symbolic(page, 'x^5+x+1=3', 'Numerical');
+  assert.equal(r.badge, 'Numerical');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('unsupported input says so plainly', async () => {
+  const { page, context } = await openApp();
+  await page.fill('#latex', '\\int\\sin(\\sin(x))\\,dx');
+  await page.waitForSelector('#result .badge-unsupported', { timeout: 30000 });
+  const text = await page.textContent('#result');
+  assert.match(text, /Not supported/);
+  await context.close();
+});
+
+test('variables and functions are kept, listed and used', async () => {
+  const { page, context, errors } = await openApp();
+  await page.evaluate(() => localStorage.removeItem('lic-env'));
+  await page.fill('#latex', 'a:=5');
+  await page.click('#btn-calc');
+  await page.waitForFunction(() => document.querySelector('#result .badge')?.textContent === 'Stored', null, { timeout: 30000 });
+  await page.fill('#latex', 'f(x):=x^2+1');
+  await page.click('#btn-calc');
+  await page.waitForFunction(() => document.querySelectorAll('#memory-list .memory-item').length === 2, null, { timeout: 30000 });
+  await page.fill('#latex', 'f(a)+1');
+  await page.waitForFunction(() => document.querySelector('#result .result-value')?.dataset.text === '27', null, { timeout: 30000 });
+  // Ans holds the last answer after =.
+  await page.click('#btn-calc');
+  await page.fill('#latex', '\\operatorname{Ans}\\cdot 2');
+  await page.waitForFunction(() => document.querySelector('#result .result-value')?.dataset.text === '54', null, { timeout: 30000 });
+  // Delete one.
+  await page.click('#memory-details summary');
+  await page.click('#memory-list .memory-del >> nth=0');
+  const count = await page.evaluate(() => document.querySelectorAll('#memory-list .memory-item').length);
+  assert.equal(count, 1);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('key pages switch and type commands', async () => {
+  const { page, context, errors } = await openApp();
+  await page.fill('#latex', '');
+  for (const p of ['MAIN', 'ALG', 'CALC', 'MATRIX']) {
+    assert.equal(await page.locator('#kp-pages button', { hasText: p }).count(), 1);
+  }
+  await page.click('#kp-pages button:has-text("ALG")');
+  await page.click('#keypad button:has-text("factor")');
+  const v = await page.inputValue('#latex');
+  assert.match(v, /\\operatorname\{factor\}\(/);
+  await page.click('#kp-pages button:has-text("MATRIX")');
+  assert.equal(await page.locator('#keypad button:has-text("det")').count(), 1);
+  // Graph mode keeps the main keys and hides the pages.
+  await page.click('#btn-graph');
+  assert.equal(await page.isHidden('#kp-pages'), true);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('every algebra example gives a result', async () => {
+  const { page, context, errors } = await openApp();
+  await page.click('#btn-examples');
+  const n = await page.locator('#cas-examples .chip').count();
+  assert.ok(n >= 30, `only ${n} examples`);
+  const bad = [];
+  for (let i = 0; i < n; i++) {
+    if (await page.isHidden('#examples-panel')) await page.click('#btn-examples');
+    const chip = page.locator('#cas-examples .chip').nth(i);
+    const label = await chip.textContent();
+    await chip.click();
+    await page.waitForFunction(() => {
+      const r = document.querySelector('#result');
+      return r && !r.classList.contains('is-empty') && !document.querySelector('#btn-calc')?.classList.contains('busy') && r.textContent.trim().length > 0;
+    }, null, { timeout: 30000 }).catch(() => {});
+    await page.waitForTimeout(150);
+    const bad1 = await page.evaluate(() => document.querySelector('#result')?.classList.contains('is-error'));
+    if (bad1) bad.push(label);
+  }
+  assert.deepEqual(bad, []);
+  assert.deepEqual(errors, []);
+  await context.close();
+});

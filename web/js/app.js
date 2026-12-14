@@ -17,7 +17,9 @@ import { ComputeClient } from './compute/client.js';
 import { DIGIT_CHOICES } from './compute/calculator.js';
 import { resultPieces } from './compute/format.js';
 import { englishToLatex, ENGLISH_EXAMPLES } from './english/english.js';
-import { buildKeypad, deleteBack, setKeypadAlt } from './ui/keypad.js';
+import { buildKeypad, deleteBack, setKeypadAlt, setKeypadPage, PAGES } from './ui/keypad.js';
+import { loadMemory, define, setAns, forget, clearMemory, listMemory, envOf } from './ui/memory.js';
+import { CAS_EXAMPLES } from './cas/examples.js';
 import { GraphUI } from './graph/graph-ui.js';
 import { GRAPH_EXAMPLES } from './graph/examples.js';
 import { loadHistory, addHistory, clearHistory } from './ui/history.js';
@@ -160,6 +162,8 @@ function setMode(next) {
     panel.hidden = !on;
   }
   document.body.classList.toggle('graphing', next === 'graph');
+  if (next === 'graph') showKeyPage('main');
+  kpPages.hidden = next === 'graph';
   setKeypadAlt(ui.keypad, next === 'graph');
   if (next === 'graph') graph.setActive(true);
 }
@@ -271,9 +275,28 @@ for (const ex of GRAPH_EXAMPLES) {
   });
   ui.graphExamples.append(b);
 }
+const casExamples = $('cas-examples');
+for (const g of CAS_EXAMPLES) {
+  casExamples.append(el('p', 'chips-head', g.group));
+  const row = el('div', 'chips');
+  for (const ex of g.items) {
+    const b = el('button', 'chip example', ex.label);
+    b.type = 'button';
+    b.dataset.latex = ex.latex;
+    b.addEventListener('click', () => {
+      showExamples(false);
+      if (mode !== 'keys') setMode('keys');
+      setLatex(ex.latex);
+    });
+    row.append(b);
+  }
+  casExamples.append(row);
+}
 function showExamples(on) {
   ui.examplesPanel.hidden = !on;
+  casExamples.hidden = mode === 'graph';
   ui.wordExamples.hidden = mode === 'graph';
+  $('word-head').hidden = mode === 'graph';
   ui.graphExamples.hidden = mode !== 'graph';
   ui.examples.classList.toggle('active', on);
   ui.examples.setAttribute('aria-expanded', String(on));
@@ -365,6 +388,30 @@ ui.latex.addEventListener('input', onEdited);
 // In graph mode the keys type into the Y= or WINDOW field in use.
 const keyTarget = () => (mode === 'graph' ? graph.keypadTarget() : ui.latex);
 buildKeypad(ui.keypad, keyTarget, (field) => (field === ui.latex ? onEdited() : graph.typed(field)));
+
+// Pages of function keys: MAIN, ALG, CALC, MATRIX (0.4).
+const kpPages = $('kp-pages');
+function showKeyPage(page) {
+  const p = setKeypadPage(ui.keypad, page);
+  for (const b of kpPages.querySelectorAll('button')) {
+    const on = b.dataset.page === p;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', String(on));
+  }
+}
+for (const [id, pg] of Object.entries(PAGES)) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'kp-page';
+  b.dataset.page = id;
+  b.textContent = pg.label;
+  b.setAttribute('role', 'tab');
+  b.setAttribute('aria-label', pg.aria);
+  b.addEventListener('pointerdown', (e) => e.preventDefault());
+  b.addEventListener('click', () => showKeyPage(id));
+  kpPages.append(b);
+}
+showKeyPage('main');
 ui.back.addEventListener('pointerdown', (e) => e.preventDefault()); // keep the keyboard closed
 ui.back.addEventListener('click', () => {
   const field = keyTarget();
@@ -430,6 +477,7 @@ function graphIt(latex) {
   ui.graphPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 let lastResult = null;
+let memory = loadMemory(); // variables, functions and Ans (0.4)
 let calcSeq = 0;
 let history = loadHistory();
 
@@ -446,17 +494,23 @@ function katexInto(node, latex) {
 }
 
 function showResult(r) {
-  lastResult = r && r.ok && r.approxText ? r : null;
+  lastResult = r && r.ok && (r.approxText || r.resultLatex) ? r : null;
   ui.result.textContent = '';
   ui.result.className = 'result';
   if (!r) {
     ui.result.append(el('p', 'result-empty', '0'));
     return;
   }
+  if (r.ok && (r.kind === 'symbolic' || r.kind === 'assign')) { showSymbolic(r); return; }
   if (!r.ok) {
     if (r.kind === 'function') {
       // A function of x: offer to draw it.
       ui.result.classList.add('is-function');
+      if (r.simplifiedLatex) {
+        const m = el('div', 'result-math result-exact');
+        katexInto(m, `=${r.simplifiedLatex}`);
+        ui.result.append(m);
+      }
       ui.result.append(el('p', 'result-fn', r.message));
       const b = el('button', 'tool graph-it');
       b.type = 'button';
@@ -473,6 +527,7 @@ function showResult(r) {
     }
     // One short, calm line; the full explanation stays folded away.
     ui.result.classList.add('is-error');
+    if (r.kind === 'unsupported') ui.result.append(badge('unsupported'));
     const { headline, more } = shortError(r);
     ui.result.append(el('p', 'result-error', headline));
     const why = [more, renderProblem && `Drawing it: ${renderProblem}.`].filter(Boolean);
@@ -511,6 +566,51 @@ function showResult(r) {
   ui.result.append(meta);
 }
 
+const BADGES = { exact: 'Exact', numeric: 'Numerical', unsupported: 'Not supported', stored: 'Stored' };
+function badge(kind) {
+  const b = el('span', `badge badge-${kind}`, BADGES[kind]);
+  b.title = {
+    exact: 'Exact: fractions, roots and constants, with no rounding.',
+    numeric: 'Found numerically: a decimal approximation.',
+    unsupported: 'This calculation is not supported yet.',
+    stored: 'Kept on this device; see Variables.',
+  }[kind];
+  return b;
+}
+
+/** An algebra, calculus or matrix result (0.4). */
+function showSymbolic(r) {
+  ui.result.classList.add('is-symbolic');
+  const head = el('div', 'result-head');
+  head.append(el('span', 'result-title', r.title || ''), badge(r.kind === 'assign' ? 'stored' : r.status === 'numeric' ? 'numeric' : 'exact'));
+  ui.result.append(head);
+  const m = el('div', 'result-math result-exact result-sym');
+  const lead = r.kind === 'assign' || /=|\\approx|\\text\{no/.test(r.resultLatex) || r.multiline ? '' : '=';
+  katexInto(m, r.multiline ? `\\begin{gathered}${r.resultLatex}\\end{gathered}` : `${lead}${r.resultLatex}`);
+  ui.result.append(m);
+  if (r.approxLatex && r.approxLatex !== r.resultLatex) {
+    const a = el('div', 'result-math result-exact result-approx');
+    katexInto(a, /\\approx/.test(r.approxLatex) ? r.approxLatex : `\\approx ${r.approxLatex}`);
+    ui.result.append(a);
+  }
+  if (r.workLatex) {
+    const w = el('div', 'result-math result-exact result-work');
+    katexInto(w, r.workLatex);
+    ui.result.append(w);
+  }
+  if (r.detail) ui.result.append(el('p', 'result-detail', r.detail));
+  for (const n of r.notes || []) ui.result.append(el('p', 'result-note', n));
+  if (r.plotLatex) {
+    const b = el('button', 'tool graph-it');
+    b.type = 'button';
+    b.id = 'btn-graph-it';
+    b.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-graph"/></svg><span>Graph</span>';
+    b.addEventListener('click', () => graphIt(r.plotLatex));
+    ui.result.append(b);
+  }
+  ui.result.append(el('p', 'result-meta', `${r.angle === 'deg' ? 'Deg' : 'Rad'} · ${fmtMs(r.ms)}`));
+}
+
 /** A short first line for a calculation that failed, and the rest of the explanation. */
 function shortError(r) {
   const msg = String(r.message || '');
@@ -528,12 +628,18 @@ async function calculate({ record }) {
   if (!latex.trim()) { showResult(null); return; }
   ui.calc.classList.add('busy');
   try {
-    const r = await compute.evaluate(latex, { angle: settings.angle, digits: settings.digits });
+    const r = await compute.evaluate(latex, { angle: settings.angle, digits: settings.digits, env: envOf(memory) });
     if (seq !== calcSeq) return; // a newer edit superseded this one
     showResult(r);
-    if (record && r.ok && r.approxText) {
-      history = addHistory(history, { latex, result: r.approxText, angle: r.angle, at: Date.now() });
-      renderHistory();
+    if (record && r.ok) {
+      // Definitions are kept only when = is pressed, not while typing.
+      if (r.define) { memory = define(memory, r.define); renderMemory(); }
+      const ans = r.ansJson ?? r.exactJson ?? numberJson(r);
+      if (ans !== undefined && r.kind !== 'check' && r.kind !== 'special' && r.kind !== 'assign') memory = setAns(memory, ans);
+      if (r.approxText || r.resultLatex) {
+        history = addHistory(history, { latex, result: r.approxText || '', resultLatex: r.kind === 'symbolic' || r.kind === 'assign' ? r.resultLatex : undefined, angle: r.angle, at: Date.now() });
+        renderHistory();
+      }
     }
   } catch (e) {
     if (seq === calcSeq) showResult({ ok: false, kind: 'error', message: e.message || String(e) });
@@ -563,8 +669,26 @@ ui.digits.addEventListener('change', () => {
   if (ui.latex.value.trim()) calculate({ record: false });
 });
 
-ui.copyResult.addEventListener('click', () => copyText(lastResult?.approxText ?? '', 'result'));
+/** A plain number result as MathJSON, for Ans. */
+function numberJson(r) {
+  if (!r || r.re === undefined) return undefined;
+  const re = Number(r.re); const im = Number(r.im || 0);
+  if (!Number.isFinite(re) || !Number.isFinite(im)) return undefined;
+  return im === 0 ? { num: String(r.re) } : ['Complex', re, im];
+}
+
+ui.copyResult.addEventListener('click', () => {
+  const r = lastResult;
+  if (r && (r.kind === 'symbolic' || r.kind === 'assign')) copyText(r.resultLatex, 'result (LaTeX)');
+  else copyText(r?.approxText ?? '', 'result');
+});
 ui.useResult.addEventListener('click', () => {
+  if (lastResult && lastResult.kind === 'symbolic') {
+    // A single expression goes in as LaTeX; a list of solutions as Ans.
+    const one = lastResult.resultLatex && !/=|\\approx|\\text|\\quad|O\\left/.test(lastResult.resultLatex);
+    insertAtCursorEnd(one ? `\\left(${lastResult.resultLatex}\\right)` : '\\operatorname{Ans}');
+    return;
+  }
   if (!lastResult || !lastResult.approxText || lastResult.kind === 'check' || lastResult.kind === 'special') {
     showMessage('There is no number to reuse yet.');
     return;
@@ -576,6 +700,13 @@ ui.useResult.addEventListener('click', () => {
   ui.latex.setSelectionRange(ui.latex.value.length, ui.latex.value.length);
   onEdited();
 });
+
+function insertAtCursorEnd(latex) {
+  ui.latex.value += latex;
+  ui.latex.focus();
+  ui.latex.setSelectionRange(ui.latex.value.length, ui.latex.value.length);
+  onEdited();
+}
 
 function plainToLatex(text) {
   return text.replace(/e(-?\d+)/, '\\times10^{$1}').replace(/ /g, '');
@@ -591,7 +722,11 @@ function renderHistory() {
     b.type = 'button';
     const q = el('span', 'history-q');
     katexInto(q, h.latex);
-    b.append(q, el('span', 'history-a', `= ${h.result}`));
+    if (h.resultLatex) {
+      const a = el('span', 'history-a history-q');
+      katexInto(a, /=/.test(h.resultLatex) ? h.resultLatex : `=${h.resultLatex}`);
+      b.append(q, a);
+    } else b.append(q, el('span', 'history-a', `= ${h.result}`));
     b.addEventListener('click', () => {
       ui.latex.value = h.latex;
       updateRender();
@@ -603,6 +738,31 @@ function renderHistory() {
   }
 }
 renderHistory();
+
+// ---------- variables (0.4) ----------
+function renderMemory() {
+  const list = $('memory-list');
+  list.textContent = '';
+  const items = listMemory(memory);
+  if (!items.length) { list.append(el('li', 'history-empty', 'No variables yet. Define one with :=, for example a := 5 or f(x) := x^2+1.')); return; }
+  for (const it of items) {
+    const li = el('li', 'memory-item');
+    const q = el('span', 'history-q');
+    katexInto(q, it.latex);
+    const del = el('button', 'chip danger memory-del', 'Delete');
+    del.type = 'button';
+    del.setAttribute('aria-label', `Delete ${it.name}`);
+    del.addEventListener('click', () => { memory = forget(memory, it.name); renderMemory(); });
+    const use = el('button', 'history-item');
+    use.type = 'button';
+    use.append(q);
+    use.addEventListener('click', () => insertAtCursorEnd(it.name.length > 1 ? `\\operatorname{${it.name}}` : it.name));
+    li.append(use, del);
+    list.append(li);
+  }
+}
+renderMemory();
+$('btn-memory-clear').addEventListener('click', () => { memory = clearMemory(); renderMemory(); });
 ui.historyClear.addEventListener('click', () => { history = clearHistory(); renderHistory(); });
 
 // The header buttons open History and Settings at the bottom of the page.
@@ -641,4 +801,4 @@ function saveForOffline() {
 setTimeout(saveForOffline, 3000);
 
 // Expose for automated browser tests.
-window.__lic = { cropper, ensureRecognizer, preprocess, compute, setLatex, graph };
+window.__lic = { cropper, ensureRecognizer, preprocess, compute, setLatex, graph, memory: () => memory };

@@ -481,6 +481,21 @@ export class Calculator {
     }
     if (op === 'Measurement' && approx.ops?.length === 2) {
       const [v, err] = approx.ops.map((x) => numberParts(x));
+      // 0.4: an exact value from symbolic integration, when it agrees with the numerical one.
+      if (v && err && !base.fromExact) {
+        try {
+          const exact = expr.evaluate();
+          const hs = headsIn(exact.json);
+          if (exact.isValid && !hs.has('Integrate') && !hs.has('Error')) {
+            const ev = numberParts(exact.N());
+            const a = Number(ev?.re); const b = Number(v.re);
+            if (ev && Number(ev.im) === 0 && Math.abs(a - b) <= Math.max(1e-9 * Math.abs(b), 10 * Number(err.re), 1e-12)) {
+              base.notes.push('The exact value comes from integrating symbolically, and agrees with numerical integration.');
+              return this.#number(exact, { ...base, fromExact: true, preparedLatex: base.preparedLatex });
+            }
+          }
+        } catch (_) { /* fall back to the numerical value */ }
+      }
       if (v && err) {
         const f = formatDecimal(v.re, Math.min(this.digits, 15));
         const e = formatDecimal(err.re, 2);
