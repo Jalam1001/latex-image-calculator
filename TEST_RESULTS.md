@@ -1,10 +1,45 @@
 # Test results
 
-Version 0.2.1 (calculator) first, then version 0.1.0
+Version 0.3.0 (graphing) first, then 0.2.1 (calculator), then 0.1.0
 (recognition). Nothing on this page was run on a physical phone or tablet; the
 owner's own practical tests of 0.2.1 on their devices (complex arithmetic,
 logarithms, factorials, cube roots, fourth roots) are reported by the owner, not
 measured here.
+
+# Version 0.3.0 — graphing (on main, not yet released)
+
+All of this ran in GitHub Actions on commit 65e8609 (2026-12-14). Nothing was
+run on a physical phone or tablet.
+
+## Graph module against NumPy, SciPy and mpmath
+
+`eval/graph-export.mjs` runs the app's own parser, graph compiler and
+analysis on 16 functions and 4 pairs of curves
+(`tests/reference/graph-cases.json`), and
+`eval/reference/graph_reference.py` works out the same results independently:
+values with mpmath at 30 digits (cross-checked with NumPy and SciPy), zeros
+with SciPy's brentq, minima and maxima with SciPy's minimize_scalar,
+intersections as zeros of f − g, derivatives with mpmath.diff and integrals
+with mpmath.quad (cross-checked with SciPy's quad).
+
+Result: 289 of 289 checks passed. Tolerances: values 1e-12 relative, zeros and
+intersections 1e-9, minimum and maximum positions 1e-6 (their heights 1e-11),
+derivatives 1e-7, integrals 1e-9. The functions include polynomials, sin x in
+radians and degrees, e^(−x²), a damped wave, ln x, cube root of x (real for
+negative x), 1/x, tan x (poles are not reported as zeros), |x − 2| − 3,
+x cos x, log₂ x + cosh(x/3), arctan x + x³/20, the gamma function and x^(2/3).
+
+## Automated tests
+
+- Unit, engine and calculator tests (Node): 98 passed, 0 failed. This includes 10 graph unit tests (compiling, sampling across asymptotes, zeros, extrema, intersections, derivative, integral, window helpers).
+- Browser tests (headless Chromium): 29 passed, 0 failed, including 9 new graph tests: Y= and on/off, TRACE steps, every CALC item, TABLE, WINDOW and ZOOM and dragging, the keys in Graph mode, the Graph button from the calculator, examples and error messages, and layout at phone, tablet and landscape sizes with no sideways overflow.
+- Android APK in an emulator (API 34, x86_64): recognition and calculator checks as before, plus a graph check: x² − 4 drawn and CALC zero gives X = −2, Y = 0. The layout check passed.
+
+## Screenshots
+
+Phone (412×915), phone with large text (320×711), tablet (800×1340) and
+landscape (1340×800) screenshots of every graph screen come from the CI job log
+(`eval/screenshots.mjs --log`).
 
 # Version 0.2.1 — calculator
 
