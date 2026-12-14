@@ -97,8 +97,9 @@ export function gamma(x) {
  * @param {*} json        MathJSON (canonical) from the Compute Engine
  * @param {object} [o]
  * @param {'rad'|'deg'} [o.angle]  angle unit for trigonometric functions
- * @param {string} [o.variable]    name of the variable, 'x' by default
- * @returns {(x:number)=>number}
+ * @param {string|string[]} [o.variable]  name of the variable, 'x' by default;
+ *   with an array of names the function takes an array of values in that order
+ * @returns {(x:number|number[])=>number}
  */
 export function compileFunction(json, { angle = 'rad', variable = 'x' } = {}) {
   const toRad = angle === 'deg' ? DEG : 1;
@@ -139,10 +140,18 @@ export function compileFunction(json, { angle = 'rad', variable = 'x' } = {}) {
     const lit = literalValue(j);
     if (lit !== undefined) return () => lit;
     if (typeof j === 'string') {
-      if (j === variable) return (x) => x;
+      if (Array.isArray(variable)) {
+        const i = variable.indexOf(j);
+        if (i >= 0) return (x) => x[i];
+      } else if (j === variable) return (x) => x;
       if (j === 'Infinity' || j === 'PositiveInfinity') return () => Infinity;
       if (j === 'NegativeInfinity') return () => -Infinity;
       if (j === 'NaN' || j === 'Undefined') return () => NaN;
+      if (Array.isArray(variable)) {
+        throw new GraphCompileError(variable.length
+          ? `Only the variable${variable.length > 1 ? 's' : ''} ${variable.join(', ')} can appear here, not ${j}.`
+          : `${j} has no value here.`);
+      }
       throw new GraphCompileError(`The graph only knows the variable ${variable}, not ${j}.`);
     }
     if (!Array.isArray(j) || typeof j[0] !== 'string') {

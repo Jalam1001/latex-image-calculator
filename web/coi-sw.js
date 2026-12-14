@@ -22,7 +22,7 @@
 'use strict';
 
 // GENERATED-PRECACHE-START
-const VERSION = '0.4.0-bff35ea7e5';
+const VERSION = '0.4.0-acf81104f6';
 const PRECACHE = [
   './',
   'css/app.css',
@@ -60,6 +60,17 @@ const PRECACHE = [
   'js/latex/normalize.js',
   'js/latex/render.js',
   'js/latex/root-index.js',
+  'js/numeric/args.js',
+  'js/numeric/commands.js',
+  'js/numeric/interp.js',
+  'js/numeric/la.js',
+  'js/numeric/lp.js',
+  'js/numeric/ode.js',
+  'js/numeric/optimize.js',
+  'js/numeric/quad.js',
+  'js/numeric/roots.js',
+  'js/numeric/special.js',
+  'js/numeric/stats.js',
   'js/platform/isolation.js',
   'js/preprocess/image-ops.js',
   'js/preprocess/radicals.js',

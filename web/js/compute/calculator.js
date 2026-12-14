@@ -12,6 +12,8 @@ import { ComputeEngine } from '../../vendor/compute-engine/compute-engine.js';
 import { formatDecimal, formatComplex, parseDecimal } from './format.js';
 import { cleanLatex, numberParts, substitute, headsIn } from './ce-util.js';
 import { Cas, COMMANDS, freeSymbols, matrixRows } from '../cas/cas.js';
+import { runNumeric, runPasted, NUMERIC_COMMANDS } from '../numeric/commands.js';
+import { looksLikeData, parsePasted } from '../numeric/args.js';
 
 export const DIGIT_CHOICES = Object.freeze([10, 15, 20, 30, 50]);
 export const ANGLE_UNITS = Object.freeze(['rad', 'deg']);
@@ -55,9 +57,12 @@ export function prepareLatex(src) {
   return { latex: s, notes };
 }
 
-const COMMAND_WORDS = 'simplify|expand|factor|apart|together|nsolve|solve|diff|derivative|integrate|integral|limit|taylor|series|maclaurin|det|inverse|inv|transpose|rank|rref|trace|eigenvalues|eigenvals|eigenvectors|eigenvects|eig|dot|cross|norm|approx';
+const CAS_WORDS = 'simplify|expand|factor|apart|together|nsolve|solve|diff|derivative|integrate|integral|limit|taylor|series|maclaurin|det|inverse|inv|transpose|rank|rref|trace|eigenvalues|eigenvals|eigenvectors|eigenvects|eig|dot|cross|norm|approx';
+// Longest names first so that, for example, ttest2 wins over ttest.
+const COMMAND_WORDS = [...CAS_WORDS.split('|'), ...NUMERIC_COMMANDS].sort((a, b) => b.length - a.length).join('|');
 const NOT_AFTER = '(?<![A-Za-z\\\\]|\\\\operatorname\\{|\\\\mathrm\\{|\\\\text\\{)';
 const COMMAND_RE = new RegExp(`${NOT_AFTER}(${COMMAND_WORDS})\\s*(?=\\()`, 'g');
+const MATHRM_RE = new RegExp(`\\\\(?:mathrm|text)\\{(${COMMAND_WORDS})\\}`, 'g');
 const ANS_RE = new RegExp(`${NOT_AFTER}Ans(?![A-Za-z])`, 'g');
 
 /**
@@ -67,7 +72,7 @@ const ANS_RE = new RegExp(`${NOT_AFTER}Ans(?![A-Za-z])`, 'g');
  */
 export function spellCommands(src) {
   let s = String(src ?? '');
-  s = s.replace(/\\mathrm\{(simplify|expand|factor|solve|diff|integrate|limit|taylor|det|inv|transpose|rank|rref|dot|cross|norm|nsolve|eigenvalues|eigenvectors|approx|trace|apart|together)\}/g, '\\operatorname{$1}');
+  s = s.replace(MATHRM_RE, '\\operatorname{$1}');
   s = s.replace(COMMAND_RE, '\\operatorname{$1}');
   s = s.replace(/\\(?:mathrm|operatorname|text)\{\s*Ans\s*\}/g, '\\operatorname{Ans}')
     .replace(ANS_RE, '\\operatorname{Ans}');
@@ -268,9 +273,26 @@ export class Calculator {
   }
 
   #evaluate(latexInput, env) {
-    const { latex, notes } = prepareLatex(latexInput);
+    // Pasted columns of numbers: statistics (one column) or regression (two).
+    if (looksLikeData(latexInput)) {
+      const r = runPasted(parsePasted(latexInput).rows, this);
+      return { input: String(latexInput).trim(), ...r, notes: r.notes ?? [] };
+    }
+    const prepared = prepareLatex(latexInput);
+    let { latex } = prepared;
+    const { notes } = prepared;
     const base = { input: latex, notes };
     if (!latex) return { ...base, ok: false, kind: 'empty', message: 'Enter or recognize an expression to calculate.' };
+
+    // 0.5 numeric commands (newton, ode, normalcdf, …).
+    const nr = runNumeric(latex, this, env, applyEnv);
+    if (nr && nr.rewritten === undefined) {
+      return { ...base, inputLatex: latex, ...nr, notes: [...notes, ...(nr.notes ?? [])] };
+    }
+    if (nr) {
+      latex = nr.rewritten;
+      notes.push('Statistics and probability commands inside the expression were evaluated numerically first.');
+    }
 
     let expr = this.ce.parse(latex);
     if (!expr.isValid) {
