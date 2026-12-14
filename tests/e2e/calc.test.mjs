@@ -69,6 +69,10 @@ test('plain English typed in the LaTeX box calculates and shows its LaTeX', asyn
   const { page, context } = await openApp();
   // 0.5.1: one box for LaTeX, plain text and English; there is no Words tab.
   assert.equal(await page.$('#btn-words'), null);
+  // While typing, the formula line draws what the words were read as.
+  await page.fill('#latex', 'Find the root of x^3 - 3x - 7 near 3');
+  await page.waitForFunction(() => /newton/.test(document.querySelector('#rendered annotation')?.textContent || ''), null, { timeout: 30000 });
+  assert.equal(await page.inputValue('#latex'), 'Find the root of x^3 - 3x - 7 near 3', 'the box keeps the words until = is pressed');
   await page.fill('#latex', 'square root of 2 plus 3');
   await page.click('#btn-calc');
   assert.equal(await resultText(page), '4.4142135623731');

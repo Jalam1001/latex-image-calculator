@@ -738,6 +738,10 @@ async function calculate({ record }) {
       ui.latex.value = r.fromWords.latex;
       updateRender();
       ui.timing.textContent = `Read “${r.fromWords.text.length > 80 ? `${r.fromWords.text.slice(0, 77)}…` : r.fromWords.text}” as the LaTeX above`;
+    } else if (r.fromWords) {
+      // While English is still being typed, draw what it was read as, not
+      // the words run together as italic letters.
+      renderLatex(r.fromWords.latex, ui.rendered);
     }
     if (record && r.ok) {
       // Definitions are kept only when = is pressed, not while typing.
