@@ -19,7 +19,7 @@ async function openGraph(viewport = { width: 412, height: 915 }) {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(`http://127.0.0.1:${srv.address().port}/`);
+  await page.goto(process.env.BASE_URL || `http://127.0.0.1:${srv.address().port}/`);
   await page.waitForSelector('#keypad .key');
   await page.click('#btn-graph');
   await page.waitForSelector('#graph-panel:not([hidden])');

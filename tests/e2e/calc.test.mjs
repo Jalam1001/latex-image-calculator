@@ -23,7 +23,7 @@ async function openApp() {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(`http://127.0.0.1:${srv.address().port}/`);
+  await page.goto(process.env.BASE_URL || `http://127.0.0.1:${srv.address().port}/`);
   return { page, context, errors };
 }
 const resultText = (page) => page.waitForFunction(() => {

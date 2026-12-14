@@ -3,6 +3,11 @@
 Live site: https://jalam1001.github.io/latex-image-calculator/
 Android app: https://jalam1001.github.io/latex-image-calculator/latex-image-calculator.apk
 
+If version 0.1.0 of the Android app is on your device, uninstall it once
+before installing a later version. 0.1.0 was signed with a different key, so
+Android refuses to install anything newer over it and keeps opening the old
+app. Every version from 0.2.0 on installs over the previous one.
+
 Version 0.5.1: a mobile-first scientific, graphing and engineering
 calculator that takes its input four ways (a camera photo, an uploaded image
 or screenshot, plain English, or LaTeX) and computes the result, entirely on

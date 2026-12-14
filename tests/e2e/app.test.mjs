@@ -27,7 +27,8 @@ test.after(async () => {
   plain?.close();
 });
 
-const urlOf = (srv) => `http://127.0.0.1:${srv.address().port}/`;
+// BASE_URL runs these against a deployed copy (the live site) instead.
+const urlOf = (srv) => process.env.BASE_URL || `http://127.0.0.1:${srv.address().port}/`;
 
 async function openApp(srv, { permissions = [] } = {}) {
   const context = await browser.newContext({ permissions });

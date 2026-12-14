@@ -1,0 +1,111 @@
+name: Check every link, release and APK
+
+# A full check requested on 2026-12-14:
+#  - links: every link in the repository, every file on the live site
+#    against the repository, every asset of every release, and what each
+#    release's APK contains (version, package, signing key);
+#  - live-site: the browser tests of every part of the app, run against the
+#    deployed site instead of a local copy;
+#  - apk-upgrade: in an Android emulator, each older release is installed,
+#    then the APK from the live site is installed over it, as a phone does.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['dev/**']
+    paths:
+      - .github/workflows/check-everything.yml
+      - scripts/check-links.mjs
+      - scripts/apk-cert.py
+      - tests/android/webview-upgrade.mjs
+
+permissions:
+  contents: read
+
+env:
+  LIVE: https://jalam1001.github.io/latex-image-calculator/
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Every link, the live site against the repository, every release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/check-links.mjs --live "$LIVE" --releases "$GITHUB_REPOSITORY"
+      - name: What each APK contains
+        if: always()
+        run: |
+          AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
+          for f in releases/*.apk pages.apk; do
+            [ -f "$f" ] || continue
+            echo "APK $f sha256 $(sha256sum "$f" | cut -d' ' -f1)"
+            echo "APK $f $("$AAPT2" dump badging "$f" | head -1)"
+            echo "APK $f bundled web app: $(unzip -p "$f" assets/www/js/app.js | grep -oE "APP_VERSION = '[^']+'" || echo 'no version string (0.4.0 or older)'); $(unzip -p "$f" assets/www/version.json 2>/dev/null || true)"
+            python3 -I scripts/apk-cert.py "$f"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apks
+          path: |
+            releases/*.apk
+            pages.apk
+
+  live-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Browser tests of every part of the app, against the live site
+        run: BASE_URL="$LIVE" node --test tests/e2e/app.test.mjs tests/e2e/calc.test.mjs tests/e2e/cas.test.mjs tests/e2e/graph.test.mjs
+
+  apk-upgrade:
+    needs: links
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: apks
+          path: apks
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install each older release, then the live site's APK over it; then the live APK alone
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: ls -la apks apks/releases && node tests/android/webview-upgrade.mjs apks/releases/v0.1.0.apk apks/pages.apk refused && node tests/android/webview-upgrade.mjs apks/releases/v0.2.0.apk apks/pages.apk upgrade && node tests/android/webview-upgrade.mjs apks/releases/v0.2.1.apk apks/pages.apk upgrade && node tests/android/webview-upgrade.mjs apks/releases/v0.3.0.apk apks/pages.apk upgrade && node tests/android/webview-upgrade.mjs apks/releases/v0.4.0.apk apks/pages.apk upgrade && adb install apks/pages.apk && node tests/android/webview-smoke.mjs android-smoke && node tests/android/webview-audit.mjs android-smoke 12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-upgrade
+          path: |
+            android-upgrade/
+            android-smoke/
