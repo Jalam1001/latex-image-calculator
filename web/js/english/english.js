@@ -636,6 +636,11 @@ export function looksLikeLatex(text) {
 export function englishToLatex(text) {
   const src = String(text ?? '').trim();
   if (!src) return { ok: false, message: 'Type a calculation in words, for example “square root of 2 plus 3”.' };
+  // A list in braces ("mean of {3, 7, 8}") is words with data, not LaTeX.
+  if (!/\\/.test(src) && /^[a-z]{3,}/i.test(src)) {
+    const num = numericInWords(src.toLowerCase().replace(/\s+/g, ' ').replace(/[?.]$/, '').replace(/^(?:please |can you |could you |what is |what's |find |compute |calculate )+(?:the )?/, ''), src, (name, ...args) => `\\operatorname{${name}}(${args.join(',')})`);
+    if (num) return { ok: true, latex: num };
+  }
   if (looksLikeLatex(src)) return { ok: true, latex: src, passthrough: true };
   try {
     const cmd = commandToLatex(src);
@@ -703,6 +708,10 @@ function commandToLatex(text) {
   if ((m = /^(?:let|set|define) ([a-z])\s*(?:=|be|equal to|equals|to|:=)\s*(.+)$/.exec(low))) return `${m[1]}:=${exprLatex(m[2])}`;
   if ((m = /^([a-z])\s*\(\s*([a-z])\s*\)\s*:=\s*(.+)$/.exec(low))) return `${m[1]}(${m[2]}):=${exprLatex(m[3])}`;
   if ((m = /^([a-z])\s*:=\s*(.+)$/.exec(low))) return `${m[1]}:=${exprLatex(m[2])}`;
+
+  // Numerics, statistics and 3D in words (0.5).
+  const num = numericInWords(low, s, call);
+  if (num) return num;
 
   // Equations and systems.
   if ((m = /^(?:solve|find) (.+?) for ([a-z])$/.exec(low))) return call('solve', exprLatex(m[1]), m[2]);
@@ -781,6 +790,73 @@ function commandToLatex(text) {
   return null;
 }
 
+// ---------- numerics, statistics and 3D in words (0.5) ----------
+// "mean of 2, 4, 4, 5", "standard deviation of {3, 7, 8}", "linear regression of (1,2),(2,4),(3,5)",
+// "root of x^3-2x-5 near 2", "root of cos x - x between 0 and 1", "numerically integrate e^(-x^2) from 0 to 1",
+// "minimum of (x-2)^2+1 between 0 and 5", "solve the ode y'=-0.5y with y(0)=10 up to t=10",
+// "normal probability between -1.96 and 1.96", "binomial probability of 4 successes in 10 trials with p = 0.3",
+// "3d plot of sin(x)cos(y)", "contour plot of x^2-y^2".
+
+const NUM_RE = '-?(?:\\d+\\.?\\d*|\\.\\d+)';
+function listLatex(t) {
+  const u = t.trim().replace(/^[\[{]\s*|\s*[\]}]$/g, '');
+  if (!new RegExp(`^${NUM_RE}(?:\\s*[,;]?\\s+${NUM_RE}|\\s*[,;]\\s*${NUM_RE})+$`).test(u)) return null;
+  return `\\{${u.split(/\s*[,;]\s*|\s+/).join(',')}\\}`;
+}
+function pointsLatex(t) {
+  const u = t.trim().replace(/^[\[{]\s*|\s*[\]}]$/g, '');
+  const pts = u.match(new RegExp(`\\(\\s*${NUM_RE}\\s*,\\s*${NUM_RE}\\s*\\)`, 'g'));
+  if (!pts || pts.length < 2 || u.replace(/\s|,/g, '') !== pts.join('').replace(/\s|,/g, '')) return null;
+  return `\\{${pts.map((p) => p.replace(/\s/g, '')).join(',')}\\}`;
+}
+// ODE text is read by the ODE command itself; only function names need backslashes.
+const odeText = (t) => t.trim().replace(/\b(sin|cos|tan|exp|ln|log|sqrt)\b/g, (w) => (w === 'sqrt' ? '\\sqrt' : `\\${w}`));
+
+function numericInWords(low, s, call) {
+  let m;
+  const STAT = { mean: 'mean', average: 'mean', median: 'median', mode: 'mode', 'standard deviation': 'sd', sd: 'sd', variance: 'variance', statistics: 'stats', stats: 'stats', 'summary statistics': 'stats', 'descriptive statistics': 'stats' };
+  if ((m = /^(?:the )?(mean|average|median|mode|standard deviation|sd|variance|summary statistics|descriptive statistics|statistics|stats)(?: of| for)? (.+)$/.exec(low))) {
+    const l = listLatex(m[2]);
+    if (l) return call(STAT[m[1]], l);
+  }
+  if ((m = /^(?:the )?(correlation|covariance)(?: of| between)? (.+?) and (.+)$/.exec(low))) {
+    const a = listLatex(m[2]); const b = listLatex(m[3]);
+    if (a && b) return call(m[1] === 'correlation' ? 'corr' : 'cov', a, b);
+  }
+  if ((m = /^(?:(?:the )?(linear|quadratic|cubic) regression (?:of|for|on)|fit an? (line|parabola|quadratic|cubic) (?:to|through)) (.+)$/.exec(low))) {
+    const pts = pointsLatex(m[3]);
+    const kind = m[1] || m[2];
+    if (pts) return kind === 'linear' || kind === 'line' ? call('linreg', pts) : call('polyreg', pts, kind === 'cubic' ? '3' : '2');
+  }
+  if ((m = /^(?:a |the )?(?:root|zero)s? of (.+?) (?:near|starting at|starting from|from|close to) (.+)$/.exec(low))) {
+    const f = exprLatex(m[1]); return call('newton', f, varOf(f), exprLatex(m[2]));
+  }
+  if ((m = /^(?:a |the )?(?:root|zero)s? of (.+?) between (.+?) and (.+)$/.exec(low))) {
+    const f = exprLatex(m[1]); return call('bisection', f, varOf(f), exprLatex(m[2]), exprLatex(m[3]));
+  }
+  if ((m = /^(?:numerically integrate|(?:the )?numerical integral of|integrate numerically) (.+?) from (.+?) to (.+)$/.exec(low))) {
+    const f = exprLatex(m[1]); return call('nint', f, varOf(f), bound(m[2]), bound(m[3]));
+  }
+  if ((m = /^(?:the )?(minimum|maximum|minimise|minimize|maximise|maximize) (?:of )?(.+?) (?:between|for x between|on|over) (.+?) and (.+)$/.exec(low))) {
+    const f = exprLatex(m[2]); return call(/^m(?:in)/.test(m[1]) ? 'fmin' : 'fmax', f, varOf(f), exprLatex(m[3]), exprLatex(m[4]));
+  }
+  if ((m = /^(?:solve )?(?:the )?(?:ode|differential equation|initial value problem) (.+?)(?:,| with| given| where) (.+?),? (?:up to|until|to|for|from t ?= ?[^ ]+ to) (?:t ?= ?)?([^ ]+)$/.exec(s.toLowerCase().replace(/^(?:please |can you |could you )+/, '')))
+    || (m = /^solve ([^,]*'.*?)(?:,| with| given| where) (.+?),? (?:up to|until|to|for|from t ?= ?[^ ]+ to) (?:t ?= ?)?([^ ]+)$/.exec(s.toLowerCase()))) {
+    const ics = m[2].split(/,? and |, ?/).map(odeText);
+    return call('ode', odeText(m[1]), ...ics, 't', exprLatex(m[3]));
+  }
+  if ((m = new RegExp(`^(?:the )?(?:standard )?normal probability (?:between|from) (.+?) (?:and|to) (.+?)(?: with mean (${NUM_RE}) and (?:standard deviation|sd) (${NUM_RE}))?$`).exec(low))) {
+    const a = [bound(m[1]), bound(m[2])]; if (m[3]) a.push(m[3], m[4]);
+    return call('normalcdf', ...a);
+  }
+  if ((m = new RegExp(`^(?:the )?binomial probability (?:of )?(\\d+) successes? (?:in|out of) (\\d+) trials? (?:with|and|at) p ?(?:=|of)? ?(${NUM_RE})$`).exec(low))) return call('binompdf', m[2], m[3], m[1]);
+  if ((m = new RegExp(`^(?:the )?poisson probability (?:of )?(\\d+)(?: events?)? (?:with|at) (?:mean|rate|lambda) ?=? ?(${NUM_RE})$`).exec(low))) return call('poissonpdf', m[2], m[1]);
+  if ((m = /^(?:a |the )?(?:3d|three dimensional|3-d) (?:plot|graph|surface)(?: of)? (?:z ?= ?)?(.+)$/.exec(low))
+    || (m = /^(?:plot|graph) (?:the )?(?:surface|3d) (?:z ?= ?)?(.+)$/.exec(low)) || (m = /^(?:plot|graph) z ?= ?(.+)$/.exec(low))) return call('plot3d', exprLatex(m[1]));
+  if ((m = /^(?:a |the )?contour (?:plot|map|lines)(?: of)? (?:z ?= ?)?(.+)$/.exec(low))) return call('contour', exprLatex(m[1]));
+  return null;
+}
+
 function wrap(latex) {
   return /^[a-z0-9]+(?:\^\{[^{}]*\})?$|^\\frac\{[^{}]*\}\{[^{}]*\}$|^\\left\(/.test(latex) ? latex : `\\left(${latex}\\right)`;
 }
@@ -798,6 +874,11 @@ export const ENGLISH_EXAMPLES = Object.freeze([
   'factor x^2 - 5x + 6',
   'derivative of x^3 sin x',
   'integral of x^2 from 0 to 1',
+  'mean of 2, 4, 4, 5, 7',
+  'root of x^3 - 2x - 5 near 2',
+  "solve the ode y' = -0.5y with y(0) = 10 up to t = 10",
+  'normal probability between -1.96 and 1.96',
+  '3d plot of sin(x) cos(y)',
   'limit of sin x / x as x approaches 0',
   'determinant of [[1,2],[3,4]]',
   'let a = 5',

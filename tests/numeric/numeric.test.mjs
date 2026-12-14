@@ -197,3 +197,34 @@ test('benchmark suite: every calculation gives the expected answer', async () =>
     assert.ok(v.pass, `${c.id}: ${v.detail}`);
   }
 });
+
+test('numerics, statistics and 3D in plain English', async () => {
+  const { englishToLatex } = await import('../../web/js/english/english.js');
+  const calc = new Calculator({ digits: 15 });
+  const cases = [
+    ['mean of 2, 4, 4, 5', '\\operatorname{mean}(\\{2,4,4,5\\})', 3.75],
+    ['standard deviation of {3, 7, 8, 10}', '\\operatorname{sd}(\\{3,7,8,10\\})', null],
+    ['root of x^3-2x-5 near 2', '\\operatorname{newton}(x^{3}-2x-5,x,2)', 2.0945514815423265],
+    ['root of cos x - x between 0 and 1', null, 0.7390851332151607],
+    ['numerically integrate e^(-x^2) from 0 to infinity', null, Math.sqrt(Math.PI) / 2],
+    ["solve the ode y'=-0.5y with y(0)=10 up to t=10", '\\operatorname{ode}(y\'=-0.5y,y(0)=10,t,10)', 10 * Math.exp(-5)],
+    ['normal probability between -1.96 and 1.96', '\\operatorname{normalcdf}(-1.96,1.96)', 0.9500042097035593],
+    ['binomial probability of 4 successes in 10 trials with p = 0.3', '\\operatorname{binompdf}(10,0.3,4)', 0.2001209489999999],
+    ['linear regression of (1,2),(2,4),(3,6)', '\\operatorname{linreg}(\\{(1,2),(2,4),(3,6)\\})', null],
+    ['3d plot of sin(x)cos(y)', null, null],
+    ['contour plot of x^2-y^2', null, null],
+  ];
+  for (const [words, latex, value] of cases) {
+    const r = englishToLatex(words);
+    assert.ok(r.ok, words);
+    if (latex) assert.equal(r.latex, latex, words);
+    const res = calc.evaluate(r.latex);
+    assert.ok(res.ok && res.kind !== 'error', `${words}: ${res.message}`);
+    if (value !== null) {
+      const got = typeof res.resultJson === 'number' ? res.resultJson : Object.values(res.values || {})[0];
+      assert.ok(Math.abs(got - value) < 1e-6 * Math.max(1, Math.abs(value)), `${words}: ${got}`);
+    }
+  }
+  // Words it does not know still get a message, never a guess.
+  assert.equal(englishToLatex('mean of x').ok, false);
+});
