@@ -76,6 +76,12 @@ export class Plot3D {
       if (hi[k] - lo[k] < 1e-12 * Math.max(1, Math.abs(lo[k]))) { lo[k] -= 1; hi[k] += 1; }
     }
     if (s.zRange) { lo[2] = s.zRange[0]; hi[2] = s.zRange[1]; }
+    // Shapes in space (a torus, a helix) keep their proportions; a surface
+    // z = f(x, y) is stretched to fill the box, as graphing calculators do.
+    if (s.equalAspect) {
+      const half = Math.max(...[0, 1, 2].map((k) => (hi[k] - lo[k]) / 2));
+      for (let k = 0; k < 3; k++) { const c = (hi[k] + lo[k]) / 2; lo[k] = c - half; hi[k] = c + half; }
+    }
     this.lo = lo; this.hi = hi;
     const n = (v, k) => (Number.isFinite(v) ? ((v - lo[k]) / (hi[k] - lo[k])) * 2 - 1 : NaN);
     const norm = (d) => ({ x: Array.from(d.X, (v) => n(v, 0)), y: Array.from(d.Y, (v) => n(v, 1)), z: Array.from(d.Z, (v) => Math.max(-1.6, Math.min(1.6, n(v, 2)))), zr: Array.from(d.Z) });
@@ -96,8 +102,8 @@ export class Plot3D {
   #proj() {
     const ca = Math.cos(this.az); const sa = Math.sin(this.az); const ce = Math.cos(this.el); const se = Math.sin(this.el);
     const W = this.W; const H = this.H;
-    const scale = Math.min(W, H) * 0.31 * this.zoom;
-    const cx = W / 2 + this.pan.x; const cy = H / 2 + this.pan.y + H * 0.03;
+    const scale = Math.min(W, H) * 0.29 * this.zoom;
+    const cx = W / 2 + this.pan.x; const cy = H / 2 + this.pan.y;
     return (x, y, z) => {
       // Rotate about z (azimuth), then tilt (elevation); z is up.
       // Camera sits at elevation el, looking toward +y1; depth grows away from it.

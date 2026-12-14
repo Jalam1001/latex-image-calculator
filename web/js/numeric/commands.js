@@ -65,7 +65,16 @@ export function txt(x, sig = 10) {
   if (Number.isInteger(x) && Math.abs(x) < 1e15) return String(x).replace('-', '−');
   return formatDecimal(String(x), sig).text.replace('-', '−');
 }
-const sci = (x) => (Number.isFinite(x) ? (x === 0 ? '0' : x.toExponential(2).replace('e', '×10^').replace(/\^\+?(-?)(\d+)$/, (m, s, d) => `^${s}${d}`).replace('-', '−')) : '—');
+const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+/** 1.2×10⁻⁸ in plain text (info rows are text, not LaTeX). */
+const sci = (x) => {
+  if (!Number.isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const [m, e] = x.toExponential(2).split('e');
+  const exp = String(Number(e)).replace(/./g, (c) => SUP[c] ?? c);
+  const mant = m.replace(/\.?0+$/, '').replace('-', '−');
+  return mant === '1' ? `10${exp}` : mant === '−1' ? `−10${exp}` : `${mant}×10${exp}`;
+};
 
 /** Keep at most n points of a curve, evenly spaced, always with the last. */
 function thin(xs, ys, n = 1200) {
@@ -1370,7 +1379,7 @@ function curve3dCommand(args, R) {
     info: [['Approximate length', txt(len, 8)], ['Samples', String(n + 1)], ['Start', `(${[X[0], Y[0], Z[0]].map((v) => txt(v, 5)).join(', ')})`], ['End', `(${[X[n], Y[n], Z[n]].map((v) => txt(v, 5)).join(', ')})`]],
     detail: 'Drag to turn the curve, pinch to zoom.',
   });
-  out.plots3d = [{ title: `Curve for ${t} from ${txt(a, 4)} to ${txt(b, 4)}`, labels: ['x', 'y', 'z'], curve: { X, Y, Z } }];
+  out.plots3d = [{ title: `Curve for ${t} from ${txt(a, 4)} to ${txt(b, 4)}`, labels: ['x', 'y', 'z'], curve: { X, Y, Z }, equalAspect: true }];
   return out;
 }
 
@@ -1399,7 +1408,7 @@ function paramsurfCommand(args, R) {
     info: [['Grid', `${nu} × ${nv} points`], ['Points with no real value', String(nu * nv - good)]],
     detail: 'Drag to turn the surface, pinch to zoom.',
   });
-  out.plots3d = [{ title: 'Parametric surface', labels: ['x', 'y', 'z'], surface: { nu, nv, X, Y, Z } }];
+  out.plots3d = [{ title: 'Parametric surface', labels: ['x', 'y', 'z'], surface: { nu, nv, X, Y, Z }, equalAspect: true }];
   return out;
 }
 

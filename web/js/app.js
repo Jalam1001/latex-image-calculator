@@ -281,7 +281,7 @@ for (const ex of GRAPH_EXAMPLES) {
 const casExamples = $('cas-examples');
 // 0.5: examples are grouped by area; one area is shown at a time.
 const EXAMPLE_GROUPS = [...CAS_EXAMPLES.map((g) => ({ area: 'Algebra', ...g })), ...NUMERIC_EXAMPLES];
-const AREAS = [...new Set(EXAMPLE_GROUPS.map((g) => g.area))];
+const AREAS = [...new Set(EXAMPLE_GROUPS.map((g) => g.area)), 'Words'];
 const areaRow = el('div', 'chips ex-areas');
 areaRow.setAttribute('role', 'tablist');
 areaRow.setAttribute('aria-label', 'Example areas');
@@ -316,12 +316,12 @@ for (const g of EXAMPLE_GROUPS) {
   }
   box.append(row);
 }
+// The plain-English examples are the last area.
+areaBoxes.get('Words').append($('word-head'), ui.wordExamples);
 showArea(AREAS[0]);
 function showExamples(on) {
   ui.examplesPanel.hidden = !on;
   casExamples.hidden = mode === 'graph';
-  ui.wordExamples.hidden = mode === 'graph';
-  $('word-head').hidden = mode === 'graph';
   ui.graphExamples.hidden = mode !== 'graph';
   ui.examples.classList.toggle('active', on);
   ui.examples.setAttribute('aria-expanded', String(on));
@@ -518,6 +518,28 @@ function katexInto(node, latex) {
   if (!r.ok) node.textContent = latex;
 }
 
+/** Split "a,\\quad b,\\quad c" at the top level, so long results wrap on a phone (0.5). */
+function quadParts(latex) {
+  const parts = []; let depth = 0; let start = 0;
+  const sep = ',\\quad ';
+  for (let i = 0; i < latex.length; i++) {
+    const ch = latex[i];
+    if (ch === '{') depth++;
+    else if (ch === '}') depth--;
+    else if (depth === 0 && latex.startsWith(sep, i)) { parts.push(latex.slice(start, i)); start = i + sep.length; i += sep.length - 1; }
+  }
+  parts.push(latex.slice(start));
+  return parts.map((p) => p.trim()).filter(Boolean);
+}
+
+/** Render a result; parts separated by ,\\quad each get their own piece and wrap. */
+function katexParts(node, latex) {
+  const parts = /\\begin\{/.test(latex) ? [latex] : quadParts(latex);
+  if (parts.length < 2) { katexInto(node, latex); return; }
+  node.classList.add('result-parts');
+  parts.forEach((p, i) => { const sp = el('span', 'result-part'); katexInto(sp, i < parts.length - 1 ? `${p},` : p); node.append(sp); });
+}
+
 const livePlots = []; // 3D plots on screen, stopped when the result changes
 function showResult(r) {
   lastResult = r && r.ok && (r.approxText || r.resultLatex) ? r : null;
@@ -615,11 +637,12 @@ function showSymbolic(r) {
   ui.result.append(head);
   const m = el('div', 'result-math result-exact result-sym');
   const lead = r.kind === 'assign' || /=|\\approx|\\text\{no/.test(r.resultLatex) || r.multiline ? '' : '=';
-  katexInto(m, r.multiline ? `\\begin{gathered}${r.resultLatex}\\end{gathered}` : `${lead}${r.resultLatex}`);
+  if (r.multiline) katexInto(m, `\\begin{gathered}${r.resultLatex}\\end{gathered}`);
+  else katexParts(m, `${lead}${r.resultLatex}`);
   ui.result.append(m);
   if (r.approxLatex && r.approxLatex !== r.resultLatex) {
     const a = el('div', 'result-math result-exact result-approx');
-    katexInto(a, /\\approx/.test(r.approxLatex) ? r.approxLatex : `\\approx ${r.approxLatex}`);
+    katexParts(a, /\\approx/.test(r.approxLatex) ? r.approxLatex : `\\approx ${r.approxLatex}`);
     ui.result.append(a);
   }
   if (r.workLatex) {

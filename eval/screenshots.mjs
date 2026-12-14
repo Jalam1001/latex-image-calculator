@@ -120,7 +120,7 @@ for (const size of SIZES) {
   await page.click('#btn-keys');
   const sym = async (latex, want, name, selector) => {
     await page.fill('#latex', latex);
-    await page.waitForFunction((src) => new RegExp(src).test(document.querySelector('#result .result-sym annotation')?.textContent || ''), want, { timeout: 30000 });
+    await page.waitForFunction((src) => new RegExp(src).test([...document.querySelectorAll('#result .result-sym annotation')].map((a) => a.textContent).join(' ')), want, { timeout: 30000 });
     await shot(name, selector);
   };
   await page.click('#kp-pages button[data-page="alg"]');

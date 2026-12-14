@@ -1,0 +1,827 @@
+{
+ "newton-cubic": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 2.0945514815423265
+  },
+  "ms": 76.07408899999996
+ },
+ "bisection-cubic": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 2.094551481542327
+  },
+  "ms": 5.641931
+ },
+ "secant-dottie": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.7390851332151607
+  },
+  "ms": 5.495666000000028
+ },
+ "newton-multiple-root": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 1.0000000000015918
+  },
+  "ms": 14.516396999999984
+ },
+ "newton-lambert": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.5671432904097838
+  },
+  "ms": 13.188269000000105
+ },
+ "bisection-sin": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 3.141592653589795
+  },
+  "ms": 1.9804850000000442
+ },
+ "newton-no-root": {
+  "ok": true,
+  "status": "failed",
+  "message": null,
+  "got": {},
+  "ms": 4.900711999999999
+ },
+ "bisection-same-sign": {
+  "ok": false,
+  "status": null,
+  "message": "f(−1) and f(1) have the same sign, so bisection cannot start. Choose an interval where f changes sign.",
+  "got": {},
+  "ms": 1.0534940000000006
+ },
+ "nint-gauss": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 1.7724538509055159
+  },
+  "ms": 8.352936
+ },
+ "nint-singular": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 1.9999999999924798
+  },
+  "ms": 7.053906000000097
+ },
+ "nint-log": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": -0.999999999999803
+  },
+  "ms": 3.710305999999946
+ },
+ "nint-oscill": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 1.5707963267948968
+  },
+  "ms": 11.243648000000007
+ },
+ "nint-improper": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 1.5707963267948968
+  },
+  "ms": 6.082659999999919
+ },
+ "nint-bessel-like": {
+  "ok": false,
+  "status": null,
+  "message": "x has no value here. The variable is t; give x a value first (for example x:=2) or use it as the variable.",
+  "got": {},
+  "ms": 2.9288360000000466
+ },
+ "nint-sinc": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 1.5516160724859356
+  },
+  "ms": 4.899931999999922
+ },
+ "simpson-sin": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 2.0001095173150043
+  },
+  "ms": 3.3833530000000565
+ },
+ "trapz-sin": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 1.9835235375094546
+  },
+  "ms": 2.792556999999988
+ },
+ "simpson-odd-n": {
+  "ok": false,
+  "status": null,
+  "message": "Simpson's rule needs an even number of subintervals.",
+  "got": {},
+  "ms": 1.0551830000000564
+ },
+ "nderiv-sin": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.5403023058681385
+  },
+  "ms": 1.585647999999992
+ },
+ "nderiv-exp2": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 7.389056098929808
+  },
+  "ms": 1.258299999999963
+ },
+ "nsum-basel": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 1.6449340668481895
+  },
+  "ms": 23.845407000000023
+ },
+ "nsum-alt-harmonic": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.6931471805599452
+  },
+  "ms": 23.057975000000056
+ },
+ "nsum-geometric": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 2
+  },
+  "ms": 2.4276780000000144
+ },
+ "nsum-zeta3": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 1.2020569031595925
+  },
+  "ms": 26.599743999999987
+ },
+ "nsum-finite": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 338350
+  },
+  "ms": 1.9286290000000008
+ },
+ "nsum-harmonic-diverges": {
+  "ok": true,
+  "status": "failed",
+  "message": null,
+  "got": {},
+  "ms": 9.56539799999996
+ },
+ "interp-quad": {
+  "ok": true,
+  "status": "exact",
+  "message": null,
+  "got": {
+   "value": 13
+  },
+  "ms": 3.060689000000025
+ },
+ "interp-lagrange": {
+  "ok": true,
+  "status": "exact",
+  "message": null,
+  "got": {
+   "value": 2.3333333333333357
+  },
+  "ms": 1.283412999999996
+ },
+ "spline-natural": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.5
+  },
+  "ms": 1.726470000000063
+ },
+ "spline-sin": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.586402748458319
+  },
+  "ms": 1.960937999999942
+ },
+ "interp-duplicate-x": {
+  "ok": false,
+  "status": null,
+  "message": "Two points have the same x value.",
+  "got": {},
+  "ms": 0.6152680000000146
+ },
+ "ode-decay": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.06737947075216988
+  },
+  "ms": 10.416540000000055
+ },
+ "ode-damped": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.y": 0.0029041367720995834,
+   "values.y'": 0.40533193296307646
+  },
+  "ms": 23.239840999999956
+ },
+ "ode-pendulum": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.theta": 0.01572923919938983
+  },
+  "ms": 9.29862300000002
+ },
+ "ode-coupled": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.x": -0.29421702657858206,
+   "values.y": 0.7022990876866663
+  },
+  "ms": 14.556009000000017
+ },
+ "ode-lotka": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.x": 2.9252032269020845
+  },
+  "ms": 8.161157000000003
+ },
+ "ode-logistic": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 99.98832719712127
+  },
+  "ms": 9.47363699999994
+ },
+ "ode-nonautonomous": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 1.2706705679048693
+  },
+  "ms": 2.167742999999973
+ },
+ "rk4-step": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 1.2706710568435815
+  },
+  "ms": 2.781287999999904
+ },
+ "euler-step": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.12157665459056928
+  },
+  "ms": 1.3410169999999653
+ },
+ "ode-stiffish": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": -0.39780176619044244
+  },
+  "ms": 8.013896000000045
+ },
+ "ode-backward": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 1.000000002141507
+  },
+  "ms": 1.5686920000000555
+ },
+ "ode-blowup": {
+  "ok": true,
+  "status": "failed",
+  "message": null,
+  "got": {},
+  "ms": 19.68002899999999
+ },
+ "ode-missing-ic": {
+  "ok": false,
+  "status": null,
+  "message": "An initial condition is missing for y'(0).",
+  "got": {},
+  "ms": 1.7013900000000604
+ },
+ "fmin-parabola": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.x": 2.000000008339199,
+   "values.f": 1
+  },
+  "ms": 2.7335580000000164
+ },
+ "fmax-xexp": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.x": 0.9999999976008226,
+   "values.f": 0.36787944117144233
+  },
+  "ms": 1.6753439999999955
+ },
+ "fmin-scipy": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.x": 2.8889123987741487
+  },
+  "ms": 1.7091510000000198
+ },
+ "rosen-bfgs": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.x": 0.999999999799484,
+   "values.y": 0.999999999599034
+  },
+  "ms": 5.380538000000001
+ },
+ "rosen-nm": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.x": 0.9999999999758373,
+   "values.y": 0.9999999999517624
+  },
+  "ms": 5.9822430000000395
+ },
+ "booth": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.x": 0.9999999999804041,
+   "values.y": 3.0000000003097385
+  },
+  "ms": 3.594000000000051
+ },
+ "maximize-3d": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.x": 1.000000000139778,
+   "values.y": -1.9999999998354667,
+   "values.z": 3.000000000419334,
+   "values.f": 4
+  },
+  "ms": 4.260189000000082
+ },
+ "fit-exp": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.a": 2.501526081217588,
+   "values.b": 0.3000300398989588
+  },
+  "ms": 8.385609999999929
+ },
+ "fit-sine": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.A": 1.99852115007411
+  },
+  "ms": 6.91533400000003
+ },
+ "lsq-line": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.x1": 3.5000000000000013,
+   "values.x2": 1.3999999999999995
+  },
+  "ms": 1.4134699999999611
+ },
+ "lsq-illcond": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.x1": 0.9999999999988901,
+   "values.x2": 1.0000000000011102
+  },
+  "ms": 1.0027519999999868
+ },
+ "lp-max": {
+  "ok": true,
+  "status": "exact",
+  "message": null,
+  "got": {
+   "values.objective": 12
+  },
+  "ms": 5.708332000000041
+ },
+ "lp-min": {
+  "ok": true,
+  "status": "exact",
+  "message": null,
+  "got": {
+   "values.objective": 2.8,
+   "values.x": 1.6,
+   "values.y": 1.2
+  },
+  "ms": 3.0940939999999273
+ },
+ "lp-3var": {
+  "ok": true,
+  "status": "exact",
+  "message": null,
+  "got": {
+   "values.objective": 30
+  },
+  "ms": 4.917034000000058
+ },
+ "lp-unbounded": {
+  "ok": true,
+  "status": "failed",
+  "message": null,
+  "got": {},
+  "ms": 1.4489099999999553
+ },
+ "lp-infeasible": {
+  "ok": true,
+  "status": "failed",
+  "message": null,
+  "got": {},
+  "ms": 2.020905999999968
+ },
+ "stats-desc": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.mean": 5,
+   "values.sd": 2.138089935299395,
+   "values.sdPop": 2,
+   "values.median": 4.5,
+   "values.variance": 4.571428571428571
+  },
+  "ms": 2.210423999999989
+ },
+ "stats-large-offset": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.sd": 1,
+   "values.mean": 1000000002
+  },
+  "ms": 0.8153180000000475
+ },
+ "mean-scalar": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 7
+  },
+  "ms": 0.3741939999999886
+ },
+ "corr": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.7745966692414834
+  },
+  "ms": 0.7920500000000175
+ },
+ "cov": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 2.5
+  },
+  "ms": 0.6569000000000642
+ },
+ "linreg": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.c1": 1.9899999999999998,
+   "values.c0": 0.0500000000000016,
+   "values.r2": 0.9973053289009771
+  },
+  "ms": 2.1618399999999838
+ },
+ "polyreg3": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.c3": 0.006481481481481728,
+   "values.c0": 1.0698412698412647
+  },
+  "ms": 1.4509570000000167
+ },
+ "normalcdf": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.950004209703559
+  },
+  "ms": 1.7301769999999124
+ },
+ "normalcdf-tail": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 6.220960574271834e-16
+  },
+  "ms": 0.4096150000000307
+ },
+ "normalcdf-musigma": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.7475074624530771
+  },
+  "ms": 0.8545320000000629
+ },
+ "normalpdf": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.19333405840142465
+  },
+  "ms": 0.5325179999999818
+ },
+ "invnorm": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 1.9599639845400547
+  },
+  "ms": 0.7193230000000312
+ },
+ "invnorm-tail": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": -6.3613409024040575
+  },
+  "ms": 0.4405709999999772
+ },
+ "tcdf": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.9490302605850708
+  },
+  "ms": 1.4418969999999263
+ },
+ "tpdf": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.2715883590882465
+  },
+  "ms": 0.7273169999999709
+ },
+ "invt": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 2.2281388519862757
+  },
+  "ms": 1.2805700000000115
+ },
+ "binompdf": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.2001209490000005
+  },
+  "ms": 0.5520380000000387
+ },
+ "binomcdf": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.41589293755753504
+  },
+  "ms": 0.2983480000000327
+ },
+ "binompdf-large": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.025225018178357553
+  },
+  "ms": 0.36630400000001373
+ },
+ "poissonpdf": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.18495897346170065
+  },
+  "ms": 0.3161119999999755
+ },
+ "poissoncdf": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.857123460498547
+  },
+  "ms": 0.18695100000002185
+ },
+ "expcdf": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.698805788087798
+  },
+  "ms": 0.3352319999999054
+ },
+ "exppdf": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 0.24095536952976163
+  },
+  "ms": 0.2322319999999536
+ },
+ "binom-bad-p": {
+  "ok": false,
+  "status": null,
+  "message": "The probability must be between 0 and 1.",
+  "got": {},
+  "ms": 0.17968600000006063
+ },
+ "tinterval": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.lower": 4.781161161190003,
+   "values.upper": 5.258838838809998
+  },
+  "ms": 1.1327469999999948
+ },
+ "zinterval": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.lower": 4.921601440618398,
+   "values.upper": 5.078398559381602
+  },
+  "ms": 0.4944510000000264
+ },
+ "ttest": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.stat": 0.23249527748764406,
+   "values.p": 0.827564719602028
+  },
+  "ms": 1.0716879999999946
+ },
+ "ttest-less": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.p": 0.0156149069635384
+  },
+  "ms": 0.7830650000000787
+ },
+ "ttest2": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.stat": -1.5666989036012806,
+   "values.p": 0.16128585628930417
+  },
+  "ms": 0.5976080000000366
+ },
+ "ztest": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "values.stat": 2.0000000000000018,
+   "values.p": 0.045500263896358153
+  },
+  "ms": 0.5101000000000795
+ },
+ "curve3d-helix-length": {
+  "ok": true,
+  "status": "numeric",
+  "message": null,
+  "got": {
+   "value": 20.395170122719527
+  },
+  "ms": 5.489920999999981
+ }
+}

@@ -27,13 +27,13 @@ async function openApp(viewport = { width: 412, height: 915 }) {
 async function symbolic(page, latex, want) {
   await page.fill('#latex', latex);
   await page.waitForFunction((src) => {
-    const tex = document.querySelector('#result .result-sym annotation')?.textContent || '';
+    const tex = [...document.querySelectorAll('#result .result-sym annotation')].map((a) => a.textContent).join(' ');
     return new RegExp(src).test(tex);
   }, want.source, { timeout: 30000 }).catch(() => {});
   return page.evaluate(() => ({
     badge: document.querySelector('#result .badge')?.textContent ?? null,
     title: document.querySelector('#result .result-title')?.textContent ?? null,
-    tex: document.querySelector('#result .result-sym annotation')?.textContent ?? null,
+    tex: [...document.querySelectorAll('#result .result-sym annotation')].map((a) => a.textContent).join(' ') || null,
   }));
 }
 
@@ -119,7 +119,7 @@ test('every example in every area gives a result', async () => {
   const { page, context, errors } = await openApp();
   await page.click('#btn-examples');
   const areas = await page.locator('#cas-examples .ex-area').allTextContents();
-  assert.deepEqual(areas, ['Algebra', 'Numerical', 'ODEs', 'Optimization', 'Statistics', '3D']);
+  assert.deepEqual(areas, ['Algebra', 'Numerical', 'ODEs', 'Optimization', 'Statistics', '3D', 'Words']);
   const bad = []; let total = 0;
   for (const area of areas) {
     if (await page.isHidden('#examples-panel')) await page.click('#btn-examples');

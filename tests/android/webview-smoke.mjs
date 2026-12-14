@@ -179,14 +179,15 @@ const cas = await evaluate(`(async () => {
   const $ = (id) => document.getElementById(id);
   const until = async (fn, ms) => { const end = Date.now() + ms; while (!fn()) { if (Date.now() > end) throw new Error('timeout'); await new Promise((r) => setTimeout(r, 200)); } };
   const out = [];
+  const texOf = () => [...document.querySelectorAll('#result .result-sym annotation')].map((a) => a.textContent).join(' ');
   try {
     $('btn-keys').click();
     for (const latex of ['x^2-5x+6=0', '\\\\begin{pmatrix}1&2\\\\\\\\3&4\\\\end{pmatrix}^{-1}', '\\\\operatorname{factor}(x^2-1)']) {
       $('latex').value = latex;
       $('latex').dispatchEvent(new Event('input', { bubbles: true }));
-      const prev = document.querySelector('#result .result-sym annotation')?.textContent;
-      await until(() => document.querySelector('#result .badge') && document.querySelector('#result .result-sym annotation') && document.querySelector('#result .result-sym annotation').textContent !== prev, 30000);
-      out.push({ latex, badge: document.querySelector('#result .badge').textContent, tex: document.querySelector('#result .result-sym annotation')?.textContent });
+      const prev = texOf();
+      await until(() => document.querySelector('#result .badge') && texOf() && texOf() !== prev, 30000);
+      out.push({ latex, badge: document.querySelector('#result .badge').textContent, tex: texOf() });
     }
     return { out };
   } catch (e) { return { error: String(e), out }; }
@@ -196,15 +197,40 @@ const casOk = !cas.error && cas.out?.length === 3 && cas.out.every((o) => o.badg
 console.log(`algebra: ${casOk ? 'OK ' : 'BAD'} ${JSON.stringify(cas)}`);
 execFileSync('sh', ['-c', `adb exec-out screencap -p > ${path.join(OUT, 'algebra.png')}`]);
 
+// Numerics and 3D in the APK (0.5): an ODE with its chart, statistics, and a 3D surface drawn on its canvas.
+const num = await evaluate(`(async () => {
+  const $ = (id) => document.getElementById(id);
+  const until = async (fn, ms) => { const end = Date.now() + ms; while (!fn()) { if (Date.now() > end) throw new Error('timeout'); await new Promise((r) => setTimeout(r, 200)); } };
+  const texOf = () => [...document.querySelectorAll('#result .result-sym annotation')].map((a) => a.textContent).join(' ');
+  const out = [];
+  try {
+    $('btn-keys').click();
+    for (const latex of ["\\\\operatorname{ode}(y''=-0.4y'-9y, y(0)=1, y'(0)=0, t, 10)", '\\\\operatorname{stats}(\\\\{2,4,4,4,5,5,7,9\\\\})', '\\\\operatorname{plot3d}(\\\\sin(x)\\\\cos(y))']) {
+      $('latex').value = latex;
+      $('latex').dispatchEvent(new Event('input', { bubbles: true }));
+      const prev = texOf();
+      await until(() => document.querySelector('#result .badge') && texOf() && texOf() !== prev, 30000);
+      await new Promise((r) => setTimeout(r, 400));
+      const cv = document.querySelector('#result .plot3d-canvas');
+      out.push({ latex, badge: document.querySelector('#result .badge').textContent, tex: texOf(), charts: document.querySelectorAll('#result .result-chart canvas').length, plot3d: cv ? cv.width * cv.height > 0 : false });
+    }
+    return { out };
+  } catch (e) { return { error: String(e), out }; }
+})()`);
+const numOk = !num.error && num.out?.length === 3 && num.out.every((o) => o.badge === 'Numerical')
+  && /0\.002/.test(num.out[0].tex) && num.out[0].charts >= 1 && /\\bar\{x\}=5/.test(num.out[1].tex) && num.out[2].plot3d;
+console.log(`numerics and 3D: ${numOk ? 'OK ' : 'BAD'} ${JSON.stringify(num)}`);
+execFileSync('sh', ['-c', `adb exec-out screencap -p > ${path.join(OUT, 'numeric-3d.png')}`]);
+
 ws.close();
 adb('forward', '--remove', 'tcp:9333');
 execFileSync('sh', ['-c', `adb exec-out screencap -p > ${path.join(OUT, 'screen.png')}`]);
 
-const report = { env, results, calcs, graph, cas, pageErrors, date: new Date().toISOString() };
+const report = { env, results, calcs, graph, cas, num, pageErrors, date: new Date().toISOString() };
 fs.writeFileSync(path.join(OUT, 'android-smoke.json'), JSON.stringify(report, null, 2));
 console.log(JSON.stringify({ env, engine: results[0]?.details, status: results[0]?.status, pageErrors }, null, 2));
 
-const failed = [...results.filter((r) => !r.normalized || !r.rendered).map((r) => r.id), ...calcs.filter((c) => !c.ok).map((c) => c.latex ?? c.words), ...(graphOk ? [] : ['graph']), ...(casOk ? [] : ['algebra'])];
+const failed = [...results.filter((r) => !r.normalized || !r.rendered).map((r) => r.id), ...calcs.filter((c) => !c.ok).map((c) => c.latex ?? c.words), ...(graphOk ? [] : ['graph']), ...(casOk ? [] : ['algebra']), ...(numOk ? [] : ['numerics'])];
 if (failed.length || pageErrors.length) {
   console.error('FAILED:', failed, pageErrors);
   process.exit(1);
