@@ -3,18 +3,29 @@
 Live site: https://jalam1001.github.io/latex-image-calculator/
 Android app: https://jalam1001.github.io/latex-image-calculator/latex-image-calculator.apk
 
-Version 0.3.0: a mobile-first scientific and graphing calculator that takes
-its input four ways (a camera photo, an uploaded image or screenshot, plain
-English, or LaTeX) and computes the result, entirely on the device. A Graph
-mode draws functions of x like a standard graphing calculator. The recognition model
-and the math engine run in the browser; nothing is sent to a server and no
-API key is needed. The web app can be installed as an app (PWA) and works
-offline; the Android APK is the same app.
+Version 0.5.0: a mobile-first scientific, graphing and engineering
+calculator that takes its input four ways (a camera photo, an uploaded image
+or screenshot, plain English, or LaTeX) and computes the result, entirely on
+the device. It does arithmetic and algebra, calculus and matrices, numerical
+methods, differential equations, optimization, statistics, 2D graphs and 3D
+plots. The recognition model and the math engine run in the browser; nothing
+is sent to a server and no API key is needed. The web app can be installed
+as an app (PWA) and works offline; the Android APK is the same app.
 
 Version 0.1.0 (image to LaTeX) is preserved under the `v0.1.0` tag. The plan
 for later versions is in [ROADMAP.md](ROADMAP.md).
 
 ## What it does
+
+Numerical methods, ODEs, optimization, statistics and 3D (new in 0.5):
+
+- Roots by bisection, Newton and the secant method; numerical derivatives; integrals by adaptive Gauss–Kronrod (also improper and with singular end points), the trapezoid rule and Simpson's rule; interpolating polynomials and cubic splines; finite and infinite sums. Each answer shows whether it converged, the iterations, the residual and an error estimate.
+- Differential equations: first and second order, and systems, solved by Euler, RK4 or adaptive Runge–Kutta (Dormand–Prince) with initial conditions, an interval, a step or tolerances, drawn as charts (solution and phase plane). Examples include damped vibration, decay, coupled oscillators and the pendulum.
+- Optimization: minimum and maximum in one variable, minimization in several variables (BFGS with gradients, Nelder–Mead without), linear least squares, nonlinear curve fitting and linear programming, with the optimal values, the objective, convergence and constraint residuals.
+- Statistics from typed or pasted data: mean, median, mode, standard deviation and the rest, covariance and correlation, linear and polynomial regression, the normal, binomial, Poisson, exponential and t distributions (pdf, cdf, inverse), confidence intervals, z and t tests, histograms and distribution charts.
+- 3D: surfaces z = f(x, y), parametric curves and surfaces, contour plots and 3D scatter plots, turned with one finger, zoomed with two, moved with two, with axis labels and adjustable ranges.
+- Three new key pages (NUM, STAT, 3D), 57 new examples grouped by area behind the Examples button (Numerical, ODEs, Optimization, Statistics, 3D, Words), and plain English such as “mean of 2, 4, 4, 5, 7”, “root of x^3 - 2x - 5 near 2” or “3d plot of sin(x) cos(y)”.
+- Every result is labelled Numerical or Exact. Checked against SciPy, NumPy and mpmath on 91 cases, plus a 39-test benchmark suite. How to ask for each one and what it cannot do yet: [docs/NUMERICS.md](docs/NUMERICS.md). Speed: [BENCHMARKS.md](BENCHMARKS.md).
 
 Algebra, calculus and matrices (new in 0.4):
 
@@ -39,7 +50,7 @@ Calculator (new in 0.2):
 - True or false for comparisons such as `2+2=4` or `\sqrt{2}<1.5`, so a recognized equation is checked.
 - Plain English: “square root of 2 plus 3”, “sine of 30 degrees”, “log base 2 of 8”, “15 percent of 80”, “e to the i pi”, “10 choose 3”. Words it does not know get a message, never a guess.
 - Math keys that insert LaTeX at the cursor, a history of recent calculations kept on the device, copy result and use result.
-- Plain-language messages for errors, division by zero and letters without values (algebra and equation solving are planned for 0.5).
+- Plain-language messages for errors, division by zero and letters without values.
 - Installable web app with an offline copy of the app; the recognition model is saved after its first download.
 
 Roots with a small index (new in 0.2.1):
@@ -60,6 +71,13 @@ Image to LaTeX (from 0.1):
 - An offline Android APK: the same web app, engine and models packed into a WebView app with no internet permission.
 
 ## Results in short
+
+Numerics, ODEs, optimization, statistics and 3D (0.5): 91 cases agree with
+SciPy, NumPy and mpmath; the 39-test benchmark suite gives the expected
+answer on all 39, each in under 20 ms in headless Chromium on a 4-core cloud
+machine. Algebra (0.4): 104 of 104 against SymPy, NumPy, SciPy and mpmath.
+Graphing (0.3): 289 of 289. Details in [TEST_RESULTS.md](TEST_RESULTS.md)
+and [BENCHMARKS.md](BENCHMARKS.md). None of this was measured on a phone.
 
 Calculator (0.2): 119 reference expressions are checked against values
 computed independently with mpmath at 60 digits, cross-checked with NumPy,
@@ -99,6 +117,7 @@ cross-origin-isolation headers, so the multithreaded engine is used. Use
 npm test            # unit, engine and calculator tests (real WebAssembly engine and model in Node)
 npm run test:e2e    # browser tests in headless Chromium (needs: npx playwright install chromium)
 npm run reference   # calculator and graph against mpmath, NumPy, SciPy and SymPy (needs Python with those)
+node eval/benchmark.mjs   # calculation benchmark in headless Chromium (BENCHMARKS.md)
 ```
 
 The benchmark used for [TEST_RESULTS.md](TEST_RESULTS.md):
@@ -143,7 +162,7 @@ are inside it.
 
 The workflow `.github/workflows/android.yml` builds it, installs it in an
 Android 14 emulator, recognizes two printed formulas and runs four
-calculations through the real interface (`tests/android/webview-smoke.mjs`). On a version tag it attaches
+calculations, a graph, algebra, an ODE, statistics and a 3D plot through the real interface (`tests/android/webview-smoke.mjs`). On a version tag it attaches
 `latex-image-calculator-<version>.apk` to the GitHub release. The Pages workflow also builds
 the APK and publishes it next to the site as `latex-image-calculator.apk`. To build it
 yourself you need JDK 17 and the Android SDK (platform 35):
@@ -192,7 +211,7 @@ workflow `fetch-assets.yml` downloads them and checks their checksums.
 ```
 web/                 the app (static files, deployed as is)
   index.html         calculator page
-  bench.html         on-device benchmark page
+  bench.html         on-device benchmarks (calculation and recognition)
   js/input/          camera, upload, paste, image decoding
   js/crop/           crop box geometry and canvas UI
   js/preprocess/     image preprocessing (pure functions)
@@ -201,7 +220,9 @@ web/                 the app (static files, deployed as is)
   js/compute/        calculator: LaTeX to result (Compute Engine), number formatting, Web Worker
   js/english/        plain English to LaTeX
   js/graph/          graphing calculator: compile, sample, analyse, draw, Graph mode UI
-  js/ui/             math keys, history
+  js/cas/            algebra, calculus and matrices (0.4)
+  js/numeric/        numerical methods, ODEs, optimization, statistics, 3D data (0.5)
+  js/ui/             math keys, history, charts, 3D and contour plots
   js/platform/       cross-origin isolation
   coi-sw.js          service worker: isolation headers and offline copy
   manifest.webmanifest, icons/   installable web app
@@ -226,7 +247,9 @@ another application in [docs/INTEGRATION.md](docs/INTEGRATION.md), with
 working examples in `examples/`.
 
 More detail: [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md),
-[CHANGELOG.md](CHANGELOG.md), [TEST_RESULTS.md](TEST_RESULTS.md).
+[CHANGELOG.md](CHANGELOG.md), [TEST_RESULTS.md](TEST_RESULTS.md),
+[BENCHMARKS.md](BENCHMARKS.md), [docs/ALGEBRA.md](docs/ALGEBRA.md),
+[docs/NUMERICS.md](docs/NUMERICS.md).
 
 ## Known limitations
 
@@ -234,10 +257,12 @@ More detail: [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md),
 - Very small root indices (under about 10 pixels tall in the picture) can still be missed; take the photo closer or check the root in the LaTeX line before the answer.
 - Matrices come out as `\begin{matrix}` inside `\left( \right)`; the app rewrites them to `pmatrix`/`bmatrix`, but larger or unusual layouts are untested.
 - One expression per crop. The model does not handle paragraphs or several equations.
-- Phone performance, real camera photos and memory on Android are not yet measured.
+- Phone performance, real camera photos and memory on Android are not yet measured; all speed numbers come from a cloud machine.
 - Graphs are functions of x only (y = f(x)); parametric, polar and implicit curves and inequalities are not drawn. Zeros, extrema and intersections are searched for in the visible window on a grid of 1000 points, so two very close ones can show as one.
-- The calculator works with numbers only. Letters other than x are not given values; algebra, equation solving, derivatives and symbolic integrals are planned for 0.5. Infinite sums and limits are not supported in 0.2.
-- Plain English covers common calculator phrasing; longer instructions are planned for 0.4.
+- Numerical methods work in 64-bit floating point (about 15 significant digits). Newton's method converges slowly at a repeated root. The ODE solvers are explicit (no stiff solver, no boundary value problems); minimization finds a local minimum; nonlinear constraints are not supported; linear programming assumes variables ≥ 0; tests are z and t tests only (no chi-square or F). Details in [docs/NUMERICS.md](docs/NUMERICS.md).
+- 3D plots are drawn on a 2D canvas with the painter's algorithm, not WebGL, so faces that cross each other can be drawn in the wrong order. Contour plots do not keep equal scales on both axes.
+- What the algebra system does not do is listed in [docs/ALGEBRA.md](docs/ALGEBRA.md).
+- Plain English covers common calculator phrasing, not long instructions.
 - The first recognition after loading takes longer than later ones (thread start-up and memory allocation).
 - The offline copy of the web app is tested in desktop Chromium only, not yet installed on a phone.
 - Whether the APK gets the multithreaded engine on a real phone depends on its WebView version; it is not yet confirmed on a device.

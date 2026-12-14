@@ -76,7 +76,19 @@ try {
     await sleep(1000);
     adb('shell', 'am', 'start', '-W', '-n', `${PKG}/.MainActivity`);
     const { ws, evaluate } = await connect();
-    await evaluate(`new Promise((res) => { const t = setInterval(() => { if (document.readyState === 'complete' && window.__lic) { clearInterval(t); res(true); } }, 200); })`);
+    // The page can still be loading or reloading right after a restart
+    // ("Execution context was destroyed"); keep asking until it settles.
+    for (let tries = 1; ; tries++) {
+      try {
+        await evaluate(`new Promise((res) => { const t = setInterval(() => { if (document.readyState === 'complete' && window.__lic) { clearInterval(t); res(true); } }, 200); })`);
+        await sleep(1500);
+        await evaluate(`document.readyState === 'complete' && !!window.__lic`);
+        break;
+      } catch (e) {
+        if (tries >= 15 || /connection closed/.test(e.message)) throw e;
+        await sleep(1000);
+      }
+    }
     const r = await evaluate(`(async () => {
       const wait = (fn, ms) => new Promise((res, rej) => {
         const end = Date.now() + ms;
@@ -118,7 +130,8 @@ try {
     // A restart that raced the DevTools connection; try the same size again.
     console.log(`font ${scale}: attempt ${attempt} failed: ${e.message}`);
     try { adb('forward', '--remove', 'tcp:9333'); } catch (_) { /* not forwarded */ }
-    if (attempt >= 3) throw e;
+    if (attempt >= 4) throw e;
+    await sleep(3000);
    }
    }
   }

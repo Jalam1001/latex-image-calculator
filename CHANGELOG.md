@@ -2,6 +2,30 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] — 2026-12-14
+
+Numerical methods, differential equations, optimization, statistics and
+3D plots (the PRD's v0.5.0), in the same app and the same calculator screen.
+
+### Added
+- Numerical methods: roots by bisection, Newton and secant; numerical derivatives; adaptive Gauss–Kronrod integrals (improper integrals and singular end points too), trapezoid and Simpson's rules; interpolating polynomials and natural cubic splines; finite and infinite sums. Answers show convergence, iterations, residual and estimated error.
+- Differential equations: first and second order and systems, by Euler, RK4 or adaptive Dormand–Prince 5(4), with initial conditions, interval, step or tolerances; solution and phase-plane charts that can be zoomed and read off.
+- Optimization: minimum and maximum in one variable, minimize and maximize in several variables (BFGS or Nelder–Mead), linear least squares, nonlinear curve fitting (Levenberg–Marquardt) and linear programming (simplex), with optimal values, objective, convergence and constraint residuals.
+- Statistics on typed or pasted data: descriptive statistics, covariance, correlation, linear and polynomial regression, normal, t, binomial, Poisson and exponential pdf/cdf and inverses, z and t confidence intervals, one- and two-sample z and t tests, histograms and distribution charts.
+- 3D: surfaces z = f(x, y), parametric curves and surfaces, contour plots and 3D scatter plots; one finger turns, two fingers zoom and move; axis labels and adjustable ranges; parametric shapes keep their true proportions.
+- Key pages NUM, STAT and 3D on the math keys.
+- 57 new examples behind the Examples button, grouped by area (Numerical, ODEs, Optimization, Statistics, 3D), and a Words tab for the plain-English examples.
+- Words: mean/median/standard deviation/statistics of a list, correlation of two lists, regression and fit a line to points, root of … near …, numerically integrate …, minimum of … between …, solve the ode …, normal/binomial/Poisson probabilities, 3d plot of …, contour plot of ….
+- A calculation benchmark on the Benchmarks page (39 tests in eight areas, each with an expected value from NumPy, SciPy or mpmath, plus 2D and 3D drawing), runnable on any device; `eval/benchmark.mjs` runs it in CI.
+- docs/NUMERICS.md (what is supported, how to ask, limitations) and BENCHMARKS.md (inputs, expected values, tolerances, environment, measurements).
+- Tests: numeric unit tests, browser tests for the new key pages, examples and 3D, an ODE, statistics and 3D check in the Android emulator, a reference check of 91 cases against SciPy, NumPy and mpmath, and a check of the benchmark's expected values, all in CI.
+
+### Changed
+- Long results with several parts (several solutions, an ODE's end values, a 3D plot's ranges) wrap onto more lines on a phone instead of scrolling sideways.
+- Small numbers in result details are written as 10⁻⁸ instead of 1e-8.
+- The benchmark page is called Benchmarks and has the calculation benchmark first and the recognition benchmark second.
+- Version 0.5.0 (APK version code 7, version name 0.5.0).
+
 ## [0.4.0] — 2026-12-14
 
 Algebra, calculus and matrices (the PRD's v0.4.0: advanced input and a

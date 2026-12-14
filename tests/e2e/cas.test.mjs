@@ -1,5 +1,6 @@
 // End-to-end tests of the version 0.4 algebra, calculus and matrix features
-// in headless Chromium: key pages, result badges, variables and Ans, examples.
+// in headless Chromium: key pages, result badges, variables and Ans, examples,
+// and the 0.5 numerical results, charts and 3D plots.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startServer } from '../../scripts/serve.mjs';
@@ -144,6 +145,44 @@ test('every example in every area gives a result', async () => {
   }
   assert.ok(total >= 90, `only ${total} examples`);
   assert.deepEqual(bad, []);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('numerical results show their method, a chart, and a 3D plot that turns and zooms (0.5)', async () => {
+  const { page, context, errors } = await openApp();
+  let r = await symbolic(page, '\\operatorname{newton}(x^3-2x-5, x, 2)', /2\.094/);
+  assert.equal(r.badge, 'Numerical');
+  assert.match(r.tex, /2\.094/);
+  assert.match(await page.textContent('#result'), /Newton/);
+  r = await symbolic(page, "\\operatorname{ode}(y''=-0.4y'-9y, y(0)=1, y'(0)=0, t, 10)", /y\(10\)/);
+  assert.equal(r.badge, 'Numerical');
+  assert.ok(await page.locator('#result .result-chart canvas').count() >= 1, 'ODE chart drawn');
+  r = await symbolic(page, '\\operatorname{normalcdf}(-1.96, 1.96)', /0\.950/);
+  assert.match(r.tex, /0\.950\\,?004/);
+
+  r = await symbolic(page, '\\operatorname{plot3d}(\\sin(x)\\cos(y))', /z=/);
+  const cv = page.locator('#result .plot3d-canvas');
+  await cv.waitFor({ timeout: 10000 });
+  const pixels = () => cv.evaluate((c) => c.toDataURL());
+  await page.waitForTimeout(200);
+  const before = await pixels();
+  assert.ok(before.length > 2000, '3D canvas has a picture');
+  const box = await cv.boundingBox();
+  assert.ok(box.width <= 412 && box.width > 250, `3D plot fits the phone (${box.width}px)`);
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  for (let i = 1; i <= 10; i++) await page.mouse.move(box.x + box.width / 2 + i * 8, box.y + box.height / 2 + i * 2);
+  await page.mouse.up();
+  await page.waitForTimeout(200);
+  const turned = await pixels();
+  assert.notEqual(turned, before, 'a drag turns the 3D plot');
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.wheel(0, -200);
+  await page.waitForTimeout(200);
+  assert.notEqual(await pixels(), turned, 'the wheel zooms the 3D plot');
+  const scrollW = await page.evaluate(() => document.documentElement.scrollWidth);
+  assert.ok(scrollW <= 412, `nothing wider than the phone (${scrollW}px)`);
   assert.deepEqual(errors, []);
   await context.close();
 });

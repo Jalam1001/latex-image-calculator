@@ -1,10 +1,74 @@
 # Test results
 
-Version 0.4.0 (algebra, calculus and matrices) first, then 0.3.0 (graphing),
+Version 0.5.0 (numerics, ODEs, optimization, statistics, 3D) first, then
+0.4.0 (algebra, calculus and matrices), then 0.3.0 (graphing),
 then 0.2.1 (calculator), then 0.1.0 (recognition). Nothing on this page was run on a physical phone or tablet; the
 owner's own practical tests of 0.2.1 on their devices (complex arithmetic,
 logarithms, factorials, cube roots, fourth roots) are reported by the owner, not
 measured here.
+
+# Version 0.5.0 — numerical methods, ODEs, optimization, statistics and 3D
+
+All of this ran in GitHub Actions on the dev/v0.5 branch (2026-12-14), on a
+4-core Intel Xeon runner. Nothing was run on a physical phone or tablet.
+Speeds are in [BENCHMARKS.md](BENCHMARKS.md).
+
+## Against SciPy, NumPy and mpmath
+
+`eval/numeric-export.mjs` runs the calculator on the 91 cases in
+`tests/reference/numeric-cases.json`; `eval/reference/numeric_reference.py`
+recomputes each with SciPy, NumPy or mpmath 1.3 (or an exact value) and
+compares within the case's tolerance. **91 of 91 agree.**
+
+| Group | Cases | Largest relative error |
+|---|---|---|
+| Roots (bisection, Newton, secant; Lambert W, multiple root) | 6 | 1.6e-12 (multiple root, tolerance 1e-6) |
+| Integrals (adaptive, improper, singular end points, oscillating, trapezoid, Simpson) and derivatives | 10 | 3.8e-12 |
+| Series (Basel, alternating harmonic, ζ(3), geometric, finite) | 5 | 2.2e-14 |
+| Interpolation and cubic splines | 4 | 4.6e-15 |
+| ODEs (decay, logistic, Lotka–Volterra, damped vibration, pendulum, coupled oscillators, stiff-ish, backward in time, RK4, Euler) | 11 | 4.8e-7 (damped vibration, tolerance 1e-6) |
+| Optimization (1D, Rosenbrock by BFGS and Nelder–Mead, 3 variables), fitting, least squares (also ill-conditioned), linear programming | 14 | 4.2e-9 (1D minimum, tolerance 1e-7) |
+| Statistics, regression, distributions, confidence intervals and tests | 29 | 1.3e-13 |
+| 3D (helix arc length) | 1 | 4.5e-5 (tolerance 1e-4) |
+| Must refuse or report failure (no root, same-sign bracket, unknown letter, odd Simpson n, divergent series, duplicate x, blow-up, missing initial condition, unbounded and infeasible LP, p > 1) | 11 | — |
+
+The eleven bad inputs are not answered: six are refused with a message
+(invalid input) and five come back marked "did not converge" or "no
+solution" with the reason, which is what the check requires.
+
+## Benchmark suite
+
+The 39 tests in `web/bench/compute-suite.json` (scientific, symbolic, linear
+algebra, integration, ODEs, optimization, statistics, 3D) give the expected
+answer on all 39 in headless Chromium, and the expected values themselves
+are recomputed with NumPy, SciPy and mpmath on every push (39 of 39
+unchanged). Inputs, tolerances and times are in [BENCHMARKS.md](BENCHMARKS.md).
+
+## Automated tests
+
+- Unit and calculator tests in Node: 127 of 127 (new: every numerical
+  method, ODE solvers, optimization, linear programming, statistics and
+  distributions, 3D data, bad input, the 91 reference cases, all 57 new
+  examples, the benchmark suite, and numerics in plain English).
+- Browser tests in headless Chromium: 35 of 35 (new: NUM, STAT and 3D key
+  pages; every example in every area, 57 numeric and 3D ones included, gives
+  a result; Newton, an ODE with its chart, a normal probability, and a 3D
+  plot that turns with a drag and zooms with the wheel without anything
+  wider than a phone).
+- Android emulator (API 34, WebView 113): the APK solves the damped
+  vibration ODE (y(10) ≈ 0.0029041), gives statistics of a list and draws a
+  3D surface; all 0.2 to 0.4 checks still pass; nothing is wider than the
+  screen at font scales 1.0, 1.3 and 2.0.
+- The 0.4 algebra check (104 of 104), the 0.3 graph check (289 of 289) and
+  the 0.2 reference check (119 cases) still pass.
+- Screenshots of every new screen at phone (412×915) and tablet (800×1280)
+  size (412×915 and 800×1340) were looked over for clipping and layout.
+
+## Not supported (refused with a message)
+
+See docs/NUMERICS.md: stiff ODE solvers and boundary value problems,
+nonlinear constraints in optimization, chi-square and F tests, 3D plots with
+WebGL (crossing faces can be drawn in the wrong order).
 
 # Version 0.4.0 — algebra, calculus and matrices
 
