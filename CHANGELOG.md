@@ -2,6 +2,31 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.5.1] — 2026-12-14
+
+A correctness release with no new features. Independent testing of 0.5.0
+found that changed problems and plain English failed while the built-in
+examples worked. Everything below is checked in
+[docs/VERIFICATION-0.5.1.md](docs/VERIFICATION-0.5.1.md).
+
+### Fixed
+- English typed in the input box is read as English, not multiplied as single letters (“Find the root of x^3 - 3x - 7 near 3” used to give a meaningless product marked Exact). Words that cannot be read get a message and no answer.
+- Function names typed plainly (sin(x), sqrt(2), cbrt, log10, exp, abs, atan) are read as functions.
+- Input with nothing to calculate (abc, a+b, x+y, a comparison inside a longer expression, \min of one expression) is refused instead of being shown as a result.
+- Minimizing with no start point (modified Rosenbrock problems), and many more wordings for roots, Simpson's rule, derivatives at a point, ODEs, statistics, binomial and Poisson counts and normal probabilities, including P(Z < 1.96).
+- Integrals of odd functions on symmetric intervals no longer say “Converged: No”.
+- binompdf gives exact products (0.3125, not 0.31250000000000006).
+- ODE answers and minimum positions show only the digits the method supports.
+- With Examples open, the Keys tab no longer also looks selected.
+
+### Changed
+- One input box: the Words tab is removed. LaTeX, calculator-style text and English all go in the box above the keys; the word examples are still under Examples.
+- Version 0.5.1 (APK version code 8, version name 0.5.1).
+
+### Tests
+- 682 independent problems in every area (not the examples), with expected values from SciPy, NumPy, SymPy and mpmath (`eval/audit/generate.py`, `tests/audit/cases.json`), checked in Node, through the app screen in headless Chromium, on the deployed site after each deployment, and (about 200 of them) through the installed APK in an Android emulator.
+- Checks that no built-in example has a stored answer, and that changing an example's numbers changes its answer.
+
 ## [0.5.0] — 2026-12-14
 
 Numerical methods, differential equations, optimization, statistics and

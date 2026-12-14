@@ -446,7 +446,7 @@ def statistics():
         data = [round(float(v), 2) for v in rng.normal(5, 0.4, size=int(rng.integers(6, 12)))]
         mu0 = pick(4.5, 5.5, 0.1)
         t = st.ttest_1samp(data, mu0)
-        add('statistics', 'latex', f'\\operatorname{{ttest}}(\\{{{",".join(n(v) for v in data)}\\}}, {n(mu0)})', {'values.stat': t.statistic, 'values.p': t.pvalue}, 1e-8, 'SciPy ttest_1samp', status='numeric')
+        add('statistics', 'latex', f'\\operatorname{{ttest}}(\\{{{",".join(n(v) for v in data)}\\}}, {n(mu0)})', {'values.stat': t.statistic, 'values.p': t.pvalue}, 1e-5, 'SciPy ttest_1samp (p is shown to 5 significant digits)', status='numeric')
 
 
 def distributions():

@@ -69,7 +69,14 @@ in LaTeX they are `\operatorname{newton}(…)`. Lists are `\{1,2,3\}`, points
 - One finger rotates, two fingers pinch to zoom and move, double tap resets; Reset, Top and Mesh buttons. Mouse: drag, wheel, shift-drag. Any result that is an expression in x and y has 3D Surface and Contour buttons.
 
 ### In words
-Examples: “mean of 2, 4, 4, 5”, “standard deviation of {3, 7, 8, 10}”,
+Since 0.5.1 English is typed in the same box as LaTeX (there is no separate
+Words tab), and a problem can be worded in many ways: “Find the root of
+x^3 - 3x - 7 near 3”, “use Newton's method to solve x^3-2x-5=0 with initial
+guess 2”, “Minimize (2-x)^2 + 50(y-x^2)^2 starting from (0, 0)” (with no
+start point every variable starts at 0), “Evaluate the integral of e^(-x^2)
+from 0 to 1 using Simpson's rule with 10 subintervals”, “Solve the ODE
+y' = y with y(0) = 1 and find y(1)”, “probability of at least 4 successes in
+12 trials with p = 0.3”, “P(Z < 1.96)”. More examples: “mean of 2, 4, 4, 5”, “standard deviation of {3, 7, 8, 10}”,
 “correlation of 1,2,3 and 2,4,7”, “linear regression of (1,2),(2,4),(3,5)”,
 “fit a parabola to (0,1),(1,2),(2,5)”, “root of x^3-2x-5 near 2”, “root of
 cos x - x between 0 and 1”, “numerically integrate e^(-x^2) from 0 to
@@ -79,7 +86,9 @@ y'=-0.5y with y(0)=10 up to t=10”, “normal probability between -1.96 and
 trials with p = 0.3”, “poisson probability of 2 with mean 3.5”, “3d plot of
 sin(x)cos(y)”, “contour plot of x^2-y^2”. The words are turned into the
 LaTeX command shown in the box, which can be edited. Wording it does not
-know gets a message, never a guess.
+know gets a message, never a guess, and letters are never multiplied
+together as if they were variables. The wordings that are tested are in
+`tests/audit/cases.json` ([docs/VERIFICATION-0.5.1.md](VERIFICATION-0.5.1.md)).
 
 ## How it was checked
 

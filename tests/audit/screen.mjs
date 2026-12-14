@@ -93,7 +93,9 @@ export function judgeScreen(screen, c) {
     const tol = Math.max(c.tol ?? 0, 1e-7) * Math.max(1, Math.abs(want));
     const ok = nums.some(({ v, sig }) => {
       if (Math.abs(v - want) <= tol) return true;
-      if (sig >= 4 && v !== 0) {
+      // A rounded display counts only when it shows enough digits to be
+      // checked: at least 8, or 4 when the case tolerance is looser than 1e-5.
+      if (v !== 0 && (sig >= 8 || (sig >= 4 && (c.tol ?? 0) >= 1e-5))) {
         const ulp = 10 ** (Math.floor(Math.log10(Math.abs(v))) - sig + 1);
         return Math.abs(v - want) <= 1.01 * ulp;
       }

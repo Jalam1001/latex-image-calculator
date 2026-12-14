@@ -12,7 +12,7 @@ Every result is labelled:
 - **Not supported**: the calculator says so, with the reason, instead of
   guessing.
 
-All input methods (camera, image, words, keys, typed LaTeX) produce LaTeX in
+All input methods (camera, image, keys, typed LaTeX or English) produce LaTeX in
 the LaTeX box first, so what will be calculated can always be checked and
 edited.
 

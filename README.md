@@ -3,7 +3,7 @@
 Live site: https://jalam1001.github.io/latex-image-calculator/
 Android app: https://jalam1001.github.io/latex-image-calculator/latex-image-calculator.apk
 
-Version 0.5.0: a mobile-first scientific, graphing and engineering
+Version 0.5.1: a mobile-first scientific, graphing and engineering
 calculator that takes its input four ways (a camera photo, an uploaded image
 or screenshot, plain English, or LaTeX) and computes the result, entirely on
 the device. It does arithmetic and algebra, calculus and matrices, numerical
@@ -16,6 +16,14 @@ Version 0.1.0 (image to LaTeX) is preserved under the `v0.1.0` tag. The plan
 for later versions is in [ROADMAP.md](ROADMAP.md).
 
 ## What it does
+
+Correctness (0.5.1): no new features. Plain English, LaTeX and
+calculator-style text all go in one box (the Words tab is gone), changed
+problems work and not only the examples, and input that cannot be
+calculated is refused with a message. 682 independent problems in every area,
+with answers from SciPy, NumPy, SymPy and mpmath, are checked through the
+app's own screen in a browser, on the live site and in the APK. Report:
+[docs/VERIFICATION-0.5.1.md](docs/VERIFICATION-0.5.1.md).
 
 Numerical methods, ODEs, optimization, statistics and 3D (new in 0.5):
 

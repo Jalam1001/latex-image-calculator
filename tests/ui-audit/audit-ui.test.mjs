@@ -69,7 +69,27 @@ test(`audit cases through the app screen (${cases.length} cases, ${label})`, { t
   await app.context.close();
   for (const line of summarize(rows, label)) console.log(line);
   if (process.env.AUDIT_OUT) writeFileSync(process.env.AUDIT_OUT, JSON.stringify({ base, date: new Date().toISOString(), rows }, null, 1));
+  // A control: the screen check must catch wrong answers. Move every expected
+  // number by 1 part in 100,000 and judge the same screens again; nearly all
+  // cases with a tight tolerance must then fail.
+  let tight = 0, caught = 0;
+  for (const r of rows) {
+    const c = cases.find((x) => x.id === r.id);
+    if (!r.pass || c.expect !== 'ok' || !(c.tol < 1e-6)) continue;
+    const bump = (v) => (typeof v === 'number' ? v + 1e-5 * Math.max(1, Math.abs(v)) : v);
+    const check = Object.fromEntries(Object.entries(c.check ?? {}).map(([k, v]) => [k,
+      k === 'kind' || k === 'latexHas' ? v : Array.isArray(v) ? v.map(bump) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, bump(x)])) : bump(v)]));
+    if (Object.keys(check).every((k) => k === 'kind' || k === 'latexHas')) continue;
+    tight++;
+    if (!judgeScreen(r.screen, { ...c, check }).pass) caught++;
+  }
+  console.log(`AUDIT ${label} control: wrong answers caught on ${caught} of ${tight} screens`);
+  for (const id of ['worded-001', 'optimization-001', 'roots-001']) {
+    const r = rows.find((x) => x.id === id);
+    if (r) console.log(`AUDIT ${label} sample ${id} ${r.input} => ${JSON.stringify({ tex: r.screen.tex, value: r.screen.dataText, badge: r.screen.badge, box: r.screen.latexBox })}`.slice(0, 700));
+  }
   const failed = rows.filter((r) => !r.pass);
+  assert.ok(caught >= 0.95 * tight, `the screen check caught only ${caught} of ${tight} wrong answers`);
   assert.deepEqual(errors, [], 'page errors');
   assert.equal(failed.length, 0, `${failed.length} of ${rows.length} cases failed on the screen: ${failed.slice(0, 10).map((r) => `${r.id} ${r.input}`).join('; ')}`);
 });
