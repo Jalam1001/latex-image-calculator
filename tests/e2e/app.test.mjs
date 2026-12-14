@@ -1,6 +1,7 @@
 // End-to-end tests of the real app in headless Chromium: real WebAssembly
 // engine, real model, real KaTeX. The camera test uses Chromium's built-in
 // fake camera, so it checks the capture flow, not a physical camera.
+import { settle } from '../helpers/live.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -37,6 +38,7 @@ async function openApp(srv, { permissions = [] } = {}) {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('crash', () => errors.push('the page crashed'));
   await page.goto(urlOf(srv));
+  await settle(page);
   return { page, context, errors };
 }
 

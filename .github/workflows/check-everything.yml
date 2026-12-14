@@ -16,6 +16,7 @@ on:
       - .github/workflows/check-everything.yml
       - scripts/check-links.mjs
       - scripts/apk-cert.py
+      - tests/helpers/live.mjs
       - tests/android/webview-upgrade.mjs
 
 permissions:
@@ -72,6 +73,7 @@ jobs:
 
   apk-upgrade:
     needs: links
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:

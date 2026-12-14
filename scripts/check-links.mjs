@@ -10,7 +10,7 @@
 // 4. Every asset of every GitHub release downloads, and the APK in each
 //    matches the SHA256SUMS published beside it.
 //
-// Usage: node scripts/check-links.mjs [--live https://.../] [--releases owner/repo]
+// Usage: node scripts/check-links.mjs [--live <site address>] [--releases owner/repo]
 // Prints one line per link (LINK ok|FAIL ...) and exits 1 if any failed.
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';

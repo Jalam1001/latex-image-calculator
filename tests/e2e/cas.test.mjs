@@ -1,6 +1,7 @@
 // End-to-end tests of the version 0.4 algebra, calculus and matrix features
 // in headless Chromium: key pages, result badges, variables and Ans, examples,
 // and the 0.5 numerical results, charts and 3D plots.
+import { settle } from '../helpers/live.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startServer } from '../../scripts/serve.mjs';
@@ -20,6 +21,7 @@ async function openApp(viewport = { width: 412, height: 915 }) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(process.env.BASE_URL || `http://127.0.0.1:${srv.address().port}/`);
+  await settle(page);
   return { page, context, errors };
 }
 

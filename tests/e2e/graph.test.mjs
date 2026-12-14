@@ -1,6 +1,7 @@
 // End-to-end tests of graph mode (version 0.3) in headless Chromium: the
 // Y= list, GRAPH, TRACE, CALC, TABLE, WINDOW, ZOOM, examples, the keys in
 // graph mode, and graphing a function of x from the calculator.
+import { settle } from '../helpers/live.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startServer } from '../../scripts/serve.mjs';
@@ -20,6 +21,7 @@ async function openGraph(viewport = { width: 412, height: 915 }) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(process.env.BASE_URL || `http://127.0.0.1:${srv.address().port}/`);
+  await settle(page);
   await page.waitForSelector('#keypad .key');
   await page.click('#btn-graph');
   await page.waitForSelector('#graph-panel:not([hidden])');

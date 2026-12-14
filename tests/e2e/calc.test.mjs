@@ -1,6 +1,7 @@
 // End-to-end tests of the version 0.2 calculator in headless Chromium:
 // LaTeX, plain English, the math keys, degrees and digits settings, history,
 // and recognition feeding the calculator.
+import { settle } from '../helpers/live.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -24,6 +25,7 @@ async function openApp() {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(process.env.BASE_URL || `http://127.0.0.1:${srv.address().port}/`);
+  await settle(page);
   return { page, context, errors };
 }
 const resultText = (page) => page.waitForFunction(() => {
