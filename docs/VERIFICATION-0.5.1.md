@@ -121,7 +121,19 @@ drawn.
 | “min of 4, 9” gave a garbage matrix | min(4, 9) = 4 |
 | A sentence the English reader could not finish stopped the calculation with an internal error | A plain message |
 | With Examples open, both Examples and Keys looked selected | Only Examples looks selected |
+| On a tablet, the web app opened on the new screen and then switched to an older one (0.4.0 Examples layout). A fresh browser stays on the new version; the old screen came from a copy stored on the device (an older service worker, the browser's cache, or an older installed app) | The service worker always asks the server whether code changed (no copy from the browser cache), reloads open pages when it replaces an older version, and the page compares itself with `version.json` at every start, clears older stored copies and reloads once (never in a loop). The header shows the version, so an older installed APK is easy to spot |
 | A separate Words tab beside the input box that already reads English | Removed at the owner’s request; English, LaTeX and calculator-style text all go in the one box, and the word examples are still under Examples |
+
+### Version consistency
+
+A unit test checks that every place naming the version agrees: package.json,
+package-lock.json, `APP_VERSION` in web/js/app.js, the service worker's
+VERSION, web/version.json, the APK's versionName, README, the newest
+CHANGELOG entry and the release notes. A browser test opens the app the way
+GitHub Pages serves it (service worker, no isolation headers), checks that the
+header, version.json and the service worker show the same build, then makes
+the server report a newer version and checks that the page clears its stored
+copies and reloads exactly once.
 
 ## 5. Repeat the checks
 

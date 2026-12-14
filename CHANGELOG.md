@@ -18,6 +18,7 @@ examples worked. Everything below is checked in
 - binompdf gives exact products (0.3125, not 0.31250000000000006).
 - ODE answers and minimum positions show only the digits the method supports.
 - With Examples open, the Keys tab no longer also looks selected.
+- One version at a time on the web: a page could start on the new version and switch to an older one after its first reload, from a copy kept by the browser or an older service worker. The service worker now always asks the server whether code changed, reloads open pages when it replaces an older version, and the page compares itself with `version.json` at start-up, clears older stored copies and reloads once. The version is shown in the header.
 
 ### Changed
 - One input box: the Words tab is removed. LaTeX, calculator-style text and English all go in the box above the keys; the word examples are still under Examples.
@@ -26,6 +27,7 @@ examples worked. Everything below is checked in
 ### Tests
 - 682 independent problems in every area (not the examples), with expected values from SciPy, NumPy, SymPy and mpmath (`eval/audit/generate.py`, `tests/audit/cases.json`), checked in Node, through the app screen in headless Chromium, on the deployed site after each deployment, and (about 200 of them) through the installed APK in an Android emulator.
 - Checks that no built-in example has a stored answer, and that changing an example's numbers changes its answer.
+- Checks that every version number agrees (package, app, service worker, `version.json`, APK, README, changelog, release notes), and a browser test that an older running copy is replaced with one reload and no loop.
 
 ## [0.5.0] — 2026-12-14
 
