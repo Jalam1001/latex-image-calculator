@@ -19,6 +19,7 @@ examples worked. Everything below is checked in
 - ODE answers and minimum positions show only the digits the method supports.
 - With Examples open, the Keys tab no longer also looks selected.
 - One version at a time on the web: a page could start on the new version and switch to an older one after its first reload, from a copy kept by the browser or an older service worker. The service worker now always asks the server whether code changed, reloads open pages when it replaces an older version, and the page compares itself with `version.json` at start-up, clears older stored copies and reloads once. The version is shown in the header.
+- Image recognition no longer looks stuck at “Starting recognizer…” on a first visit or after an update: the engine download (about 3 MB) shows its progress, saving the offline copy waits until the recognizer has loaded, and if the recognizer goes silent for a minute the multithreaded engine is replaced by the single-threaded one, or a message asks to try again. A new build of the same version no longer reloads a page in use.
 
 ### Changed
 - One input box: the Words tab is removed. LaTeX, calculator-style text and English all go in the box above the keys; the word examples are still under Examples.

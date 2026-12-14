@@ -38,6 +38,28 @@ function main() {
     if (i > 0) pendingEnv[kv.slice(0, i)] = kv.slice(i + 1);
   }
 
+  // Report the engine download (about 3 MB of WebAssembly) as progress. On
+  // a first visit, or after an update, nothing else is shown while it loads.
+  const realFetch = self.fetch.bind(self);
+  self.fetch = async (input, init) => {
+    const resp = await realFetch(input, init);
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (!/\.wasm(\?|$)/.test(url) || !resp.ok || !resp.body || typeof TransformStream === 'undefined') return resp;
+    const total = Number(resp.headers.get('Content-Length')) || 0;
+    let loaded = 0;
+    let last = 0;
+    post({ cmd: 'progress', phase: 'engine', loaded, total });
+    const counted = resp.body.pipeThrough(new TransformStream({
+      transform(chunk, ctl) {
+        loaded += chunk.length;
+        if (loaded - last > 128 * 1024) { post({ cmd: 'progress', phase: 'engine', loaded, total }); last = loaded; }
+        ctl.enqueue(chunk);
+      },
+      flush() { post({ cmd: 'progress', phase: 'engine', loaded, total: loaded }); },
+    }));
+    return new Response(counted, { status: resp.status, statusText: resp.statusText, headers: resp.headers });
+  };
+
   importScripts(LOADER, 'engine-core.js');
   // Instantiate at top level, not inside onmessage: the Emscripten pthread
   // bootstrap can deadlock when first started from a message handler.

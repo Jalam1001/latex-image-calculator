@@ -26,7 +26,7 @@
 'use strict';
 
 // GENERATED-PRECACHE-START
-const VERSION = '0.5.1-ea28d7b547';
+const VERSION = '0.5.1-7569006c42';
 const PRECACHE = [
   './',
   'css/app.css',
@@ -150,11 +150,17 @@ self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil((async () => {
   let replaced = false;
   for (const name of await caches.keys()) {
-    if (name.startsWith('lic-app-') && name !== APP_CACHE) { await caches.delete(name); replaced = true; }
+    if (name.startsWith('lic-app-') && name !== APP_CACHE) {
+      await caches.delete(name);
+      // Another version number, not just another build of this one.
+      if (!name.startsWith(`lic-app-${VERSION.split('-')[0]}-`)) replaced = true;
+    }
   }
   await self.clients.claim();
   // This worker replaced an older version: pages that are open still run the
-  // older files, so load them again now rather than on the next visit.
+  // older version's files, so load them again now rather than on the next
+  // visit. A new build of the same version takes effect on the next visit,
+  // so a page in use is not reloaded under the user.
   if (replaced) {
     for (const client of await self.clients.matchAll({ type: 'window' })) {
       try { await client.navigate(client.url); } catch (_) { /* the page reloads on its next visit */ }

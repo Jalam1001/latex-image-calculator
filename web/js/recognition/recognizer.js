@@ -37,8 +37,24 @@ export class Recognizer {
     this.onProgress = null;
   }
 
-  async load() {
-    const useThreads = threadsSupported() && (this.wantThreads === 0 || this.wantThreads > 1);
+  /**
+   * Starts the worker and loads the model. If the worker goes silent (no
+   * progress and no answer) for stallMs, it is stopped; the multithreaded
+   * build is then retried once single-threaded, and otherwise load() fails
+   * with a message, so the app never waits forever.
+   */
+  async load({ stallMs = 60000 } = {}) {
+    try {
+      return await this.#load(false, stallMs);
+    } catch (err) {
+      if (!err.stalled || !this.triedThreads) throw err;
+      return this.#load(true, stallMs);
+    }
+  }
+
+  async #load(forceSingle, stallMs) {
+    const useThreads = !forceSingle && threadsSupported() && (this.wantThreads === 0 || this.wantThreads > 1);
+    this.triedThreads = useThreads;
     const threads = useThreads ? (this.wantThreads || defaultThreads()) : 1;
     const variant = useThreads ? 'threads' : 'single';
     const url = new URL('js/recognition/worker.js', this.baseUrl);
@@ -50,16 +66,33 @@ export class Recognizer {
     const worker = new Worker(url.href);
     this.worker = worker;
     const t0 = performance.now();
-    this.info = await new Promise((resolve, reject) => {
-      worker.onmessage = (ev) => {
-        const m = ev.data;
-        if (m.cmd === 'progress') this.onProgress?.(m.loaded, m.total);
-        else if (m.cmd === 'ready') resolve(m);
-        else if (m.cmd === 'error') reject(friendlyError(m.message));
-      };
-      worker.onerror = (e) => reject(friendlyError(e.message || 'worker failed to start'));
-      worker.postMessage({ cmd: 'load', modelUrl, threads });
-    });
+    let timer = null;
+    try {
+      this.info = await new Promise((resolve, reject) => {
+        const arm = () => {
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            const err = new Error('The recognizer did not start. Tap Recognize to try again.');
+            err.stalled = true;
+            reject(err);
+          }, stallMs);
+        };
+        arm();
+        worker.onmessage = (ev) => {
+          const m = ev.data;
+          if (m.cmd === 'progress') { arm(); this.onProgress?.(m.loaded, m.total, m.phase || 'model'); }
+          else if (m.cmd === 'ready') resolve(m);
+          else if (m.cmd === 'error') reject(friendlyError(m.message));
+        };
+        worker.onerror = (e) => reject(friendlyError(e.message || 'worker failed to start'));
+        worker.postMessage({ cmd: 'load', modelUrl, threads });
+      });
+    } catch (err) {
+      this.dispose();
+      throw err;
+    } finally {
+      clearTimeout(timer);
+    }
     this.info.loadMs = performance.now() - t0;
     this.info.model = this.modelKey;
     worker.onmessage = (ev) => this.#onMessage(ev.data);

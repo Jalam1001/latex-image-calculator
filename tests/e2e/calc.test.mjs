@@ -186,3 +186,32 @@ test('one version only: the page shows its version and replaces a stored older c
   assert.match(await page.evaluate(() => document.getElementById('app-version').textContent), /v99\.0\.0 is out/);
   await context.close();
 });
+
+test('the recognizer shows its progress, becomes ready, and falls back to one thread if the threaded engine stalls', async () => {
+  const { page, context, errors } = await openApp();
+  await page.waitForFunction(() => window.__lic && self.crossOriginIsolated, null, { timeout: 30000 });
+  // Normal start: the engine download is reported, then Ready.
+  const seen = await page.evaluate(async () => {
+    const status = document.getElementById('engine-status');
+    const texts = [];
+    new MutationObserver(() => texts.push(status.textContent)).observe(status, { childList: true, characterData: true, subtree: true });
+    await window.__lic.ensureRecognizer();
+    return texts;
+  });
+  assert.ok(seen.some((t) => /Loading recognition engine/.test(t)), seen.join(' | '));
+  assert.match(seen.at(-1), /^Ready \(/);
+
+  // The threaded engine never arrives: after the stall time the recognizer
+  // starts single-threaded instead of waiting forever.
+  await context.route('**/engine/threads/crispembed_ocr.wasm', () => { /* never answer */ });
+  const info = await page.evaluate(async () => {
+    const { Recognizer } = await import('./js/recognition/recognizer.js');
+    const rec = new Recognizer({ baseUrl: new URL('./', location.href).href, model: 'q4_k', threads: 4 });
+    const i = await rec.load({ stallMs: 5000 });
+    rec.dispose();
+    return { variant: i.variant, threads: i.threads };
+  });
+  assert.deepEqual(info, { variant: 'single', threads: 1 });
+  assert.deepEqual(errors, []);
+  await context.close();
+});

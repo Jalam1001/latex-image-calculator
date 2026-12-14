@@ -111,10 +111,11 @@ let loading = null;
 function ensureRecognizer() {
   if (loading) return loading;
   recognizer = new Recognizer({ baseUrl: BASE, model: settings.model, threads: settings.threads });
-  recognizer.onProgress = (loaded, total) => {
-    ui.status.textContent = total
-      ? `Downloading model ${Math.round((100 * loaded) / total)}%`
-      : `Downloading model ${fmtMB(loaded)}`;
+  recognizer.onProgress = (loaded, total, phase) => {
+    const what = phase === 'engine' ? 'Loading recognition engine' : 'Downloading model';
+    ui.status.textContent = total && loaded <= total
+      ? `${what} ${Math.round((100 * loaded) / total)}%`
+      : `${what} ${fmtMB(loaded)}`;
   };
   ui.status.textContent = 'Starting recognizer…';
   loading = recognizer.load().then((info) => {
@@ -899,6 +900,8 @@ function saveForOffline() {
   }
   const sw = navigator.serviceWorker?.controller;
   if (!sw) return;
+  // Don't compete with the recognizer for the connection while it loads.
+  if (loading && !recognizer?.info) { loading.finally(() => setTimeout(saveForOffline, 1000)).catch(() => {}); return; }
   const channel = new MessageChannel();
   channel.port1.onmessage = ({ data }) => {
     if (data.cmd === 'precache-progress') {
