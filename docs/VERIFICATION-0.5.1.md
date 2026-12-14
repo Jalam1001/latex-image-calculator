@@ -20,9 +20,9 @@ the APK checks ran in an x86_64 Android 14 emulator on the same runners.
 |---|---|
 | Built-in examples use general algorithms, no stored answers | No computing file reads the example lists or contains an example's answer; changing the first number of 80 examples changed 77 answers (the other 3 legitimately do not depend on that number) |
 | Independent problems, every area, checked in Node against SciPy, NumPy, SymPy and mpmath | **682 of 682** |
-| The same 682 problems typed into the real app screen in headless Chromium | **RESULT_WEB** |
+| The same 682 problems typed into the real app screen in headless Chromium | **682 of 682** (CI run on commit e166f8a) |
 | The same problems on the deployed web app (live site) | **RESULT_LIVE** |
-| The installed APK in an Android emulator, 12 problems per area | **RESULT_APK** |
+| The installed APK in an Android emulator, 12 problems per area | **200 of 200** (all 17 areas; APK 0.5.1, versionCode 8, sha256 227df220…801f) |
 | Expected values recomputed from scratch with the pinned libraries | identical (`generate.py --check`) |
 | Earlier reference suites (calculator 119, graph 289, algebra 104, numerics 91, benchmark 39) | all still agree |
 
@@ -98,10 +98,13 @@ correct to every digit shown. The same driver runs in three places:
   installed app's own screen.
 
 To make sure the screen check would catch a wrong answer, every expected
-value was moved by 1 part in 100,000 and the check run again: 611 of the 633
-problems with a numerical answer then failed. The other 22 have tolerances
-at or above that size (Nelder–Mead minima) or check only that something was
-drawn.
+value with a tolerance below 1 part in a million was moved by 1 part in
+100,000 and judged again against the same screens: the wrong value was caught
+on 555 of 555 screens. The other problems have looser tolerances on purpose
+(Nelder–Mead minima, p-values shown to 5 digits) or check only that something
+was drawn or refused. A displayed decimal counts as matching only when it
+shows at least 8 significant digits (4 for those looser cases), so a short
+rounded number cannot pass by accident.
 
 ## 4. What was wrong in 0.5.0, and the fix
 

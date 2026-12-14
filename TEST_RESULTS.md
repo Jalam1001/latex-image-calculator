@@ -1,11 +1,27 @@
 # Test results
 
-Version 0.5.0 (numerics, ODEs, optimization, statistics, 3D) first, then
+Version 0.5.1 (correctness audit) first, then 0.5.0 (numerics, ODEs, optimization, statistics, 3D), then
 0.4.0 (algebra, calculus and matrices), then 0.3.0 (graphing),
 then 0.2.1 (calculator), then 0.1.0 (recognition). Nothing on this page was run on a physical phone or tablet; the
 owner's own practical tests of 0.2.1 on their devices (complex arithmetic,
 logarithms, factorials, cube roots, fourth roots) are reported by the owner, not
 measured here.
+
+# Version 0.5.1 — correctness audit
+
+No new features. 682 independent problems in 17 areas (none of them built-in
+examples) with expected values from SciPy, NumPy, SymPy and mpmath. Full
+report: [docs/VERIFICATION-0.5.1.md](docs/VERIFICATION-0.5.1.md). Run in
+GitHub Actions on dev/v0.5.1 (2026-12-14); nothing on a physical device.
+
+| Check | Result |
+|---|---|
+| In Node (`npm test`, with all unit tests) | 682 of 682; 155 unit tests pass |
+| Typed into the app screen in headless Chromium | 682 of 682 |
+| Wrong-answer control on the same screens | caught on 555 of 555 |
+| APK 0.5.1 in an Android emulator, 12 per area | 200 of 200 |
+| Expected values recomputed (`generate.py --check`) | identical |
+| Version numbers agree everywhere; an older running copy is replaced with one reload | pass |
 
 # Version 0.5.0 — numerical methods, ODEs, optimization, statistics and 3D
 
