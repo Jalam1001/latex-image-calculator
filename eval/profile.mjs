@@ -5,7 +5,7 @@
 // size of what is downloaded. It is version-agnostic, so the same script
 // profiles 0.4.0 (the baseline) and 0.5.0.
 //
-//   node eval/profile.mjs [--out eval/results/profile.json] [--runs 3]
+//   node eval/profile.mjs [--out eval/results/profile.json] [--runs 3] [--web path/to/web]
 //
 // Prints one "PERF {json}" line per measurement and a summary. These are
 // numbers from a CI runner, not from Android hardware: the benchmark page
@@ -16,8 +16,9 @@ import { startServer } from '../scripts/serve.mjs';
 import { launchBrowser } from './browser.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const WEB = path.join(ROOT, 'web');
 const arg = (name, def) => { const k = process.argv.indexOf(name); return k > 0 ? process.argv[k + 1] : def; };
+// --web measures another copy of the app (CI uses it for the previous release).
+const WEB = path.resolve(arg('--web', path.join(ROOT, 'web')));
 const OUT = path.resolve(arg('--out', path.join(ROOT, 'eval/results/profile.json')));
 const RUNS = Number(arg('--runs', 3));
 
@@ -65,7 +66,9 @@ async function calc(page, latex) {
   return page.evaluate(async (src) => {
     const box = document.getElementById('latex');
     const result = document.getElementById('result');
-    const before = result.innerHTML;
+    // Repeated runs give the same answer, so start from an empty display.
+    result.innerHTML = '';
+    const before = '';
     box.value = src;
     const t0 = performance.now();
     document.getElementById('btn-calc').click();
@@ -148,7 +151,11 @@ const CASES = [
   for (const [name, latex] of CASES) {
     const times = [];
     let last;
-    for (let k = 0; k < RUNS; k++) { last = await calc(page, latex).catch((e) => ({ wallMs: NaN, engineMs: null, text: String(e.message) })); times.push(last.wallMs); }
+    for (let k = 0; k < RUNS; k++) {
+      last = await calc(page, latex).catch((e) => ({ wallMs: NaN, engineMs: null, text: String(e.message) }));
+      times.push(last.wallMs);
+      if (!Number.isFinite(last.wallMs)) break;
+    }
     perf(`calc: ${name}`, { wallMs: r1(median(times)), engineMs: last.engineMs, shows: last.text.replace(/\s+/g, ' ').slice(0, 80) });
   }
 

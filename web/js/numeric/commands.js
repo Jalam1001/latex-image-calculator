@@ -589,6 +589,8 @@ function odeCommand(name, args, R) {
   const missing = state.filter((s, i) => y0[i] === undefined);
   if (missing.length) fail(`An initial condition is missing for ${missing.map((m) => `${m}(${num(t0, 6)})`).join(', ')}.`);
   if (!nums.length) fail(`Give where the solution should end, for example ${tvar}=${num(t0 + 10, 4)}: ${usage}.`);
+  // ode(…, t, 0, 10) with the start repeated is read as (start, end).
+  if (nums.length >= 2 && R.number(nums[0]) === t0) nums.shift();
   const t1 = R.number(nums[0], `the end value of ${tvar}`);
   if (!Number.isFinite(t1) || t1 === t0) fail(`The end value of ${tvar} must be a finite number different from ${num(t0, 6)}.`);
   let h; let rtol;
@@ -930,6 +932,10 @@ function scatterFit(x, y, f, title) {
 function statsCommand(name, args, R) {
   const usage = `\\operatorname{${name}}(\\{2,4,4,5\\})`;
   if (!args.length) fail(`Write it as ${usage}.`);
+  // mean(2, 4, 4, 5) with the numbers given directly.
+  if (!['cov', 'corr'].includes(name) && (args.length >= 3 || (args.length === 2 && name !== 'stats')) && args.every((a) => !unwrap(a) && !variableName(a) && !matrixCells(a))) {
+    args = [`\\{${args.join(',')}\\}`];
+  }
   if (name === 'stats') {
     needArgs(args, 1, 2, '\\operatorname{stats}(\\{2,4,4,5\\}) or \\operatorname{stats}(\\{(1,2),(2,3)\\}) for two variables');
     if (args.length === 2) { const p = R.pairs(args[0], args[1]); return twoVarStats(p.x, p.y, R); }

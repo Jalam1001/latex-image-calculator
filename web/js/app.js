@@ -23,6 +23,7 @@ import { CAS_EXAMPLES } from './cas/examples.js';
 import { GraphUI } from './graph/graph-ui.js';
 import { GRAPH_EXAMPLES } from './graph/examples.js';
 import { loadHistory, addHistory, clearHistory } from './ui/history.js';
+import { Chart } from './ui/chart.js';
 
 export const APP_VERSION = '0.4.0';
 const BASE = new URL('../', import.meta.url).href; // web root
@@ -566,12 +567,13 @@ function showResult(r) {
   ui.result.append(meta);
 }
 
-const BADGES = { exact: 'Exact', numeric: 'Numerical', unsupported: 'Not supported', stored: 'Stored', pending: 'Press = to store' };
+const BADGES = { exact: 'Exact', numeric: 'Numerical', failed: 'Did not converge', unsupported: 'Not supported', stored: 'Stored', pending: 'Press = to store' };
 function badge(kind) {
   const b = el('span', `badge badge-${kind}`, BADGES[kind]);
   b.title = {
     exact: 'Exact: fractions, roots and constants, with no rounding.',
     numeric: 'Found numerically: a decimal approximation.',
+    failed: 'The numerical method stopped without a reliable answer; see the details.',
     unsupported: 'This calculation is not supported yet.',
     stored: 'Kept on this device; see Variables.',
     pending: 'A definition is kept when = is pressed.',
@@ -583,7 +585,7 @@ function badge(kind) {
 function showSymbolic(r) {
   ui.result.classList.add('is-symbolic');
   const head = el('div', 'result-head');
-  head.append(el('span', 'result-title', r.title || ''), badge(r.kind === 'assign' ? (r.recorded ? 'stored' : 'pending') : r.status === 'numeric' ? 'numeric' : 'exact'));
+  head.append(el('span', 'result-title', r.title || ''), badge(r.kind === 'assign' ? (r.recorded ? 'stored' : 'pending') : r.status === 'numeric' || r.status === 'failed' ? r.status : 'exact'));
   ui.result.append(head);
   const m = el('div', 'result-math result-exact result-sym');
   const lead = r.kind === 'assign' || /=|\\approx|\\text\{no/.test(r.resultLatex) || r.multiline ? '' : '=';
@@ -600,6 +602,13 @@ function showSymbolic(r) {
     ui.result.append(w);
   }
   if (r.detail) ui.result.append(el('p', 'result-detail', r.detail));
+  if (r.info?.length) ui.result.append(infoList(r.info));
+  for (const spec of r.charts || []) {
+    const host = el('div', 'result-chart');
+    ui.result.append(host);
+    new Chart(host, spec);
+  }
+  if (r.table?.rows?.length) ui.result.append(tableOf(r.table));
   for (const n of r.notes || []) ui.result.append(el('p', 'result-note', n));
   if (r.plotLatex) {
     const b = el('button', 'tool graph-it');
@@ -610,6 +619,39 @@ function showSymbolic(r) {
     ui.result.append(b);
   }
   ui.result.append(el('p', 'result-meta', `${r.angle === 'deg' ? 'Deg' : 'Rad'} · ${fmtMs(r.ms)}`));
+}
+
+/** Convergence status, iterations, errors (0.5): the first rows shown, the rest under More. */
+function infoList(rows) {
+  const SHOW = 4;
+  const make = (part) => {
+    const dl = el('dl', 'result-info');
+    for (const [k, v] of part) { dl.append(el('dt', '', k), el('dd', '', v)); }
+    return dl;
+  };
+  const box = el('div', 'result-infobox');
+  box.append(make(rows.slice(0, SHOW)));
+  if (rows.length > SHOW) {
+    const d = el('details', 'result-more');
+    d.append(el('summary', '', `More (${rows.length - SHOW})`), make(rows.slice(SHOW)));
+    box.append(d);
+  }
+  return box;
+}
+
+/** Iterations or solution values (0.5), folded away. */
+function tableOf(t) {
+  const d = el('details', 'result-table');
+  d.append(el('summary', '', `${t.title || 'Table'} (${t.rows.length} row${t.rows.length === 1 ? '' : 's'})`));
+  const wrap = el('div', 'result-table-wrap');
+  const tb = el('table');
+  const hr = el('tr');
+  for (const h of t.headers) hr.append(el('th', '', h));
+  const thead = el('thead'); thead.append(hr); tb.append(thead);
+  const body = el('tbody');
+  for (const row of t.rows) { const tr = el('tr'); for (const c of row) tr.append(el('td', '', c)); body.append(tr); }
+  tb.append(body); wrap.append(tb); d.append(wrap);
+  return d;
 }
 
 /** A short first line for a calculation that failed, and the rest of the explanation. */

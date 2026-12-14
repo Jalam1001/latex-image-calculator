@@ -52,11 +52,16 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Profile the app
         run: node eval/profile.mjs --out profile.json
+      - name: Profile the previous release (0.4.0) for comparison
+        run: |
+          git fetch --depth=1 origin tag v0.4.0
+          git worktree add /tmp/base v0.4.0
+          node eval/profile.mjs --web /tmp/base/web --out profile-0.4.0.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: profile
-          path: profile.json
+          path: profile*.json
           if-no-files-found: ignore
 
   reference:
