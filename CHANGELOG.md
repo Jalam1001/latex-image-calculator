@@ -2,6 +2,27 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] — unreleased (on main, waiting for the owner's tests)
+
+Graphing calculator, added to the same app as a Graph mode next to the
+camera, image, words and keys tabs.
+
+### Added
+- A Graph tab that works like a standard graphing calculator: soft keys Y=, WINDOW, ZOOM, TRACE, CALC, TABLE and GRAPH above an LCD-style screen, with arrow keys under it.
+- Y= list of six functions (Y₁ to Y₆), each with its own colour and an on/off switch, typed with the math keys (the i key becomes x in Graph mode) or as LaTeX. `y =`, `f(x) =` and `Y_1 =` in front are accepted.
+- WINDOW: Xmin, Xmax, Xscl, Ymin, Ymax, Yscl; values may be expressions such as `2\pi`. A window that cannot be drawn gets a plain message.
+- ZOOM: zoom in, zoom out, standard (−10 to 10), trig (radians or degrees), decimal, square, integer and fit to the curves. Drag to pan, pinch or mouse wheel to zoom.
+- TRACE: a cursor on a curve, moved with the arrow keys (◀▶ along the curve in steps of a hundredth of the window, ▲▼ between curves) or by tapping the graph.
+- CALC: value at x, zero, minimum, maximum, intersection of two curves, dy/dx and the integral between two x values (shaded). Zeros, extrema and intersections are found in the visible window; ◀▶ steps through them.
+- TABLE: x and the on functions, with a start and a step; ▲▼ page through it.
+- Curves break at asymptotes and gaps (tan x, 1/x, ln x) instead of drawing vertical lines; odd roots of negative numbers are real (cube root of −8 is −2); degree mode applies to the graph.
+- Graph examples behind the Examples button in Graph mode (11 examples: roots of a parabola, sin and cos, intersection of two curves, a cubic's turning points, eˣ and ln x, tan x, a hyperbola, a bell curve, a damped wave, cube root and its inverse, absolute value).
+- An expression in x typed, spoken in words or read from a picture in calculator mode now says it is a function of x and offers a Graph button that draws it.
+- Tests: graph unit tests, browser tests for every soft key, and a reference check of function values, zeros, extrema, intersections, derivatives and integrals against NumPy, SciPy and mpmath in CI.
+
+### Changed
+- Version 0.3.0 (APK version code 5, version name 0.3.0).
+
 ## [0.2.1] — 2026-12-13
 
 Released as 0.2.1 (tag `v0.2.1`) after the owner's practical tests:

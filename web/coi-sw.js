@@ -22,7 +22,7 @@
 'use strict';
 
 // GENERATED-PRECACHE-START
-const VERSION = '0.2.1-b7f3c67d4f';
+const VERSION = '0.3.0-e0029b98c9';
 const PRECACHE = [
   './',
   'css/app.css',
@@ -44,6 +44,13 @@ const PRECACHE = [
   'js/crop/crop-math.js',
   'js/crop/cropper.js',
   'js/english/english.js',
+  'js/graph/analyze.js',
+  'js/graph/compile.js',
+  'js/graph/examples.js',
+  'js/graph/graph-ui.js',
+  'js/graph/plotter.js',
+  'js/graph/sampler.js',
+  'js/graph/view.js',
   'js/input/sources.js',
   'js/latex/normalize.js',
   'js/latex/render.js',

@@ -41,9 +41,19 @@ test('more digits on request', () => {
 });
 
 test('letters without values are explained, not guessed', () => {
-  const r = show('x^2+1');
+  const r = show('a^2+1');
   assert.equal(r.ok, false);
   assert.match(r.message, /numbers only/);
+});
+
+test('a function of x is offered for graphing', () => {
+  for (const [src, rhs] of [['x^2+1', 'x^2+1'], ['y=\\sin x', '\\sin x'], ['f(x)=e^{x}', 'e^{x}'], ['Y_1=2x', '2x']]) {
+    const r = show(src);
+    assert.equal(r.kind, 'function', src);
+    assert.equal(r.functionLatex, rhs, src);
+  }
+  assert.equal(show('2x+3=7').kind, 'unsupported');
+  assert.equal(show('x+y').kind, 'unsupported');
 });
 
 test('parse errors are explained in plain words', () => {

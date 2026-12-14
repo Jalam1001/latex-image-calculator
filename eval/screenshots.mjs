@@ -89,6 +89,32 @@ for (const size of SIZES) {
   await page.fill('#latex', '\\fbox{\\begin{array}{l}{\\textsc{note}}\\\\{x+');
   await page.waitForSelector('#result .result-error');
   await shot('07-error');
+
+  // Graph mode (version 0.3).
+  await page.click('#angle-rad');
+  await page.click('#btn-graph');
+  await page.click('#btn-examples');
+  await shot('08-graph-examples');
+  await page.getByText('sin x and cos x', { exact: true }).click();
+  await page.waitForFunction(() => document.getElementById('graph-canvas').dataset.curves === '2');
+  await page.click('#gk-trace');
+  for (let k = 0; k < 8; k++) await page.click('#g-arrows [data-dir="right"]');
+  await shot('09-graph-trace', '#graph-panel');
+  await page.click('#btn-examples');
+  await page.getByText('Parabola and its roots: x² − 4', { exact: true }).click();
+  await page.waitForFunction(() => /ZERO/i.test(document.getElementById('g-readout').textContent));
+  await shot('10-graph-zero', '#graph-panel');
+  await page.click('#gk-y');
+  await page.click('#y2');
+  await page.fill('#y2', '2x+1');
+  await page.waitForTimeout(400);
+  await shot('11-graph-yeq', '#graph-panel');
+  await page.click('#gk-table');
+  await shot('12-graph-table', '#graph-panel');
+  await page.click('#gk-window');
+  await shot('13-graph-window', '#graph-panel');
+  await page.click('#gk-calc');
+  await shot('14-graph-calc', '#graph-panel');
   await context.close();
 }
 

@@ -11,7 +11,7 @@ export const KEYS = Object.freeze([
   { label: 'π', ins: '\\pi ', aria: 'pi', fn: true }, { label: 'e', ins: 'e', fn: true }, { label: 'n!', ins: '!', aria: 'factorial', fn: true }, { label: '°', ins: '^{\\circ}', aria: 'degrees', fn: true }, { label: '%', ins: '\\%', aria: 'percent', fn: true },
   { label: '7', ins: '7' }, { label: '8', ins: '8' }, { label: '9', ins: '9' }, { label: '÷', ins: '\\div ', aria: 'divide', op: true }, { label: '(', ins: '(', op: true },
   { label: '4', ins: '4' }, { label: '5', ins: '5' }, { label: '6', ins: '6' }, { label: '×', ins: '\\times ', aria: 'times', op: true }, { label: ')', ins: ')', op: true },
-  { label: '1', ins: '1' }, { label: '2', ins: '2' }, { label: '3', ins: '3' }, { label: '−', ins: '-', aria: 'minus', op: true }, { label: 'i', ins: 'i', aria: 'imaginary unit', op: true },
+  { label: '1', ins: '1' }, { label: '2', ins: '2' }, { label: '3', ins: '3' }, { label: '−', ins: '-', aria: 'minus', op: true }, { label: 'i', ins: 'i', aria: 'imaginary unit', op: true, alt: { label: 'x', ins: 'x', aria: 'x' } },
   { label: '0', ins: '0' }, { label: '.', ins: '.' }, { label: 'EE', ins: '\\times10^{|}', aria: 'times ten to the power' }, { label: '+', ins: '+', op: true }, { label: '|x|', ins: '\\left|{|}\\right|', aria: 'absolute value', op: true },
 ]);
 
@@ -45,21 +45,41 @@ export function deleteBack(textarea) {
   textarea.setSelectionRange(start - cut, start - cut);
 }
 
-export function buildKeypad(container, textarea, onChange) {
+/**
+ * Build the keys. `target` is the text field the keys type into, or a
+ * function that returns it (graph mode types into the Y= and WINDOW fields).
+ * onChange(field) is called after each key.
+ */
+export function buildKeypad(container, target, onChange) {
   for (const k of KEYS) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'key' + (k.fn ? ' fn' : k.op ? ' op' : ' num');
     b.textContent = k.label;
     if (k.aria) b.setAttribute('aria-label', k.aria);
+    if (k.alt) b.dataset.alt = '1';
     // Keep the phone keyboard closed and the textarea's selection intact.
     b.addEventListener('pointerdown', (e) => e.preventDefault());
     b.addEventListener('click', () => {
-      if (k.clear) textarea.value = '';
-      else if (k.del) deleteBack(textarea);
-      else insertAtCursor(textarea, k.ins);
-      onChange();
+      const field = typeof target === 'function' ? target() : target;
+      if (!field) return;
+      const key = k.alt && container.classList.contains('alt') ? k.alt : k;
+      if (key.clear) field.value = '';
+      else if (key.del) deleteBack(field);
+      else insertAtCursor(field, key.ins);
+      onChange(field);
     });
+    b._key = k;
     container.append(b);
+  }
+}
+
+/** Graph mode swaps a few keys (i becomes x). */
+export function setKeypadAlt(container, on) {
+  container.classList.toggle('alt', on);
+  for (const b of container.querySelectorAll('[data-alt]')) {
+    const k = on ? b._key.alt : b._key;
+    b.textContent = k.label;
+    if (k.aria) b.setAttribute('aria-label', k.aria); else b.removeAttribute('aria-label');
   }
 }

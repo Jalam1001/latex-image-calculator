@@ -17,10 +17,12 @@ import { ComputeClient } from './compute/client.js';
 import { DIGIT_CHOICES } from './compute/calculator.js';
 import { resultPieces } from './compute/format.js';
 import { englishToLatex, ENGLISH_EXAMPLES } from './english/english.js';
-import { buildKeypad, deleteBack } from './ui/keypad.js';
+import { buildKeypad, deleteBack, setKeypadAlt } from './ui/keypad.js';
+import { GraphUI } from './graph/graph-ui.js';
+import { GRAPH_EXAMPLES } from './graph/examples.js';
 import { loadHistory, addHistory, clearHistory } from './ui/history.js';
 
-export const APP_VERSION = '0.2.1';
+export const APP_VERSION = '0.3.0';
 const BASE = new URL('../', import.meta.url).href; // web root
 const $ = (id) => document.getElementById(id);
 
@@ -36,6 +38,7 @@ const ui = {
   file: $('file-input'), imageTab: $('btn-image'), imagePanel: $('image-panel'), pick: $('btn-pick'), pickAgain: $('btn-pick-again'),
   wordsTab: $('btn-words'), wordsPanel: $('words-panel'), words: $('words'), wordsGo: $('btn-words-go'), wordExamples: $('word-examples'), examples: $('btn-examples'), examplesPanel: $('examples-panel'),
   keysTab: $('btn-keys'), keysPanel: $('keys-panel'),
+  graphTab: $('btn-graph'), graphPanel: $('graph-panel'), graphExamples: $('graph-examples'),
   cropPanel: $('crop-panel'), cropCanvas: $('crop-canvas'),
   recognize: $('btn-recognize'), recognizeLabel: $('btn-recognize').querySelector('.btn-label'),
   rotate: $('btn-rotate'), fullcrop: $('btn-fullcrop'),
@@ -140,19 +143,25 @@ const MODES = {
   image: [ui.imageTab, ui.imagePanel],
   words: [ui.wordsTab, ui.wordsPanel],
   keys: [ui.keysTab, ui.keysPanel],
+  graph: [ui.graphTab, ui.graphPanel],
 };
 let mode = 'keys';
 
 function setMode(next) {
   if (next !== mode) showExamples(false);
   if (mode === 'camera' && next !== 'camera') camera.stop();
+  const leavingGraph = mode === 'graph' && next !== 'graph';
   mode = next;
+  if (leavingGraph) graph.setActive(false);
   for (const [name, [tab, panel]] of Object.entries(MODES)) {
     const on = name === next;
     tab.classList.toggle('active', on);
     tab.setAttribute('aria-selected', String(on));
     panel.hidden = !on;
   }
+  document.body.classList.toggle('graphing', next === 'graph');
+  setKeypadAlt(ui.keypad, next === 'graph');
+  if (next === 'graph') graph.setActive(true);
 }
 
 function pickImage() { ui.file.click(); }
@@ -218,6 +227,7 @@ ui.cameraCancel.addEventListener('click', stopCamera);
 ui.rotate.addEventListener('click', () => cropper.rotate());
 ui.fullcrop.addEventListener('click', () => cropper.resetRect());
 ui.keysTab.addEventListener('click', () => setMode('keys'));
+ui.graphTab.addEventListener('click', () => { showMessage(''); setMode('graph'); });
 
 // ---------- words ----------
 ui.wordsTab.addEventListener('click', () => {
@@ -249,8 +259,22 @@ for (const ex of ENGLISH_EXAMPLES) {
   });
   ui.wordExamples.append(b);
 }
+for (const ex of GRAPH_EXAMPLES) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip example';
+  b.textContent = ex.label;
+  b.addEventListener('click', () => {
+    showExamples(false);
+    setMode('graph');
+    graph.loadExample(ex);
+  });
+  ui.graphExamples.append(b);
+}
 function showExamples(on) {
   ui.examplesPanel.hidden = !on;
+  ui.wordExamples.hidden = mode === 'graph';
+  ui.graphExamples.hidden = mode !== 'graph';
   ui.examples.classList.toggle('active', on);
   ui.examples.setAttribute('aria-expanded', String(on));
 }
@@ -338,9 +362,16 @@ function onEdited() {
   editTimer = setTimeout(() => { updateRender(); calculate({ record: false }); }, 300);
 }
 ui.latex.addEventListener('input', onEdited);
-buildKeypad(ui.keypad, ui.latex, onEdited);
+// In graph mode the keys type into the Y= or WINDOW field in use.
+const keyTarget = () => (mode === 'graph' ? graph.keypadTarget() : ui.latex);
+buildKeypad(ui.keypad, keyTarget, (field) => (field === ui.latex ? onEdited() : graph.typed(field)));
 ui.back.addEventListener('pointerdown', (e) => e.preventDefault()); // keep the keyboard closed
-ui.back.addEventListener('click', () => { deleteBack(ui.latex); onEdited(); });
+ui.back.addEventListener('click', () => {
+  const field = keyTarget();
+  if (!field) return;
+  deleteBack(field);
+  if (field === ui.latex) onEdited(); else graph.typed(field);
+});
 
 ui.copy.addEventListener('click', () => copyText(ui.latex.value, 'LaTeX', () => ui.latex.select()));
 
@@ -357,6 +388,7 @@ async function copyText(text, what, selectFallback) {
 }
 
 ui.clear.addEventListener('click', () => {
+  if (mode === 'graph') { graph.clearTarget(); return; } // CLEAR empties the line in use
   stopCamera();
   cropper.clear();
   ui.cropPanel.hidden = true;
@@ -373,6 +405,30 @@ ui.clear.addEventListener('click', () => {
 
 // ---------- calculation ----------
 const compute = new ComputeClient(BASE);
+const graph = new GraphUI({
+  ui: {
+    panel: ui.graphPanel,
+    canvas: $('graph-canvas'),
+    screens: { graph: $('g-view-graph'), y: $('g-view-y'), window: $('g-view-window'), table: $('g-view-table'), menu: $('g-view-menu') },
+    readout: $('g-readout'),
+    arrows: $('g-arrows'),
+    softkeys: [...ui.graphPanel.querySelectorAll('.gk')],
+  },
+  compute,
+  angle: () => settings.angle,
+  onKeysWanted: (on) => {
+    document.body.classList.toggle('graph-keys', on);
+    if (mode === 'graph') ui.keysPanel.hidden = !on;
+  },
+});
+
+/** Draw a function of x from the calculator (camera, image, words or typed). */
+function graphIt(latex) {
+  graph.addFunction(latex);
+  setMode('graph');
+  graph.show('graph');
+  ui.graphPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
 let lastResult = null;
 let calcSeq = 0;
 let history = loadHistory();
@@ -398,6 +454,18 @@ function showResult(r) {
     return;
   }
   if (!r.ok) {
+    if (r.kind === 'function') {
+      // A function of x: offer to draw it.
+      ui.result.classList.add('is-function');
+      ui.result.append(el('p', 'result-fn', r.message));
+      const b = el('button', 'tool graph-it');
+      b.type = 'button';
+      b.id = 'btn-graph-it';
+      b.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-graph"/></svg><span>Graph</span>';
+      b.addEventListener('click', () => graphIt(r.functionLatex));
+      ui.result.append(b);
+      return;
+    }
     if (r.kind === 'empty') {
       ui.result.classList.add('is-empty');
       ui.result.append(el('p', 'result-empty', r.message));
@@ -474,7 +542,11 @@ async function calculate({ record }) {
   }
 }
 
-ui.calc.addEventListener('click', () => { updateRender(); calculate({ record: true }); });
+ui.calc.addEventListener('click', () => {
+  if (mode === 'graph') { graph.enter(); return; } // = draws the graph
+  updateRender();
+  calculate({ record: true });
+});
 
 for (const b of [ui.angleRad, ui.angleDeg]) {
   b.addEventListener('click', () => {
@@ -482,6 +554,7 @@ for (const b of [ui.angleRad, ui.angleDeg]) {
     localStorage.setItem('lic-angle', settings.angle);
     showAngle();
     if (ui.latex.value.trim()) calculate({ record: false });
+    graph.compileAll();
   });
 }
 ui.digits.addEventListener('change', () => {
@@ -568,4 +641,4 @@ function saveForOffline() {
 setTimeout(saveForOffline, 3000);
 
 // Expose for automated browser tests.
-window.__lic = { cropper, ensureRecognizer, preprocess, compute, setLatex };
+window.__lic = { cropper, ensureRecognizer, preprocess, compute, setLatex, graph };

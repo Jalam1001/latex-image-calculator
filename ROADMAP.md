@@ -30,12 +30,16 @@ over 0.1.0 after uninstalling it once.
 
 ## Next versions (from the PRD; each starts only after the previous one is verified)
 
-### 0.3 — Graphing calculator
-Two-dimensional plots of one or more functions of x, with zoom, pan and
-reading values off the graph. Likely approach: draw on a canvas with the
-Compute Engine compiling each expression to a fast JavaScript function;
-compare against NumPy samples in the tests. Input from all four sources, for
-example "plot sin x and cos x from 0 to 2 pi".
+### 0.3 — Graphing calculator (built, live on main, not yet released)
+A Graph mode in the same app, laid out like a standard graphing calculator:
+Y= list of six functions, WINDOW, ZOOM, TRACE, CALC (value, zero, minimum,
+maximum, intersect, dy/dx, integral), TABLE, pan and pinch zoom. The Compute
+Engine parses each function and the app compiles it to a JavaScript function
+drawn on a canvas; results are checked against NumPy, SciPy and mpmath in CI.
+Any of the four inputs can send a function of x to the graph. Not in 0.3:
+parametric, polar and implicit curves, inequalities and plotting from a
+sentence such as "plot sin x from 0 to 2 pi" (planned with longer English in 0.4).
+Still to check on the owner's phone and tablet before release.
 
 ### 0.4 — Advanced mathematical input
 Longer English instructions ("integrate x squared from 0 to 1", "solve 2x+3=7

@@ -15,6 +15,12 @@ for later versions is in [ROADMAP.md](ROADMAP.md).
 
 ## What it does
 
+Graphing calculator (new in 0.3):
+
+- A Graph tab laid out like a standard graphing calculator: Y= (six functions, each with a colour and an on/off switch), WINDOW, ZOOM (in, out, standard, trig, decimal, square, integer, fit), TRACE, CALC (value, zero, minimum, maximum, intersect, dy/dx, integral), TABLE and GRAPH, with arrow keys, drag to pan and pinch to zoom.
+- Functions are typed with the math keys or as LaTeX; any expression in x from the camera, an image or words can be sent to the graph with one tap.
+- Graph examples to try behind the Examples button.
+
 Calculator (new in 0.2):
 
 - All four inputs end up as LaTeX in one box, and one engine computes it: arithmetic, powers and roots, fractions, percentages, trigonometric and inverse trigonometric functions (radians or degrees), hyperbolic functions, logarithms and exponentials, complex numbers, factorials, binomial coefficients, gcd, lcm, modulo, floor and ceiling, absolute value, finite sums and products, and definite integrals computed numerically.
@@ -81,7 +87,7 @@ cross-origin-isolation headers, so the multithreaded engine is used. Use
 ```
 npm test            # unit, engine and calculator tests (real WebAssembly engine and model in Node)
 npm run test:e2e    # browser tests in headless Chromium (needs: npx playwright install chromium)
-npm run reference   # calculator against mpmath, NumPy, SciPy and SymPy (needs Python with those)
+npm run reference   # calculator and graph against mpmath, NumPy, SciPy and SymPy (needs Python with those)
 ```
 
 The benchmark used for [TEST_RESULTS.md](TEST_RESULTS.md):
@@ -183,6 +189,7 @@ web/                 the app (static files, deployed as is)
   js/latex/          tokenizing, tidying, comparing, KaTeX rendering
   js/compute/        calculator: LaTeX to result (Compute Engine), number formatting, Web Worker
   js/english/        plain English to LaTeX
+  js/graph/          graphing calculator: compile, sample, analyse, draw, Graph mode UI
   js/ui/             math keys, history
   js/platform/       cross-origin isolation
   coi-sw.js          service worker: isolation headers and offline copy
@@ -196,7 +203,8 @@ engine/              engine build script, pinned commit, patches
 docs/                engine documentation and integration guide
 examples/            minimal Node and browser integrations of the engine
 eval/                benchmark runner, image generator, equivalence check, results,
-                     calculator reference values (eval/reference/compute_reference.py)
+                     calculator reference values (eval/reference/compute_reference.py),
+                     graph reference check (eval/graph-export.mjs, eval/reference/graph_reference.py)
 tests/               unit, engine, calculator, browser and Android emulator tests
 android/             Android WebView app that packs web/ into an APK
 ```
@@ -216,7 +224,8 @@ More detail: [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md),
 - Matrices come out as `\begin{matrix}` inside `\left( \right)`; the app rewrites them to `pmatrix`/`bmatrix`, but larger or unusual layouts are untested.
 - One expression per crop. The model does not handle paragraphs or several equations.
 - Phone performance, real camera photos and memory on Android are not yet measured.
-- The calculator works with numbers only. Letters (x, y) are not given values; algebra, equation solving, derivatives and symbolic integrals are planned for 0.5. Infinite sums and limits are not supported in 0.2.
+- Graphs are functions of x only (y = f(x)); parametric, polar and implicit curves and inequalities are not drawn. Zeros, extrema and intersections are searched for in the visible window on a grid of 1000 points, so two very close ones can show as one.
+- The calculator works with numbers only. Letters other than x are not given values; algebra, equation solving, derivatives and symbolic integrals are planned for 0.5. Infinite sums and limits are not supported in 0.2.
 - Plain English covers common calculator phrasing; longer instructions are planned for 0.4.
 - The first recognition after loading takes longer than later ones (thread start-up and memory allocation).
 - The offline copy of the web app is tested in desktop Chromium only, not yet installed on a phone.

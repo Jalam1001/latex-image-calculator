@@ -53,7 +53,16 @@ export class ComputeClient {
   }
 
   /** Evaluate LaTeX with { angle, digits }. Resolves with the calculator's result object. */
-  async evaluate(latex, options) {
+  evaluate(latex, options) {
+    return this.#send({ cmd: 'eval', latex, options });
+  }
+
+  /** Read a function of x for the graph. Resolves with { ok, json, latex } or { ok: false, message }. */
+  functionOf(latex) {
+    return this.#send({ cmd: 'function', latex });
+  }
+
+  async #send(msg) {
     await this.start();
     const id = this.nextId++;
     return new Promise((resolve, reject) => {
@@ -63,7 +72,7 @@ export class ComputeClient {
         reject(new Error(`The calculation took longer than ${TIME_LIMIT_MS / 1000} seconds and was stopped. Try smaller numbers.`));
       }, TIME_LIMIT_MS);
       this.pending.set(id, { resolve, reject, timer });
-      this.worker.postMessage({ cmd: 'eval', id, latex, options });
+      this.worker.postMessage({ ...msg, id });
     });
   }
 }

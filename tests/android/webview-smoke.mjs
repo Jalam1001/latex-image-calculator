@@ -150,15 +150,39 @@ for (const c of CALCS) {
 }
 execFileSync('sh', ['-c', `adb exec-out screencap -p > ${path.join(OUT, 'calc.png')}`]);
 
+// Graph mode in the APK (0.3): draw x^2-4 and find a zero with CALC.
+const graph = await evaluate(`(async () => {
+  const $ = (id) => document.getElementById(id);
+  const until = async (fn, ms) => { const end = Date.now() + ms; while (!fn()) { if (Date.now() > end) throw new Error('timeout'); await new Promise((r) => setTimeout(r, 200)); } };
+  try {
+    $('btn-graph').click();
+    await until(() => !$('graph-panel').hidden, 10000);
+    $('gk-y').click();
+    $('y1').value = 'x^2-4';
+    $('y1').dispatchEvent(new Event('input', { bubbles: true }));
+    $('gk-graph').click();
+    await until(() => $('graph-canvas').dataset.curves === '1', 30000);
+    $('gk-calc').click();
+    await until(() => document.querySelector('.g-item[data-item="zero"]'), 10000);
+    document.querySelector('.g-item[data-item="zero"]').click();
+    await until(() => document.querySelector('#g-readout .g-kv'), 30000);
+    const kv = Object.fromEntries([...document.querySelectorAll('#g-readout .g-kv')].map((s) => [s.querySelector('b').textContent.replace('=', ''), s.querySelector('.g-v').textContent]));
+    return { curves: $('graph-canvas').dataset.curves, kv };
+  } catch (e) { return { error: String(e) }; }
+})()`);
+const graphOk = graph.curves === '1' && ['2', '−2'].includes(graph.kv?.X) && graph.kv?.Y === '0';
+console.log(`graph x^2-4, CALC zero: ${graphOk ? 'OK ' : 'BAD'} ${JSON.stringify(graph)}`);
+execFileSync('sh', ['-c', `adb exec-out screencap -p > ${path.join(OUT, 'graph.png')}`]);
+
 ws.close();
 adb('forward', '--remove', 'tcp:9333');
 execFileSync('sh', ['-c', `adb exec-out screencap -p > ${path.join(OUT, 'screen.png')}`]);
 
-const report = { env, results, calcs, pageErrors, date: new Date().toISOString() };
+const report = { env, results, calcs, graph, pageErrors, date: new Date().toISOString() };
 fs.writeFileSync(path.join(OUT, 'android-smoke.json'), JSON.stringify(report, null, 2));
 console.log(JSON.stringify({ env, engine: results[0]?.details, status: results[0]?.status, pageErrors }, null, 2));
 
-const failed = [...results.filter((r) => !r.normalized || !r.rendered).map((r) => r.id), ...calcs.filter((c) => !c.ok).map((c) => c.latex ?? c.words)];
+const failed = [...results.filter((r) => !r.normalized || !r.rendered).map((r) => r.id), ...calcs.filter((c) => !c.ok).map((c) => c.latex ?? c.words), ...(graphOk ? [] : ['graph'])];
 if (failed.length || pageErrors.length) {
   console.error('FAILED:', failed, pageErrors);
   process.exit(1);

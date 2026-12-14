@@ -7,10 +7,15 @@ const calc = new Calculator();
 
 self.onmessage = (ev) => {
   const m = ev.data;
-  if (m.cmd !== 'eval') return;
-  calc.setOptions(m.options || {});
-  const result = calc.evaluate(m.latex);
-  self.postMessage({ cmd: 'result', id: m.id, result });
+  if (m.cmd === 'eval') {
+    calc.setOptions(m.options || {});
+    const result = calc.evaluate(m.latex);
+    self.postMessage({ cmd: 'result', id: m.id, result });
+  } else if (m.cmd === 'function') {
+    let result;
+    try { result = calc.functionOf(m.latex); } catch (e) { result = { ok: false, message: String(e?.message || e) }; }
+    self.postMessage({ cmd: 'result', id: m.id, result });
+  }
 };
 
 self.postMessage({ cmd: 'ready' });

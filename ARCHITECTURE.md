@@ -1,4 +1,4 @@
-# Architecture (version 0.2)
+# Architecture (version 0.3)
 
 The app is a static web page. Everything runs in the browser: there is no
 server code, no cloud call and no build step for the page itself. The same
@@ -72,6 +72,15 @@ Design choices:
 - English: a tokenizer (number words, ordinals, fraction words, multi-word phrases) and a small recursive-descent parser produce an expression tree, which is printed as LaTeX. No language model: it is predictable, tiny and offline. LaTeX typed into the words box passes through unchanged.
 - The worker keeps the page responsive during long calculations; a calculation that runs past 10 seconds is stopped and the worker restarted.
 
+### The graph (0.3)
+
+- `compute/calculator.js` (`functionOf`, in the compute worker) parses a function with the Compute Engine and returns canonical MathJSON, refusing letters other than x.
+- `graph/compile.js` turns that MathJSON into a plain JavaScript function of x (real-valued: odd roots of negatives are real, degree mode wraps trigonometric functions; the gamma function by a Stirling series). Compiling on the main thread keeps drawing, pan and zoom free of worker round trips.
+- `graph/sampler.js` samples each curve at two points per pixel and splits it where it jumps (an asymptote) or stops being defined, found by bisection, so tan x and 1/x are not joined across their poles.
+- `graph/analyze.js`: zeros (sign changes, then Brent's method; poles dropped), minima and maxima (golden-section search, refined where the slope changes sign), intersections, dy/dx (central differences with Richardson extrapolation) and integrals (adaptive Gauss–Kronrod 7/15).
+- `graph/view.js` (window maths, zoom presets, tick spacing, number format), `graph/plotter.js` (canvas drawing), `graph/graph-ui.js` (soft keys, screens, trace and calc tools, gestures; state kept in `localStorage`), `graph/examples.js`.
+- `eval/graph-export.mjs` and `eval/reference/graph_reference.py` check the same functions against NumPy, SciPy and mpmath in CI (`tests/reference/graph-cases.json`).
+
 ### Offline and installable (PWA)
 
 - `web/manifest.webmanifest` with PNG icons drawn by `scripts/make-icons.mjs` (192, 512, maskable 512, Apple touch icon).
@@ -90,7 +99,7 @@ Design choices:
 | English mathematical interpretation | `web/js/english/english.js` | Tokenizer and parser, English to LaTeX |
 | LaTeX parsing (for computation) | `web/js/compute/calculator.js` (`prepareLatex`), Compute Engine | Normalizes recognizer and typed LaTeX, then the engine parses it |
 | Symbolic and numerical computation | `web/js/compute/`, `web/vendor/compute-engine/` | Exact and decimal results, complex numbers, relations, in a Web Worker |
-| Mathematical visualization | not in 0.2 | Graphs are planned for 0.3 |
+| Mathematical visualization | `web/js/graph/` | Graphing calculator (0.3): compile, sample, analyse, draw, and the Graph mode UI; see "The graph (0.3)" |
 | Platform-specific inference backends | `web/engine/`, `web/js/platform/isolation.js`, `engine/` | Two WASM builds; the recognizer picks threads when `crossOriginIsolated` is true |
 
 ## Inference engine

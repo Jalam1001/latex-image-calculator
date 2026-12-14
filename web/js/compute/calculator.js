@@ -52,6 +52,20 @@ export function prepareLatex(src) {
   return { latex: s, notes };
 }
 
+// "y =", "f(x) =", "Y_1 =" or "Y1 =" in front of a function of x.
+const FUNCTION_HEAD = /^\s*(?:y|[fgh]\s*(?:\\left)?\(\s*x\s*(?:\\right)?\)|Y\s*_?\s*\{?\s*\d\s*\}?)\s*=\s*/;
+
+/**
+ * Split "y = x^2", "f(x) = x^2" or "Y_1 = x^2" into the right-hand side.
+ * Returns { latex, named } where named tells whether a head was removed.
+ */
+export function splitFunctionDef(latex) {
+  const s = String(latex ?? '');
+  const m = FUNCTION_HEAD.exec(s);
+  if (!m) return { latex: s.trim(), named: false };
+  return { latex: s.slice(m[0].length).trim(), named: true };
+}
+
 function cleanLatex(latex) {
   return String(latex)
     .replace(/\\exponentialE/g, 'e')
@@ -156,15 +170,49 @@ export class Calculator {
 
     const unknowns = (expr.unknowns ?? []).filter((n) => n !== 'Pi' && n !== 'ExponentialE');
     if (unknowns.length) {
+      // A function of x ("x^2-4", "y = \sin x") is something to graph.
+      const fn = this.functionOf(latex);
+      if (fn.ok && fn.usesX) {
+        return {
+          ...base, ok: false, kind: 'function', functionLatex: fn.latex,
+          message: 'This is a function of x. Tap Graph to draw it, or put a number in place of x.',
+        };
+      }
       const names = unknowns.slice(0, 4).join(', ');
       return {
         ...base, ok: false, kind: 'unsupported',
-        message: `This contains ${unknowns.length > 1 ? 'the letters' : 'the letter'} ${names}. Version 0.2 calculates with numbers only. Algebra and equation solving are planned for version 0.5.`,
+        message: `This contains ${unknowns.length > 1 ? 'the letters' : 'the letter'} ${names}. The calculator works with numbers only for now, and graphs functions of x. Algebra and equation solving are planned for version 0.5.`,
       };
     }
 
     if (RELATIONS.has(expr.operator) && expr.ops?.length === 2) return this.#relation(expr, base);
     return this.#number(expr, base);
+  }
+
+  /**
+   * Read a function of x for the graph: "x^2-4", "y = \sin x", "f(x) = e^x".
+   * Returns { ok: true, json, latex, usesX } with the MathJSON of the
+   * right-hand side, or { ok: false, message }.
+   */
+  functionOf(latexInput) {
+    const { latex: prepared } = prepareLatex(latexInput);
+    const { latex } = splitFunctionDef(prepared);
+    if (!latex) return { ok: false, message: 'Enter a function of x, for example x^2-4.' };
+    let expr;
+    try { expr = this.ce.parse(latex); } catch (e) { return { ok: false, message: `This cannot be read: ${e?.message || e}` }; }
+    if (!expr.isValid) {
+      const why = describeErrors(expr);
+      return { ok: false, message: `This cannot be graphed: ${why.join('; ') || 'it could not be read'}.` };
+    }
+    if (RELATIONS.has(expr.operator)) {
+      return { ok: false, message: 'Enter the right-hand side only, for example x^2-4 for y = x^2-4.' };
+    }
+    const unknowns = (expr.unknowns ?? []).filter((n) => n !== 'Pi' && n !== 'ExponentialE');
+    const others = unknowns.filter((n) => n !== 'x');
+    if (others.length) {
+      return { ok: false, message: `Use x as the variable. This contains ${others.slice(0, 3).join(', ')}.` };
+    }
+    return { ok: true, json: expr.json, latex, usesX: unknowns.includes('x') };
   }
 
   #relation(expr, base) {

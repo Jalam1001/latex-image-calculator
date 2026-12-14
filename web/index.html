@@ -31,6 +31,11 @@
       <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
       <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5-6z"/><path d="M12 10l4 4M16 10l-4 4"/></symbol>
       <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+      <symbol id="i-graph" viewBox="0 0 24 24"><path d="M4 3v17h17"/><path d="M6 16c3-9 6-9 8-4s4 5 6-2"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
       <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
     </defs>
   </svg>
@@ -80,6 +85,35 @@
         <button id="btn-calc" class="key equals" type="button" aria-label="Calculate">=</button>
       </div>
 
+      <!-- Graph mode: the screen and keys of a graphing calculator. -->
+      <section id="graph-panel" class="graph-panel" aria-label="Graph" hidden>
+        <div class="g-keys" role="toolbar" aria-label="Graph keys">
+          <button id="gk-y" class="gk" type="button" data-screen="y" aria-label="Y equals: the functions">Y=</button>
+          <button id="gk-window" class="gk" type="button" data-screen="window">WINDOW</button>
+          <button id="gk-zoom" class="gk" type="button" data-screen="zoom">ZOOM</button>
+          <button id="gk-trace" class="gk" type="button" data-screen="trace">TRACE</button>
+          <button id="gk-calc" class="gk" type="button" data-screen="calc">CALC</button>
+          <button id="gk-table" class="gk" type="button" data-screen="table">TABLE</button>
+          <button id="gk-graph" class="gk" type="button" data-screen="graph">GRAPH</button>
+        </div>
+        <div class="g-screen">
+          <div id="g-view-graph" class="g-view g-graph">
+            <canvas id="graph-canvas" role="img" aria-label="Graph of the functions that are turned on"></canvas>
+          </div>
+          <div id="g-view-y" class="g-view g-y" hidden></div>
+          <div id="g-view-window" class="g-view g-window" hidden><p class="g-menu-title">WINDOW</p></div>
+          <div id="g-view-table" class="g-view g-table" hidden></div>
+          <div id="g-view-menu" class="g-view g-menuview" hidden></div>
+          <div id="g-readout" class="g-readout" aria-live="polite"></div>
+        </div>
+        <div id="g-arrows" class="g-arrows" role="group" aria-label="Cursor keys">
+          <button class="key fn" type="button" data-dir="left" aria-label="Left"><svg class="ico"><use href="#i-left"/></svg></button>
+          <button class="key fn" type="button" data-dir="up" aria-label="Up: previous function"><svg class="ico"><use href="#i-up"/></svg></button>
+          <button class="key fn" type="button" data-dir="down" aria-label="Down: next function"><svg class="ico"><use href="#i-down"/></svg></button>
+          <button class="key fn" type="button" data-dir="right" aria-label="Right"><svg class="ico"><use href="#i-right"/></svg></button>
+        </div>
+      </section>
+
       <section id="history-card" class="sheet" aria-labelledby="history-h">
         <details id="history-details">
           <summary id="history-h">History</summary>
@@ -99,12 +133,14 @@
         <button id="btn-image" class="mode" type="button" role="tab" aria-selected="false" aria-controls="image-panel" aria-label="Image or screenshot" title="Image or screenshot"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span class="mode-label">Image</span></button>
         <button id="btn-words" class="mode" type="button" role="tab" aria-selected="false" aria-controls="words-panel" aria-label="Type it in words" title="Type it in words"><svg class="ico" aria-hidden="true"><use href="#i-text"/></svg><span class="mode-label">Words</span></button>
         <button id="btn-keys" class="mode active" type="button" role="tab" aria-selected="true" aria-controls="keys-panel" aria-label="Math keys" title="Math keys"><svg class="ico" aria-hidden="true"><use href="#i-keys"/></svg><span class="mode-label">Keys</span></button>
+        <button id="btn-graph" class="mode" type="button" role="tab" aria-selected="false" aria-controls="graph-panel" aria-label="Graph" title="Graph"><svg class="ico" aria-hidden="true"><use href="#i-graph"/></svg><span class="mode-label">Graph</span></button>
         <button id="btn-examples" class="mode mode-extra" type="button" aria-expanded="false" aria-controls="examples-panel" aria-label="Examples to try" title="Examples to try"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><span class="mode-label">Examples</span></button>
         <input id="file-input" type="file" accept="image/*" hidden>
       </nav>
 
       <section id="examples-panel" class="examples-panel" aria-label="Examples to try" hidden>
         <div class="chips" id="word-examples"></div>
+        <div class="chips" id="graph-examples" hidden></div>
       </section>
 
       <section id="keys-panel" class="panel" role="tabpanel" aria-label="Math keys">
