@@ -41,6 +41,7 @@ fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
 for (const r of [...state.results, ...state.draw]) console.log(`BENCH ${JSON.stringify(r)}`);
 console.log(`BENCH-SUMMARY ${JSON.stringify(state.summary)}`);
+console.log(`BENCH-ENV ${JSON.stringify({ runner: out.runner, browser: state.env?.userAgent })}`);
 if (state.error) { console.error('benchmark failed:', state.error); process.exit(1); }
 const failed = state.results.filter((r) => !r.pass).concat(state.draw.filter((d) => !d.pass));
 console.log(`${state.summary.passed}/${state.summary.total} calculations correct, ${state.draw.length - state.draw.filter((d) => !d.pass).length}/${state.draw.length} drawings, calculator start ${state.summary.calculatorStartMs} ms`);

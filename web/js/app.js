@@ -27,7 +27,7 @@ import { loadHistory, addHistory, clearHistory } from './ui/history.js';
 import { Chart } from './ui/chart.js';
 import { Plot3D } from './ui/plot3d.js';
 
-export const APP_VERSION = '0.4.0';
+export const APP_VERSION = '0.5.0';
 const BASE = new URL('../', import.meta.url).href; // web root
 const $ = (id) => document.getElementById(id);
 

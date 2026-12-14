@@ -1,7 +1,7 @@
 // 0.5 examples behind the Examples button: numerical methods, differential
 // equations, optimization, statistics, distributions and 3D plots. Each one
 // puts LaTeX in the display and calculates it, and each is checked by the
-// unit tests (tests/numeric/examples.test.mjs).
+// unit tests (tests/numeric/numeric.test.mjs).
 export const NUMERIC_EXAMPLES = Object.freeze([
   {
     area: 'Numerical', group: 'Roots of equations',

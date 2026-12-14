@@ -130,7 +130,8 @@ async function run() {
       passed: state.results.filter((r) => r.pass).length,
       total: state.results.length,
       areas: Object.fromEntries(Object.entries(areas).map(([k, a]) => [k, { pass: `${a.pass}/${a.n}`, medianMs: r2(median(a.ms)), slowestMs: r2(Math.max(...a.ms)) }])),
-      drawing: Object.fromEntries(state.draw.map((d) => [d.id, { msPerFrame: d.medianMs, fps: d.medianMs > 0 ? Math.round(1000 / d.medianMs) : null }])),
+      // Time to run the drawing code for one frame; the browser paints afterwards.
+      drawing: Object.fromEntries(state.draw.map((d) => [d.id, { drawCodeMsPerFrame: d.medianMs }])),
     };
     $('c-summary').textContent = JSON.stringify({ env: state.env, summary: state.summary }, null, 2);
     $('c-status').textContent = `Done: ${state.summary.passed}/${state.summary.total} correct`;

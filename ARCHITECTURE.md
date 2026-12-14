@@ -1,4 +1,4 @@
-# Architecture (version 0.3)
+# Architecture (version 0.5)
 
 The app is a static web page. Everything runs in the browser: there is no
 server code, no cloud call and no build step for the page itself. The same
@@ -90,6 +90,38 @@ Design choices:
 - `english/english.js` reads letters, equations and command sentences (solve, factor, derivative of, integral of … from … to …, limit of … as … approaches …, taylor series of, sum of … for k from … to …, determinant/inverse/eigenvalues of [[…]], dot and cross product, let a = 5).
 - `eval/cas-export.mjs` and `eval/reference/cas_reference.py` check the engine against SymPy, NumPy, SciPy and mpmath in CI (`tests/reference/cas-cases.json`). Capabilities and limits: `docs/ALGEBRA.md`.
 
+### Numerical methods, ODEs, optimization, statistics and 3D (0.5)
+
+```
+LaTeX box ──► Calculator.evaluate()       js/compute/calculator.js
+                │ runNumeric() first: is it \operatorname{newton}(…), ode(…), stats(…), plot3d(…)?
+                ▼
+           numeric/commands.js            the 56 commands: split arguments as text (numeric/args.js),
+                │                          read each with the Compute Engine, put in the user's variables,
+                │                          compile to plain JavaScript functions (graph/compile.js)
+                ▼
+  roots.js  quad.js  interp.js  ode.js  optimize.js  lp.js  stats.js  special.js  contour.js  la.js
+                │ every solver returns its answer and a report (converged, iterations, residual, error)
+                ▼
+  { title, status, resultLatex, values, info rows, table, charts[], plots3d[] }
+                │
+                ▼
+  result card: info rows, table, ui/chart.js (2D charts, tap to read), ui/plot3d.js (3D, touch)
+```
+
+- The numeric modules are plain ES modules with no DOM and no dependencies; they run in the compute worker and in the Node tests. They use 64-bit floats, except interpolation through exact points and the simplex method, which use the BigInt fractions of `cas/rational.js`.
+- Arguments are split as text before the Compute Engine sees them, because its canonical form would reorder sets (pairing the wrong x and y) and read `y(0)=1` as a product.
+- Methods: bisection, Newton–Raphson (exact derivative from the engine when it has one), secant; adaptive Gauss–Kronrod 7/15 with variable changes for infinite limits; trapezoid and Simpson with a 2n comparison; Ridders' derivative; series with an Euler–Maclaurin tail; Newton divided differences and the natural cubic spline; Euler, RK4 and Dormand–Prince 5(4) with step control and a global error estimate; Brent, BFGS, Nelder–Mead, Levenberg–Marquardt, Householder QR least squares, two-phase simplex (Bland's rule); special functions for the normal, t, binomial, Poisson and exponential distributions; marching squares for contours.
+- 3D: `ui/plot3d.js` draws on a 2D canvas with a painter's algorithm (quads sorted far to near, colour by height, light shading), so it needs no WebGL and behaves the same in the Android WebView, the PWA and desktop browsers. One finger rotates, pinch zooms, two fingers pan. A 49 × 49 surface is about 2,300 quads, which sorts and draws in a few milliseconds (see the benchmark).
+- English: `english/english.js` maps sentences such as “mean of 2, 4, 5”, “root of … near 2”, “solve the ode … with y(0)=… up to t=…”, “normal probability between … and …” and “3d plot of …” to the same commands, shown as LaTeX in the box.
+- Checks: `eval/numeric-export.mjs` and `eval/reference/numeric_reference.py` compare 91 cases with SciPy, NumPy and mpmath in CI. Capabilities and limits: `docs/NUMERICS.md`.
+
+### Benchmarks and profiling (0.5)
+
+- `web/bench.html` has two parts: the calculation benchmark (`js/compute-bench.js`, suite `web/bench/compute-suite.json`, 39 calculations checked against values from NumPy, SciPy, SymPy and mpmath plus 2D and 3D drawing tests) and the recognition benchmark (`js/bench.js`). Recognition time is never added to calculation time. Both run on whatever device opens the page. `eval/benchmark.mjs` and `eval/run-bench.mjs` run them in headless Chromium.
+- `eval/profile.mjs` measures start-up, calculation latency through the real UI, recognition latency, JavaScript heap, graph pan frame rate and download sizes; CI runs it on this version and on the previous release (v0.4.0) for comparison. Results: BENCHMARKS.md.
+- No WebAssembly, extra workers or caching were added for the numerical work: profiling showed every calculation finishing in about 10–30 ms through the UI, the same as 0.4.0's, so there was nothing measurable to gain.
+
 ### Offline and installable (PWA)
 
 - `web/manifest.webmanifest` with PNG icons drawn by `scripts/make-icons.mjs` (192, 512, maskable 512, Apple touch icon).
@@ -107,8 +139,8 @@ Design choices:
 | LaTeX parsing and rendering | `web/js/latex/normalize.js`, `render.js` | Tokenizer, syntax tidy-up, canonical comparison for scoring, KaTeX rendering with error messages |
 | English mathematical interpretation | `web/js/english/english.js` | Tokenizer and parser, English to LaTeX |
 | LaTeX parsing (for computation) | `web/js/compute/calculator.js` (`prepareLatex`), Compute Engine | Normalizes recognizer and typed LaTeX, then the engine parses it |
-| Symbolic and numerical computation | `web/js/compute/`, `web/js/cas/`, `web/vendor/compute-engine/` | Exact and decimal results, complex numbers, relations, algebra, calculus and matrices (0.4), in a Web Worker |
-| Mathematical visualization | `web/js/graph/` | Graphing calculator (0.3): compile, sample, analyse, draw, and the Graph mode UI; see "The graph (0.3)" |
+| Symbolic and numerical computation | `web/js/compute/`, `web/js/cas/`, `web/js/numeric/`, `web/vendor/compute-engine/` | Exact and decimal results, complex numbers, relations, algebra, calculus and matrices (0.4), numerical methods, ODEs, optimization and statistics (0.5), in a Web Worker |
+| Mathematical visualization | `web/js/graph/`, `web/js/ui/chart.js`, `web/js/ui/plot3d.js` | Graphing calculator (0.3); result charts and touch 3D plots (0.5) |
 | Platform-specific inference backends | `web/engine/`, `web/js/platform/isolation.js`, `engine/` | Two WASM builds; the recognizer picks threads when `crossOriginIsolated` is true |
 
 ## Inference engine

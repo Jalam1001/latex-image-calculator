@@ -49,6 +49,7 @@ const sizes = {
   cssKB: Math.round(dirSize(path.join(WEB, 'css')) / 1024),
 };
 perf('sizes', sizes);
+console.log(`PERF-ENV ${JSON.stringify({ cpu: out.cpu, cores: (await import('node:os')).cpus().length, node: process.version })}`);
 
 const srv = await startServer({ port: 0, root: WEB, coi: true });
 const url = `http://127.0.0.1:${srv.address().port}/`;
@@ -183,6 +184,28 @@ const CASES = [
     return { frames, ms, example: chip?.textContent || '' };
   });
   perf('graph 2D pan', { fps: r1(fps.frames / (fps.ms / 1000)), ms: r1(fps.ms), example: fps.example });
+
+  // 3D rotation (0.5): drag a 49 × 49 surface with one finger for 60 frames.
+  await page.evaluate(() => { document.getElementById('btn-keys').click(); });
+  const rot = await calc(page, '\\operatorname{plot3d}(\\sin(\\sqrt{x^2+y^2}), x, -8, 8, y, -8, 8)').then(() => page.evaluate(async () => {
+    const canvas = document.querySelector('#result .plot3d-canvas');
+    if (!canvas) return null;
+    canvas.scrollIntoView();
+    await new Promise((r) => setTimeout(r, 300));
+    const box = canvas.getBoundingClientRect();
+    let frames = 0; let running = true;
+    const count = () => { frames++; if (running) requestAnimationFrame(count); };
+    requestAnimationFrame(count);
+    const ev = (type, x, y) => canvas.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, pointerId: 1, pointerType: 'touch', isPrimary: true, bubbles: true }));
+    const cx = box.left + box.width / 2; const cy = box.top + box.height / 2;
+    const t0 = performance.now();
+    ev('pointerdown', cx, cy);
+    for (let k = 1; k <= 60; k++) { ev('pointermove', cx + 3 * k, cy + k); await new Promise((r) => requestAnimationFrame(r)); }
+    ev('pointerup', cx + 180, cy + 60);
+    running = false;
+    return { frames, ms: performance.now() - t0 };
+  })).catch(() => null);
+  perf('3D surface rotate', rot ? { fps: r1(rot.frames / (rot.ms / 1000)), ms: r1(rot.ms), grid: '49 × 49' } : { fps: null, note: 'no 3D plots in this version' });
 
   // ---------- memory ----------
   const mem = await page.evaluate(async () => {
