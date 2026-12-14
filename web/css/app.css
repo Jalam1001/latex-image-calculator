@@ -213,6 +213,7 @@ main.app {
    AC / delete / = row come back under it while a Y= or WINDOW line is edited. */
 body.graphing .display, body.graphing .timing, body.graphing .calc-row { display: none; }
 body.graphing.graph-keys .calc-row { display: grid; order: 8; }
+#memory-card { order: 10; }
 #history-card { order: 10; }
 #settings-card { order: 11; }
 

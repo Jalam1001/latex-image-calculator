@@ -68,6 +68,13 @@ test('unsupported input says so plainly', async () => {
 test('variables and functions are kept, listed and used', async () => {
   const { page, context, errors } = await openApp();
   await page.evaluate(() => localStorage.removeItem('lic-env'));
+  // The Variables sheet sits with History below the keys, not above the tabs.
+  const order = await page.evaluate(() => {
+    const top = (sel) => document.querySelector(sel).getBoundingClientRect().top;
+    return { mem: top('#memory-card'), keys: top('#keypad'), hist: top('#history-card'), tabs: top('.modes') };
+  });
+  assert.ok(order.mem > order.keys && order.mem > order.tabs, `Variables sheet is above the keys (${JSON.stringify(order)})`);
+  assert.ok(order.mem <= order.hist, `Variables sheet is below History (${JSON.stringify(order)})`);
   await page.fill('#latex', 'a:=5');
   await page.click('#btn-calc');
   await page.waitForFunction(() => document.querySelector('#result .badge')?.textContent === 'Stored', null, { timeout: 30000 });
