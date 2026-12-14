@@ -108,6 +108,7 @@ test('on a touch screen, the frame margins and the space beside the picture are 
   const context = await browser.newContext({ viewport: { width: 412, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const page = await context.newPage();
   await page.goto(urlOf(isolated));
+  await settle(page);
   await page.click('#btn-image');
   await page.setInputFiles('#file-input', imgPath('p09'));
   await page.waitForSelector('#crop-panel:not([hidden])');

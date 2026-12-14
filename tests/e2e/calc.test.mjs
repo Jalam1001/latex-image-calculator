@@ -204,7 +204,10 @@ test('the recognizer shows its progress, becomes ready, and falls back to one th
   assert.match(seen.at(-1), /^Ready \(/);
 
   // The threaded engine never arrives: after the stall time the recognizer
-  // starts single-threaded instead of waiting forever.
+  // starts single-threaded instead of waiting forever. On a deployed copy the
+  // service worker serves the engine from its own copy, which a test route
+  // cannot hold back, so this half runs on the local server only.
+  if (process.env.BASE_URL) { assert.deepEqual(errors, []); await context.close(); return; }
   await context.route('**/engine/threads/crispembed_ocr.wasm', () => { /* never answer */ });
   const info = await page.evaluate(async () => {
     const { Recognizer } = await import('./js/recognition/recognizer.js');
