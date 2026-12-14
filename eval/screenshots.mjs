@@ -115,6 +115,34 @@ for (const size of SIZES) {
   await shot('13-graph-window', '#graph-panel');
   await page.click('#gk-calc');
   await shot('14-graph-calc', '#graph-panel');
+
+  // Algebra, calculus and matrices (0.4).
+  await page.click('#btn-keys');
+  const sym = async (latex, want, name, selector) => {
+    await page.fill('#latex', latex);
+    await page.waitForFunction((src) => new RegExp(src).test(document.querySelector('#result .result-sym annotation')?.textContent || ''), want, { timeout: 30000 });
+    await shot(name, selector);
+  };
+  await page.click('#kp-pages button[data-page="alg"]');
+  await sym('x^3-6x^2+11x-6=0', 'x=3', '15-alg-solve');
+  await page.click('#kp-pages button[data-page="calc"]');
+  await sym('\\int x\\cos(x)\\,dx', 'sin', '16-calc-integral');
+  await page.click('#kp-pages button[data-page="mat"]');
+  await sym('\\operatorname{eigenvalues}\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}', 'lambda', '17-matrix-eigen');
+  await sym('\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}^{-1}', 'frac', '18-matrix-inverse');
+  await page.fill('#latex', 'a:=5');
+  await page.click('#btn-calc');
+  await page.waitForFunction(() => document.querySelector('#result .badge')?.textContent === 'Stored');
+  await page.fill('#latex', 'f(x):=x^2+1');
+  await page.click('#btn-calc');
+  await page.waitForFunction(() => document.querySelectorAll('#memory-list .memory-item').length >= 2);
+  await page.evaluate(() => { document.getElementById('memory-details').open = true; });
+  await page.fill('#latex', 'f(a)+1');
+  await waitResult();
+  await shot('19-variables', '#memory-card');
+  await page.click('#btn-examples');
+  await shot('20-algebra-examples', '#examples-panel');
+  await page.click('#btn-examples');
   await context.close();
 }
 
