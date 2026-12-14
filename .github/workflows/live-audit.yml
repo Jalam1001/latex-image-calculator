@@ -28,7 +28,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Audit cases through the live site's screen
-        run: BASE_URL=https://jalam1001.github.io/latex-image-calculator/ AUDIT_OUT=audit-ui-live.json node --test tests/ui-audit/
+        run: BASE_URL=https://jalam1001.github.io/latex-image-calculator/ AUDIT_OUT=audit-ui-live.json node --test "tests/ui-audit/*.test.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

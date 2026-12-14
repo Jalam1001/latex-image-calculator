@@ -1,5 +1,5 @@
 {
- "about": "Independent problems for the 0.5.1 audit (eval/audit/generate.py). Expected values from SciPy, NumPy, SymPy and mpmath. how: latex = typed in the LaTeX box, words = Words tab, box = English typed in the LaTeX box.",
+ "about": "Independent problems for the 0.5.1 audit (eval/audit/generate.py). Expected values from SciPy, NumPy, SymPy and mpmath. how: latex = LaTeX or calculator-style text, words = a full English sentence, box = shorter English; since 0.5.1 all are typed in the one LaTeX box and calculated with =.",
  "versions": {
   "mpmath": "1.3.0",
   "sympy": "1.14.0"

@@ -5,7 +5,8 @@ starting points, intervals, initial conditions, data and parameters in every
 area the calculator covers, each typed three ways where it makes sense:
 
   latex   typed in the LaTeX box (LaTeX, or calculator style such as sqrt(2))
-  words   typed in the Words tab and read with Go
+  words   a sentence from the earlier Words tab (since 0.5.1 every case is
+          typed in the one LaTeX box; there is no Words tab)
   box     a plain-English sentence typed straight into the LaTeX box
 
 and inputs that must be refused (words that are not math, missing parts,
@@ -593,7 +594,7 @@ def refused():
 def build():
     scientific(); poly_solve(); calculus(); matrices(); roots(); odes(); optimization(); interpolation(); statistics(); distributions(); plots(); worded(); refused()
     return {
-        'about': 'Independent problems for the 0.5.1 audit (eval/audit/generate.py). Expected values from SciPy, NumPy, SymPy and mpmath. how: latex = typed in the LaTeX box, words = Words tab, box = English typed in the LaTeX box.',
+        'about': 'Independent problems for the 0.5.1 audit (eval/audit/generate.py). Expected values from SciPy, NumPy, SymPy and mpmath. how: latex = LaTeX or calculator-style text, words = a full English sentence, box = shorter English; since 0.5.1 all are typed in the one LaTeX box and calculated with =.',
         'versions': {'mpmath': mp.__version__, 'sympy': S.__version__},
         'count': len(cases),
         'cases': cases,

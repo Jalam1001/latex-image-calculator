@@ -52,7 +52,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Audit cases through the app screen (headless Chromium)
-        run: AUDIT_OUT=audit-ui-web.json node --test tests/ui-audit/
+        run: AUDIT_OUT=audit-ui-web.json node --test "tests/ui-audit/*.test.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
