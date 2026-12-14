@@ -289,7 +289,7 @@ export class Calculator {
 
   #evaluate(latexInput, env, fromWords) {
     // Words typed in the LaTeX box ("Find the root of x^3-3x-7 near 3") are
-    // read as English, as in the Words tab; letters are never multiplied
+    // read as English; letters are never multiplied
     // into a meaningless product (0.5.0 bug).
     if (!fromWords && !looksLikeData(latexInput)) {
       const words = wordsIn(prepareLatex(latexInput).latex);
@@ -596,7 +596,7 @@ export class Calculator {
     if (!approx.isNumberLiteral) {
       return {
         ...base, ok: false, kind: 'unsupported',
-        message: 'This expression does not reduce to a number in version 0.2. Check that every function has its argument, for example \\sin(30) rather than \\sin.',
+        message: 'This expression does not reduce to a number. Check that every function has its argument, for example \\sin(30) rather than \\sin.',
       };
     }
 

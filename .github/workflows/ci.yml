@@ -37,6 +37,29 @@ jobs:
           path: screenshots/
           if-no-files-found: ignore
 
+  ui-audit:
+    # The 0.5.1 audit through the real app screen: every case in
+    # tests/audit/cases.json typed into the app and judged from what it shows
+    # (AUDIT lines in the log).
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Audit cases through the app screen (headless Chromium)
+        run: AUDIT_OUT=audit-ui-web.json node --test tests/ui-audit/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-ui
+          path: audit-ui-web.json
+          if-no-files-found: ignore
+
   profile:
     # Startup, calculation, recognition, memory and plotting measurements in
     # headless Chromium on the CI runner (PERF lines in the log).
@@ -102,6 +125,8 @@ jobs:
           python eval/reference/numeric_reference.py --report numeric-reference-report.txt
       - name: Check the benchmark suite's expected values against SciPy, NumPy and mpmath
         run: python eval/reference/benchmark_suite.py --check
+      - name: Recompute the 0.5.1 audit cases with SciPy, NumPy, SymPy and mpmath
+        run: python eval/audit/generate.py --check
       - uses: actions/upload-artifact@v4
         if: always()
         with:

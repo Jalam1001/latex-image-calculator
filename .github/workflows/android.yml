@@ -58,7 +58,7 @@ jobs:
   emulator-test:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -86,7 +86,7 @@ jobs:
           ram-size: 4096M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: adb install -r dist/latex-image-calculator-*.apk && node tests/android/webview-smoke.mjs android-smoke && node tests/android/webview-layout.mjs android-smoke
+          script: adb install -r dist/latex-image-calculator-*.apk && node tests/android/webview-smoke.mjs android-smoke && node tests/android/webview-layout.mjs android-smoke && node tests/android/webview-audit.mjs android-smoke 12
       - uses: actions/upload-artifact@v4
         if: always()
         with:

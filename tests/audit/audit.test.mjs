@@ -23,15 +23,22 @@ const ROOT = new URL('../../', import.meta.url).pathname;
 const { cases } = JSON.parse(readFileSync(join(ROOT, 'tests/audit/cases.json'), 'utf8'));
 const calc = new Calculator({ digits: 15 });
 
-/** Run a case the way the app does. */
+/** Run a case the way the app does: since 0.5.1 everything, sentences
+ * included, is typed in the one LaTeX box. */
 export function runCase(c) {
-  if (c.how === 'words') {
-    const t = englishToLatex(c.input);
-    if (!t.ok) return { ok: false, kind: 'error', message: t.message };
-    return calc.evaluate(t.latex);
-  }
   return calc.evaluate(c.input);
 }
+
+test('sentences give the same answer through englishToLatex as typed in the box', () => {
+  let same = 0, n = 0;
+  for (const c of cases.filter((x) => x.how === 'words' && x.expect === 'ok')) {
+    const t = englishToLatex(c.input);
+    if (!t.ok) continue;
+    n++;
+    if (judge(calc.evaluate(t.latex), c).pass) same++;
+  }
+  assert.equal(same, n);
+});
 
 test('the computing code never reads the example lists', () => {
   const dirs = ['compute', 'cas', 'numeric', 'english', 'graph'].map((d) => join(ROOT, 'web/js', d));

@@ -1,10 +1,10 @@
-// UI controller: wires the four input methods (camera, upload, words,
-// typed LaTeX) to the one LaTeX box, and the LaTeX box to the computation
-// engine. No recognition or mathematics lives here.
+// UI controller: wires the input methods (camera, upload, typed LaTeX or
+// plain English, math keys) to the one LaTeX box, and the LaTeX box to the
+// computation engine. No recognition or mathematics lives here.
 //
-//   camera / upload ──► recognizer ──┐
-//   words ──► englishToLatex() ──────┼──► LaTeX box ──► compute worker ──► result
-//   typed LaTeX / math keys ─────────┘
+//   camera / upload ──► recognizer ──────┐
+//   typed LaTeX or English / math keys ──┴──► LaTeX box ──► compute worker ──► result
+//   (English is read by englishToLatex() inside the calculator)
 
 import { ensureIsolation } from './platform/isolation.js';
 import { Camera, decodeImage, wireDropAndPaste } from './input/sources.js';
@@ -16,7 +16,7 @@ import { renderLatex } from './latex/render.js';
 import { ComputeClient } from './compute/client.js';
 import { DIGIT_CHOICES } from './compute/calculator.js';
 import { resultPieces } from './compute/format.js';
-import { englishToLatex, ENGLISH_EXAMPLES } from './english/english.js';
+import { ENGLISH_EXAMPLES } from './english/english.js';
 import { buildKeypad, deleteBack, setKeypadAlt, setKeypadPage, PAGES } from './ui/keypad.js';
 import { loadMemory, define, setAns, forget, clearMemory, listMemory, envOf } from './ui/memory.js';
 import { CAS_EXAMPLES } from './cas/examples.js';
@@ -27,7 +27,7 @@ import { loadHistory, addHistory, clearHistory } from './ui/history.js';
 import { Chart } from './ui/chart.js';
 import { Plot3D } from './ui/plot3d.js';
 
-export const APP_VERSION = '0.5.0';
+export const APP_VERSION = '0.5.1';
 const BASE = new URL('../', import.meta.url).href; // web root
 const $ = (id) => document.getElementById(id);
 
@@ -41,7 +41,7 @@ const ui = {
   camera: $('btn-camera'), capture: $('btn-capture'), cameraCancel: $('btn-camera-cancel'),
   cameraPanel: $('camera-panel'), video: $('camera-video'),
   file: $('file-input'), imageTab: $('btn-image'), imagePanel: $('image-panel'), pick: $('btn-pick'), pickAgain: $('btn-pick-again'),
-  wordsTab: $('btn-words'), wordsPanel: $('words-panel'), words: $('words'), wordsGo: $('btn-words-go'), wordExamples: $('word-examples'), examples: $('btn-examples'), examplesPanel: $('examples-panel'),
+  wordExamples: $('word-examples'), examples: $('btn-examples'), examplesPanel: $('examples-panel'),
   keysTab: $('btn-keys'), keysPanel: $('keys-panel'),
   graphTab: $('btn-graph'), graphPanel: $('graph-panel'), graphExamples: $('graph-examples'),
   cropPanel: $('crop-panel'), cropCanvas: $('crop-canvas'),
@@ -85,7 +85,9 @@ function showAngle() {
 showAngle();
 
 // ---------- messages ----------
+let messageCount = 0;
 function showMessage(text, kind = 'error') {
+  if (text) ui.message.dataset.shown = String(++messageCount);
   ui.message.hidden = !text;
   ui.message.textContent = text || '';
   ui.message.className = 'message' + (kind === 'error' ? '' : ` ${kind}`);
@@ -146,7 +148,6 @@ const camera = new Camera(ui.video);
 const MODES = {
   camera: [ui.camera, ui.cameraPanel],
   image: [ui.imageTab, ui.imagePanel],
-  words: [ui.wordsTab, ui.wordsPanel],
   keys: [ui.keysTab, ui.keysPanel],
   graph: [ui.graphTab, ui.graphPanel],
 };
@@ -237,22 +238,8 @@ ui.keysTab.addEventListener('click', () => setMode('keys'));
 ui.graphTab.addEventListener('click', () => { showMessage(''); setMode('graph'); });
 
 // ---------- words ----------
-ui.wordsTab.addEventListener('click', () => {
-  setMode('words');
-  ui.words.focus();
-});
-
-function runWords() {
-  const r = englishToLatex(ui.words.value);
-  if (!r.ok) { showMessage(r.message); return; }
-  showMessage('');
-  ui.raw.textContent = '';
-  ui.timing.textContent = r.passthrough ? 'Read as LaTeX' : `Read “${ui.words.value.trim()}” as the LaTeX above`;
-  setLatex(r.latex);
-}
-
-ui.wordsGo.addEventListener('click', runWords);
-ui.words.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runWords(); } });
+// 0.5.1: plain English is typed in the LaTeX box itself (the calculator reads
+// it and shows the LaTeX it was read as); the separate Words tab is gone.
 for (const ex of ENGLISH_EXAMPLES) {
   const b = document.createElement('button');
   b.type = 'button';
@@ -260,9 +247,8 @@ for (const ex of ENGLISH_EXAMPLES) {
   b.textContent = ex;
   b.addEventListener('click', () => {
     showExamples(false);
-    setMode('words');
-    ui.words.value = ex;
-    runWords();
+    if (mode !== 'keys') setMode('keys');
+    setLatex(ex);
   });
   ui.wordExamples.append(b);
 }
@@ -325,6 +311,7 @@ function showExamples(on) {
   ui.graphExamples.hidden = mode !== 'graph';
   ui.examples.classList.toggle('active', on);
   ui.examples.setAttribute('aria-expanded', String(on));
+  document.body.classList.toggle('examples-open', on);
 }
 ui.examples.addEventListener('click', () => showExamples(ui.examplesPanel.hidden));
 
@@ -466,7 +453,6 @@ ui.clear.addEventListener('click', () => {
   ui.cropPanel.hidden = true;
   ui.pick.hidden = false;
   ui.latex.value = '';
-  ui.words.value = '';
   ui.rendered.textContent = '';
   ui.raw.textContent = '';
   ui.timing.textContent = '';
@@ -541,7 +527,10 @@ function katexParts(node, latex) {
 }
 
 const livePlots = []; // 3D plots on screen, stopped when the result changes
+let shownCount = 0;
 function showResult(r) {
+  // Counts results shown, so tests of the screen know a new one has arrived.
+  ui.result.dataset.shown = String(++shownCount);
   lastResult = r && r.ok && (r.approxText || r.resultLatex) ? r : null;
   while (livePlots.length) livePlots.pop().destroy();
   ui.result.textContent = '';
@@ -735,13 +724,20 @@ async function calculate({ record }) {
     if (seq !== calcSeq) return; // a newer edit superseded this one
     r.recorded = !!record;
     showResult(r);
+    if (record && r.fromWords) {
+      // Words typed in the LaTeX box (0.5.1): show the LaTeX they were read
+      // as, so the reading can be checked and edited.
+      ui.latex.value = r.fromWords.latex;
+      updateRender();
+      ui.timing.textContent = `Read “${r.fromWords.text.length > 80 ? `${r.fromWords.text.slice(0, 77)}…` : r.fromWords.text}” as the LaTeX above`;
+    }
     if (record && r.ok) {
       // Definitions are kept only when = is pressed, not while typing.
       if (r.define) { memory = define(memory, r.define); renderMemory(); }
       const ans = r.ansJson ?? r.exactJson ?? numberJson(r);
       if (ans !== undefined && r.kind !== 'check' && r.kind !== 'special' && r.kind !== 'assign') memory = setAns(memory, ans);
       if (r.approxText || r.resultLatex) {
-        history = addHistory(history, { latex, result: r.approxText || '', resultLatex: r.kind === 'symbolic' || r.kind === 'assign' ? r.resultLatex : undefined, angle: r.angle, at: Date.now() });
+        history = addHistory(history, { latex: r.fromWords ? r.fromWords.latex : latex, result: r.approxText || '', resultLatex: r.kind === 'symbolic' || r.kind === 'assign' ? r.resultLatex : undefined, angle: r.angle, at: Date.now() });
         renderHistory();
       }
     }

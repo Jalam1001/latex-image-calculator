@@ -1,0 +1,37 @@
+name: Audit the deployed web app
+
+# After each Pages deployment (and on demand) the 0.5.1 audit runs against
+# the live site, https://jalam1001.github.io/latex-image-calculator/, through
+# its real screen in headless Chromium (AUDIT live-web lines in the log).
+on:
+  workflow_run:
+    workflows: ['Deploy to GitHub Pages']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Audit cases through the live site's screen
+        run: BASE_URL=https://jalam1001.github.io/latex-image-calculator/ AUDIT_OUT=audit-ui-live.json node --test tests/ui-audit/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-ui-live
+          path: audit-ui-live.json
+          if-no-files-found: ignore

@@ -62,9 +62,8 @@ for (const size of SIZES) {
   await page.waitForTimeout(500); // the exact form follows the decimal
   await shot('02-keys-result');
 
-  await page.click('#btn-words');
-  await page.fill('#words', 'square root of 2 plus 3');
-  await page.click('#btn-words-go');
+  await page.fill('#latex', 'square root of 2 plus 3');
+  await page.click('#btn-calc');
   await waitResult();
   await page.click('#btn-examples');
   await shot('03-words');

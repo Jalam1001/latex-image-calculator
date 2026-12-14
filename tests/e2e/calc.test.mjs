@@ -64,16 +64,37 @@ test('degrees and more digits', async () => {
   await context.close();
 });
 
-test('plain English input fills the LaTeX box and calculates', async () => {
+test('plain English typed in the LaTeX box calculates and shows its LaTeX', async () => {
   const { page, context } = await openApp();
-  await page.click('#btn-words');
-  await page.fill('#words', 'square root of 2 plus 3');
-  await page.click('#btn-words-go');
-  assert.equal(await resultText(page), '4.41421356237310'.replace(/0$/, ''));
-  assert.equal((await page.inputValue('#latex')).replace(/\s/g, ''), '\\sqrt{2}+3');
-  await page.fill('#words', 'blorp of 7');
-  await page.click('#btn-words-go');
-  await page.waitForFunction(() => /not understood/.test(document.getElementById('message').textContent));
+  // 0.5.1: one box for LaTeX, plain text and English; there is no Words tab.
+  assert.equal(await page.$('#btn-words'), null);
+  await page.fill('#latex', 'square root of 2 plus 3');
+  await page.click('#btn-calc');
+  assert.equal(await resultText(page), '4.4142135623731');
+  await page.waitForFunction(() => document.getElementById('latex').value.replace(/\s/g, '') === '\\sqrt{2}+3', null, { timeout: 10000 });
+  assert.match(await page.textContent('#timing'), /Read “square root of 2 plus 3”/);
+  await page.fill('#latex', 'blorp of 7');
+  await page.click('#btn-calc');
+  await page.waitForSelector('#result.is-error', { timeout: 30000 });
+  assert.match(await page.textContent('#result'), /words, not math/);
+  await context.close();
+});
+
+test('a word example is typed into the LaTeX box, and only the Examples tab is lit', async () => {
+  const { page, context, errors } = await openApp();
+  await page.click('#btn-examples');
+  // With Examples open, Keys is no longer shown as the chosen tab (0.5.0 lit both).
+  const lit = await page.evaluate(() => [...document.querySelectorAll('.modes .mode')]
+    .filter((b) => getComputedStyle(b).backgroundColor === getComputedStyle(document.getElementById('btn-examples')).backgroundColor).map((b) => b.id));
+  assert.deepEqual(lit, ['btn-examples']);
+  await page.click('.ex-area[data-area="Words"]');
+  const chip = page.locator('#word-examples .chip').first();
+  const sentence = await chip.textContent();
+  await chip.click();
+  await page.waitForFunction(() => document.querySelector('#result .result-value, #result .result-sym'), null, { timeout: 30000 });
+  assert.match(await page.textContent('#timing'), new RegExp(`Read “${sentence.slice(0, 10).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+  assert.equal(await page.isHidden('#examples-panel'), true);
+  assert.deepEqual(errors, []);
   await context.close();
 });
 

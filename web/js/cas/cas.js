@@ -270,7 +270,7 @@ export class Cas {
       // A comparison inside a product, as in P(Z<1.96), has no value (0.5.0
       // showed it back as a "result").
       if ([...hrw].some((h) => RELATIONS.has(h))) {
-        throw new CasError('A comparison such as < or = sits inside a longer expression here, which has no value. Write an equation or inequality on its own. For a probability of the standard normal, use \\operatorname{normalcdf}(-\\infty, 1.96), or write it in words, as in “P(Z < 1.96)” in the Words tab.', 'error');
+        throw new CasError('A comparison such as < or = sits inside a longer expression here, which has no value. Write an equation or inequality on its own. For a probability of the standard normal, use \\operatorname{normalcdf}(-\\infty, 1.96), or write it in words, as in “P(Z < 1.96)”.', 'error');
       }
       const r = this.simplified(rewritten, 'simplify');
       // Nothing changed: there is nothing to calculate, and the letters were

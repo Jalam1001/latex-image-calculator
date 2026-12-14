@@ -61,7 +61,7 @@
       <section id="display" class="display" aria-label="Display">
         <label class="sr-only" for="latex">LaTeX</label>
         <textarea id="latex" class="lcd-src" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" inputmode="text"
-                  placeholder="Type LaTeX, or use the camera, an image, words or the keys"></textarea>
+                  placeholder="Type LaTeX or plain English, or use the camera, an image or the keys"></textarea>
         <div id="rendered" class="rendered" aria-live="polite"></div>
         <div id="result" class="result" aria-live="polite">
           <p class="result-empty">0</p>
@@ -142,7 +142,6 @@
       <nav class="modes" role="tablist" aria-label="How to enter a problem">
         <button id="btn-camera" class="mode" type="button" role="tab" aria-selected="false" aria-controls="camera-panel" aria-label="Take a photo" title="Take a photo"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg><span class="mode-label">Camera</span></button>
         <button id="btn-image" class="mode" type="button" role="tab" aria-selected="false" aria-controls="image-panel" aria-label="Image or screenshot" title="Image or screenshot"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span class="mode-label">Image</span></button>
-        <button id="btn-words" class="mode" type="button" role="tab" aria-selected="false" aria-controls="words-panel" aria-label="Type it in words" title="Type it in words"><svg class="ico" aria-hidden="true"><use href="#i-text"/></svg><span class="mode-label">Words</span></button>
         <button id="btn-keys" class="mode active" type="button" role="tab" aria-selected="true" aria-controls="keys-panel" aria-label="Math keys" title="Math keys"><svg class="ico" aria-hidden="true"><use href="#i-keys"/></svg><span class="mode-label">Keys</span></button>
         <button id="btn-graph" class="mode" type="button" role="tab" aria-selected="false" aria-controls="graph-panel" aria-label="Graph" title="Graph"><svg class="ico" aria-hidden="true"><use href="#i-graph"/></svg><span class="mode-label">Graph</span></button>
         <button id="btn-examples" class="mode mode-extra" type="button" aria-expanded="false" aria-controls="examples-panel" aria-label="Examples to try" title="Examples to try"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><span class="mode-label">Examples</span></button>
@@ -161,13 +160,6 @@
         <div class="keypad" id="keypad" role="group" aria-label="Math keys that insert LaTeX"></div>
       </section>
 
-      <section id="words-panel" class="panel" role="tabpanel" aria-label="Words" hidden>
-        <div class="words-row">
-          <input id="words" class="words" type="text" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false"
-                 aria-label="Calculation in words" placeholder="square root of 2 plus 3">
-          <button id="btn-words-go" class="go" type="button" aria-label="Calculate words" title="Calculate"><svg class="ico"><use href="#i-go"/></svg></button>
-        </div>
-      </section>
 
       <section id="camera-panel" class="panel" role="tabpanel" aria-label="Camera" hidden>
         <div class="frame"><video id="camera-video" playsinline muted></video></div>

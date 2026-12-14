@@ -129,8 +129,8 @@ for (const c of CALCS) {
     const $ = (id) => document.getElementById(id);
     $('result').textContent = ''; // drop the previous result, then wait for the new one
     if (${JSON.stringify(c.words ?? null)}) {
-      $('words').value = ${JSON.stringify(c.words ?? '')};
-      $('btn-words-go').click();
+      $('latex').value = ${JSON.stringify(c.words ?? '')};
+      $('btn-calc').click(); // 0.5.1: words go in the LaTeX box
     } else {
       $('latex').value = ${JSON.stringify(c.latex ?? '')};
       $('latex').dispatchEvent(new Event('input', { bubbles: true }));
