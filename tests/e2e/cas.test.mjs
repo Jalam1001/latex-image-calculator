@@ -22,34 +22,35 @@ async function openApp(viewport = { width: 412, height: 915 }) {
   return { page, context, errors };
 }
 
-// What the result shows: badge, title and the KaTeX annotation of the main line.
-async function symbolic(page, latex, wantBadge) {
+// Type LaTeX and wait until the result's main line matches `want` (an
+// earlier result may still be on the screen), then return what is shown.
+async function symbolic(page, latex, want) {
   await page.fill('#latex', latex);
-  await page.waitForFunction((b) => {
-    const badge = document.querySelector('#result .badge');
-    return badge && (!b || badge.textContent === b);
-  }, wantBadge, { timeout: 30000 }).catch(() => {});
+  await page.waitForFunction((src) => {
+    const tex = document.querySelector('#result .result-sym annotation')?.textContent || '';
+    return new RegExp(src).test(tex);
+  }, want.source, { timeout: 30000 }).catch(() => {});
   return page.evaluate(() => ({
     badge: document.querySelector('#result .badge')?.textContent ?? null,
     title: document.querySelector('#result .result-title')?.textContent ?? null,
     tex: document.querySelector('#result .result-sym annotation')?.textContent ?? null,
-    text: document.querySelector('#result')?.textContent ?? '',
   }));
 }
 
 test('algebra, calculus and matrices show exact results with a badge', async () => {
   const { page, context, errors } = await openApp();
-  let r = await symbolic(page, '\\operatorname{factor}(x^2-5x+6)', 'Exact');
+  let r = await symbolic(page, '\\operatorname{factor}(x^2-5x+6)', /\(x-3\)\(x-2\)|\(x-2\)\(x-3\)/);
   assert.equal(r.badge, 'Exact');
   assert.match(r.tex, /\(x-3\)\(x-2\)|\(x-2\)\(x-3\)/);
-  r = await symbolic(page, 'x^2-5x+6=0', 'Exact');
+  r = await symbolic(page, 'x^2-5x+6=0', /x=2/);
   assert.match(r.tex, /x=2/);
   assert.match(r.tex, /x=3/);
-  r = await symbolic(page, '\\frac{d}{dx}\\sin(x^2)', 'Exact');
+  assert.equal(r.badge, 'Exact');
+  r = await symbolic(page, '\\frac{d}{dx}\\sin(x^2)', /\\cos/);
   assert.match(r.tex, /\\cos/);
-  r = await symbolic(page, '\\det\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}', 'Exact');
+  r = await symbolic(page, '\\det\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}', /-2/);
   assert.match(r.tex, /-2/);
-  r = await symbolic(page, 'x^5+x+1=3', 'Numerical');
+  r = await symbolic(page, 'x^5+x+1=3', /approx/);
   assert.equal(r.badge, 'Numerical');
   assert.deepEqual(errors, []);
   await context.close();

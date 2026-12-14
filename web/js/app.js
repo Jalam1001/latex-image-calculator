@@ -566,7 +566,7 @@ function showResult(r) {
   ui.result.append(meta);
 }
 
-const BADGES = { exact: 'Exact', numeric: 'Numerical', unsupported: 'Not supported', stored: 'Stored' };
+const BADGES = { exact: 'Exact', numeric: 'Numerical', unsupported: 'Not supported', stored: 'Stored', pending: 'Press = to store' };
 function badge(kind) {
   const b = el('span', `badge badge-${kind}`, BADGES[kind]);
   b.title = {
@@ -574,6 +574,7 @@ function badge(kind) {
     numeric: 'Found numerically: a decimal approximation.',
     unsupported: 'This calculation is not supported yet.',
     stored: 'Kept on this device; see Variables.',
+    pending: 'A definition is kept when = is pressed.',
   }[kind];
   return b;
 }
@@ -582,7 +583,7 @@ function badge(kind) {
 function showSymbolic(r) {
   ui.result.classList.add('is-symbolic');
   const head = el('div', 'result-head');
-  head.append(el('span', 'result-title', r.title || ''), badge(r.kind === 'assign' ? 'stored' : r.status === 'numeric' ? 'numeric' : 'exact'));
+  head.append(el('span', 'result-title', r.title || ''), badge(r.kind === 'assign' ? (r.recorded ? 'stored' : 'pending') : r.status === 'numeric' ? 'numeric' : 'exact'));
   ui.result.append(head);
   const m = el('div', 'result-math result-exact result-sym');
   const lead = r.kind === 'assign' || /=|\\approx|\\text\{no/.test(r.resultLatex) || r.multiline ? '' : '=';
@@ -630,6 +631,7 @@ async function calculate({ record }) {
   try {
     const r = await compute.evaluate(latex, { angle: settings.angle, digits: settings.digits, env: envOf(memory) });
     if (seq !== calcSeq) return; // a newer edit superseded this one
+    r.recorded = !!record;
     showResult(r);
     if (record && r.ok) {
       // Definitions are kept only when = is pressed, not while typing.
@@ -650,6 +652,7 @@ async function calculate({ record }) {
 
 ui.calc.addEventListener('click', () => {
   if (mode === 'graph') { graph.enter(); return; } // = draws the graph
+  clearTimeout(editTimer); // = covers the pending as-you-type calculation, which must not supersede it
   updateRender();
   calculate({ record: true });
 });

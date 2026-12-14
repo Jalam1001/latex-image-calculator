@@ -931,6 +931,7 @@ table.bench code { word-break: break-all; }
 .badge-exact { color: #2b5a1f; }
 .badge-numeric { color: #6a4a08; }
 .badge-stored { color: #23506b; }
+.badge-pending { color: var(--ink-muted); }
 .badge-unsupported { color: #8a3a1c; display: inline-block; margin-bottom: 0.2rem; }
 .result-sym .katex-display, .result-sym .katex-display > .katex { text-align: right; }
 .result-approx { font-size: 0.92rem; color: var(--ink-muted); }
