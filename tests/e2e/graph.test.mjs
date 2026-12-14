@@ -109,7 +109,7 @@ test('CALC finds zeros, minimum, intersection, dy/dx and the integral', async ()
   await calc('minimum'); // puts the cursor at x = 0
   await page.waitForSelector('#g-readout .g-kv');
   await calc('dydx');
-  await page.waitForSelector('#g-readout .g-kv');
+  await page.waitForFunction(() => /dy\/dx=/.test(document.getElementById('g-readout').textContent));
   assert.equal((await vals(page))['dy/dx'], '0');
 
   await calc('integral');

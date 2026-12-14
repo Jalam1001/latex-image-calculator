@@ -89,7 +89,7 @@ test('math keys insert LaTeX at the cursor', async () => {
 
 test('errors are explained, and history keeps finished calculations', async () => {
   const { page, context } = await openApp();
-  await page.fill('#latex', 'x^2+1');
+  await page.fill('#latex', 'a^2+1');
   await page.waitForFunction(() => /numbers only/.test(document.querySelector('#result').textContent));
   await page.fill('#latex', '2^{10}');
   await page.click('#btn-calc');

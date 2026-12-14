@@ -174,8 +174,9 @@ def main():
             ref = float(mpmath.diff(fm, x))
             rep.check(close(v, ref, TOL["dx"]), f"{cid} dy/dx at {x} = {v!r}, mpmath.diff {ref!r}")
         for a, b, v in out["int"]:
-            ref = float(mpmath.quad(fm, [a, b]))
-            sp = scipy.integrate.quad(fn, a, b, epsabs=1e-13, epsrel=1e-13, limit=200)[0]
+            cuts = [p for p in c.get("split", []) if a < p < b]
+            ref = float(mpmath.quad(fm, [a, *cuts, b]))
+            sp = scipy.integrate.quad(fn, a, b, epsabs=1e-13, epsrel=1e-13, limit=200, points=cuts or None)[0]
             rep.check(close(sp, ref, 1e-10), f"{cid} SciPy quad agrees with mpmath on [{a}, {b}]")
             rep.check(close(v, ref, TOL["int"]), f"{cid} integral [{a}, {b}] = {v!r}, mpmath.quad {ref!r}")
 
