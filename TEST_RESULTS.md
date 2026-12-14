@@ -1,10 +1,59 @@
 # Test results
 
-Version 0.3.0 (graphing) first, then 0.2.1 (calculator), then 0.1.0
-(recognition). Nothing on this page was run on a physical phone or tablet; the
+Version 0.4.0 (algebra, calculus and matrices) first, then 0.3.0 (graphing),
+then 0.2.1 (calculator), then 0.1.0 (recognition). Nothing on this page was run on a physical phone or tablet; the
 owner's own practical tests of 0.2.1 on their devices (complex arithmetic,
 logarithms, factorials, cube roots, fourth roots) are reported by the owner, not
 measured here.
+
+# Version 0.4.0 — algebra, calculus and matrices
+
+All of this ran in GitHub Actions on the dev/v0.4 branch (2026-12-14).
+Nothing was run on a physical phone or tablet.
+
+## Against SymPy, NumPy, SciPy and mpmath
+
+`eval/cas-export.mjs` runs the calculator on the 104 cases in
+`tests/reference/cas-cases.json`; `eval/reference/cas_reference.py`
+recomputes each with SymPy 1.14, NumPy, SciPy or mpmath 1.3 and compares.
+
+| Group | Cases | Agree |
+|---|---|---|
+| Ordinary (factor, expand, solve, systems, derivatives, integrals, limits, series, sums, matrices, eigenvalues, vectors, variables, complex) | 77 | 77 |
+| Engineering (decimal coefficients, numerical roots, quadrature, numerical eigenvalues, 3×3 inverse and determinant) | 12 | 12 |
+| Boundary (singular matrix, size mismatch, 1×1, no solution, constant derivative, one-sided limit, repeated eigenvalue, divergent two-sided limit) | 10 | 10 |
+| Invalid (no closed-form antiderivative, function without argument, empty command, broken LaTeX, inequality) | 5 | 5 |
+| **Total** | **104** | **104** |
+
+What is compared: values at three sample points for expressions (and that the
+calculator's antiderivative differs from SymPy's by a constant), the solution
+set in any order, every matrix entry, eigenvalues with multiplicity, single
+values to 1e-9 relative. Results the calculator labels Exact must contain no
+decimals and match SymPy's exact value; factor must give a product and
+expand a sum; unsupported input must be refused, not answered.
+
+## Automated tests
+
+- Unit, engine and calculator tests in Node: 111 of 111 (new: rationals,
+  linear algebra, factor/expand, equations and systems, calculus, matrices,
+  unsupported input, variables and Ans, command words, device memory, all 36
+  examples, the reference cases, and algebra in words).
+- Browser tests in headless Chromium: 34 of 34 (new: Exact and Numerical
+  badges, Not supported, variables kept and listed and deleted, Ans, key
+  pages, every algebra example gives a result). All 0.1 to 0.3 browser tests
+  still pass.
+- Android emulator (API 34): the APK solves x²−5x+6=0, inverts a 2×2 matrix
+  and factors x²−1 with Exact results; the 0.2 calculations and the 0.3
+  graph check still pass; nothing is wider than the screen at font scales
+  1.0, 1.3 and 2.0.
+- The 0.2 reference check (119 cases) and the 0.3 graph check (289 of 289)
+  still pass.
+
+## Not supported (refused with a message)
+
+See docs/ALGEBRA.md: inequalities, indefinite integrals with no elementary
+antiderivative, eigenvalues of symbolic matrices, harder nonlinear systems,
+differential equations, piecewise functions and units.
 
 # Version 0.3.0 — graphing
 
