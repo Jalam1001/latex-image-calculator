@@ -40,10 +40,12 @@ test('more digits on request', () => {
   assert.equal(show('\\sqrt{2}', { digits: 30 }).approxText, '1.41421356237309504880168872421');
 });
 
-test('letters without values are explained, not guessed', () => {
+test('letters without values are kept as algebra, not guessed (0.4)', () => {
   const r = show('a^2+1');
-  assert.equal(r.ok, false);
-  assert.match(r.message, /numbers only/);
+  assert.equal(r.ok, true);
+  assert.equal(r.kind, 'symbolic');
+  assert.equal(r.resultLatex, 'a^2+1');
+  assert.equal(r.approxText, undefined);
 });
 
 test('a function of x is offered for graphing', () => {
@@ -52,8 +54,9 @@ test('a function of x is offered for graphing', () => {
     assert.equal(r.kind, 'function', src);
     assert.equal(r.functionLatex, rhs, src);
   }
-  assert.equal(show('2x+3=7').kind, 'unsupported');
-  assert.equal(show('x+y').kind, 'unsupported');
+  // 0.4: an equation with an unknown is solved, and other letters are algebra.
+  assert.equal(show('2x+3=7').resultLatex, 'x=2');
+  assert.equal(show('x+y').kind, 'symbolic');
 });
 
 test('parse errors are explained in plain words', () => {

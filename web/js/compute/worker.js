@@ -9,7 +9,7 @@ self.onmessage = (ev) => {
   const m = ev.data;
   if (m.cmd === 'eval') {
     calc.setOptions(m.options || {});
-    const result = calc.evaluate(m.latex);
+    const result = calc.evaluate(m.latex, m.options?.env);
     self.postMessage({ cmd: 'result', id: m.id, result });
   } else if (m.cmd === 'function') {
     let result;

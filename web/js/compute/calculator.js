@@ -10,6 +10,8 @@
 
 import { ComputeEngine } from '../../vendor/compute-engine/compute-engine.js';
 import { formatDecimal, formatComplex, parseDecimal } from './format.js';
+import { cleanLatex, numberParts, substitute, headsIn } from './ce-util.js';
+import { Cas, COMMANDS, freeSymbols, matrixRows } from '../cas/cas.js';
 
 export const DIGIT_CHOICES = Object.freeze([10, 15, 20, 30, 50]);
 export const ANGLE_UNITS = Object.freeze(['rad', 'deg']);
@@ -41,6 +43,7 @@ export function prepareLatex(src) {
     .replace(/\\[dt]frac/g, '\\frac')
     .replace(/\\mathrm\{([ei])\}/g, '$1')
     .replace(/\\operatorname\{(sin|cos|tan|cot|sec|csc|ln|log|exp|sinh|cosh|tanh|arcsin|arccos|arctan)\}/g, '\\$1');
+  s = spellCommands(s);
   s = s.trim();
   // A recognized "2+3=" or "2+3 = ?" asks for the value of the left side.
   const trailing = /\s*=\s*(\?|\\,|\\;|\\quad|\\square|\\Box|\\_+|_+|\.\.\.|\\ldots|\\cdots)?\s*$/;
@@ -50,6 +53,32 @@ export function prepareLatex(src) {
   }
   s = s.replace(/[.,;]\s*$/, '').trim();
   return { latex: s, notes };
+}
+
+const COMMAND_WORDS = 'simplify|expand|factor|apart|together|nsolve|solve|diff|derivative|integrate|integral|limit|taylor|series|maclaurin|det|inverse|inv|transpose|rank|rref|trace|eigenvalues|eigenvals|eigenvectors|eigenvects|eig|dot|cross|norm|approx';
+const NOT_AFTER = '(?<![A-Za-z\\\\]|\\\\operatorname\\{|\\\\mathrm\\{|\\\\text\\{)';
+const COMMAND_RE = new RegExp(`${NOT_AFTER}(${COMMAND_WORDS})\\s*(?=\\()`, 'g');
+const ANS_RE = new RegExp(`${NOT_AFTER}Ans(?![A-Za-z])`, 'g');
+
+/**
+ * Spelling for 0.4 input typed on a keyboard: command names such as
+ * factor(…) become \operatorname{factor}(…), [[1,2],[3,4]] becomes a
+ * matrix, and Ans becomes the previous-answer symbol.
+ */
+export function spellCommands(src) {
+  let s = String(src ?? '');
+  s = s.replace(/\\mathrm\{(simplify|expand|factor|solve|diff|integrate|limit|taylor|det|inv|transpose|rank|rref|dot|cross|norm|nsolve|eigenvalues|eigenvectors|approx|trace|apart|together)\}/g, '\\operatorname{$1}');
+  s = s.replace(COMMAND_RE, '\\operatorname{$1}');
+  s = s.replace(/\\(?:mathrm|operatorname|text)\{\s*Ans\s*\}/g, '\\operatorname{Ans}')
+    .replace(ANS_RE, '\\operatorname{Ans}');
+  // [[1,2],[3,4]] → a matrix; [1,2,3] stays as typed unless inside one.
+  s = s.replace(/\[\s*(\[[^\[\]]*\](?:\s*,\s*\[[^\[\]]*\])*)\s*\]/g, (m, rows) => {
+    const list = rows.match(/\[[^\[\]]*\]/g).map((r) => r.slice(1, -1).split(',').map((x) => x.trim()));
+    if (!list.every((r) => r.length === list[0].length && r.every(Boolean))) return m;
+    return `\\begin{pmatrix}${list.map((r) => r.join('&')).join('\\\\')}\\end{pmatrix}`;
+  });
+  s = s.replace(/≔/g, ':=');
+  return s;
 }
 
 // "y =", "f(x) =", "Y_1 =" or "Y1 =" in front of a function of x.
@@ -66,13 +95,6 @@ export function splitFunctionDef(latex) {
   return { latex: s.slice(m[0].length).trim(), named: true };
 }
 
-function cleanLatex(latex) {
-  return String(latex)
-    .replace(/\\exponentialE/g, 'e')
-    .replace(/\\imaginaryI/g, 'i')
-    .replace(/\\differentialD/g, '\\mathrm{d}')
-    .replace(/\\operatorname\{NaN\}/g, '\\text{undefined}');
-}
 
 /** Plain-language text for Compute Engine parse errors. */
 function describeErrors(expr) {
@@ -101,18 +123,99 @@ function isExactLiteral(b) {
   return nv?.isExact === true;
 }
 
-/** Decimal strings for the real and imaginary parts of a numeric literal. */
-function numberParts(b) {
-  const nv = b.numericValue;
-  if (typeof nv === 'number') return { re: String(nv), im: '0', machine: true };
-  if (!nv) return null;
-  const re = nv.bignumRe != null ? String(nv.bignumRe) : String(nv.re);
-  const im = nv.bignumIm != null ? String(nv.bignumIm) : String(nv.im ?? 0);
-  return { re, im, machine: false };
-}
 
 function containsTrigWithPi(latex) {
   return /\\(sin|cos|tan|cot|sec|csc)[^]*\\pi/.test(latex);
+}
+
+/** Heads that need the algebra module even without letters. */
+const CAS_HEADS = new Set(['MatrixRank', 'Integrate', 'Sum', 'Product', 'Matrix', 'Determinant', 'Inverse', 'Transpose', 'Rank', 'Dot', 'Cross', 'Eigenvalues', 'Eigenvectors', 'Trace', 'D', 'Derivative', 'Limit', 'Tuple']);
+/** Names that cannot be assigned. */
+const PROTECTED = new Set(['Pi', 'ExponentialE', 'ImaginaryUnit', 'e', 'i', 'Ans', 'x_0']);
+
+/** Make a user environment safe to use: plain objects, valid names only. */
+export function normalizeEnv(env) {
+  const out = { vars: {}, funcs: {}, ans: undefined };
+  if (!env || typeof env !== 'object') return out;
+  const okName = (n) => typeof n === 'string' && /^[A-Za-z][A-Za-z0-9_{}]*$/.test(n) && n.length <= 24;
+  for (const [k, v] of Object.entries(env.vars ?? {})) if (okName(k) && v !== undefined) out.vars[k] = v;
+  for (const [k, f] of Object.entries(env.funcs ?? {})) {
+    if (okName(k) && f && Array.isArray(f.params) && f.params.every(okName) && f.body !== undefined) out.funcs[k] = { params: f.params, body: f.body };
+  }
+  if (env.ans !== undefined && env.ans !== null) out.ans = env.ans;
+  return out;
+}
+
+/**
+ * Put the user's variables, functions and Ans into a MathJSON expression.
+ * Returns { json, used: [names], missingAns }.
+ */
+export function applyEnv(json, env, keep = new Set()) {
+  const used = new Set();
+  let missingAns = false;
+  const vars = { ...env.vars };
+  for (const k of keep) delete vars[k];
+  const walk = (j, depth) => {
+    if (depth > 40) throw new Error('A definition refers to itself, so it cannot be used.');
+    if (typeof j === 'string') {
+      if (j === 'Ans' && !keep.has('Ans')) {
+        if (env.ans === undefined) { missingAns = true; return j; }
+        used.add('Ans');
+        return env.ans;
+      }
+      if (Object.hasOwn(vars, j)) { used.add(j); return walk(vars[j], depth + 1); }
+      return j;
+    }
+    if (!Array.isArray(j)) return j;
+    const h = j[0];
+    if (typeof h === 'string' && Object.hasOwn(env.funcs, h) && !keep.has(h)) {
+      const f = env.funcs[h];
+      const args = j.slice(1).map((a) => walk(a, depth + 1));
+      if (args.length !== f.params.length) throw new Error(`${h} takes ${f.params.length} input${f.params.length === 1 ? '' : 's'}, but ${args.length} ${args.length === 1 ? 'was' : 'were'} given.`);
+      used.add(h);
+      const body = substitute(f.body, Object.fromEntries(f.params.map((p, k) => [p, args[k]])));
+      return walk(body, depth + 1);
+    }
+    if (h === 'Function' || h === 'Sum' || h === 'Product' || h === 'Integrate') {
+      // Bound variables keep their own meaning.
+      const bound = new Set(h === 'Function' ? j.slice(2) : j.slice(2).map((l) => (Array.isArray(l) && l[0] === 'Limits' ? l[1] : l)));
+      const inner = { ...env, vars: Object.fromEntries(Object.entries(vars).filter(([k]) => !bound.has(k))) };
+      const r = applyEnv(j[1], inner, new Set([...keep, ...bound]));
+      r.used.forEach((u) => used.add(u));
+      if (r.missingAns) missingAns = true;
+      return [h, r.json, ...j.slice(2).map((l) => (Array.isArray(l) && l[0] === 'Limits' ? ['Limits', l[1], ...l.slice(2).map((x) => walk(x, depth + 1))] : l))];
+    }
+    return [h, ...j.slice(1).map((a) => walk(a, depth + 1))];
+  };
+  const out = walk(json, 0);
+  return { json: out, used: [...used], missingAns };
+}
+
+/**
+ * inv(M) with a matrix argument comes from the parser as the product
+ * inv·M; turn it back into the command call.
+ */
+export function commandCalls(j) {
+  if (!Array.isArray(j)) return j;
+  let args = j.slice(1).map(commandCalls);
+  let changed = args.some((a, k) => a !== j[k + 1]);
+  if (j[0] === 'Multiply') {
+    const out = [];
+    for (let k = 0; k < args.length; k++) {
+      if (typeof args[k] === 'string' && COMMANDS[args[k]] && k + 1 < args.length) {
+        out.push([args[k], args[k + 1]]); k++; changed = true;
+      } else out.push(args[k]);
+    }
+    args = out;
+    if (changed && args.length === 1) return args[0];
+  }
+  return changed ? [j[0], ...args] : j;
+}
+
+/** Fill the display fields every algebra result shares. */
+function finishCas(r) {
+  if (r.ok === false) return { ...r, kind: r.kind === 'error' ? 'error' : 'unsupported' };
+  return { ...r, ansJson: r.resultJson ?? undefined };
 }
 
 export class Calculator {
@@ -134,14 +237,24 @@ export class Calculator {
     this.ce.precision = Math.max(25, this.digits + 10);
   }
 
-  /** Evaluate LaTeX. Never throws; failures come back as { ok: false }. */
-  evaluate(latexInput) {
+  /**
+   * Evaluate LaTeX. Never throws; failures come back as { ok: false }.
+   * `env` holds what the user defined: { vars: {name: MathJSON},
+   * funcs: {name: {params, body}}, ans: MathJSON } (see the 0.4 notes in
+   * ARCHITECTURE.md). The calculator keeps no state of its own between calls.
+   */
+  evaluate(latexInput, env) {
     const t0 = (typeof performance !== 'undefined' ? performance : Date).now();
     let res;
+    // A fresh scope for each calculation: the engine gives a symbol a type
+    // (number, matrix) when it first meets it, and that must not carry over.
+    this.ce.pushScope();
     try {
-      res = this.#evaluate(latexInput);
+      res = this.#evaluate(latexInput, normalizeEnv(env));
     } catch (e) {
       res = { ok: false, kind: 'error', notes: [], message: `The calculation failed: ${e?.message || e}` };
+    } finally {
+      this.ce.popScope();
     }
     res.ms = (typeof performance !== 'undefined' ? performance : Date).now() - t0;
     res.angle = this.angle;
@@ -149,12 +262,17 @@ export class Calculator {
     return res;
   }
 
-  #evaluate(latexInput) {
+  get cas() {
+    if (!this._cas) this._cas = new Cas(this);
+    return this._cas;
+  }
+
+  #evaluate(latexInput, env) {
     const { latex, notes } = prepareLatex(latexInput);
     const base = { input: latex, notes };
     if (!latex) return { ...base, ok: false, kind: 'empty', message: 'Enter or recognize an expression to calculate.' };
 
-    const expr = this.ce.parse(latex);
+    let expr = this.ce.parse(latex);
     if (!expr.isValid) {
       const why = describeErrors(expr);
       return {
@@ -162,32 +280,131 @@ export class Calculator {
         message: `This LaTeX cannot be calculated: ${why.join('; ') || 'it could not be read'}. Correct it in the LaTeX box.`,
       };
     }
-    const inputLatex = cleanLatex(expr.latex);
+    const inputLatex = cleanLatex(expr.latex).replace(/\\mathrm\{Ans\}|\\operatorname\{Ans\}/g, '\\mathrm{Ans}');
     Object.assign(base, { inputLatex, preparedLatex: latex });
     if (this.angle === 'deg' && containsTrigWithPi(latex)) {
       notes.push('Angles are in degrees, so π inside sin, cos or tan is read as π degrees. Switch to radians if you meant radians.');
     }
 
-    const unknowns = (expr.unknowns ?? []).filter((n) => n !== 'Pi' && n !== 'ExponentialE');
-    if (unknowns.length) {
-      // A function of x ("x^2-4", "y = \sin x") is something to graph.
-      const fn = this.functionOf(latex);
-      if (fn.ok && fn.usesX) {
-        return {
+    if (expr.operator === 'Assign') return this.#assign(expr.json, env, base);
+
+    // Put in the user's variables, functions and the previous answer.
+    const sub = applyEnv(expr.json, env);
+    if (sub.missingAns) {
+      return { ...base, ok: false, kind: 'error', message: 'There is no previous answer yet. Calculate something first, then Ans is its result.' };
+    }
+    const fixed = commandCalls(sub.json);
+    if (sub.used.length || fixed !== sub.json) {
+      if (sub.used.length) base.used = sub.used;
+      expr = this.ce.box(fixed);
+    }
+    const json = expr.json;
+    const heads = headsIn(json);
+    const free = freeSymbols(json);
+    free.delete('Ans');
+    const needsCas = [...heads].some((h) => typeof h === 'string' && (COMMANDS[h] || CAS_HEADS.has(h)))
+      || (Array.isArray(json) && ['List', 'Tuple', 'Set'].includes(json[0]));
+    const isRelation = RELATIONS.has(expr.operator) && expr.ops?.length === 2;
+    if ([...free].some((n) => /^[A-Z][a-z]{2,}$/.test(n))) {
+      return {
+        ...base, ok: false, kind: 'unsupported',
+        message: 'A function is missing its argument. Write it with the argument, for example \\sin(30) rather than \\sin.',
+      };
+    }
+
+    if (!needsCas && free.size && !isRelation) {
+      // A function of x ("x^2-4", "y = \sin x") is something to graph; it is also simplified.
+      const fn = sub.used.length ? { ok: [...free].every((n) => n === 'x'), usesX: free.has('x'), latex: cleanLatex(expr.latex) } : this.functionOf(latex);
+      if (fn.ok && fn.usesX && [...free].every((n) => n === 'x')) {
+        const res = {
           ...base, ok: false, kind: 'function', functionLatex: fn.latex,
           message: 'This is a function of x. Tap Graph to draw it, or put a number in place of x.',
         };
+        try {
+          const simp = this.ce.box(json).simplify();
+          const sl = cleanLatex(simp.latex);
+          if (simp.isValid && sl.replace(/\s/g, '') !== fn.latex.replace(/\s/g, '') && sl.replace(/\s/g, '') !== inputLatex.replace(/\s/g, '') && sl.length < 300) {
+            res.simplifiedLatex = sl;
+            res.ansJson = simp.json;
+          } else res.ansJson = json;
+        } catch (_) { res.ansJson = json; }
+        return res;
       }
-      const names = unknowns.slice(0, 4).join(', ');
-      return {
-        ...base, ok: false, kind: 'unsupported',
-        message: `This contains ${unknowns.length > 1 ? 'the letters' : 'the letter'} ${names}. The calculator works with numbers only for now, and graphs functions of x. Algebra and equation solving are planned for version 0.5.`,
-      };
+    }
+    if (isRelation && !needsCas && free.size) {
+      // y = …, f(x) = … and Y1 = … are functions to graph, as in 0.3.
+      const split = splitFunctionDef(latex);
+      if (split.named && !sub.used.length) {
+        const fn = this.functionOf(latex);
+        if (fn.ok && fn.usesX) {
+          return { ...base, ok: false, kind: 'function', functionLatex: fn.latex, ansJson: fn.json, message: 'This is a function of x. Tap Graph to draw it, or put a number in place of x.' };
+        }
+      }
+    }
+
+    if (needsCas || free.size) {
+      const r = this.cas.run(json);
+      if (r && r.rewritten !== undefined) {
+        expr = this.ce.box(r.rewritten);
+      } else if (r) {
+        return finishCas({ ...base, ...r, notes: [...notes, ...(r.notes ?? [])] });
+      }
     }
 
     if (RELATIONS.has(expr.operator) && expr.ops?.length === 2) return this.#relation(expr, base);
     return this.#number(expr, base);
   }
+
+  /** a := 5, f(x) := x^2 + 1: define a variable or a function. */
+  #assign(json, env, base) {
+    const [, name, value] = json;
+    if (typeof name !== 'string' || PROTECTED.has(name)) {
+      return { ...base, ok: false, kind: 'error', message: `${name} cannot be redefined: it is a built-in name. Use another letter.` };
+    }
+    if (Array.isArray(value) && value[0] === 'Function') {
+      let body = value[1];
+      if (Array.isArray(body) && body[0] === 'Block' && body.length === 2) body = body[1];
+      const params = value.slice(2).filter((p) => typeof p === 'string');
+      const others = { ...env, funcs: { ...env.funcs } };
+      delete others.funcs[name];
+      const sub = applyEnv(body, others, new Set(params));
+      const bodyLatex = cleanLatex(this.ce.box(sub.json).latex);
+      return {
+        ...base, ok: true, kind: 'assign', status: 'exact',
+        define: { type: 'function', name, params, body: sub.json, latex: `${name}(${params.join(',')})=${bodyLatex}` },
+        resultLatex: `${name}(${params.join(',')})=${bodyLatex}`,
+        title: 'Function defined',
+        detail: `${name} is now defined. Use it like ${name}(2) or in other expressions.`,
+      };
+    }
+    const sub = applyEnv(value, { ...env, vars: Object.fromEntries(Object.entries(env.vars).filter(([k]) => k !== name)) });
+    if (sub.missingAns) return { ...base, ok: false, kind: 'error', message: 'There is no previous answer yet.' };
+    const free = freeSymbols(sub.json);
+    free.delete('Ans');
+    let valueJson = sub.json;
+    let status = 'exact';
+    if (free.size === 0) {
+      const heads = headsIn(sub.json);
+      const r = [...heads].some((h) => typeof h === 'string' && (COMMANDS[h] || CAS_HEADS.has(h))) ? this.cas.run(sub.json) : null;
+      if (r && r.ok === false) return { ...base, ...r, notes: [...base.notes, ...(r.notes ?? [])] };
+      if (r && r.resultJson !== undefined && r.resultJson !== null) { valueJson = r.resultJson; status = r.status; } else {
+        const src = r && r.rewritten !== undefined ? r.rewritten : sub.json;
+        const ev = this.ce.box(src).evaluate();
+        valueJson = ev.isValid ? ev.json : src;
+        if (ev.isNumberLiteral && !ev.isExact) status = 'numeric';
+        if (headsIn(valueJson).has('Error')) return { ...base, ok: false, kind: 'error', message: 'The value cannot be calculated.' };
+      }
+    }
+    const vLatex = this.cas.latexOf(valueJson);
+    return {
+      ...base, ok: true, kind: 'assign', status,
+      define: { type: 'variable', name, value: valueJson, latex: `${name}=${vLatex}` },
+      resultLatex: `${name}=${vLatex}`, resultJson: valueJson,
+      title: 'Variable stored',
+      detail: free.size ? `${name} stands for an expression in ${[...free].join(', ')}.` : `${name} is now ${matrixRows(valueJson) && Array.isArray(valueJson) && valueJson[0] === 'Matrix' ? 'this matrix' : 'this value'}.`,
+    };
+  }
+
 
   /**
    * Read a function of x for the graph: "x^2-4", "y = \sin x", "f(x) = e^x".
@@ -323,7 +540,7 @@ export class Calculator {
         // Skip an "exact form" that only repeats or reorders what was typed
         // (1+π/4 for π/4+1), but keep real rewrites such as 2√2 for √8.
         const sameChars = (a, b) => [...a.replace(/\s+/g, '')].sort().join('') === [...b.replace(/\s+/g, '')].sort().join('');
-        const trivial = sameChars(el, base.preparedLatex) || /\\int|\\sum|\\prod|\\lim|Error|\\mathrm\{Erf\}/.test(el) || el.length > 400;
+        const trivial = sameChars(el, base.preparedLatex) || /\\int|\\sum|\\prod|\\lim|Error|\\mathrm\{Erf\}|\\operatorname\{erf/.test(el) || el.length > 400;
         if (!trivial && el !== shown.latex) exactLatex = el;
       }
       if (lit && !exact.isInteger && isComplex) {

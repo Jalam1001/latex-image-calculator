@@ -51,6 +51,6 @@ test('undefined, unsupported and empty input give a clear answer, never a crash'
     const r = calc.evaluate(c.latex);
     assert.equal(r.kind, c.kind, `${c.id} ${c.latex}: ${r.kind} ${r.message || ''}`);
     if (c.text) assert.equal(r.approxText, c.text, c.id);
-    if (r.kind !== 'number' && r.kind !== 'complex' && r.kind !== 'special') assert.ok(r.message, `${c.id} has no message`);
+    if (!r.ok) assert.ok(r.message, `${c.id} has no message`);
   }
 });

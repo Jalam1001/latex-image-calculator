@@ -797,7 +797,7 @@
   {
    "id": "sp-06",
    "latex": "2x+3=7",
-   "kind": "unsupported"
+   "kind": "symbolic"
   },
   {
    "id": "sp-07",

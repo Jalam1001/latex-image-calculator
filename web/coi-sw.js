@@ -22,7 +22,7 @@
 'use strict';
 
 // GENERATED-PRECACHE-START
-const VERSION = '0.3.0-380a159e56';
+const VERSION = '0.3.0-aa9f6ba306';
 const PRECACHE = [
   './',
   'css/app.css',
@@ -37,7 +37,11 @@ const PRECACHE = [
   'icons/maskable-512.png',
   'index.html',
   'js/app.js',
+  'js/cas/cas.js',
+  'js/cas/linalg.js',
+  'js/cas/rational.js',
   'js/compute/calculator.js',
+  'js/compute/ce-util.js',
   'js/compute/client.js',
   'js/compute/format.js',
   'js/compute/worker.js',
