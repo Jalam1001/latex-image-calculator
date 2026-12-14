@@ -798,7 +798,8 @@ export class Cas {
     const body = Array.isArray(fnPart) && fnPart[0] === 'Function' ? (Array.isArray(fnPart[1]) && fnPart[1][0] === 'Block' ? fnPart[1][1] : fnPart[1]) : fnPart;
     const v = Array.isArray(fnPart) && fnPart[0] === 'Function' ? fnPart[2] : this.variableOf(body);
     const point = j[2];
-    const numeric = this.numericLimit(body, v, point);
+    const side = j[3] === 1 || j[3] === -1 ? j[3] : 0; // x→a⁺ is 1, x→a⁻ is −1
+    const numeric = this.numericLimit(body, v, point, side);
     if (!headsIn(e.json).has('Limit') && !(e.json === 'NaN')) {
       const val = e.json;
       // Check a finite symbolic answer against the numerical estimate.
@@ -827,7 +828,7 @@ export class Cas {
   latexToText(j) { return this.latexOf(j).replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '$1/$2').replace(/\\pi/g, 'π').replace(/\\/g, ''); }
 
   /** Numerical estimate of a limit: values approaching the point from both sides. */
-  numericLimit(body, v, point) {
+  numericLimit(body, v, point, side = 0) {
     let fn;
     try { fn = compileFunction(this.box(body).json, { angle: this.angle, variable: v }); } catch (_) { return null; }
     const seq = (gen) => {
@@ -858,6 +859,10 @@ export class Cas {
     const p = a.re;
     const left = settle(seq((k) => p - 10 ** -k * Math.max(1, Math.abs(p))));
     const right = settle(seq((k) => p + 10 ** -k * Math.max(1, Math.abs(p))));
+    if (side) {
+      const y = side > 0 ? right : left;
+      return Number.isNaN(y) ? { ok: false, reason: 'none' } : { ok: true, value: y };
+    }
     if (Number.isNaN(left) || Number.isNaN(right)) {
       if (!Number.isNaN(left) || !Number.isNaN(right)) return { ok: false, reason: 'none' };
       return { ok: false, reason: 'none' };

@@ -24,7 +24,7 @@ import { GraphUI } from './graph/graph-ui.js';
 import { GRAPH_EXAMPLES } from './graph/examples.js';
 import { loadHistory, addHistory, clearHistory } from './ui/history.js';
 
-export const APP_VERSION = '0.3.0';
+export const APP_VERSION = '0.4.0';
 const BASE = new URL('../', import.meta.url).href; // web root
 const $ = (id) => document.getElementById(id);
 

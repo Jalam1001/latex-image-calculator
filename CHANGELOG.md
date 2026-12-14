@@ -2,6 +2,30 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] — 2026-12-14
+
+Algebra, calculus and matrices (the PRD's v0.4.0: advanced input and a
+computer algebra system), in the same app and the same calculator screen.
+
+### Added
+- Algebra: factor (polynomials and whole numbers), expand, simplify, partial fractions.
+- Equations: exact solutions with false roots removed, symbolic solutions (quadratic formula), complex solutions, numerical solutions marked ≈ when there is no exact form, periodic equations with a note, `nsolve` from a starting point.
+- Systems: linear systems solved exactly with unique, infinitely many (“y any number”) or no solutions; simple nonlinear systems.
+- Calculus: derivatives (higher order, partial), indefinite integrals with + C (checked by differentiating), definite integrals exactly or numerically, limits (two-sided, one-sided, at infinity; says when a limit does not exist), Taylor and Maclaurin series with O(), closed forms of sums (checked), infinite sums and products.
+- Matrices and vectors: arithmetic, scalar multiples, powers, determinant, inverse, transpose, rank, trace, rref, eigenvalues with multiplicity and eigenvectors (exact where possible, otherwise numerical), dot and cross product, norm. Exact fractions for numeric matrices. Size mismatches and singular matrices get plain messages.
+- Variables and functions (`a := 5`, `f(x) := x^2+1`, matrices too) and `Ans`, kept on the device, listed under Variables with delete and clear.
+- Results labelled Exact, Numerical, Stored or Not supported; the work shown where useful (for example the characteristic polynomial); a Graph button for results that are functions of x; copy and reuse of symbolic results; history keeps the symbolic answer.
+- Key pages MAIN, ALG, CALC and MATRIX on the math keys.
+- Words: letters and equations (“2x + 3 = 7”) and command sentences: solve … (for x), solve … and …, factor, expand, simplify, partial fractions of, derivative of … (with respect to y), integral of … from … to …, limit of … as x approaches …, taylor series of … around … to order …, sum of … for k from … to …, determinant/inverse/eigenvalues of [[…]], dot and cross product of, let a = 5, define f(x) = ….
+- 36 examples in seven groups (algebra, equations, systems, calculus, series and sums, matrices and vectors, variables and complex numbers) behind the Examples button, plus seven new word examples.
+- docs/ALGEBRA.md: what is supported, how to ask, and what is not supported yet.
+- Tests: CAS unit tests, browser tests for key pages, badges, variables and every example, an algebra check in the Android emulator, and a reference check of 104 cases against SymPy, NumPy, SciPy and mpmath in CI.
+
+### Changed
+- Letters are algebra now: `a^2+1` is an exact expression instead of a “numbers only” message, and `2x+3=7` is solved instead of graphed.
+- In words, “x” between two numbers still means times (“3 x 4”); elsewhere it is the letter x.
+- Version 0.4.0 (APK version code 6, version name 0.4.0).
+
 ## [0.3.0] — 2026-12-14
 
 Released as 0.3.0 (tag `v0.3.0`) after the owner tried the live build.

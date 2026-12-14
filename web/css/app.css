@@ -951,3 +951,8 @@ table.bench code { word-break: break-all; }
 .memory-item { display: flex; align-items: center; gap: 0.4rem; }
 .memory-item .history-item { flex: 1; min-width: 0; }
 .memory-del { flex: none; }
+/* KaTeX's hidden MathML copy (for screen readers) is laid out from where the
+   formula starts; anchor it to the formula's left edge so a right-aligned
+   formula never pushes it past the screen. */
+.katex { position: relative; }
+.katex .katex-mathml { left: 0; top: 0; }

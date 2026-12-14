@@ -106,7 +106,7 @@ function prepareText(text) {
     .replace(/\*\*/g, ' ^ ')
     .replace(/what's/g, 'what is')
     .replace(/(\d),(?=\d{3}\b)/g, '$1') // 1,000,000
-    .replace(/([a-z])-([a-z])/g, '$1 $2'); // twenty-five, cos-inverse
+    .replace(/([a-z]{2})-(?=[a-z]{2})/g, '$1 '); // twenty-five, cos-inverse (not x-y)
 }
 
 /** Split into raw tokens: numbers (with ordinal suffix), words, symbols. */
@@ -133,7 +133,8 @@ function lex(text) {
       else if (c === ',') out.push({ comma: true });
       else if (c === '!') out.push({ post: '!' });
       else if (c === '%') out.push({ post: '%' });
-      else if (c === '=' || c === '?') { /* "2+2=" and "what is 2+2?" */ }
+      else if (c === '=') out.push({ eq: true });
+      else if (c === '?') { /* "what is 2+2?" */ }
       else out.push({ op: c });
     }
     while (pos < s.length && /\s/.test(s[pos])) pos++;
@@ -204,8 +205,26 @@ function classify(raw) {
     if (w === 'half' || w === 'quarter') { out.push({ frac: ['1', FRACTION_WORDS[w]] }); continue; }
     if (w in ORDINALS) { out.push({ ord: ORDINALS[w], text: w }); continue; }
     if (w === 'nth' || w === 'point') throw new EnglishError(`“${w}” needs a number here.`);
+    if (w === 'x') {
+      // "3 x 4" is times; "2x + 3", "x squared" use the letter x.
+      const prev = words[i - 1];
+      const nx = words[i + 1];
+      const numberish = (u) => u && (u.num !== undefined || u.lp || u.word in UNITS || u.word in TENS);
+      const before = prev && (prev.num !== undefined || prev.rp || prev.word in UNITS || prev.word in TENS);
+      if (before && numberish(nx)) { out.push({ op: '*', text: 'x' }); continue; }
+      out.push({ v: 'x', text: 'x' });
+      continue;
+    }
+    if (VARS.has(w) && !(w in WORDS) && !(w === 'a' && !nearSymbol(words, i))) { out.push({ v: w, text: w }); continue; }
+    if ((w === 'equals' || w === 'equal') && words.some((u) => u.word === 'x' || (VARS.has(u.word) && u.word !== 'a'))) {
+      if (words[i + 1]?.word === 'to') i++;
+      out.push({ eq: true, text: w });
+      continue;
+    }
     if (w in WORDS) { out.push({ ...WORDS[w], text: w }); continue; }
     if (FILLER.has(w) || w === 'a' || w === 'an') continue;
+    // "xy" → x·y
+    if (w.length <= 3 && [...w].every((ch) => VARS.has(ch) || ch === 'x')) { for (const ch of w) out.push({ v: ch, text: ch }); continue; }
     if (w === 'to') { out.push({ word: 'to', text: w }); continue; } // "add 5 to 7"
     throw new EnglishError(`The word “${w}” is not understood yet.`);
   }
@@ -213,6 +232,14 @@ function classify(raw) {
 }
 
 export class EnglishError extends Error {}
+
+// Letters that stand for unknowns ("2x + 3 = 7", "a squared plus b").
+// e and i are the constants; "a" is a variable only next to a symbol.
+const VARS = new Set(['x', 'y', 'z', 't', 'n', 'k', 'u', 'v', 'w', 'a', 'b', 'c', 'd', 'm', 'p', 'q', 'r', 's']);
+function nearSymbol(words, i) {
+  const sym = (u) => u && (u.op || u.eq || u.rp || u.lp || u.comma || (WORDS[u.word] && (WORDS[u.word].op || WORDS[u.word].post)));
+  return sym(words[i - 1]) || sym(words[i + 1]) || i === words.length - 1;
+}
 
 // ---------- parser: tokens → AST ----------
 
@@ -224,7 +251,11 @@ class Parser {
 
   parse() {
     if (this.done()) throw new EnglishError('There is nothing to calculate.');
-    const e = this.expr();
+    let e = this.expr();
+    if (this.peek()?.eq) {
+      this.next();
+      if (!this.done()) e = { t: 'eq', a: e, b: this.expr() }; // "2x + 3 = 7"; a trailing "=" is ignored
+    }
     if (!this.done()) {
       const t = this.peek();
       throw new EnglishError(`“${t.text || t.num || symbolOf(t)}” is not expected there.`);
@@ -395,6 +426,7 @@ class Parser {
     const t = this.next();
     if (!t) throw new EnglishError('The expression ends too early.');
     if (t.num !== undefined) return { t: 'num', v: t.num };
+    if (t.v) return { t: 'var', name: t.v };
     if (t.frac) return { t: 'frac', n: t.frac[0], d: String(t.frac[1]) };
     if (t.const) {
       if (t.const === 'e' && this.peek()?.op === '^' && false) return null;
@@ -493,7 +525,7 @@ function symbolOf(t) {
 }
 
 function isImplicitFactor(t) {
-  return t.num !== undefined || t.const || t.lp || t.frac;
+  return t.num !== undefined || t.const || t.lp || t.frac || t.v;
 }
 
 function isImaginaryTerm(n) {
@@ -504,7 +536,7 @@ function isImaginaryTerm(n) {
 
 function startsPrimary(t) {
   return t.num !== undefined || t.const || t.lp || t.fn || t.fn2 || t.frac || t.etothe || t.logbase || t.root || t.rootword
-    || (t.ord !== undefined) || t.agg;
+    || (t.ord !== undefined) || t.agg || t.v;
 }
 
 // ---------- AST → LaTeX ----------
@@ -512,7 +544,7 @@ function startsPrimary(t) {
 const PREC = { '+': 1, '-': 1, '*': 2, '/': 2, mod: 2, neg: 3, pow: 4 };
 
 function isAtom(n) {
-  return n.t === 'num' && !/e/.test(n.v) || n.t === 'const' || n.t === 'group' || n.t === 'fn' && /^(sqrt|cbrt|abs|floor|ceil|conj)$/.test(n.name) || n.t === 'root' || n.t === 'fn2' && n.name === 'binom';
+  return n.t === 'num' && !/e/.test(n.v) || n.t === 'const' || n.t === 'var' || n.t === 'group' || n.t === 'fn' && /^(sqrt|cbrt|abs|floor|ceil|conj)$/.test(n.name) || n.t === 'root' || n.t === 'fn2' && n.name === 'binom';
 }
 
 function prec(n) {
@@ -537,6 +569,8 @@ export function toLatex(n) {
     case 'num': return num(n.v);
     case 'frac': return `\\frac{${n.n}}{${n.d}}`;
     case 'const': return { pi: '\\pi', e: 'e', i: 'i', inf: '\\infty' }[n.name];
+    case 'var': return n.name;
+    case 'eq': return `${toLatex(n.a)}=${toLatex(n.b)}`;
     case 'group': return n.a.t === 'bin' && n.a.op === '/' ? toLatex(n.a) : paren(toLatex(n.a));
     case 'neg': {
       const a = toLatex(n.a);
@@ -553,6 +587,9 @@ export function toLatex(n) {
       if (n.op === 'mod') return `\\operatorname{mod}(${toLatex(n.a)},${toLatex(n.b)})`;
       if (n.op === '*') {
         if (n.implicit && (n.b.t === 'const' || n.b.t === 'fn' || n.b.t === 'group' || n.b.t === 'log' || n.b.t === 'root') && n.a.t === 'num') return `${a}${n.b.t === 'const' ? '' : ''}${b}`;
+        // Letters: 2x, 3x^{2}, x y — written the way algebra is written.
+        if ((n.b.t === 'var' || (n.b.t === 'pow' && n.b.a.t === 'var')) && (n.a.t === 'num' || n.a.t === 'frac' || n.a.t === 'const')) return `${a}${b}`;
+        if (hasVar(n.a) || hasVar(n.b)) return `${a}\\cdot ${b}`;
         return `${a}\\times ${b}`;
       }
       return `${a}${n.op}${b}`;
@@ -585,6 +622,7 @@ export function toLatex(n) {
 }
 
 function unwrap(n) { return n.t === 'group' ? n.a : n; }
+function hasVar(n) { return !!n && typeof n === 'object' && (n.t === 'var' || ['a', 'b', 'base'].some((k) => n[k] && typeof n[k] === 'object' && hasVar(n[k]))); }
 
 /** Does this text already look like LaTeX? Then it is passed through. */
 export function looksLikeLatex(text) {
@@ -600,15 +638,151 @@ export function englishToLatex(text) {
   if (!src) return { ok: false, message: 'Type a calculation in words, for example “square root of 2 plus 3”.' };
   if (looksLikeLatex(src)) return { ok: true, latex: src, passthrough: true };
   try {
-    const tokens = classify(lex(prepareText(src)));
-    const ast = new Parser(tokens).parse();
-    return { ok: true, latex: toLatex(unwrap(ast)) };
+    const cmd = commandToLatex(src);
+    if (cmd) return { ok: true, latex: cmd };
+    return { ok: true, latex: exprLatex(src) };
   } catch (e) {
     if (e instanceof EnglishError) {
       return { ok: false, message: `${e.message} Try wording like “2 to the power of 10”, “sine of 30 degrees” or “log base 2 of 8”.` };
     }
     throw e;
   }
+}
+
+// ---------- algebra commands in words (0.4) ----------
+// "solve x^2 - 5x + 6 = 0", "derivative of x^3 sin x", "integral of x^2 from 0 to 1",
+// "limit of sin x / x as x approaches 0", "determinant of [[1,2],[3,4]]", "let a = 5".
+// Each part is read by the parser above, so it shows as ordinary LaTeX.
+
+function exprLatex(text) {
+  const s = String(text).trim();
+  const mat = matrixLatex(s);
+  if (mat) return mat;
+  const tup = /^\(([^()]*,[^()]*)\)$/.exec(s);
+  if (tup) return `(${tup[1].split(',').map((p) => exprLatex(p)).join(',')})`;
+  if (looksLikeLatex(s)) return s;
+  return toLatex(unwrap(new Parser(classify(lex(prepareText(s)))).parse()));
+}
+
+/** [[1,2],[3,4]] or [1, 2; 3, 4] → pmatrix; [1,2,3] → a column vector. */
+function matrixLatex(s) {
+  let rows = null;
+  const t = s.replace(/\s+/g, ' ').trim();
+  if (/^\[\s*\[.*\]\s*\]$/.test(t)) rows = t.slice(1, -1).trim().match(/\[[^\[\]]*\]/g)?.map((r) => r.slice(1, -1).split(','));
+  else if (/^\[[^\[\]]*;[^\[\]]*\]$/.test(t)) rows = t.slice(1, -1).split(';').map((r) => r.split(/,|\s+/).filter((u) => u.trim()));
+  else if (/^\[[^\[\];]*,[^\[\];]*\]$/.test(t)) rows = t.slice(1, -1).split(',').map((u) => [u]);
+  if (!rows || !rows.length) return null;
+  return `\\begin{pmatrix}${rows.map((r) => r.map((u) => exprLatex(u)).join('&')).join('\\\\')}\\end{pmatrix}`;
+}
+
+const isMatrixText = (s) => /^\s*\[.*\]\s*$/.test(s) || /^\s*\([^()]*,[^()]*\)\s*$/.test(s);
+const VAR_RE = '([a-z])';
+const TO = '(?:approaches|goes to|tends to|tends towards|->|→)';
+
+function varOf(latex, fallback = 'x') {
+  const letters = [...new Set((latex.replace(/\\[a-zA-Z]+/g, ' ').match(/[a-z]/g) || []).filter((c) => c !== 'e' && c !== 'i' && c !== 'd'))];
+  return letters.includes(fallback) || letters.length !== 1 ? fallback : letters[0];
+}
+
+function bound(text) {
+  const s = text.trim();
+  if (/^(?:positive )?infinity$|^∞$/.test(s)) return '\\infty';
+  if (/^(?:negative|minus) infinity$|^-∞$/.test(s)) return '-\\infty';
+  return exprLatex(s);
+}
+
+function commandToLatex(text) {
+  let s = text.trim().replace(/\s+/g, ' ').replace(/[?.]$/, '');
+  if (!/[a-z]/i.test(s)) return null;
+  const low = s.toLowerCase().replace(/^(?:please |can you |could you |what is |what's |find |compute |calculate |work out )+(?:the )?/, '');
+  let m;
+  const call = (name, ...args) => `\\operatorname{${name}}(${args.join(',')})`;
+
+  // Definitions: "let a = 5", "define f(x) = x^2 + 1", "a := 5".
+  if ((m = /^(?:let|set|define) ([a-z])\s*\(\s*([a-z])\s*\)\s*(?:=|be|equal to|equals|:=)\s*(.+)$/.exec(low))) return `${m[1]}(${m[2]}):=${exprLatex(m[3])}`;
+  if ((m = /^(?:let|set|define) ([a-z])\s*(?:=|be|equal to|equals|to|:=)\s*(.+)$/.exec(low))) return `${m[1]}:=${exprLatex(m[2])}`;
+  if ((m = /^([a-z])\s*\(\s*([a-z])\s*\)\s*:=\s*(.+)$/.exec(low))) return `${m[1]}(${m[2]}):=${exprLatex(m[3])}`;
+  if ((m = /^([a-z])\s*:=\s*(.+)$/.exec(low))) return `${m[1]}:=${exprLatex(m[2])}`;
+
+  // Equations and systems.
+  if ((m = /^(?:solve|find) (.+?) for ([a-z])$/.exec(low))) return call('solve', exprLatex(m[1]), m[2]);
+  if ((m = /^(?:solve numerically|numerically solve) (.+?)(?: starting (?:at|from|near) (.+))?$/.exec(low))) {
+    const eq = exprLatex(m[1]);
+    return call('nsolve', eq, varOf(eq), m[2] ? exprLatex(m[2]) : '1');
+  }
+  if ((m = /^solve (.+)$/.exec(low))) {
+    const parts = m[1].split(/ and |;|, (?=[^,]*=)/).map((p) => p.trim()).filter(Boolean);
+    if (parts.length > 1 && parts.every((p) => /=|equals/.test(p))) return `\\begin{cases}${parts.map(exprLatex).join('\\\\')}\\end{cases}`;
+    return exprLatex(m[1]);
+  }
+
+  // Algebra.
+  if ((m = /^(factor|factorise|factorize|expand|simplify)(?: of)? (.+)$/.exec(low))) {
+    return call({ factorise: 'factor', factorize: 'factor' }[m[1]] || m[1], exprLatex(m[2]));
+  }
+  if ((m = /^partial fractions? (?:of |for )?(.+)$/.exec(low))) return call('apart', exprLatex(m[1]));
+
+  // Derivatives.
+  const ORDER = { second: 2, third: 3, fourth: 4 };
+  if ((m = /^(?:the )?(?:(second|third|fourth) )?(?:partial )?derivative of (.+?)(?: (?:with respect to|wrt|w\.r\.t\.?) ([a-z]))?$/.exec(low))
+    || (m = /^(?:the )?(?:(second|third|fourth) )?(?:partial )?differentiate (.+?)(?: (?:with respect to|wrt) ([a-z]))?$/.exec(low))) {
+    const f = exprLatex(m[2]);
+    const v = m[3] || varOf(f);
+    const k = ORDER[m[1]] || 1;
+    return k === 1 ? `\\frac{d}{d${v}}\\left(${f}\\right)` : `\\frac{d^{${k}}}{d${v}^{${k}}}\\left(${f}\\right)`;
+  }
+  if ((m = /^d\/d([a-z]) (?:of )?(.+)$/.exec(low))) return `\\frac{d}{d${m[1]}}\\left(${exprLatex(m[2])}\\right)`;
+
+  // Integrals.
+  if ((m = /^(?:the )?(?:definite |indefinite )?(?:integral|integrate|antiderivative)(?: of)? (.+)$/.exec(low))) {
+    let body = m[1];
+    let lo = null;
+    let hi = null;
+    let v = null;
+    let r;
+    if ((r = / from (.+?) to (.+)$/.exec(body))) { lo = r[1]; hi = r[2]; body = body.slice(0, r.index); }
+    if ((r = / (?:with respect to|wrt|d) ([a-z])$/.exec(body)) || (r = / d([a-z])$/.exec(body))) { v = r[1]; body = body.slice(0, r.index); }
+    if (!lo && (r = / from (.+?) to (.+)$/.exec(body))) { lo = r[1]; hi = r[2]; body = body.slice(0, r.index); }
+    const f = exprLatex(body);
+    v = v || varOf(f);
+    return lo !== null ? `\\int_{${bound(lo)}}^{${bound(hi)}}${f}\\,d${v}` : `\\int ${f}\\,d${v}`;
+  }
+
+  // Limits.
+  if ((m = new RegExp(`^(?:the )?limit of (.+?) as ${VAR_RE} ${TO} (.+)$`).exec(low))) return `\\lim_{${m[2]}\\to ${bound(m[3])}}${wrap(exprLatex(m[1]))}`;
+  if ((m = new RegExp(`^(?:the )?limit as ${VAR_RE} ${TO} (.+?) of (.+)$`).exec(low))) return `\\lim_{${m[1]}\\to ${bound(m[2])}}${wrap(exprLatex(m[3]))}`;
+
+  // Series.
+  if ((m = /^(?:the )?(taylor|maclaurin)(?: series| expansion| polynomial)?(?: of| for)? (.+?)(?: (?:around|about|at|centered at) (?:([a-z]) ?= ?)?([^ ]+))?(?:,? (?:up )?to (?:order |degree )?(\d+)| of (?:order|degree) (\d+))?$/.exec(low))) {
+    const f = exprLatex(m[2]);
+    const v = m[3] || varOf(f);
+    const n = m[5] || m[6] || '5';
+    if (m[1] === 'maclaurin' || !m[4]) return call('taylor', f, v, '0', n);
+    return call('taylor', f, v, exprLatex(m[4]), n);
+  }
+
+  // Sums and products: "sum of k^2 for k from 1 to n", "sum from k = 1 to 10 of 1/k".
+  if ((m = /^(?:the )?(sum|product) of (.+?) for ([a-z]) (?:from|=) (.+?) to (.+)$/.exec(low))) {
+    return `\\${m[1] === 'sum' ? 'sum' : 'prod'}_{${m[3]}=${bound(m[4])}}^{${bound(m[5])}}${wrap(exprLatex(m[2]))}`;
+  }
+  if ((m = /^(?:the )?(sum|product) from ([a-z]) ?= ?(.+?) to (.+?) of (.+)$/.exec(low))) {
+    return `\\${m[1] === 'sum' ? 'sum' : 'prod'}_{${m[2]}=${bound(m[3])}}^{${bound(m[4])}}${wrap(exprLatex(m[5]))}`;
+  }
+
+  // Matrices and vectors.
+  if ((m = /^(?:the )?(dot|scalar|inner|cross|vector) product of (.+) and (.+)$/.exec(low)) && isMatrixText(m[2]) && isMatrixText(m[3])) {
+    return call(/cross|vector/.test(m[1]) ? 'cross' : 'dot', exprLatex(m[2]), exprLatex(m[3]));
+  }
+  const MAT = { determinant: 'det', det: 'det', inverse: 'inv', transpose: 'transpose', rank: 'rank', trace: 'trace', eigenvalues: 'eigenvalues', eigenvectors: 'eigenvectors', 'reduced row echelon form': 'rref', 'row echelon form': 'rref', rref: 'rref', norm: 'norm', length: 'norm', magnitude: 'norm' };
+  if ((m = /^(?:the )?(determinant|det|inverse|transpose|rank|trace|eigenvalues|eigenvectors|reduced row echelon form|row echelon form|rref|norm|length|magnitude)(?: of)? (.+)$/.exec(low)) && isMatrixText(m[2])) {
+    return call(MAT[m[1]], exprLatex(m[2]));
+  }
+  if (isMatrixText(low) && /^\s*\[/.test(low)) return exprLatex(low);
+  return null;
+}
+
+function wrap(latex) {
+  return /^[a-z0-9]+(?:\^\{[^{}]*\})?$|^\\frac\{[^{}]*\}\{[^{}]*\}$|^\\left\(/.test(latex) ? latex : `\\left(${latex}\\right)`;
 }
 
 export const ENGLISH_EXAMPLES = Object.freeze([
@@ -620,4 +794,11 @@ export const ENGLISH_EXAMPLES = Object.freeze([
   'e to the i pi',
   'absolute value of 3 plus 4i',
   '10 choose 3',
+  'solve 2x + 3 = 7',
+  'factor x^2 - 5x + 6',
+  'derivative of x^3 sin x',
+  'integral of x^2 from 0 to 1',
+  'limit of sin x / x as x approaches 0',
+  'determinant of [[1,2],[3,4]]',
+  'let a = 5',
 ]);

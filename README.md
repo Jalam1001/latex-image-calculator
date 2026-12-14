@@ -16,6 +16,16 @@ for later versions is in [ROADMAP.md](ROADMAP.md).
 
 ## What it does
 
+Algebra, calculus and matrices (new in 0.4):
+
+- Factor, expand, simplify and partial fractions; solve equations exactly (with false roots from squaring removed) or numerically when there is no exact form; linear systems with unique, infinitely many or no solutions; simple nonlinear systems.
+- Derivatives (higher and partial), integrals (indefinite with + C, definite exactly or numerically), limits (two-sided, one-sided and at infinity, with a clear message when a limit does not exist), Taylor and Maclaurin series, closed forms of sums and products.
+- Matrices and vectors: arithmetic and powers, determinant, inverse, transpose, rank, trace, reduced row echelon form, eigenvalues and eigenvectors (exact where possible), dot and cross products, norm. Exact fractions throughout for numeric matrices.
+- Variables, functions and the previous answer: `a := 5`, `f(x) := x^2+1`, `f(a)`, `Ans`, kept on the device and listed under Variables.
+- Every result is labelled Exact, Numerical or Not supported. Expressions in x can be sent to the graph.
+- Four key pages (MAIN, ALG, CALC, MATRIX), 36 examples in seven groups behind the Examples button, and plain English such as “solve x+y=3 and x−y=1”, “integral of x^2 from 0 to 1” or “determinant of [[1,2],[3,4]]”.
+- Checked against SymPy, NumPy, SciPy and mpmath on 104 cases. What it can and cannot do yet: [docs/ALGEBRA.md](docs/ALGEBRA.md).
+
 Graphing calculator (new in 0.3):
 
 - A Graph tab laid out like a standard graphing calculator: Y= (six functions, each with a colour and an on/off switch), WINDOW, ZOOM (in, out, standard, trig, decimal, square, integer, fit), TRACE, CALC (value, zero, minimum, maximum, intersect, dy/dx, integral), TABLE and GRAPH, with arrow keys, drag to pan and pinch to zoom.

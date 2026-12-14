@@ -96,3 +96,28 @@ test('words it does not know give a message, not a guess', () => {
   assert.ok(t.message.length > 10);
   assert.equal(englishToLatex('').ok, false);
 });
+
+test('algebra in words (0.4): letters, equations and commands', () => {
+  const cases = [
+    ['2x + 3 = 7', '2x+3=7'],
+    ['x squared minus 5x plus 6', 'x^{2}-5x+6'],
+    ['3 x 4', '3\\times 4'],
+    ['solve x+y=3 and x-y=1', '\\begin{cases}x+y=3\\\\x-y=1\\end{cases}'],
+    ['factor x^2 - 5x + 6', '\\operatorname{factor}(x^{2}-5x+6)'],
+    ['integral of x^2 from 0 to 1', '\\int_{0}^{1}x^{2}\\,dx'],
+    ['limit of sin x / x as x approaches 0', '\\lim_{x\\to 0}\\frac{\\sin(x)}{x}'],
+    ['determinant of [[1,2],[3,4]]', '\\operatorname{det}(\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix})'],
+    ['dot product of (1,2,3) and (4,5,6)', '\\operatorname{dot}((1,2,3),(4,5,6))'],
+    ['taylor series of e^x around 0 to order 4', '\\operatorname{taylor}(e^{x},x,0,4)'],
+    ['let a = 5', 'a:=5'],
+    ['define f(x) = x^2 + 1', 'f(x):=x^{2}+1'],
+    ['sum of 2 and 3', '2+3'],
+    ['inverse of 4', '\\frac{1}{4}'],
+    ['twenty-five times three', '25\\times 3'],
+  ];
+  for (const [words, latex] of cases) {
+    const r = englishToLatex(words);
+    assert.equal(r.ok, true, words);
+    assert.equal(r.latex, latex, words);
+  }
+});

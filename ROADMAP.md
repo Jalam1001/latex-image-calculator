@@ -40,16 +40,15 @@ Any of the four inputs can send a function of x to the graph. Not in 0.3:
 parametric, polar and implicit curves, inequalities and plotting from a
 sentence such as "plot sin x from 0 to 2 pi" (planned with longer English in 0.4).
 
-### 0.4 — Advanced mathematical input
-Longer English instructions ("integrate x squared from 0 to 1", "solve 2x+3=7
-for x"), variables and assignment, more LaTeX (matrices, piecewise, units).
-Recognition quality work (handwriting models, beam search) can join here.
-
-### 0.5 — Computer algebra
-Symbolic algebra and simplification, equation and simultaneous equation
-solving, polynomial roots, derivatives, symbolic integrals, limits, series,
-matrices and vectors. First measure how far Compute Engine goes; for gaps,
-evaluate SymPy in Pyodide as an optional download.
+### 0.4 — Advanced input and computer algebra (0.4.0, covers the planned 0.4 and 0.5)
+Done in 0.4.0: longer English instructions, variables, functions and Ans,
+matrices and vectors, symbolic algebra, equation and system solving,
+derivatives, integrals, limits, series, sums, eigenvalues. Built on Compute
+Engine with exact linear algebra and answer checks of our own; SymPy in
+Pyodide was not needed. See docs/ALGEBRA.md.
+Still open: inequalities, eigenvalues of symbolic matrices, harder nonlinear
+systems, piecewise functions and units; recognition quality work
+(handwriting models, beam search).
 
 ### 0.6 — Advanced scientific and engineering computation
 Ordinary differential equations, numerical methods, optimization,

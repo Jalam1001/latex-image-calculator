@@ -68,7 +68,7 @@ Design choices:
 - Engine: Cortex Compute Engine 0.173.0 (MIT). It parses LaTeX directly into an expression tree, evaluates exactly (rationals, radicals, big integers) and numerically with arbitrary precision for real arithmetic. It covers what 0.2 needs and much of what 0.5 needs (symbolic algebra, derivatives), at 1.6 MB compressed. SymPy in Pyodide was the alternative: broader, but a download of about 30 MB and seconds of start-up on a phone. SymPy, mpmath, NumPy and SciPy are used instead as the independent references in the tests.
 - Precision: real results are computed with `digits + 10` decimal digits and rounded on strings, so 30 and 50 digit results are exact to the last digit shown. Complex arithmetic and numeric integration in the engine use 64-bit floating point; the calculator detects such results (16–17 significant digits) and shows at most 15, with a note.
 - Angle unit: the engine's `angularUnit` is set to degrees or radians from the toggle. A note appears when π is used inside a trigonometric function in degree mode.
-- Numbers only in 0.2: an expression with unknown letters gets a message that algebra comes in 0.5, instead of a symbolic result.
+- Numbers only in 0.2: an expression with unknown letters got a message. Since 0.4 letters go to the algebra engine (below).
 - English: a tokenizer (number words, ordinals, fraction words, multi-word phrases) and a small recursive-descent parser produce an expression tree, which is printed as LaTeX. No language model: it is predictable, tiny and offline. LaTeX typed into the words box passes through unchanged.
 - The worker keeps the page responsive during long calculations; a calculation that runs past 10 seconds is stopped and the worker restarted.
 
@@ -80,6 +80,15 @@ Design choices:
 - `graph/analyze.js`: zeros (sign changes, then Brent's method; poles dropped), minima and maxima (golden-section search, refined where the slope changes sign), intersections, dy/dx (central differences with Richardson extrapolation) and integrals (adaptive Gauss–Kronrod 7/15).
 - `graph/view.js` (window maths, zoom presets, tick spacing, number format), `graph/plotter.js` (canvas drawing), `graph/graph-ui.js` (soft keys, screens, trace and calc tools, gestures; state kept in `localStorage`), `graph/examples.js`.
 - `eval/graph-export.mjs` and `eval/reference/graph_reference.py` check the same functions against NumPy, SciPy and mpmath in CI (`tests/reference/graph-cases.json`).
+
+### Algebra, calculus and matrices (0.4)
+
+- `compute/calculator.js` decides what kind of input it has: plain numbers stay on the 0.2 path; letters, relations, matrices, commands (`\operatorname{factor}` and friends), derivatives, integrals with letters, limits, sums with a symbolic bound and `:=` definitions go to `cas/cas.js`. `spellCommands` turns plain words such as `det(A)` or `[[1,2],[3,4]]` into LaTeX first. Each calculation runs in its own Compute Engine scope so the types the engine guesses for letters do not leak between calculations.
+- `cas/rational.js` (BigInt fractions) and `cas/linalg.js` (determinant, inverse, rank, rref, null space, linear systems, characteristic polynomial, Durand–Kerner roots) keep numeric matrix work exact.
+- `cas/cas.js` dispatches each command and checks the engine's answer before showing it: solutions are substituted back, antiderivatives differentiated, derivatives compared with finite differences, closed-form sums compared with the sum, definite integrals compared with quadrature, limits compared with values approaching the point. When there is no exact answer it falls back to numerical methods (root scan with Newton polishing, `graph/analyze.js` quadrature, numerical limits, numerical eigenvalues) and marks the result Numerical. Results carry `status` (exact or numeric), LaTeX, MathJSON, notes, and a plottable form when the result is a function of x.
+- Variables, functions and Ans live in `ui/memory.js` (`localStorage`) and are sent with every calculation; the calculator itself keeps no state. `applyEnv` substitutes them into the parsed expression.
+- `english/english.js` reads letters, equations and command sentences (solve, factor, derivative of, integral of … from … to …, limit of … as … approaches …, taylor series of, sum of … for k from … to …, determinant/inverse/eigenvalues of [[…]], dot and cross product, let a = 5).
+- `eval/cas-export.mjs` and `eval/reference/cas_reference.py` check the engine against SymPy, NumPy, SciPy and mpmath in CI (`tests/reference/cas-cases.json`). Capabilities and limits: `docs/ALGEBRA.md`.
 
 ### Offline and installable (PWA)
 
@@ -98,7 +107,7 @@ Design choices:
 | LaTeX parsing and rendering | `web/js/latex/normalize.js`, `render.js` | Tokenizer, syntax tidy-up, canonical comparison for scoring, KaTeX rendering with error messages |
 | English mathematical interpretation | `web/js/english/english.js` | Tokenizer and parser, English to LaTeX |
 | LaTeX parsing (for computation) | `web/js/compute/calculator.js` (`prepareLatex`), Compute Engine | Normalizes recognizer and typed LaTeX, then the engine parses it |
-| Symbolic and numerical computation | `web/js/compute/`, `web/vendor/compute-engine/` | Exact and decimal results, complex numbers, relations, in a Web Worker |
+| Symbolic and numerical computation | `web/js/compute/`, `web/js/cas/`, `web/vendor/compute-engine/` | Exact and decimal results, complex numbers, relations, algebra, calculus and matrices (0.4), in a Web Worker |
 | Mathematical visualization | `web/js/graph/` | Graphing calculator (0.3): compile, sample, analyse, draw, and the Graph mode UI; see "The graph (0.3)" |
 | Platform-specific inference backends | `web/engine/`, `web/js/platform/isolation.js`, `engine/` | Two WASM builds; the recognizer picks threads when `crossOriginIsolated` is true |
 

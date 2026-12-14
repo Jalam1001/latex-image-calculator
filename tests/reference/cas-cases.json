@@ -60,6 +60,7 @@
   {"id":"lim-03","group":"ordinary","latex":"\\lim_{x\\to2}\\frac{x^2-4}{x-2}","check":"value","ref":"limit((x**2-4)/(x-2),x,2)","exact":true},
   {"id":"lim-04","group":"ordinary","latex":"\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}","check":"value","ref":"limit((1-cos(x))/x**2,x,0)"},
   {"id":"lim-05","group":"boundary","latex":"\\lim_{x\\to0}\\frac{|x|}{x}","check":"unsupported","ref":"None"},
+  {"id":"lim-07","group":"boundary","latex":"\\lim_{x\\to0^+}\\frac{|x|}{x}","check":"value","ref":"limit(Abs(x)/x,x,0,'+')"},
   {"id":"lim-06","group":"ordinary","latex":"\\lim_{x\\to\\infty}\\frac{3x^2+1}{x^2-5}","check":"value","ref":"limit((3*x**2+1)/(x**2-5),x,oo)"},
 
   {"id":"ser-01","group":"ordinary","latex":"\\operatorname{taylor}(e^x,x,0,4)","check":"series","ref":"series(exp(x),x,0,5).removeO()","exact":true},
@@ -110,6 +111,7 @@
   {"id":"var-01","group":"ordinary","latex":"f(a)+1","env":{"vars":{"a":5},"funcs":{"f":{"params":["x"],"body":["Add",["Power","x",2],1]}}},"check":"value","ref":"Integer(27)"},
   {"id":"var-02","group":"ordinary","latex":"(2+3i)(1-i)","check":"value","ref":"(2+3*I)*(1-I)"},
   {"id":"var-03","group":"ordinary","latex":"\\frac{1+i}{1-i}","check":"value","ref":"I"},
+  {"id":"var-05","group":"ordinary","latex":"\\det(A)+\\operatorname{trace}(A^{T}A)","env":{"vars":{"A":["Matrix",["List",["List",1,2],["List",3,4]]]}},"check":"value","ref":"Matrix([[1,2],[3,4]]).det()+(Matrix([[1,2],[3,4]]).T*Matrix([[1,2],[3,4]])).trace()"},
   {"id":"var-04","group":"ordinary","latex":"x^2+1=0","check":"solve","ref":"[{x:I},{x:-I}]","exact":true}
  ]
 }

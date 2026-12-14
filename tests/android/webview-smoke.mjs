@@ -174,15 +174,36 @@ const graphOk = graph.curves === '1' && ['2', '−2'].includes(graph.kv?.X) && g
 console.log(`graph x^2-4, CALC zero: ${graphOk ? 'OK ' : 'BAD'} ${JSON.stringify(graph)}`);
 execFileSync('sh', ['-c', `adb exec-out screencap -p > ${path.join(OUT, 'graph.png')}`]);
 
+// Algebra in the APK (0.4): solve an equation, an inverse matrix, a word command.
+const cas = await evaluate(`(async () => {
+  const $ = (id) => document.getElementById(id);
+  const until = async (fn, ms) => { const end = Date.now() + ms; while (!fn()) { if (Date.now() > end) throw new Error('timeout'); await new Promise((r) => setTimeout(r, 200)); } };
+  const out = [];
+  try {
+    $('btn-keys').click();
+    for (const latex of ['x^2-5x+6=0', '\\\\begin{pmatrix}1&2\\\\\\\\3&4\\\\end{pmatrix}^{-1}', '\\\\operatorname{factor}(x^2-1)']) {
+      $('latex').value = latex;
+      $('latex').dispatchEvent(new Event('input', { bubbles: true }));
+      await until(() => document.querySelector('#result .badge') && document.querySelector('#result .result-sym .katex'), 30000);
+      out.push({ latex, badge: document.querySelector('#result .badge').textContent, tex: document.querySelector('#result .result-sym annotation')?.textContent });
+    }
+    return { out };
+  } catch (e) { return { error: String(e), out }; }
+})()`);
+const casOk = !cas.error && cas.out?.length === 3 && cas.out.every((o) => o.badge === 'Exact')
+  && /x=2/.test(cas.out[0].tex) && /x=3/.test(cas.out[0].tex) && /\\frac\{3\}\{2\}/.test(cas.out[1].tex) && /x-1/.test(cas.out[2].tex);
+console.log(`algebra: ${casOk ? 'OK ' : 'BAD'} ${JSON.stringify(cas)}`);
+execFileSync('sh', ['-c', `adb exec-out screencap -p > ${path.join(OUT, 'algebra.png')}`]);
+
 ws.close();
 adb('forward', '--remove', 'tcp:9333');
 execFileSync('sh', ['-c', `adb exec-out screencap -p > ${path.join(OUT, 'screen.png')}`]);
 
-const report = { env, results, calcs, graph, pageErrors, date: new Date().toISOString() };
+const report = { env, results, calcs, graph, cas, pageErrors, date: new Date().toISOString() };
 fs.writeFileSync(path.join(OUT, 'android-smoke.json'), JSON.stringify(report, null, 2));
 console.log(JSON.stringify({ env, engine: results[0]?.details, status: results[0]?.status, pageErrors }, null, 2));
 
-const failed = [...results.filter((r) => !r.normalized || !r.rendered).map((r) => r.id), ...calcs.filter((c) => !c.ok).map((c) => c.latex ?? c.words), ...(graphOk ? [] : ['graph'])];
+const failed = [...results.filter((r) => !r.normalized || !r.rendered).map((r) => r.id), ...calcs.filter((c) => !c.ok).map((c) => c.latex ?? c.words), ...(graphOk ? [] : ['graph']), ...(casOk ? [] : ['algebra'])];
 if (failed.length || pageErrors.length) {
   console.error('FAILED:', failed, pageErrors);
   process.exit(1);

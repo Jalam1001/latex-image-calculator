@@ -2371,6 +2371,23 @@
    "message": "The limit does not exist: the function approaches -1 from the left and 1 from the right."
   },
   {
+   "id": "lim-07",
+   "latex": "\\lim_{x\\to0^+}\\frac{|x|}{x}",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "limit",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "1",
+   "message": null,
+   "value": [
+    1,
+    0
+   ]
+  },
+  {
    "id": "lim-06",
    "latex": "\\lim_{x\\to\\infty}\\frac{3x^2+1}{x^2-5}",
    "ok": true,
@@ -3739,6 +3756,23 @@
    "value": [
     0,
     1
+   ]
+  },
+  {
+   "id": "var-05",
+   "latex": "\\det(A)+\\operatorname{trace}(A^{T}A)",
+   "ok": true,
+   "kind": "symbolic",
+   "op": "matrix",
+   "status": "exact",
+   "decimals": false,
+   "head": null,
+   "order": false,
+   "resultLatex": "28",
+   "message": null,
+   "value": [
+    28,
+    0
    ]
   },
   {
