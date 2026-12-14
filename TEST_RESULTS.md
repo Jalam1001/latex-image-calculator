@@ -18,6 +18,7 @@ GitHub Actions on dev/v0.5.1 (2026-12-14); nothing on a physical device.
 |---|---|
 | In Node (`npm test`, with all unit tests) | 682 of 682; 155 unit tests pass |
 | Typed into the app screen in headless Chromium | 682 of 682 |
+| The same on the deployed live site | 682 of 682 |
 | Wrong-answer control on the same screens | caught on 555 of 555 |
 | APK 0.5.1 in an Android emulator, 12 per area | 200 of 200 |
 | Expected values recomputed (`generate.py --check`) | identical |

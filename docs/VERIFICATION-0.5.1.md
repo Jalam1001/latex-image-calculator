@@ -21,7 +21,7 @@ the APK checks ran in an x86_64 Android 14 emulator on the same runners.
 | Built-in examples use general algorithms, no stored answers | No computing file reads the example lists or contains an example's answer; changing the first number of 80 examples changed 77 answers (the other 3 legitimately do not depend on that number) |
 | Independent problems, every area, checked in Node against SciPy, NumPy, SymPy and mpmath | **682 of 682** |
 | The same 682 problems typed into the real app screen in headless Chromium | **682 of 682** (CI run on commit e166f8a) |
-| The same problems on the deployed web app (live site) | **RESULT_LIVE** |
+| The same problems on the deployed web app (live site) | **682 of 682** (live site after deployment of 0.5.1, wrong-answer control caught on 555 of 555) |
 | The installed APK in an Android emulator, 12 problems per area | **200 of 200** (all 17 areas; APK 0.5.1, versionCode 8, sha256 227df220…801f) |
 | Expected values recomputed from scratch with the pinned libraries | identical (`generate.py --check`) |
 | Earlier reference suites (calculator 119, graph 289, algebra 104, numerics 91, benchmark 39) | all still agree |
