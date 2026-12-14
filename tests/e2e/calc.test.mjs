@@ -4,6 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import fs from 'node:fs';
 import { startServer } from '../../scripts/serve.mjs';
 import { launchBrowser } from '../../eval/browser.mjs';
 import { WEB } from '../helpers/load.mjs';
@@ -110,8 +111,11 @@ test('math keys insert LaTeX at the cursor', async () => {
 
 test('errors are explained, and history keeps finished calculations', async () => {
   const { page, context } = await openApp();
-  // Since 0.4 letters are algebra: a^2+1 is kept as an exact expression.
+  // Since 0.5.1 letters with nothing to calculate are refused, not shown as a result.
   await page.fill('#latex', 'a^2+1');
+  await page.waitForFunction(() => /nothing to calculate/.test(document.querySelector('#result').textContent));
+  // Algebra that does something is still exact.
+  await page.fill('#latex', '(a+1)^2-a^2');
   await page.waitForFunction(() => document.querySelector('#result .badge')?.textContent === 'Exact');
   await page.fill('#latex', '\\sin');
   await page.waitForFunction(() => /missing its argument/.test(document.querySelector('#result').textContent));
@@ -150,5 +154,31 @@ test('installable and offline: the service worker saves the app, which then calc
   await page.reload();
   await page.waitForSelector('#latex');
   assert.equal(await resultFor(page, '\\sqrt{2}\\times\\sqrt{8}', '4'), '4');
+  await context.close();
+});
+
+test('one version only: the page shows its version and replaces a stored older copy', async () => {
+  const context = await browser.newContext({ viewport: { width: 412, height: 915 } });
+  const page = await context.newPage();
+  const url = `http://127.0.0.1:${pages.address().port}/`;
+  await page.goto(url);
+  await page.waitForFunction(() => self.crossOriginIsolated && navigator.serviceWorker.controller, null, { timeout: 30000 });
+  await page.waitForFunction(() => document.documentElement.dataset.versionCheck === 'current', null, { timeout: 30000 });
+  const served = JSON.parse(fs.readFileSync(path.join(WEB, 'version.json'), 'utf8'));
+  const shown = await page.evaluate(() => document.getElementById('app-version').textContent);
+  assert.equal(shown, `v${served.version}`);
+  const worker = await page.evaluate(() => window.__lic.versionCheck);
+  assert.equal(worker.worker, served.build, 'the service worker runs the same build as the page');
+
+  // The server now has a newer version than the code running here: the page
+  // clears its stored copies and reloads once, and does not loop.
+  await context.route('**/version.json', (route) => route.fulfill({ contentType: 'application/json', body: '{"version":"99.0.0","build":"99.0.0-test"}' }));
+  let loads = 0;
+  page.on('load', () => loads++);
+  await page.reload();
+  await page.waitForFunction(() => document.documentElement.dataset.versionCheck === 'stale', null, { timeout: 30000 });
+  await page.waitForTimeout(1000);
+  assert.equal(loads, 2, 'one reload by the app, then it stops');
+  assert.match(await page.evaluate(() => document.getElementById('app-version').textContent), /v99\.0\.0 is out/);
   await context.close();
 });

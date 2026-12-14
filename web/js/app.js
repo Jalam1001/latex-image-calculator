@@ -7,6 +7,7 @@
 //   (English is read by englishToLatex() inside the calculator)
 
 import { ensureIsolation } from './platform/isolation.js';
+import { checkVersion } from './platform/version-check.js';
 import { Camera, decodeImage, wireDropAndPaste } from './input/sources.js';
 import { Cropper } from './crop/cropper.js';
 import { preprocess } from './preprocess/image-ops.js';
@@ -58,6 +59,13 @@ const ui = {
 };
 
 $('version').textContent = `Version ${APP_VERSION}`;
+$('app-version').textContent = `v${APP_VERSION}`;
+// Make sure no stored copy of an older version is running (see version-check.js).
+const versionCheck = checkVersion(APP_VERSION, BASE).then((v) => {
+  document.documentElement.dataset.versionCheck = v.state;
+  if (v.state === 'stale') $('app-version').textContent = `v${APP_VERSION} (v${v.remote} is out: close and reopen)`;
+  return v;
+}).catch(() => ({ state: 'error' }));
 
 // ---------- settings ----------
 const settings = {
@@ -902,4 +910,4 @@ function saveForOffline() {
 setTimeout(saveForOffline, 3000);
 
 // Expose for automated browser tests.
-window.__lic = { cropper, ensureRecognizer, preprocess, compute, setLatex, graph, memory: () => memory };
+window.__lic = { versionCheck, cropper, ensureRecognizer, preprocess, compute, setLatex, graph, memory: () => memory };

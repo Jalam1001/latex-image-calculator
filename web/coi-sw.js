@@ -10,7 +10,11 @@
  *    are fetched from the network first so updates arrive at once; larger
  *    fixed files (WebAssembly, fonts, the math engine) come from the copy.
  *    The page asks for the full copy with a 'precache' message after it has
- *    loaded, so the first visit is not slowed down.
+ *    loaded, so the first visit is not slowed down. Network-first requests
+ *    always revalidate with the server, so the browser's HTTP cache cannot
+ *    serve a file from an older version. version.json is never touched here:
+ *    the page reads it from the network to find out whether its stored copy
+ *    is out of date.
  *
  * Recognition models (.gguf) are never proxied here: WebKit terminates
  * service workers mid-stream ("Service Worker context closed"), killing the
@@ -22,7 +26,7 @@
 'use strict';
 
 // GENERATED-PRECACHE-START
-const VERSION = '0.5.1-bca3c3ac4c';
+const VERSION = '0.5.1-b8f7117b84';
 const PRECACHE = [
   './',
   'css/app.css',
@@ -75,6 +79,7 @@ const PRECACHE = [
   'js/numeric/special.js',
   'js/numeric/stats.js',
   'js/platform/isolation.js',
+  'js/platform/version-check.js',
   'js/preprocess/image-ops.js',
   'js/preprocess/radicals.js',
   'js/recognition/engine-core.js',
@@ -137,16 +142,24 @@ const PRECACHE = [
 
 const APP_CACHE = `lic-app-${VERSION}`;
 const NETWORK_FIRST = /\.(html|js|mjs|css|json|webmanifest)$/;
-const NEVER = /\.(gguf|apk|sha256)$|\/bench(\/|\.html)|SHA256SUMS$/;
+const NEVER = /\.(gguf|apk|sha256)$|\/bench(\/|\.html)|SHA256SUMS$|\/version\.json$/;
 const scope = () => self.registration.scope;
 
 self.addEventListener('install', () => self.skipWaiting());
 
 self.addEventListener('activate', (event) => event.waitUntil((async () => {
+  let replaced = false;
   for (const name of await caches.keys()) {
-    if (name.startsWith('lic-app-') && name !== APP_CACHE) await caches.delete(name);
+    if (name.startsWith('lic-app-') && name !== APP_CACHE) { await caches.delete(name); replaced = true; }
   }
   await self.clients.claim();
+  // This worker replaced an older version: pages that are open still run the
+  // older files, so load them again now rather than on the next visit.
+  if (replaced) {
+    for (const client of await self.clients.matchAll({ type: 'window' })) {
+      try { await client.navigate(client.url); } catch (_) { /* the page reloads on its next visit */ }
+    }
+  }
 })()));
 
 async function precache(port) {
@@ -218,7 +231,11 @@ self.addEventListener('fetch', (event) => {
       if (hit) return isolate(hit, url);
     }
     try {
-      const resp = await fetch(req);
+      // Always ask the server whether the file changed ('no-cache'), so a
+      // copy in the browser's own cache can never mix an older version in.
+      const resp = req.mode === 'navigate'
+        ? await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
+        : await fetch(networkFirst ? new Request(req, { cache: 'no-cache' }) : req);
       event.waitUntil(store(req, resp.clone()));
       return isolate(resp, url);
     } catch (err) {

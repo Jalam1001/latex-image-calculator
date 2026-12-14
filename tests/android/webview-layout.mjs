@@ -53,9 +53,13 @@ async function connect() {
     const msg = JSON.parse(ev.data);
     if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); }
   };
-  const evaluate = (expression) => new Promise((res, rej) => {
+  // A call can go unanswered when the page reloads under it; give up after
+  // a while so the caller retries instead of waiting for ever.
+  const evaluate = (expression, ms = 120000) => new Promise((res, rej) => {
     const id = nextId++;
+    const timer = setTimeout(() => { pending.delete(id); rej(new Error('evaluate timed out')); }, ms);
     pending.set(id, (r) => {
+      clearTimeout(timer);
       // A DevTools error reply (for example while the page reloads) has no result.
       if (r.error || !r.result) return rej(new Error(r.error?.message || 'evaluate failed: no result'));
       if (r.result.exceptionDetails) return rej(new Error(r.result.exceptionDetails.exception?.description || 'evaluate failed'));
@@ -80,9 +84,9 @@ try {
     // ("Execution context was destroyed"); keep asking until it settles.
     for (let tries = 1; ; tries++) {
       try {
-        await evaluate(`new Promise((res) => { const t = setInterval(() => { if (document.readyState === 'complete' && window.__lic) { clearInterval(t); res(true); } }, 200); })`);
+        await evaluate(`new Promise((res) => { const t = setInterval(() => { if (document.readyState === 'complete' && window.__lic) { clearInterval(t); res(true); } }, 200); })`, 20000);
         await sleep(1500);
-        await evaluate(`document.readyState === 'complete' && !!window.__lic`);
+        await evaluate(`document.readyState === 'complete' && !!window.__lic`, 20000);
         break;
       } catch (e) {
         if (tries >= 15 || /connection closed/.test(e.message)) throw e;
