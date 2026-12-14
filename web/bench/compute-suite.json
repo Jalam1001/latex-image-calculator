@@ -1,0 +1,490 @@
+{
+ "about": "Calculation benchmark suite for LaTeX Image Calculator 0.5. Expected values from NumPy, SciPy, SymPy or mpmath (see eval/reference/benchmark_suite.py). Tolerances are relative (absolute near zero). Image recognition is benchmarked separately with the images in bench/data.",
+ "versions": {
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "mpmath": "1.3.0"
+ },
+ "cases": [
+  {
+   "id": "sci-mixed",
+   "area": "Scientific",
+   "title": "sin, e and powers",
+   "latex": "\\sin(0.5)+e^{2}",
+   "check": {
+    "value": 7.868481637534853
+   },
+   "tol": 1e-14,
+   "source": "mpmath"
+  },
+  {
+   "id": "sci-gamma",
+   "area": "Scientific",
+   "title": "Gamma function",
+   "latex": "\\Gamma(4.5)",
+   "check": {
+    "value": 11.631728396567448
+   },
+   "tol": 1e-13,
+   "source": "mpmath"
+  },
+  {
+   "id": "sci-factorial",
+   "area": "Scientific",
+   "title": "Factorial",
+   "latex": "20!",
+   "check": {
+    "value": 2.43290200817664e+18
+   },
+   "tol": 1e-15,
+   "source": "exact"
+  },
+  {
+   "id": "sci-log",
+   "area": "Scientific",
+   "title": "Logs and roots",
+   "latex": "\\log_{3}81+\\sqrt[4]{625}",
+   "check": {
+    "value": 9.0
+   },
+   "tol": 1e-14,
+   "source": "exact"
+  },
+  {
+   "id": "sci-trig",
+   "area": "Scientific",
+   "title": "Inverse trig",
+   "latex": "\\arctan(1)\\cdot4",
+   "check": {
+    "value": 3.141592653589793
+   },
+   "tol": 1e-14,
+   "source": "mpmath"
+  },
+  {
+   "id": "sym-diff",
+   "area": "Symbolic",
+   "title": "Derivative",
+   "latex": "\\frac{d}{dx}\\sin(x^2)",
+   "check": {
+    "latex": "2x\\cos(x^2)"
+   },
+   "tol": 0,
+   "source": "exact"
+  },
+  {
+   "id": "sym-int",
+   "area": "Symbolic",
+   "title": "Definite integral (exact)",
+   "latex": "\\int_0^1 x^2 e^x\\,dx",
+   "check": {
+    "value": 0.7182818284590452
+   },
+   "tol": 1e-14,
+   "source": "SymPy: e-2"
+  },
+  {
+   "id": "sym-solve",
+   "area": "Symbolic",
+   "title": "Solve a cubic",
+   "latex": "\\operatorname{solve}(x^3-6x^2+11x-6=0,x)",
+   "check": {
+    "list": [
+     1.0,
+     2.0,
+     3.0
+    ]
+   },
+   "tol": 1e-12,
+   "source": "exact"
+  },
+  {
+   "id": "sym-factor",
+   "area": "Symbolic",
+   "title": "Factor",
+   "latex": "\\operatorname{factor}(x^4-1)",
+   "check": {
+    "latex": "(x-1)(x+1)(x^2+1)"
+   },
+   "tol": 0,
+   "source": "exact"
+  },
+  {
+   "id": "sym-limit",
+   "area": "Symbolic",
+   "title": "Limit",
+   "latex": "\\lim_{x\\to0}\\frac{\\sin x}{x}",
+   "check": {
+    "value": 1.0
+   },
+   "tol": 1e-14,
+   "source": "exact"
+  },
+  {
+   "id": "la-det",
+   "area": "Linear algebra",
+   "title": "Determinant 3x3",
+   "latex": "\\det\\begin{pmatrix}2&1&0\\\\1&3&1\\\\0&1&4\\end{pmatrix}",
+   "check": {
+    "value": 18.0
+   },
+   "tol": 1e-14,
+   "source": "exact"
+  },
+  {
+   "id": "la-eig",
+   "area": "Linear algebra",
+   "title": "Eigenvalues 2x2",
+   "latex": "\\operatorname{eigenvalues}\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}",
+   "check": {
+    "list": [
+     1.0,
+     3.0
+    ]
+   },
+   "tol": 1e-12,
+   "source": "exact"
+  },
+  {
+   "id": "la-eig3",
+   "area": "Linear algebra",
+   "title": "Eigenvalues 3x3",
+   "latex": "\\operatorname{eigenvalues}\\begin{pmatrix}4&1&0\\\\1&3&1\\\\0&1&2\\end{pmatrix}",
+   "check": {
+    "list": [
+     1.2679491924311228,
+     3.000000000000001,
+     4.732050807568877
+    ]
+   },
+   "tol": 1e-10,
+   "source": "NumPy eigvalsh"
+  },
+  {
+   "id": "la-lsq",
+   "area": "Linear algebra",
+   "title": "Least squares line",
+   "latex": "\\operatorname{lsq}(\\begin{pmatrix}1&1\\\\1&2\\\\1&3\\\\1&4\\end{pmatrix}, \\begin{pmatrix}6\\\\5\\\\7\\\\10\\end{pmatrix})",
+   "check": {
+    "values.x1": 3.4999999999999996
+   },
+   "tol": 1e-12,
+   "source": "NumPy lstsq"
+  },
+  {
+   "id": "int-gauss",
+   "area": "Integration",
+   "title": "Gaussian over the real line",
+   "latex": "\\operatorname{nint}(e^{-x^2}, x, -\\infty, \\infty)",
+   "check": {
+    "value": 1.772453850905516
+   },
+   "tol": 1e-10,
+   "source": "mpmath"
+  },
+  {
+   "id": "int-singular",
+   "area": "Integration",
+   "title": "Singular end point",
+   "latex": "\\operatorname{nint}(\\frac{1}{\\sqrt{x}}, x, 0, 1)",
+   "check": {
+    "value": 2.0
+   },
+   "tol": 1e-08,
+   "source": "exact"
+  },
+  {
+   "id": "int-oscill",
+   "area": "Integration",
+   "title": "Oscillating integrand",
+   "latex": "\\operatorname{nint}(\\sin(10x)^2, x, 0, \\pi)",
+   "check": {
+    "value": 1.5707963267948966
+   },
+   "tol": 1e-10,
+   "source": "exact"
+  },
+  {
+   "id": "int-simpson",
+   "area": "Integration",
+   "title": "Simpson's rule n=10",
+   "latex": "\\operatorname{simpson}(\\sin x, x, 0, \\pi, 10)",
+   "check": {
+    "value": 2.0001095173150043
+   },
+   "tol": 1e-12,
+   "source": "SciPy simpson"
+  },
+  {
+   "id": "int-series",
+   "area": "Integration",
+   "title": "Series to infinity",
+   "latex": "\\operatorname{nsum}(\\frac{1}{k^2}, k, 1, \\infty)",
+   "check": {
+    "value": 1.6449340668482264
+   },
+   "tol": 1e-12,
+   "source": "mpmath"
+  },
+  {
+   "id": "int-newton",
+   "area": "Integration",
+   "title": "Newton root",
+   "latex": "\\operatorname{newton}(x^3-2x-5, x, 2)",
+   "check": {
+    "value": 2.0945514815423265
+   },
+   "tol": 1e-12,
+   "source": "mpmath findroot"
+  },
+  {
+   "id": "ode-decay",
+   "area": "ODEs",
+   "title": "Exponential decay",
+   "latex": "\\operatorname{ode}(y'=-0.5y, y(0)=10, t, 10)",
+   "check": {
+    "value": 0.06737946999085467
+   },
+   "tol": 1e-07,
+   "source": "exact"
+  },
+  {
+   "id": "ode-damped",
+   "area": "ODEs",
+   "title": "Damped vibration",
+   "latex": "\\operatorname{ode}(y''=-0.4y'-9y, y(0)=1, y'(0)=0, t, 10)",
+   "check": {
+    "values.y": 0.0029041381648259625
+   },
+   "tol": 1e-06,
+   "source": "SciPy solve_ivp DOP853"
+  },
+  {
+   "id": "ode-pendulum",
+   "area": "ODEs",
+   "title": "Nonlinear pendulum",
+   "latex": "\\operatorname{ode}(\\theta''=-9.81\\sin\\theta, \\theta(0)=2, \\theta'(0)=0, t, 10)",
+   "check": {
+    "values.theta": 0.015728632149514338
+   },
+   "tol": 1e-05,
+   "source": "SciPy solve_ivp DOP853"
+  },
+  {
+   "id": "ode-coupled",
+   "area": "ODEs",
+   "title": "Coupled oscillators",
+   "latex": "\\operatorname{ode}(\\begin{cases}x''=-2x+y\\\\y''=x-2y\\end{cases}, x(0)=1, x'(0)=0, y(0)=0, y'(0)=0, t, 20)",
+   "check": {
+    "values.x": -0.29421704580504415
+   },
+   "tol": 1e-06,
+   "source": "exact"
+  },
+  {
+   "id": "ode-rk4",
+   "area": "ODEs",
+   "title": "Fixed-step RK4",
+   "latex": "\\operatorname{rk4}(y'=t-y, y(0)=1, t, 2, 0.1)",
+   "check": {
+    "value": 1.2706705664732254
+   },
+   "tol": 1e-06,
+   "source": "exact"
+  },
+  {
+   "id": "opt-1d",
+   "area": "Optimization",
+   "title": "Minimum in one variable",
+   "latex": "\\operatorname{fmin}(\\cos x+x/4, x, 0, 6)",
+   "check": {
+    "values.x": 2.888912403592576
+   },
+   "tol": 1e-06,
+   "source": "SciPy minimize_scalar"
+  },
+  {
+   "id": "opt-rosen",
+   "area": "Optimization",
+   "title": "Rosenbrock, BFGS",
+   "latex": "\\operatorname{minimize}((1-x)^2+100(y-x^2)^2, (x,y), (-1.2,1))",
+   "check": {
+    "values.x": 1.0,
+    "values.y": 1.0
+   },
+   "tol": 1e-06,
+   "source": "exact"
+  },
+  {
+   "id": "opt-nm",
+   "area": "Optimization",
+   "title": "Rosenbrock, Nelder-Mead",
+   "latex": "\\operatorname{minimize}((1-x)^2+100(y-x^2)^2, (x,y), (-1.2,1), neldermead)",
+   "check": {
+    "values.x": 1.0
+   },
+   "tol": 1e-06,
+   "source": "exact"
+  },
+  {
+   "id": "opt-fit",
+   "area": "Optimization",
+   "title": "Exponential curve fit",
+   "latex": "\\operatorname{fit}(ae^{bx}, x, \\{(0,2.51),(1,3.35),(2,4.59),(3,6.15),(4,8.29),(5,11.22)\\}, (a,b), (1,0.1))",
+   "check": {
+    "values.b": 0.3000300398864848
+   },
+   "tol": 1e-06,
+   "source": "SciPy curve_fit"
+  },
+  {
+   "id": "opt-lp",
+   "area": "Optimization",
+   "title": "Linear programming",
+   "latex": "\\operatorname{lpmax}(2x+3y+z, x+y+z\\le10, 2x+y\\le14, y+3z\\le12)",
+   "check": {
+    "values.objective": 30.0
+   },
+   "tol": 1e-12,
+   "source": "SciPy linprog HiGHS"
+  },
+  {
+   "id": "st-desc",
+   "area": "Statistics",
+   "title": "Descriptive statistics",
+   "latex": "\\operatorname{stats}(\\{2,4,4,4,5,5,7,9\\})",
+   "check": {
+    "values.sd": 2.138089935299395
+   },
+   "tol": 1e-14,
+   "source": "NumPy"
+  },
+  {
+   "id": "st-linreg",
+   "area": "Statistics",
+   "title": "Linear regression",
+   "latex": "\\operatorname{linreg}(\\{(1,2.1),(2,3.9),(3,6.2),(4,7.8),(5,10.1)\\})",
+   "check": {
+    "values.c1": 1.9899999999999998
+   },
+   "tol": 1e-12,
+   "source": "SciPy linregress"
+  },
+  {
+   "id": "st-normcdf",
+   "area": "Statistics",
+   "title": "Normal cdf",
+   "latex": "\\operatorname{normalcdf}(-1.96, 1.96)",
+   "check": {
+    "value": 0.950004209703559
+   },
+   "tol": 1e-14,
+   "source": "SciPy norm"
+  },
+  {
+   "id": "st-binom",
+   "area": "Statistics",
+   "title": "Binomial, n=1000",
+   "latex": "\\operatorname{binompdf}(1000, 0.5, 500)",
+   "check": {
+    "value": 0.025225018178360804
+   },
+   "tol": 1e-11,
+   "source": "SciPy binom"
+  },
+  {
+   "id": "st-invt",
+   "area": "Statistics",
+   "title": "Student t quantile",
+   "latex": "\\operatorname{invt}(0.975, 10)",
+   "check": {
+    "value": 2.228138851986274
+   },
+   "tol": 1e-12,
+   "source": "SciPy t"
+  },
+  {
+   "id": "st-ttest",
+   "area": "Statistics",
+   "title": "Two-sample t test",
+   "latex": "\\operatorname{ttest2}(\\{1,2,3,4\\},\\{2,3,4,5,6\\})",
+   "check": {
+    "values.p": 0.16128585628930428
+   },
+   "tol": 1e-10,
+   "source": "SciPy ttest_ind"
+  },
+  {
+   "id": "3d-surface",
+   "area": "3D",
+   "title": "Surface data 49x49",
+   "latex": "\\operatorname{plot3d}(\\sin(x)\\cos(y), x, -3, 3, y, -3, 3)",
+   "check": {},
+   "tol": 0,
+   "source": "runs"
+  },
+  {
+   "id": "3d-curve",
+   "area": "3D",
+   "title": "Helix arc length",
+   "latex": "\\operatorname{curve3d}((\\cos t, \\sin t, t/5), t, 0, 20)",
+   "check": {
+    "value": 20.39607805437114
+   },
+   "tol": 0.0001,
+   "source": "exact"
+  },
+  {
+   "id": "3d-contour",
+   "area": "3D",
+   "title": "Contour lines",
+   "latex": "\\operatorname{contour}(x^2-y^2, x, -2, 2, y, -2, 2)",
+   "check": {},
+   "tol": 0,
+   "source": "runs"
+  }
+ ],
+ "draw": [
+  {
+   "area": "2D graph",
+   "id": "draw-graph-sin",
+   "title": "Draw y=sin(x) and y=x^2/10",
+   "kind": "graph2d",
+   "functions": [
+    "\\sin(x)",
+    "\\frac{x^2}{10}"
+   ]
+  },
+  {
+   "area": "2D graph",
+   "id": "draw-graph-tan",
+   "title": "Draw y=tan(x) (breaks at poles)",
+   "kind": "graph2d",
+   "functions": [
+    "\\tan(x)"
+   ]
+  },
+  {
+   "area": "3D",
+   "id": "draw-3d-surface",
+   "title": "Draw a 49x49 surface",
+   "kind": "plot3d",
+   "latex": "\\operatorname{plot3d}(\\sin(x)\\cos(y), x, -3, 3, y, -3, 3)"
+  },
+  {
+   "area": "3D",
+   "id": "draw-3d-torus",
+   "title": "Draw a 41x41 torus",
+   "kind": "plot3d",
+   "latex": "\\operatorname{paramsurf}(((2+\\cos v)\\cos u, (2+\\cos v)\\sin u, \\sin v), u, 0, 2\\pi, v, 0, 2\\pi)"
+  }
+ ],
+ "recognition": {
+  "sets": [
+   "printed",
+   "printed-photo",
+   "handwritten"
+  ],
+  "note": "Timed by the recognition benchmark; model time kept apart from calculation time."
+ }
+}

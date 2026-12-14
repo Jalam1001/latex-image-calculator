@@ -84,6 +84,9 @@ export class Plot3D {
     this.pts = s.points ? norm(s.points) : null;
   }
 
+  /** Draw at once (the benchmark times this); draw() waits for the next frame. */
+  drawNow() { if (this.frame) cancelAnimationFrame(this.frame); this.frame = 0; this.#draw(); }
+
   draw() {
     if (this.frame) return;
     this.frame = requestAnimationFrame(() => { this.frame = 0; this.#draw(); });

@@ -183,3 +183,17 @@ test('reference cases: expected outcome (values are checked against SciPy in CI)
     else assert.ok(r.ok && r.status !== 'failed', `${c.id}: ${r.message ?? r.detail}`);
   }
 });
+
+test('benchmark suite: every calculation gives the expected answer', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { checkResult } = await import('../../web/js/bench-check.js');
+  const suite = JSON.parse(await readFile(new URL('../../web/bench/compute-suite.json', import.meta.url), 'utf8'));
+  const calc = new Calculator({ digits: 15 });
+  assert.ok(suite.cases.length >= 35);
+  const areas = new Set(suite.cases.map((c) => c.area));
+  for (const a of ['Scientific', 'Symbolic', 'Linear algebra', 'Integration', 'ODEs', 'Optimization', 'Statistics', '3D']) assert.ok(areas.has(a), a);
+  for (const c of suite.cases) {
+    const v = checkResult(calc.evaluate(c.latex), c);
+    assert.ok(v.pass, `${c.id}: ${v.detail}`);
+  }
+});

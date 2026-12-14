@@ -3,18 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Recognition benchmark · LaTeX Image Calculator</title>
+  <title>Benchmarks · LaTeX Image Calculator</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
   <header class="top">
-    <h1>Recognition benchmark</h1>
+    <h1>Benchmarks</h1>
     <div id="status" class="status" role="status" aria-live="polite">Idle</div>
   </header>
   <main style="grid-template-columns:1fr">
     <section class="card">
+      <h2>Calculation benchmark</h2>
+      <p>Runs 39 calculations (scientific, symbolic, linear algebra, integration, ODEs, optimization, statistics, 3D) in the same calculator as the app, checks each answer against values from NumPy, SciPy, SymPy and mpmath, and times it on <strong>this</strong> device. It also times drawing the 2D graph and 3D plots. Recognition is timed separately below.</p>
+      <div class="row">
+        <label>Repeats
+          <select id="sel-repeats"><option>3</option><option selected>5</option><option>10</option></select>
+        </label>
+        <button id="btn-compute" class="primary" type="button">Run calculation benchmark</button>
+        <button id="btn-compute-copy" type="button" disabled>Copy results as JSON</button>
+      </div>
+      <div id="c-status" class="hint" role="status" aria-live="polite">Not run yet</div>
+      <table class="bench">
+        <thead><tr><th>Area</th><th>Test</th><th>Result</th><th>Median time</th></tr></thead>
+        <tbody id="c-rows"></tbody>
+      </table>
+      <pre id="c-summary"></pre>
+      <div id="c-stage" class="result-chart result-3d" style="max-width:412px"></div>
+    </section>
+    <section class="card">
+      <h2>Recognition benchmark</h2>
       <p>Runs every evaluation image through the same preprocessing and on-device recognizer as the app, and reports accuracy, latency and memory for <strong>this</strong> device and browser.</p>
       <div class="row">
         <label>Model <select id="sel-model"></select></label>
@@ -43,6 +62,7 @@
       </table>
     </section>
   </main>
+  <script type="module" src="js/compute-bench.js"></script>
   <script type="module" src="js/bench.js"></script>
 </body>
 </html>

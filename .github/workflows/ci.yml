@@ -57,11 +57,15 @@ jobs:
           git fetch --depth=1 origin tag v0.4.0
           git worktree add /tmp/base v0.4.0
           node eval/profile.mjs --web /tmp/base/web --out profile-0.4.0.json
+      - name: Calculation benchmark (BENCH lines in the log)
+        run: node eval/benchmark.mjs --out benchmark.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: profile
-          path: profile*.json
+          path: |
+            profile*.json
+            benchmark.json
           if-no-files-found: ignore
 
   reference:
@@ -96,6 +100,8 @@ jobs:
         run: |
           node eval/numeric-export.mjs
           python eval/reference/numeric_reference.py --report numeric-reference-report.txt
+      - name: Check the benchmark suite's expected values against SciPy, NumPy and mpmath
+        run: python eval/reference/benchmark_suite.py --check
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -13,7 +13,7 @@ const SW = path.join(WEB, 'coi-sw.js');
 
 // Not kept offline: recognition models (the recognizer saves the one in
 // use), the benchmark page and its images, the APK and checksum files.
-const SKIP = [/\.gguf$/, /^bench(\/|\.html$)/, /^js\/bench\.js$/, /\.apk$/, /\.sha256$/, /SHA256SUMS$/, /\.md$/, /^coi-sw\.js$/, /LICENSE/];
+const SKIP = [/\.gguf$/, /^bench(\/|\.html$)/, /^js\/(bench|compute-bench|bench-check)\.js$/, /\.apk$/, /\.sha256$/, /SHA256SUMS$/, /\.md$/, /^coi-sw\.js$/, /LICENSE/];
 
 function list(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
