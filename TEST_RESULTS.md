@@ -23,6 +23,7 @@ GitHub Actions on dev/v0.5.1 (2026-12-14); nothing on a physical device.
 | APK 0.5.1 in an Android emulator, 12 per area | 200 of 200 |
 | Expected values recomputed (`generate.py --check`) | identical |
 | Version numbers agree everywhere; an older running copy is replaced with one reload | pass |
+| Recognizer start shows progress, reaches Ready, and falls back to one thread when the threaded engine stalls (browser test); APK recognized two photographed problems in the emulator | pass |
 
 # Version 0.5.0 — numerical methods, ODEs, optimization, statistics and 3D
 
